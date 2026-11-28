@@ -1013,7 +1013,8 @@ class ISPAG_Ajax_Handler
             self::$logger->log_user_action('ajax_handler', 'type_card_rendered', ['type_id' => $type->Id, 'type' => $type->type, 'has_image' => !empty($image_url)], $user_id);
 
             echo '<div class="ispag-type-card" data-id="' . esc_attr($type->Id) . '" data-card-titel="' . esc_attr($type_label) . '" data-selector-type="product_type" data-is-admin="' . $isAdmin . '">';
-            $bg = preg_match('/^#[0-9a-fA-F]{3,8}$/', (string) $type->color) ? ' style="background:' . esc_attr($type->color) . ';"' : '';
+            // position:relative en ligne : la pastille matériau s'y ancre, sans dépendre de la feuille de style (mise en cache par le navigateur)
+            $bg = ' style="position:relative;' . (preg_match('/^#[0-9a-fA-F]{3,8}$/', (string) $type->color) ? 'background:' . esc_attr($type->color) . ';' : '') . '"';
             echo '  <div class="ispag-type-image-wrapper"' . $bg . '>';
             if ($image_url)
             {
@@ -1027,7 +1028,8 @@ class ISPAG_Ajax_Handler
             // Pastille matériau (V4A, émail…) choisie dans Reference tables → Article types
             $badge = ISPAG_Reference_Tables::material_badge($type->material);
             if ($badge) {
-                echo '    <span class="ispag-type-badge ispag-type-badge--' . esc_attr($badge['class']) . '">' . esc_html($badge['label']) . '</span>';
+                // Style en ligne : s'affiche même si la feuille de style du navigateur est périmée
+                echo '    <span class="ispag-type-badge ispag-type-badge--' . esc_attr($badge['class']) . '" style="position:absolute;right:6px;bottom:6px;padding:2px 9px;border:1.5px solid #fff;border-radius:999px;background:' . esc_attr($badge['bg']) . ';color:#fff;font-size:12px;font-weight:700;line-height:1.4;letter-spacing:.02em;box-shadow:0 1px 3px rgba(0,0,0,.25);pointer-events:none;">' . esc_html($badge['label']) . '</span>';
             }
             echo '  </div>';
             echo '  <span class="ispag-type-label">' . esc_html($type_label) . '</span>';
