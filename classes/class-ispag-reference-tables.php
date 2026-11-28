@@ -19,7 +19,11 @@ defined('ABSPATH') || exit;
  *     'columns'     => [ colonne => ['label','type','required','unique','list','help','options','default','readonly'] ],
  *     'usage'       => [ ['table' => 'x', 'column' => 'y', 'value' => 'key'|'pk', 'usermeta' => 'meta_key'?] ], // facultatif
  *     'on_change'   => callable,                        // facultatif : appelé après ajout / modification / suppression
+ *     'sortable'    => true,                            // facultatif : glisser-déposer des lignes (la colonne 'order' doit être de type int ; elle est renumérotée 1, 2, 3…)
+ *     'duplicable'  => true,                            // facultatif : lien « Duplicate » (copie placée juste après la ligne d'origine)
+ *     'name_column' => 'colonne',                       // facultatif : colonne à laquelle « (copy) » est ajouté à la duplication (sinon la 1re colonne texte obligatoire)
  *   ]
+ * Colonne avec 'no_copy' => true : remise à sa valeur par défaut dans une copie (ex. traductions, pastille matériau).
  * Types : text, textarea, key (identifiant technique unique), int, decimal, bool, color, css, select, media, datetime.
  * Droit requis : manage_options.
  */
@@ -32,6 +36,8 @@ class ISPAG_Reference_Tables {
         add_action('admin_menu', [self::class, 'menu'], 30);
         add_action('admin_post_ispag_ref_save', [self::class, 'handle_save']);
         add_action('admin_post_ispag_ref_delete', [self::class, 'handle_delete']);
+        add_action('admin_post_ispag_ref_duplicate', [self::class, 'handle_duplicate']);
+        add_action('wp_ajax_ispag_ref_reorder', [self::class, 'handle_reorder']);
         add_action('admin_enqueue_scripts', [self::class, 'enqueue']);
         add_action('init', [self::class, 'ensure_columns']);
         add_filter('ispag_default_supplier_for_type', [self::class, 'default_supplier_for_type'], 10, 2);
@@ -200,11 +206,12 @@ class ISPAG_Reference_Tables {
         return [
             'type_prestations' => [
                 'title' => 'Article types', 'table' => 'achats_type_prestations', 'pk' => 'Id', 'order' => 'sort',
+                'sortable' => true, 'duplicable' => true, 'name_column' => 'type',
                 'description' => 'Families of articles (product, insulation, welding…). The « service » code is used by the program: change it with care.',
                 'columns' => [
                     'type'          => ['label' => 'Name', 'type' => 'text', 'required' => true, 'list' => true, 'help' => 'Base name, in English.'],
                 ] + (self::has_type_i18n() ? [
-                    'type_i18n'     => ['label' => 'Name (translations)', 'type' => 'i18n', 'list' => true, 'help' => 'Name shown on the site in the visitor\'s language. If a language is left empty, the standard translation (or the English name) is used.'],
+                    'type_i18n'     => ['label' => 'Name (translations)', 'type' => 'i18n', 'list' => true, 'no_copy' => true, 'help' => 'Name shown on the site in the visitor\'s language. If a language is left empty, the standard translation (or the English name) is used.'],
                 ] : []) + [
                     'prestation'    => ['label' => 'Service code', 'type' => 'text', 'list' => true, 'help' => 'Used by the program (e.g. Product, Isol, Welding, div).'],
                     'description'   => ['label' => 'Description', 'type' => 'textarea'],
@@ -213,7 +220,7 @@ class ISPAG_Reference_Tables {
                     'color'         => ['label' => 'Color', 'type' => 'color', 'list' => true],
                     'image'         => ['label' => 'Image', 'type' => 'media', 'list' => true, 'help' => 'Chosen from the media library. Without an image, the icon supplied with the plugin is used.', 'fallback' => ['ISPAG_Type_Icons', 'url']],
                 ] + (self::has_type_material() ? [
-                    'material'      => ['label' => 'Material badge', 'type' => 'select', 'list' => true, 'default' => '', 'options' => ['' => '— None —', 'v4a' => 'V4A (stainless steel)', 'enamel' => 'Enamel'], 'help' => 'Small badge shown on the icon of this type in the « Select article type » window.'],
+                    'material'      => ['label' => 'Material badge', 'type' => 'select', 'list' => true, 'default' => '', 'no_copy' => true, 'options' => ['' => '— None —', 'v4a' => 'V4A (stainless steel)', 'enamel' => 'Enamel'], 'help' => 'Small badge shown on the icon of this type in the « Select article type » window.'],
                 ] : []) + [
                     'delivery_time' => ['label' => 'Delivery time', 'type' => 'text', 'help' => 'Default delivery time shown for this type.'],
                     'user_selectable' => ['label' => 'Selectable by all users', 'type' => 'bool', 'list' => true, 'help' => 'When unchecked, only users who can manage orders can pick this type when adding an article.'],
@@ -310,7 +317,7 @@ class ISPAG_Reference_Tables {
         wp_enqueue_script('wp-color-picker');
         wp_enqueue_media();
         $base = dirname(__DIR__);
-        wp_enqueue_script('ispag-reference-tables', plugins_url('assets/js/reference-tables.js', __DIR__), ['jquery', 'wp-color-picker'], @filemtime($base . '/assets/js/reference-tables.js') ?: null, true);
+        wp_enqueue_script('ispag-reference-tables', plugins_url('assets/js/reference-tables.js', __DIR__), ['jquery', 'jquery-ui-sortable', 'wp-color-picker'], @filemtime($base . '/assets/js/reference-tables.js') ?: null, true);
         wp_add_inline_style('wp-color-picker', '
             .ispag-ref-swatch{display:inline-block;width:18px;height:18px;border-radius:4px;border:1px solid #c3c4c7;vertical-align:middle}
             .ispag-ref-form{background:#fff;border:1px solid #c3c4c7;border-radius:4px;padding:16px 20px;margin:16px 0;max-width:900px}
@@ -318,7 +325,14 @@ class ISPAG_Reference_Tables {
             .ispag-ref-key{font-family:monospace}
             .ispag-ref-actions a{margin-right:8px}
             .ispag-ref-off{color:#a7aaad}
+            .ispag-ref-handle{width:24px;text-align:center;color:#8c8f94;cursor:grab;user-select:none;font-size:18px}
+            .ispag-ref-handle:hover{color:#2271b1}
+            .ispag-ref-list tr.ui-sortable-helper{background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+            .ispag-ref-list tr.ispag-ref-placeholder td{background:#f0f6fc;border-top:2px dashed #2271b1;border-bottom:2px dashed #2271b1}
+            .ispag-ref-status{margin-left:8px;color:#00a32a}
+            .ispag-ref-status.is-error{color:#b32d2e}
         ');
+        wp_localize_script('ispag-reference-tables', 'ISPAG_REF', ['ajax' => admin_url('admin-ajax.php'), 'nonce' => wp_create_nonce(self::NONCE)]);
     }
 
     public static function url($tab = '', array $extra = []) {
@@ -373,6 +387,7 @@ class ISPAG_Reference_Tables {
             'saved'   => ['success', 'Saved.'],
             'created' => ['success', 'Added.'],
             'deleted' => ['success', 'Deleted.'],
+            'duplicated' => ['success', 'Duplicated. Adjust the copy below (name, translations, badge…), then save.'],
         ];
         if (!empty($_GET['msg']) && isset($map[$_GET['msg']])) {
             [$class, $text] = $map[$_GET['msg']];
@@ -392,17 +407,26 @@ class ISPAG_Reference_Tables {
         $cols  = array_filter($t['columns'], function ($c) { return !empty($c['list']); });
         if (!$cols) $cols = array_slice($t['columns'], 0, 4, true);
 
-        echo '<table class="widefat striped" style="max-width:1100px;margin-top:8px;"><thead><tr><th style="width:50px;">ID</th>';
+        $sortable  = self::is_sortable($t);
+        $duplicate = !empty($t['duplicable']);
+        if ($sortable) {
+            echo '<p class="description" style="margin:8px 0 0;">Drag a row by its handle (☰) to change the order: it is saved immediately.<span class="ispag-ref-status" role="status" aria-live="polite"></span></p>';
+        }
+        echo '<table class="widefat striped ispag-ref-list" style="max-width:1100px;margin-top:8px;"'
+           . ($sortable ? ' data-sortable="1" data-tab="' . esc_attr($t['key']) . '" data-order-col="' . esc_attr($t['order']) . '"' : '') . '><thead><tr>'
+           . ($sortable ? '<th style="width:24px;"></th>' : '') . '<th style="width:50px;">ID</th>';
         foreach ($cols as $c) echo '<th>' . esc_html($c['label']) . '</th>';
-        echo '<th style="width:140px;">Actions</th></tr></thead><tbody>';
-        if (!$rows) echo '<tr><td colspan="' . (count($cols) + 2) . '">Nothing yet.</td></tr>';
+        echo '<th style="width:' . ($duplicate ? 200 : 140) . 'px;">Actions</th></tr></thead><tbody>';
+        if (!$rows) echo '<tr><td colspan="' . (count($cols) + 2 + ($sortable ? 1 : 0)) . '">Nothing yet.</td></tr>';
 
         foreach ($rows as $r) {
             $id = (int) $r->{$t['pk']};
-            echo '<tr' . ($id === $editing ? ' style="background:#fff8e5;"' : '') . '><td>' . $id . '</td>';
-            foreach ($cols as $name => $c) echo '<td>' . self::cell($c, $r->$name ?? '', $r) . '</td>';
+            echo '<tr data-id="' . $id . '"' . ($id === $editing ? ' style="background:#fff8e5;"' : '') . '>'
+               . ($sortable ? '<td class="ispag-ref-handle" title="Drag to reorder" aria-label="Drag to reorder">☰</td>' : '') . '<td>' . $id . '</td>';
+            foreach ($cols as $name => $c) echo '<td data-col="' . esc_attr($name) . '">' . self::cell($c, $r->$name ?? '', $r) . '</td>';
             $del = wp_nonce_url(admin_url('admin-post.php?action=ispag_ref_delete&tab=' . rawurlencode($t['key']) . '&id=' . $id), self::NONCE);
-            echo '<td class="ispag-ref-actions"><a href="' . esc_url(self::url($t['key'], ['edit' => $id])) . '">Edit</a>'
+            $dup = $duplicate ? '<a href="' . esc_url(wp_nonce_url(admin_url('admin-post.php?action=ispag_ref_duplicate&tab=' . rawurlencode($t['key']) . '&id=' . $id), self::NONCE)) . '">Duplicate</a>' : '';
+            echo '<td class="ispag-ref-actions"><a href="' . esc_url(self::url($t['key'], ['edit' => $id])) . '">Edit</a>' . $dup
                . '<a href="' . esc_url($del) . '" style="color:#b32d2e;" data-ispag-confirm="Delete this entry?">Delete</a></td></tr>';
         }
         echo '</tbody></table>';
@@ -612,6 +636,134 @@ class ISPAG_Reference_Tables {
         }
         if (!empty($t['on_change']) && is_callable($t['on_change'])) call_user_func($t['on_change']);
         self::back($t['key'], ['msg' => $msg]);
+    }
+
+    // ------------------------------------------------------------------ Ordre (glisser-déposer) et duplication
+
+    /** La table autorise-t-elle le glisser-déposer ? (drapeau 'sortable' et colonne d'ordre de type int) */
+    public static function is_sortable(array $t) {
+        return !empty($t['sortable']) && !empty($t['order']) && (($t['columns'][$t['order']]['type'] ?? '') === 'int');
+    }
+
+    /** Ids de la table dans l'ordre affiché (colonne d'ordre puis clé primaire). */
+    private static function ordered_ids(array $t) {
+        global $wpdb;
+        return array_map('intval', (array) $wpdb->get_col("SELECT `{$t['pk']}` FROM `{$t['full']}` ORDER BY `{$t['order']}` ASC, `{$t['pk']}` ASC"));
+    }
+
+    /**
+     * Renumérote la colonne d'ordre : 1, 2, 3… dans l'ordre de $ids. Seules les lignes dont la valeur change sont écrites.
+     * @return array|false [id => position] ; false si une écriture a échoué
+     */
+    private static function renumber(array $t, array $ids) {
+        global $wpdb;
+        $current = [];
+        foreach ((array) $wpdb->get_results("SELECT `{$t['pk']}` AS id, `{$t['order']}` AS pos FROM `{$t['full']}`") as $r) {
+            $current[(int) $r->id] = (int) $r->pos;
+        }
+        $map = [];
+        foreach (array_values($ids) as $i => $id) {
+            $map[(int) $id] = $i + 1;
+            if (($current[(int) $id] ?? null) === $i + 1) continue;
+            if ($wpdb->update($t['full'], [$t['order'] => $i + 1], [$t['pk'] => (int) $id], ['%d'], ['%d']) === false) return false;
+        }
+        return $map;
+    }
+
+    /** AJAX : nouvel ordre des lignes (liste complète des ids, dans l'ordre voulu). */
+    public static function handle_reorder() {
+        if (!current_user_can('manage_options')) wp_send_json_error(['message' => 'Access denied.'], 403);
+        check_ajax_referer(self::NONCE, 'nonce');
+        $t = self::get_table_from_request();
+        if (!$t || !self::is_sortable($t)) wp_send_json_error(['message' => 'This table cannot be reordered.'], 400);
+
+        $ids = isset($_POST['ids']) && is_array($_POST['ids']) ? array_map('intval', wp_unslash($_POST['ids'])) : [];
+        $existing = self::ordered_ids($t);
+        $a = $ids; $b = $existing; sort($a); sort($b);
+        // La liste reçue doit être exactement celle de la base (sans doublon, sans ajout ni oubli) : sinon la page est périmée
+        if (!$ids || $a !== $b) wp_send_json_error(['message' => 'The list has changed since this page was loaded. Reload the page and try again.'], 409);
+
+        $map = self::renumber($t, $ids);
+        if ($map === false) wp_send_json_error(['message' => 'Database error: ' . $GLOBALS['wpdb']->last_error], 500);
+        if (!empty($t['on_change']) && is_callable($t['on_change'])) call_user_func($t['on_change']);
+        wp_send_json_success(['order' => $map]);
+    }
+
+    /** Colonne « nom » d'une table : celle qui reçoit « (copy) » à la duplication. */
+    private static function name_column(array $t) {
+        if (!empty($t['name_column']) && isset($t['columns'][$t['name_column']])) return $t['name_column'];
+        foreach ($t['columns'] as $name => $c) {
+            if (!empty($c['required']) && ($c['type'] ?? 'text') === 'text') return $name;
+        }
+        return '';
+    }
+
+    /** Format wpdb d'une colonne (valeur copiée telle quelle depuis la base). */
+    private static function db_format(array $c) {
+        switch ($c['type']) {
+            case 'bool': case 'int': case 'supplier': case 'media': return '%d';
+            case 'decimal': return '%f';
+            default: return '%s';
+        }
+    }
+
+    /** Valeur d'une colonne 'key' / unique pour une copie : « valeur_copy », « valeur_copy2 »… qui n'existe pas encore. */
+    private static function unique_copy_value(array $t, $name, $value) {
+        global $wpdb;
+        $base = (string) $value;
+        for ($n = 1; $n < 100; $n++) {
+            $try = $base . '_copy' . ($n > 1 ? $n : '');
+            if (!$wpdb->get_var($wpdb->prepare("SELECT `{$t['pk']}` FROM `{$t['full']}` WHERE `{$name}` = %s LIMIT 1", $try))) return $try;
+        }
+        return $base . '_copy' . wp_rand(100, 999);
+    }
+
+    /** Données d'une copie de $row : valeurs copiées telles quelles, sauf colonnes 'no_copy' (valeur par défaut), colonnes uniques et nom (« (copy) »). */
+    public static function build_copy(array $t, $row) {
+        $data = [];
+        $fmt  = [];
+        $namecol = self::name_column($t);
+        foreach ($t['columns'] as $name => $c) {
+            if ($c['type'] === 'datetime') continue;
+            $format = self::db_format($c);
+            if (!empty($c['no_copy'])) {
+                $data[$name] = $format === '%s' ? (string) ($c['default'] ?? '') : (int) ($c['default'] ?? 0);
+            } else {
+                $v = $row->$name ?? '';
+                $data[$name] = $format === '%d' ? (int) $v : ($format === '%f' ? (float) $v : (string) $v);
+            }
+            if ($name === $namecol) $data[$name] = rtrim((string) $data[$name]) . ' (copy)';
+            elseif (!empty($c['unique']) && $data[$name] !== '') $data[$name] = self::unique_copy_value($t, $name, $data[$name]);
+            $fmt[] = $format;
+        }
+        return [$data, $fmt];
+    }
+
+    /** Lien « Duplicate » : crée une copie juste après la ligne d'origine, puis ouvre le formulaire de la copie. */
+    public static function handle_duplicate() {
+        if (!current_user_can('manage_options')) wp_die(esc_html__('Access denied'));
+        check_admin_referer(self::NONCE);
+        $t = self::get_table_from_request();
+        if (!$t || empty($t['duplicable'])) wp_die('Unknown table');
+        global $wpdb;
+        $id  = isset($_GET['id']) ? absint($_GET['id']) : 0;
+        $row = $id ? $wpdb->get_row($wpdb->prepare("SELECT * FROM `{$t['full']}` WHERE `{$t['pk']}` = %d", $id)) : null;
+        if (!$row) self::back($t['key'], ['err' => rawurlencode('Entry not found.')]);
+
+        [$data, $fmt] = self::build_copy($t, $row);
+        if ($wpdb->insert($t['full'], $data, $fmt) === false) {
+            self::back($t['key'], ['err' => rawurlencode('Database error: ' . $wpdb->last_error)]);
+        }
+        $new = (int) $wpdb->insert_id;
+        if (self::is_sortable($t)) {
+            // La copie prend place juste après l'original
+            $ids = array_values(array_diff(self::ordered_ids($t), [$new]));
+            $pos = array_search($id, $ids, true);
+            array_splice($ids, $pos === false ? count($ids) : $pos + 1, 0, [$new]);
+            self::renumber($t, $ids);
+        }
+        if (!empty($t['on_change']) && is_callable($t['on_change'])) call_user_func($t['on_change']);
+        self::back($t['key'], ['edit' => $new, 'msg' => 'duplicated']);
     }
 
     /** Nombre d'utilisations d'une ligne (0 si rien n'est déclaré). */
