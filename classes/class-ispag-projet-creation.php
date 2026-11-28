@@ -489,7 +489,11 @@ class ISPAG_Projet_Creation
         // Excel : rattaché seulement, jamais analysé
         if ($biggest_pdf && class_exists('ISPAG_Document_Analyser')) {
             $analyser = new ISPAG_Document_Analyser();
-            $analyser->queue_project_analysis($biggest_pdf['id'], $project_id);
+            $task_id = $analyser->queue_project_analysis($biggest_pdf['id'], $project_id);
+            // Mémorise l'analyse en cours pour ce projet : la page projet affiche un bandeau de suivi, puis recharge les articles à la fin
+            if ($task_id) {
+                update_option('ispag_pending_analysis_' . (int) $project_id, ['task_id' => $task_id, 'started' => time(), 'user_id' => $user_id], false);
+            }
             $this->logger->log_user_action(self::LOG_NAME, 'note_analysis_queued', ['note_id' => $note_id, 'media_id' => $biggest_pdf['id']], $user_id);
         }
     }
