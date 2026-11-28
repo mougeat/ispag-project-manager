@@ -40,10 +40,17 @@ class ISPAG_Reference_Tables {
 
     /** Colonnes ajoutées aux types d'article : « fournisseur par défaut » et « choisissable par les utilisateurs sans droit de gestion ». */
     public static function ensure_columns() {
-        if (get_option('ispag_ref_default_supplier_col') && get_option('ispag_ref_user_selectable_col')) return;
+        if (get_option('ispag_ref_default_supplier_col') && get_option('ispag_ref_user_selectable_col') && get_option('ispag_ref_type_i18n_col')) return;
         global $wpdb;
         $table = $wpdb->prefix . 'achats_type_prestations';
         if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $table)) !== $table) return;
+        // Traductions du nom du type (JSON {"fr":"…","de":"…","it":"…"}) : le nom de base (colonne « type ») reste en anglais
+        if (!$wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'type_i18n'")) {
+            $wpdb->query("ALTER TABLE `{$table}` ADD COLUMN `type_i18n` LONGTEXT NULL");
+        }
+        if ($wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'type_i18n'")) {
+            update_option('ispag_ref_type_i18n_col', 1, true);
+        }
         if (!$wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'default_supplier_id'")) {
             $wpdb->query("ALTER TABLE `{$table}` ADD COLUMN `default_supplier_id` INT UNSIGNED NOT NULL DEFAULT 0");
         }
@@ -58,6 +65,51 @@ class ISPAG_Reference_Tables {
         if ($wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'user_selectable'")) {
             update_option('ispag_ref_user_selectable_col', 1, true);
         }
+    }
+
+    // ------------------------------------------------------------------ Noms traduits (types d'article)
+
+    /** La colonne type_i18n existe-t-elle ? (créée par ensure_columns) */
+    public static function has_type_i18n() {
+        return (bool) get_option('ispag_ref_type_i18n_col');
+    }
+
+    /**
+     * Fragment SQL à ajouter à un SELECT pour récupérer les traductions du nom du type.
+     * $alias : alias de achats_type_prestations dans la requête ('' si aucun). Colonne absente : NULL (le nom de base est alors utilisé).
+     */
+    public static function type_i18n_select($alias = '') {
+        $col = ($alias !== '' ? $alias . '.' : '') . 'type_i18n';
+        return self::has_type_i18n() ? $col . ' AS type_i18n' : 'NULL AS type_i18n';
+    }
+
+    /** Langues à traduire : celles du site (Polylang) sauf l'anglais, qui est le nom de base ; fr / de / it par défaut. */
+    public static function languages() {
+        $langs = function_exists('pll_languages_list') ? (array) pll_languages_list(['fields' => 'slug']) : [];
+        $langs = array_values(array_filter(array_map('sanitize_key', $langs), function ($l) { return $l !== '' && $l !== 'en'; }));
+        if (!$langs) $langs = ['fr', 'de', 'it'];
+        return array_values(array_unique((array) apply_filters('ispag_reference_languages', $langs)));
+    }
+
+    /** Code langue (2 lettres) de la page affichée ; en AJAX, la langue de la page d'origine (voir includes/ajax-locale.php). */
+    public static function current_lang() {
+        return strtolower(substr((string) determine_locale(), 0, 2));
+    }
+
+    /**
+     * Nom d'un type d'article dans la langue du visiteur.
+     * Ordre : traduction saisie dans la table de référence → traduction gettext existante du nom anglais → nom de base.
+     * @param string            $name Nom de base (colonne « type », en anglais)
+     * @param string|array|null $i18n Contenu de la colonne type_i18n (JSON ou tableau langue => nom)
+     */
+    public static function localize($name, $i18n = null, $lang = '') {
+        $name = (string) $name;
+        $lang = $lang !== '' ? strtolower($lang) : self::current_lang();
+        $map  = is_array($i18n) ? $i18n : (is_string($i18n) && $i18n !== '' ? json_decode($i18n, true) : []);
+        if (is_array($map) && isset($map[$lang]) && trim((string) $map[$lang]) !== '') {
+            return trim((string) $map[$lang]);
+        }
+        return $name === '' ? '' : __($name, 'creation-reservoir');
     }
 
     /**
@@ -119,7 +171,10 @@ class ISPAG_Reference_Tables {
                 'title' => 'Article types', 'table' => 'achats_type_prestations', 'pk' => 'Id', 'order' => 'sort',
                 'description' => 'Families of articles (product, insulation, welding…). The « service » code is used by the program: change it with care.',
                 'columns' => [
-                    'type'          => ['label' => 'Name', 'type' => 'text', 'required' => true, 'list' => true],
+                    'type'          => ['label' => 'Name', 'type' => 'text', 'required' => true, 'list' => true, 'help' => 'Base name, in English.'],
+                ] + (self::has_type_i18n() ? [
+                    'type_i18n'     => ['label' => 'Name (translations)', 'type' => 'i18n', 'list' => true, 'help' => 'Name shown on the site in the visitor\'s language. If a language is left empty, the standard translation (or the English name) is used.'],
+                ] : []) + [
                     'prestation'    => ['label' => 'Service code', 'type' => 'text', 'list' => true, 'help' => 'Used by the program (e.g. Product, Isol, Welding, div).'],
                     'description'   => ['label' => 'Description', 'type' => 'textarea'],
                     'stockManaged'  => ['label' => 'Stock managed', 'type' => 'bool', 'list' => true],
@@ -332,6 +387,14 @@ class ISPAG_Reference_Tables {
                 return $name !== '' ? esc_html($name) : '<span class="ispag-ref-off">—</span>';
             case 'key':
                 return '<code class="ispag-ref-key">' . esc_html($value) . '</code>';
+            case 'i18n':
+                $map = json_decode((string) $value, true);
+                $map = is_array($map) ? $map : [];
+                $out = [];
+                foreach (self::languages() as $l) {
+                    $out[] = '<span title="' . esc_attr($map[$l] ?? '') . '">' . esc_html(strtoupper($l)) . ' ' . (!empty($map[$l]) ? '✅' : '<span class="ispag-ref-off">—</span>') . '</span>';
+                }
+                return implode(' &nbsp;', $out);
             case 'media':
                 $u = $value ? wp_get_attachment_image_url((int) $value, 'thumbnail') : '';
                 if (!$u && !empty($c['fallback']) && is_callable($c['fallback']) && $row) $u = call_user_func($c['fallback'], $row);
@@ -403,6 +466,14 @@ class ISPAG_Reference_Tables {
                     printf('<span class="ispag-ref-media"><input type="hidden" id="%s" name="%s" value="%d"><span class="ispag-ref-media-preview">%s</span> <button type="button" class="button ispag-ref-pick">Choose</button> <button type="button" class="button-link ispag-ref-clear">Remove</button></span>',
                         esc_attr($fid), esc_attr($field), (int) $value, $u ? '<img src="' . esc_url($u) . '" alt="" style="height:40px;width:auto;">' : '');
                     break;
+                case 'i18n':
+                    $map = json_decode((string) $value, true);
+                    $map = is_array($map) ? $map : [];
+                    foreach (self::languages() as $l) {
+                        printf('<p style="margin:0 0 6px;"><label><span style="display:inline-block;width:32px;font-weight:600;">%1$s</span><input type="text" id="%2$s" name="%3$s" value="%4$s" class="regular-text" lang="%5$s"></label></p>',
+                            esc_html(strtoupper($l)), esc_attr($fid . '-' . $l), esc_attr($field . '[' . $l . ']'), esc_attr($map[$l] ?? ''), esc_attr($l));
+                    }
+                    break;
                 case 'datetime':
                     echo '<code>' . esc_html($value ?: '—') . '</code>';
                     break;
@@ -437,6 +508,14 @@ class ISPAG_Reference_Tables {
     private static function clean(array $c, $raw) {
         switch ($c['type']) {
             case 'datetime': return null;
+            case 'i18n':
+                $in  = is_array($raw) ? $raw : [];
+                $map = [];
+                foreach (self::languages() as $l) {
+                    $v = trim(sanitize_text_field(wp_unslash((string) ($in[$l] ?? ''))));
+                    if ($v !== '') $map[$l] = $v;
+                }
+                return [$map ? wp_json_encode($map, JSON_UNESCAPED_UNICODE) : '', '%s'];
             case 'bool':     return [!empty($raw) ? 1 : 0, '%d'];
             case 'int':
             case 'supplier':

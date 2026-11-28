@@ -67,9 +67,15 @@ class ISPAG_Standard_Article_Service {
 
     // ------------------------------------------------------------------ Types / fournisseurs
 
+    /** Types d'article ; « type » est déjà le nom dans la langue affichée (« type_raw » = nom de base, en anglais). */
     public static function types() {
         global $wpdb;
-        return (array) $wpdb->get_results('SELECT Id, type, color FROM ' . self::t('achats_type_prestations') . ' ORDER BY sort ASC, type ASC');
+        $rows = (array) $wpdb->get_results('SELECT Id, type, ' . ISPAG_Reference_Tables::type_i18n_select() . ', color FROM ' . self::t('achats_type_prestations') . ' ORDER BY sort ASC, type ASC');
+        foreach ($rows as $r) {
+            $r->type_raw = $r->type;
+            $r->type     = ISPAG_Reference_Tables::localize($r->type_raw, $r->type_i18n);
+        }
+        return $rows;
     }
 
     public static function type_names() {
