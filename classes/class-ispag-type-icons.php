@@ -4,7 +4,7 @@ defined('ABSPATH') || exit;
 /**
  * Icônes fournies avec le plugin pour les types d'articles (assets/img/article-types/*.svg).
  * Utilisées quand un type n'a pas d'image choisie dans la médiathèque (Reference tables → Article types → Image).
- * Correspondance par Id de type (base de production) ; à défaut, par le code « prestation » (Product / Isol / Welding / div).
+ * Correspondance par icône choisie sur le type (Reference tables → « Plugin icon »), sinon par Id de type (base de production), sinon par le code « prestation » (Product / Isol / Welding / div).
  */
 class ISPAG_Type_Icons {
 
@@ -34,9 +34,22 @@ class ISPAG_Type_Icons {
         'div'     => 'div',
     ];
 
-    /** Nom de fichier de l'icône d'un type (objet ou tableau avec Id et prestation), ou '' si aucune. */
+    /** Noms (sans .svg) des icônes fournies avec le plugin, par ordre alphabétique. */
+    public static function available() {
+        $names = [];
+        foreach ((array) glob(dirname(__DIR__) . '/assets/img/article-types/*.svg') as $f) $names[] = basename($f, '.svg');
+        sort($names);
+        return $names;
+    }
+
+    /**
+     * Nom de fichier de l'icône d'un type (objet ou tableau avec Id et prestation, et si possible icon), ou '' si aucune.
+     * Ordre : icône choisie sur le type (colonne icon), puis par Id de type, puis par code « prestation ».
+     */
     public static function name($type) {
         $type = (array) $type;
+        $icon = (string) ($type['icon'] ?? '');
+        if ($icon !== '' && preg_match('/^[a-z0-9\-]+$/', $icon) && is_readable(dirname(__DIR__) . '/assets/img/article-types/' . $icon . '.svg')) return $icon;
         $id   = (int) ($type['Id'] ?? 0);
         if (isset(self::BY_TYPE_ID[$id])) return self::BY_TYPE_ID[$id];
         $svc = (string) ($type['prestation'] ?? '');

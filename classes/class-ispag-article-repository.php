@@ -112,7 +112,7 @@ class ISPAG_Article_Repository {
         if (!array_key_exists($type_id, $cache)) {
             global $wpdb;
             $row = $wpdb->get_row($wpdb->prepare(
-                "SELECT Id, prestation, image FROM {$wpdb->prefix}achats_type_prestations WHERE Id = %d", $type_id
+                "SELECT Id, prestation, image, " . ISPAG_Reference_Tables::type_icon_select() . " FROM {$wpdb->prefix}achats_type_prestations WHERE Id = %d", $type_id
             ), ARRAY_A);
             $cache[$type_id] = $row ? (string) ISPAG_Type_Icons::image_url($row) : '';
         }
