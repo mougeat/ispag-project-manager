@@ -700,6 +700,8 @@ class ISPAG_Projet_Creation
             // Projet créé depuis un mail reçu : fichiers de la demande + analyse automatique
             if (!empty($_POST['ispag_from_note']) && current_user_can('manage_order')) {
                 $this->attach_note_files(absint($_POST['ispag_from_note']), $project_id);
+                // Permet au CRM de marquer la demande reçue comme traitée (page « Demandes d'offre »)
+                do_action('ispag_project_created_from_note', absint($_POST['ispag_from_note']), (int) $project_id);
             }
 
             $this->logger->log_user_action(self::LOG_NAME, 'redirecting_to_project_url', ['url' => $project_url], $user_id);

@@ -101,7 +101,7 @@ msgstr "Anhänge hinzufügen"
 msgid "Pending task for project %1$s (%2$s)\\nNote: %3$s\\nView project: %4$s"
 msgstr "Ausstehende Aufgabe für das Projekt %1$s (%2$s)\nNotiz: %3$s\nProjekt ansehen: %4$s"
 
-#: classes/class-ispag-notes-manager.php:255
+#: classes/class-ispag-notes-manager.php:254
 msgid "📋 Task to do"
 msgstr "📋 Zu erledigende Aufgabe"
 
@@ -113,43 +113,43 @@ msgstr "⚠️ Zeichnung zu genehmigen"
 msgid "ATTENTION, drawings are still waiting for the customer approval on project %1$s (deadline %2$s, %3$d day(s) ago)."
 msgstr "ACHTUNG, Zeichnungen warten im Projekt %1$s weiterhin auf die Kundenfreigabe (Frist %2$s, vor %3$d Tag(en))."
 
-#: classes/class-ispag-project-manager.php:353
+#: classes/class-ispag-project-manager.php:350
 msgid "⏳ Project to be billed"
 msgstr "⏳ Zu verrechnendes Projekt"
 
-#: classes/class-ispag-project-manager.php:356
+#: classes/class-ispag-project-manager.php:353
 msgid "ATTENTION, the project %s is to be billed"
 msgstr "ACHTUNG, das Projekt %s ist zu verrechnen"
 
-#: classes/class-ispag-project-manager.php:482
+#: classes/class-ispag-project-manager.php:479
 msgid "⏳ Today's deliveries"
 msgstr "⏳ Heutige Lieferungen"
 
-#: classes/class-ispag-project-manager.php:508
+#: classes/class-ispag-project-manager.php:505
 msgid "📦 Your deliveries for today - %s"
 msgstr "📦 Ihre heutigen Lieferungen - %s"
 
-#: classes/class-ispag-project-manager.php:675
+#: classes/class-ispag-project-manager.php:672
 msgid "Delivery address provided"
 msgstr "Lieferadresse angegeben"
 
-#: classes/class-ispag-project-manager.php:676
+#: classes/class-ispag-project-manager.php:673
 msgid "MISSING delivery address"
 msgstr "Lieferadresse FEHLT"
 
-#: classes/class-ispag-project-manager.php:682
+#: classes/class-ispag-project-manager.php:679
 msgid "⚠️ DELAY of %1$d day(s) for article %2$s (Project: %3$s) - Status: %4$s"
 msgstr "⚠️ VERSPÄTUNG von %1$d Tag(en) für Artikel %2$s (Projekt: %3$s) - Status: %4$s"
 
-#: classes/class-ispag-project-manager.php:694
+#: classes/class-ispag-project-manager.php:691
 msgid "📦 J-%1$d: Imminent delivery for %2$s (Project: %3$s) - Status: %4$s"
 msgstr "📦 T-%1$d: Lieferung steht bevor für %2$s (Projekt: %3$s) - Status: %4$s"
 
-#: classes/class-ispag-project-manager.php:706
+#: classes/class-ispag-project-manager.php:703
 msgid "📢 J-%1$d: Delivery reminder for %2$s (Project: %3$s) - Status: %4$s"
 msgstr "📢 T-%1$d: Lieferungserinnerung für %2$s (Projekt: %3$s) - Status: %4$s"
 
-#: classes/class-ispag-project-manager.php:772
+#: classes/class-ispag-project-manager.php:769
 msgid "⏳ Delivery: %s"
 msgstr "⏳ Lieferung: %s"
 
@@ -209,10 +209,10 @@ msgstr "Besprechung vorbereiten"
 msgid "Save"
 msgstr "Speichern"
 
-#: ispag-project-manager.php:403
+#: ispag-project-manager.php:402
 msgid "AI Analysis..."
 msgstr "KI-Analyse..."
 
-#: ispag-project-manager.php:404
+#: ispag-project-manager.php:403
 msgid "Loading…"
 msgstr "Wird geladen…"

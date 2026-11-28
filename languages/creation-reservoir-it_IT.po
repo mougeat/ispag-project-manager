@@ -1133,10 +1133,6 @@ msgstr "Sono state apportate delle modifiche. Chiudere comunque"
 msgid "Would you delete this project"
 msgstr "Volete eliminare questo progetto"
 
-#: classes/class-ispag-detail-page.php:1479
-msgid "Project tracking: %s"
-msgstr "Monitoraggio del progetto: %s"
-
 #: classes/class-ispag-detail-page.php:148
 msgid "Error while deleting this project"
 msgstr "Errore durante l'eliminazione di questo progetto"
@@ -1152,6 +1148,10 @@ msgstr "Volete davvero eliminare questo acquisto?"
 #: classes/class-ispag-detail-page.php:151
 msgid "Continue"
 msgstr "Continua"
+
+#: classes/class-ispag-detail-page.php:1510
+msgid "Project tracking: %s"
+msgstr "Monitoraggio del progetto: %s"
 
 #: classes/class-ispag-detail-page.php:152
 msgid "Warning: The software cannot automatically add more than %d welds!"
@@ -1189,21 +1189,9 @@ msgstr "Più tardi"
 msgid "Start analyses"
 msgstr "Avvia le analisi"
 
-#: classes/class-ispag-detail-page.php:1627
-msgid "Triggers email sending"
-msgstr "Attiva l'invio di un'e-mail"
-
 #: classes/class-ispag-detail-page.php:163
 msgid "The AI will analyze the document in the background. You can continue navigating the CRM; a push notification will inform you once processing is complete."
 msgstr "L'IA analizzerà il documento in background. Potete continuare a navigare nel CRM; una notifica push vi informerà al termine dell'elaborazione."
-
-#: classes/class-ispag-detail-page.php:1631
-msgid "Automatic step"
-msgstr "Fase automatica"
-
-#: classes/class-ispag-detail-page.php:1634
-msgid "Realized on: "
-msgstr "Realizzato il: "
 
 #: classes/class-ispag-detail-page.php:164
 msgid "AI Processing"
@@ -1213,17 +1201,29 @@ msgstr "Elaborazione IA"
 msgid "Generating"
 msgstr "Generazione in corso"
 
-#: classes/class-ispag-detail-page.php:1657
-msgid "No phase defined for this project"
-msgstr "Nessuna fase definita per questo progetto"
+#: classes/class-ispag-detail-page.php:1658
+msgid "Triggers email sending"
+msgstr "Attiva l'invio di un'e-mail"
 
 #: classes/class-ispag-detail-page.php:166
 msgid "Sketch"
 msgstr "Schizzo"
 
+#: classes/class-ispag-detail-page.php:1662
+msgid "Automatic step"
+msgstr "Fase automatica"
+
+#: classes/class-ispag-detail-page.php:1665
+msgid "Realized on: "
+msgstr "Realizzato il: "
+
 #: classes/class-ispag-detail-page.php:168
 msgid "Download"
 msgstr "Scarica"
+
+#: classes/class-ispag-detail-page.php:1688
+msgid "No phase defined for this project"
+msgstr "Nessuna fase definita per questo progetto"
 
 #: classes/class-ispag-detail-page.php:169
 msgid "Archive"
@@ -1277,10 +1277,6 @@ msgstr "Modifica rilevata"
 msgid "Reason for the modification"
 msgstr "Motivo della modifica"
 
-#: classes/class-ispag-detail-page.php:1827
-msgid "Generate purchase request"
-msgstr "Genera la richiesta d'acquisto"
-
 #: classes/class-ispag-detail-page.php:183
 msgid "Correction following the supplier's feedback..."
 msgstr "Correzione in seguito al riscontro del fornitore..."
@@ -1293,23 +1289,27 @@ msgstr "Inserite un motivo prima di confermare."
 msgid "you are modifying"
 msgstr "state modificando"
 
-#: classes/class-ispag-detail-page.php:1892
+#: classes/class-ispag-detail-page.php:1858
+msgid "Generate purchase request"
+msgstr "Genera la richiesta d'acquisto"
+
+#: classes/class-ispag-detail-page.php:1923
 msgid "Send final invoice"
 msgstr "Invia la fattura finale"
 
-#: classes/class-ispag-detail-page.php:1902
+#: classes/class-ispag-detail-page.php:1933
 msgid "Send partial invoice request"
 msgstr "Invia la richiesta di fattura parziale"
 
-#: classes/class-ispag-detail-page.php:2078
+#: classes/class-ispag-detail-page.php:2109
 msgid "No items selected"
 msgstr "Nessun articolo selezionato"
 
-#: classes/class-ispag-detail-page.php:2089
+#: classes/class-ispag-detail-page.php:2120
 msgid "Check the delivery information: it is used for this document only."
 msgstr "Verificate le informazioni di consegna: servono solo per questo documento."
 
-#: classes/class-ispag-detail-page.php:2118
+#: classes/class-ispag-detail-page.php:2149
 msgid "Generate the delivery note"
 msgstr "Genera la bolla di consegna"
 
@@ -3552,23 +3552,23 @@ msgstr "Sconto"
 msgid "Sales Coef."
 msgstr "Coeff. di vendita"
 
-#: classes/class-ispag-project-manager.php:1007
+#: classes/class-ispag-project-manager.php:1004
 msgid "N/A"
 msgstr "N/D"
 
-#: classes/class-ispag-project-manager.php:1010
+#: classes/class-ispag-project-manager.php:1007
 msgid "Not defined"
 msgstr "Non definito"
 
-#: classes/class-ispag-project-manager.php:1019
+#: classes/class-ispag-project-manager.php:1016
 msgid "Done"
 msgstr "Fatto"
 
-#: classes/class-ispag-project-manager.php:1022
+#: classes/class-ispag-project-manager.php:1019
 msgid "Delayed"
 msgstr "In ritardo"
 
-#: classes/class-ispag-project-manager.php:1025
+#: classes/class-ispag-project-manager.php:1022
 msgid "Planned"
 msgstr "Pianificato"
 
@@ -3634,11 +3634,11 @@ msgstr "Caricamento"
 msgid "All projects are loaded"
 msgstr "Tutti i progetti sono caricati"
 
-#: classes/class-ispag-project-manager.php:923
+#: classes/class-ispag-project-manager.php:920
 msgid "Completed"
 msgstr "Completato"
 
-#: classes/class-ispag-project-manager.php:952
+#: classes/class-ispag-project-manager.php:949
 msgid "Project manager"
 msgstr "Capoprogetto"
 
@@ -3674,7 +3674,7 @@ msgstr "In arrivo"
 msgid "%1$d of %2$d steps completed"
 msgstr "%1$d fasi su %2$d completate"
 
-#: classes/class-ispag-project-phase-tracker.php:113
+#: classes/class-ispag-project-phase-tracker.php:106
 msgid "%s : %s"
 msgstr "%s : %s"
 
