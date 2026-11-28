@@ -13,12 +13,24 @@ class ISPAG_Mistral
     /** @var ISPAG_Logger Instance du logger. */
     private static $logger;
 
+    /**
+     * Logger, créé à la demande : l'analyse peut être mise en file avant que init() n'ait tourné
+     * (ex. enregistrement du formulaire de création de projet, qui s'exécute sur le hook « init »).
+     */
+    private static function logger()
+    {
+        if (!self::$logger) {
+            self::$logger = ISPAG_Logger::get_instance();
+        }
+        return self::$logger;
+    }
+
     public static function init()
     {
         self::$api_key = ISPAG_Settings::mistral_api_key();
         self::$logger = ISPAG_Logger::get_instance();
         $user_id = get_current_user_id();
-        // self::$logger->log_user_action('mistral', 'class_initialized', [], $user_id);
+        // self::logger()->log_user_action('mistral', 'class_initialized', [], $user_id);
 
         // On intercepte les demandes d'analyses via le filtre d'origine
         add_filter('ispag_send_to_mistral', [self::class, 'send_to_mistral'], 10, 4);
@@ -104,7 +116,7 @@ class ISPAG_Mistral
         {
             $context['data'] = is_scalar($data) ? $data : print_r($data, true);
         }
-        self::$logger->log('mistral', $message, $user_id, $context);
+        self::logger()->log('mistral', $message, $user_id, $context);
     }
 
     /**
@@ -132,7 +144,7 @@ class ISPAG_Mistral
 
         $task_id = uniqid('mistral_');
 
-        self::$logger->log_user_action('mistral', 'queue_analysis_start', [
+        self::logger()->log_user_action('mistral', 'queue_analysis_start', [
             'task_id' => $task_id, 
             'type' => $type, 
             'file_id' => $file_id
@@ -296,7 +308,7 @@ class ISPAG_Mistral
     private static function run_actual_mistral_request($content, $type = 'purchase', $file_id = null)
     {
         $user_id = get_current_user_id();
-        self::$logger->log_user_action('mistral', 'send_to_mistral_start', ['type' => $type, 'file_id' => $file_id], $user_id);
+        self::logger()->log_user_action('mistral', 'send_to_mistral_start', ['type' => $type, 'file_id' => $file_id], $user_id);
 
         self::log("--- REQUETE MISTRAL ($type) ---");
 
@@ -304,39 +316,39 @@ class ISPAG_Mistral
 
         if (empty(self::$api_key))
         {
-            self::$logger->log('mistral', 'ERROR: API key is empty', $user_id);
+            self::logger()->log('mistral', 'ERROR: API key is empty', $user_id);
             self::$diag['stage'] = 'no_api_key';
             return null;
         }
 
         $agent_ids = self::agents();
 
-        self::$logger->log_user_action('mistral', 'agent_ids_loaded', ['count' => count($agent_ids)], $user_id);
+        self::logger()->log_user_action('mistral', 'agent_ids_loaded', ['count' => count($agent_ids)], $user_id);
 
         // Détermination de la langue
         if (function_exists('get_locale'))
         {
             $lang = substr(get_locale(), 0, 2);
-            self::$logger->log_user_action('mistral', 'language_from_locale', ['lang' => $lang], $user_id);
+            self::logger()->log_user_action('mistral', 'language_from_locale', ['lang' => $lang], $user_id);
         }
         elseif (isset($_SERVER['HTTP_ACCEPT_LANGUAGE']))
         {
             $lang = substr($_SERVER['HTTP_ACCEPT_LANGUAGE'], 0, 2);
-            self::$logger->log_user_action('mistral', 'language_from_browser', ['lang' => $lang], $user_id);
+            self::logger()->log_user_action('mistral', 'language_from_browser', ['lang' => $lang], $user_id);
         }
         else
         {
             $lang = 'fr';
-            self::$logger->log_user_action('mistral', 'default_language_used', ['lang' => $lang], $user_id);
+            self::logger()->log_user_action('mistral', 'default_language_used', ['lang' => $lang], $user_id);
         }
 
         // Texte modifiable : ISPAG Settings → ISPAG AI (« Answer language »). Ajouté tel quel à la suite du message.
         $content .= ISPAG_Ai_Prompts::get('pm_language', 'main', ['lang' => $lang]);
-        self::$logger->log_user_action('mistral', 'language_appended_to_content', [], $user_id);
+        self::logger()->log_user_action('mistral', 'language_appended_to_content', [], $user_id);
 
         $agent_id = $agent_ids[$type] ?? 'ag_019c21fca53276b38f0bbf0f9fe734ed';
         self::$diag['agent_id'] = $agent_id;
-        self::$logger->log_user_action('mistral', 'agent_selected', ['type' => $type, 'agent_id' => $agent_id], $user_id);
+        self::logger()->log_user_action('mistral', 'agent_selected', ['type' => $type, 'agent_id' => $agent_id], $user_id);
 
         self::log("--- Contenu du prompt ($type) ---");
 
@@ -353,12 +365,12 @@ class ISPAG_Mistral
                     "document_url" => $file_id
                 ]
             ];
-            self::$logger->log_user_action('mistral', 'payload_with_file', ['file_id' => $file_id], $user_id);
+            self::logger()->log_user_action('mistral', 'payload_with_file', ['file_id' => $file_id], $user_id);
         }
         else
         {
             $message_content = $content;
-            self::$logger->log_user_action('mistral', 'payload_without_file', [], $user_id);
+            self::logger()->log_user_action('mistral', 'payload_without_file', [], $user_id);
         }
 
         $payload = [
@@ -371,7 +383,7 @@ class ISPAG_Mistral
             ]
         ];
 
-        self::$logger->log_user_action('mistral', 'request_payload_prepared', ['agent_id' => $agent_id], $user_id);
+        self::logger()->log_user_action('mistral', 'request_payload_prepared', ['agent_id' => $agent_id], $user_id);
 
         $response = wp_remote_post(self::$api_url_agent, [
             'method' => 'POST',
@@ -386,7 +398,7 @@ class ISPAG_Mistral
         if (is_wp_error($response))
         {
             $error_message = $response->get_error_message();
-            self::$logger->log('mistral', 'ERROR: WP Remote request failed - ' . $error_message, $user_id);
+            self::logger()->log('mistral', 'ERROR: WP Remote request failed - ' . $error_message, $user_id);
             self::$diag['stage'] = 'network';
             self::$diag['error'] = $error_message;
             return null;
@@ -394,7 +406,7 @@ class ISPAG_Mistral
 
         $body_raw = wp_remote_retrieve_body($response);
         self::log("DEBUG RAW RESPONSE FROM MISTRAL:\n" . $body_raw);
-        self::$logger->log_user_action('mistral', 'raw_response_received', ['body_length' => strlen($body_raw)], $user_id);
+        self::logger()->log_user_action('mistral', 'raw_response_received', ['body_length' => strlen($body_raw)], $user_id);
 
         $http_code = (int) wp_remote_retrieve_response_code($response);
         $body = json_decode($body_raw, true);
@@ -423,20 +435,20 @@ class ISPAG_Mistral
 
         if ($http_code >= 400 || $http_code === 0)
         {
-            self::$logger->log('mistral', 'ERROR: HTTP ' . $http_code, $user_id);
+            self::logger()->log('mistral', 'ERROR: HTTP ' . $http_code, $user_id);
             self::$diag['stage'] = 'http_status';
             return null;
         }
 
         if (empty($content_ai)) 
         {
-            self::$logger->log('mistral', 'ERROR: Empty AI response', $user_id);
+            self::logger()->log('mistral', 'ERROR: Empty AI response', $user_id);
             self::$diag['stage'] = 'empty_answer';
             return null;
         }
         self::$diag['answer_length'] = strlen($content_ai);
 
-        self::$logger->log_user_action('mistral', 'ai_content_received', ['content_length' => strlen($content_ai)], $user_id);
+        self::logger()->log_user_action('mistral', 'ai_content_received', ['content_length' => strlen($content_ai)], $user_id);
 
         // Nettoyage agressif
         $cleaned = preg_replace('/^```json\s+/i', '', $content_ai);$cleaned = preg_replace('/\s+```$/', '', $cleaned);
@@ -446,7 +458,7 @@ class ISPAG_Mistral
 
         self::$diag['cleaned_json'] = $cleaned;
         self::log("JSON NETTOYÉ:\n" . $cleaned);
-        self::$logger->log_user_action('mistral', 'json_cleaned', ['cleaned_length' => strlen($cleaned)], $user_id);
+        self::logger()->log_user_action('mistral', 'json_cleaned', ['cleaned_length' => strlen($cleaned)], $user_id);
 
         $extracted_data = json_decode($cleaned, true);
 
@@ -454,7 +466,7 @@ class ISPAG_Mistral
         {
             $error_msg = json_last_error_msg();
             self::log("ERREUR FINALE JSON: " . $error_msg);
-            self::$logger->log('mistral', 'ERROR: JSON decode failed - ' . $error_msg, $user_id, ['cleaned' => substr($cleaned, 0, 200)]);
+            self::logger()->log('mistral', 'ERROR: JSON decode failed - ' . $error_msg, $user_id, ['cleaned' => substr($cleaned, 0, 200)]);
 
             // Tentative de secours : enlever les virgules traînantes
             $cleaned = preg_replace('/,\s*([\]}])/', '$1', $cleaned);
@@ -462,7 +474,7 @@ class ISPAG_Mistral
 
             if (json_last_error() !== JSON_ERROR_NONE)
             {
-                self::$logger->log('mistral', 'ERROR: JSON decode failed after cleanup - ' . json_last_error_msg(), $user_id);
+                self::logger()->log('mistral', 'ERROR: JSON decode failed after cleanup - ' . json_last_error_msg(), $user_id);
                 self::$diag['stage'] = 'invalid_json';
                 self::$diag['json_error'] = json_last_error_msg();
                 self::$diag['cleaned_json'] = $cleaned;
@@ -478,7 +490,7 @@ class ISPAG_Mistral
             return null;
         }
 
-        self::$logger->log_user_action('mistral', 'json_decoded_successfully', [], $user_id);
+        self::logger()->log_user_action('mistral', 'json_decoded_successfully', [], $user_id);
         self::$diag['stage'] = 'ok';
         return $extracted_data;
     }
