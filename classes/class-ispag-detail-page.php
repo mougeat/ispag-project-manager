@@ -1110,7 +1110,7 @@ class ISPAG_Detail_Page
             self::$logger->log_user_action('detail_page', 'convert_to_project_db_success', [], $user_id);
 
             // Étape « Save order » (CmdViag) : faite automatiquement à la transformation de l'offre en commande,
-            // ce qui envoie aussi l'e-mail de confirmation au client et la notification Telegram (ISPAG_Project_Phase_Tracker).
+            // ce qui envoie aussi l'e-mail de confirmation au client (ISPAG_Project_Phase_Tracker).
             // Faite tout de suite après l'enregistrement de la commande, avant le reste : une erreur plus bas ne doit pas la bloquer.
             try
             {
@@ -1383,6 +1383,41 @@ function ajax_ispag_update_phase_status()
     ispag_update_phase_status($deal_id, $slug, $status_id);
 }
 
+/**
+ * Texte du message de suivi d'une étape (modèle « project » en fr_FR, colonne `telegram` de achats_template_mail),
+ * avec remplacement des variables. Reprend à l'identique l'ancien ISPAG_Telegram_Notifier::get_message().
+ */
+function ispag_followup_message_text($slug, $deal_id) {
+    global $wpdb;
+    $deal_id = (int) $deal_id;
+    if ($deal_id <= 0) return null;
+
+    $template = $wpdb->get_var($wpdb->prepare(
+        "SELECT telegram FROM {$wpdb->prefix}achats_template_mail WHERE message_family = %s AND message_type = %s AND lang = %s ORDER BY Id DESC LIMIT 1",
+        'project', $slug, 'fr_FR'
+    ));
+    if (empty($template)) return null;
+
+    $project_name = $wpdb->get_var($wpdb->prepare(
+        "SELECT ObjetCommande FROM {$wpdb->prefix}achats_liste_commande WHERE hubspot_deal_id = %d LIMIT 1",
+        $deal_id
+    ));
+
+    $current_user = wp_get_current_user();
+    $user_name = ($current_user && $current_user->display_name) ? $current_user->display_name : 'The ISPAG team';
+    $project_link = trailingslashit(get_site_url()) . 'project-detail/' . $deal_id;
+    $clean_name = html_entity_decode($project_name ?: "Projet #$deal_id", ENT_QUOTES, 'UTF-8');
+
+    $result = $template;
+    $result = str_replace("{PROJECT_NAME}", $clean_name, $result);
+    $result = str_replace("{PROJECT_LINK}", '<a href="' . $project_link . '">View project</a>', $result);
+    $result = str_replace("{USER_NAME}", $user_name, $result);
+    $result = str_replace("{BR}", "\n", $result);
+    $result = str_replace("{PROJECT_URL}", $project_link, $result);
+    return $result;
+}
+
+
 function ispag_update_phase_status($deal_id, $slug, $status_id) {
 
     $user_id = get_current_user_id();
@@ -1454,17 +1489,13 @@ function ispag_update_phase_status($deal_id, $slug, $status_id) {
             'project_created_by' => $project->created_by ?? ''
         ], $user_id);
 
-        // 2. Récupérer le message Telegram
-        $raw_message = null;
-        if (class_exists('ISPAG_Telegram_Notifier')) {
-            $telegram_notifier = new ISPAG_Telegram_Notifier();
-            $raw_message = $telegram_notifier->get_message($slug, $deal_id);
-            $logger->log_user_action('detail_page', 'telegram_message_retrieved', [
-                'slug' => $slug,
-                'deal_id' => $deal_id,
-                'raw_message' => $raw_message
-            ], $user_id);
-        }
+        // 2. Récupérer le texte du message de suivi (colonne « telegram » des modèles : nom hérité, utilisée uniquement ici comme texte de la notification)
+        $raw_message = ispag_followup_message_text($slug, $deal_id);
+        $logger->log_user_action('detail_page', 'followup_message_retrieved', [
+            'slug' => $slug,
+            'deal_id' => $deal_id,
+            'raw_message' => $raw_message
+        ], $user_id);
 
         // 3. Nettoyer le message
         $clean_content = str_replace(['<br/>', '<br>', '<br />'], "\n", $raw_message);

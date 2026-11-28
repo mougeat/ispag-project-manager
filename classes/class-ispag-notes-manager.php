@@ -247,7 +247,6 @@ class ISPAG_Notes_Manager {
 
             // error_log($message);
             // Optionnel : envoyer un email, Slack ou autre notif ici
-            // do_action('ispag_send_telegram_notification', null, $message);
             if (class_exists('ISPAG_Notifications_Manager')) {
                 ISPAG_Notifications_Manager::send(
                     1, // ID de l'administrateur destinataire

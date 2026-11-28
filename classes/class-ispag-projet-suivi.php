@@ -252,7 +252,6 @@ class ISPAG_Projet_Suivi {
             // $array['brevo'] = ($status_id == 1 AND !empty($hubspot_deal_id)) ? brevo_send_email_with_pdf($deal_id, $array['template_id'], $array['Brevo_delay_days']) : null;
  
             do_action('ispag_send_mail_from_slug', null,  $deal_id, $slug_phase); 
-            do_action('ispag_send_telegram_notification', null, $slug_phase, true, true, $deal_id, true);
         }
 
         $current_user_id = get_current_user_id()?? 0;

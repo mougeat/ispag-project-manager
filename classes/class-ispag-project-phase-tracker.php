@@ -49,7 +49,6 @@ class ISPAG_Project_Phase_Tracker
             'comment'     => null,
             'source'      => self::SOURCE_MANUAL,
             'notify'      => true,
-            'telegram'    => true, // notification Telegram de l'étape (abonnés au projet)
         ];
         $args = array_merge($defaults, $args);
 
@@ -80,12 +79,6 @@ class ISPAG_Project_Phase_Tracker
         {
             // self::notify_internal($purchase, $phase, $status_id);
             self::notify_client($purchase, $phase, $status_id);
-
-            // Actions liées à l'étape : e-mail client ci-dessus + notification Telegram
-            if ($args['telegram'])
-            {
-                do_action('ispag_send_telegram_notification', null, $slug_phase, true, true, (int) $hubspot_deal_id, true);
-            }
         }
 
         ISPAG_Project_Phase_Automation::deactivate_if_all_done($hubspot_deal_id);   // toutes les étapes faites ou N/A : le projet est désactivé

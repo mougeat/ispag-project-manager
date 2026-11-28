@@ -258,21 +258,6 @@ CREATE TABLE IF NOT EXISTS `{prefix}achats_suivi_phase_commande` (
 ) ENGINE=InnoDB {charset}
 SQL
     ,
-    'achats_telegram_subscribers' => <<<'SQL'
-CREATE TABLE IF NOT EXISTS `{prefix}achats_telegram_subscribers` (
-  `id` int UNSIGNED NOT NULL AUTO_INCREMENT,
-  `deal_id` int NOT NULL,
-  `chat_id` bigint NOT NULL,
-  `user_id` int NOT NULL,
-  `date` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `is_admin` tinyint(1) DEFAULT '0',
-  PRIMARY KEY (`id`),
-  UNIQUE KEY `uniq_deal_chat` (`deal_id`,`chat_id`),
-  KEY `idx_deal` (`deal_id`),
-  KEY `idx_chat` (`chat_id`)
-) ENGINE=InnoDB {charset}
-SQL
-    ,
     'achats_delivery_receipts' => <<<'SQL'
 CREATE TABLE IF NOT EXISTS `{prefix}achats_delivery_receipts` (
   `id` int NOT NULL AUTO_INCREMENT,

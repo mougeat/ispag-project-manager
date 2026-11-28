@@ -17,7 +17,7 @@ Gestion des **projets et offres** d'ISPAG : de la demande client à la livraison
 
 ### Suivi et automatisation
 - Phases du projet (étapes, barre de progression, prochaine étape) et automatisations de phase.
-- E-mails clients par étape, brouillons d'e-mail, rappels de plans, notifications (Telegram).
+- E-mails clients par étape, brouillons d'e-mail, rappels de plans, notifications.
 - Bons de livraison PDF avec QR code cliquable, accusé de réception de livraison.
 - Calendrier des livraisons, synchronisation Baïkal (CalDAV).
 

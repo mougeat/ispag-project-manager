@@ -320,9 +320,6 @@ class ISPAG_Project_Manager {
             }
 
             if ($has_uninvoiced) {
-                // Si votre action Telegram gère déjà son propre envoi, vous pouvez la laisser
-                // do_action('ispag_send_telegram_notification', null, 'invoice_needed', true, false, $deal_id, true);
-
                 if (class_exists('ISPAG_Notifications_Manager')) {
                     // 1. Récupération des destinataires de base (Créateur + Admin)
                     $recipients = [$project->created_by, 1];
