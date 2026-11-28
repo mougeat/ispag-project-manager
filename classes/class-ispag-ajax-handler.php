@@ -988,7 +988,7 @@ class ISPAG_Ajax_Handler
         $table_prestation = $wpdb->prefix . 'achats_type_prestations';
         // Sans le droit manage_order : seulement les types cochés « Selectable by all users » (colonne user_selectable)
         $only_selectable = current_user_can('manage_order') || !$wpdb->get_var("SHOW COLUMNS FROM `{$table_prestation}` LIKE 'user_selectable'") ? '' : ' WHERE user_selectable = 1';
-        $types = $wpdb->get_results("SELECT Id, type, " . ISPAG_Reference_Tables::type_i18n_select() . ", prestation, color, image FROM $table_prestation{$only_selectable} ORDER BY sort ASC");
+        $types = $wpdb->get_results("SELECT Id, type, " . ISPAG_Reference_Tables::type_i18n_select() . ", " . ISPAG_Reference_Tables::type_material_select() . ", prestation, color, image FROM $table_prestation{$only_selectable} ORDER BY sort ASC");
         self::$logger->log_db_change('ajax_handler', $table_prestation, 'SELECT_TYPES', ['count' => count($types)], $user_id);
 
         $user = wp_get_current_user();
@@ -1023,6 +1023,11 @@ class ISPAG_Ajax_Handler
             {
                 $icons = ['Product' => 'products', 'Isol' => 'shield', 'Welding' => 'hammer', 'div' => 'archive'];
                 echo '    <span class="dashicons dashicons-' . esc_attr($icons[$type->prestation] ?? 'archive') . '"></span>';
+            }
+            // Pastille matériau (V4A, émail…) choisie dans Reference tables → Article types
+            $badge = ISPAG_Reference_Tables::material_badge($type->material);
+            if ($badge) {
+                echo '    <span class="ispag-type-badge ispag-type-badge--' . esc_attr($badge['class']) . '">' . esc_html($badge['label']) . '</span>';
             }
             echo '  </div>';
             echo '  <span class="ispag-type-label">' . esc_html($type_label) . '</span>';

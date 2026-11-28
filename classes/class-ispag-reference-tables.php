@@ -40,10 +40,17 @@ class ISPAG_Reference_Tables {
 
     /** Colonnes ajoutées aux types d'article : « fournisseur par défaut » et « choisissable par les utilisateurs sans droit de gestion ». */
     public static function ensure_columns() {
-        if (get_option('ispag_ref_default_supplier_col') && get_option('ispag_ref_user_selectable_col') && get_option('ispag_ref_type_i18n_col')) return;
+        if (get_option('ispag_ref_default_supplier_col') && get_option('ispag_ref_user_selectable_col') && get_option('ispag_ref_type_i18n_col') && get_option('ispag_ref_type_material_col')) return;
         global $wpdb;
         $table = $wpdb->prefix . 'achats_type_prestations';
         if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $table)) !== $table) return;
+        // Pastille « matériau » affichée sur l'icône du type dans la fenêtre de choix ('' = aucune, 'v4a', 'enamel')
+        if (!$wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'material'")) {
+            $wpdb->query("ALTER TABLE `{$table}` ADD COLUMN `material` VARCHAR(20) NOT NULL DEFAULT ''");
+        }
+        if ($wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'material'")) {
+            update_option('ispag_ref_type_material_col', 1, true);
+        }
         // Traductions du nom du type (JSON {"fr":"…","de":"…","it":"…"}) : le nom de base (colonne « type ») reste en anglais
         if (!$wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'type_i18n'")) {
             $wpdb->query("ALTER TABLE `{$table}` ADD COLUMN `type_i18n` LONGTEXT NULL");
@@ -81,6 +88,30 @@ class ISPAG_Reference_Tables {
     public static function type_i18n_select($alias = '') {
         $col = ($alias !== '' ? $alias . '.' : '') . 'type_i18n';
         return self::has_type_i18n() ? $col . ' AS type_i18n' : 'NULL AS type_i18n';
+    }
+
+    // ------------------------------------------------------------------ Pastille matériau (types d'article)
+
+    /** La colonne material existe-t-elle ? (créée par ensure_columns) */
+    public static function has_type_material() {
+        return (bool) get_option('ispag_ref_type_material_col');
+    }
+
+    /** Fragment SQL pour récupérer le matériau d'un type ; colonne absente : chaîne vide (aucune pastille). */
+    public static function type_material_select($alias = '') {
+        return self::has_type_material() ? ($alias !== '' ? $alias . '.' : '') . 'material AS material' : "'' AS material";
+    }
+
+    /**
+     * Pastille d'un matériau : ['label' => texte, 'class' => suffixe CSS], ou null (aucune pastille).
+     * V4A : désignation courante de l'inox des produits ISPAG (non traduite) ; Enamel : traduit (FR Émail, DE Emaille, IT Smalto).
+     */
+    public static function material_badge($material) {
+        switch ((string) $material) {
+            case 'v4a':    return ['label' => 'V4A', 'class' => 'v4a'];
+            case 'enamel': return ['label' => __('Enamel', 'creation-reservoir'), 'class' => 'enamel'];
+        }
+        return null;
     }
 
     /** Langues à traduire : celles du site (Polylang) sauf l'anglais, qui est le nom de base ; fr / de / it par défaut. */
@@ -181,6 +212,9 @@ class ISPAG_Reference_Tables {
                     'sort'          => ['label' => 'Order', 'type' => 'int', 'list' => true],
                     'color'         => ['label' => 'Color', 'type' => 'color', 'list' => true],
                     'image'         => ['label' => 'Image', 'type' => 'media', 'list' => true, 'help' => 'Chosen from the media library. Without an image, the icon supplied with the plugin is used.', 'fallback' => ['ISPAG_Type_Icons', 'url']],
+                ] + (self::has_type_material() ? [
+                    'material'      => ['label' => 'Material badge', 'type' => 'select', 'list' => true, 'default' => '', 'options' => ['' => '— None —', 'v4a' => 'V4A (stainless steel)', 'enamel' => 'Enamel'], 'help' => 'Small badge shown on the icon of this type in the « Select article type » window.'],
+                ] : []) + [
                     'delivery_time' => ['label' => 'Delivery time', 'type' => 'text', 'help' => 'Default delivery time shown for this type.'],
                     'user_selectable' => ['label' => 'Selectable by all users', 'type' => 'bool', 'list' => true, 'help' => 'When unchecked, only users who can manage orders can pick this type when adding an article.'],
                     'default_supplier_id' => ['label' => 'Default supplier', 'type' => 'supplier', 'list' => true, 'help' => 'Supplier given to the articles created automatically for this type (e.g. insulation, welding). Not used for tanks.'],
@@ -387,6 +421,10 @@ class ISPAG_Reference_Tables {
                 return $name !== '' ? esc_html($name) : '<span class="ispag-ref-off">—</span>';
             case 'key':
                 return '<code class="ispag-ref-key">' . esc_html($value) . '</code>';
+            case 'select':
+                if ((string) $value === '') return '<span class="ispag-ref-off">—</span>';
+                $opts = (array) ($c['options'] ?? []);
+                return esc_html(isset($opts[$value]) ? $opts[$value] : $value);
             case 'i18n':
                 $map = json_decode((string) $value, true);
                 $map = is_array($map) ? $map : [];

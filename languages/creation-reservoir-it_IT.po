@@ -213,31 +213,31 @@ msgstr "Selezionate il tipo di articolo per continuare"
 msgid "No service types defined (table achats_type_prestations is empty)."
 msgstr "Nessun tipo di prestazione definito (la tabella achats_type_prestations è vuota)."
 
-#: classes/class-ispag-ajax-handler.php:1108
+#: classes/class-ispag-ajax-handler.php:1115
 msgid "This article belongs to an order, not to an offer: it cannot be deleted because purchases, plans, deliveries and invoicing may rely on it. Only an administrator can delete it."
 msgstr "Questo articolo appartiene a un ordine e non a un'offerta: non può essere eliminato perché acquisti, disegni, consegne e fatturazione potrebbero dipenderne. Solo un amministratore può eliminarlo."
 
-#: classes/class-ispag-ajax-handler.php:1114
+#: classes/class-ispag-ajax-handler.php:1121
 msgid "This article belongs to an order, not to an offer. Deleting it may break purchases, plans, deliveries and invoicing that rely on it, and cannot be undone. Delete it anyway?"
 msgstr "Questo articolo appartiene a un ordine e non a un'offerta. Eliminarlo può compromettere gli acquisti, i disegni, le consegne e la fatturazione che ne dipendono, ed è irreversibile. Eliminarlo comunque?"
 
-#: classes/class-ispag-ajax-handler.php:1154
+#: classes/class-ispag-ajax-handler.php:1161
 msgid "Unauthorized or empty selection"
 msgstr "Selezione non autorizzata o vuota"
 
-#: classes/class-ispag-ajax-handler.php:1220
+#: classes/class-ispag-ajax-handler.php:1227
 msgid "%d article deleted"
 msgid_plural "%d articles deleted"
 msgstr[0] "%d articolo eliminato"
 msgstr[1] "%d articoli eliminati"
 
-#: classes/class-ispag-ajax-handler.php:1263
+#: classes/class-ispag-ajax-handler.php:1270
 msgid "%d selected article is concerned."
 msgid_plural "%d selected articles are concerned."
 msgstr[0] "%d articolo selezionato è interessato."
 msgstr[1] "%d articoli selezionati sono interessati."
 
-#: classes/class-ispag-ajax-handler.php:1347
+#: classes/class-ispag-ajax-handler.php:1354
 msgid "Bulk update applied successfully"
 msgstr "Aggiornamento di gruppo applicato con successo"
 
@@ -3758,17 +3758,17 @@ msgstr "Cerca un contatto…"
 msgid "Search an engineering office…"
 msgstr "Cerca uno studio di ingegneria…"
 
-#: classes/class-ispag-projet-creation.php:768
-msgid "New project"
-msgstr "Nuovo progetto"
-
-#: classes/class-ispag-projet-creation.php:768
-msgid "New quotation request"
-msgstr "Nuova richiesta di preventivo"
-
 #: classes/class-ispag-projet-creation.php:77
 msgid "Search a project to start from…"
 msgstr "Cerca un progetto da cui partire…"
+
+#: classes/class-ispag-projet-creation.php:770
+msgid "New project"
+msgstr "Nuovo progetto"
+
+#: classes/class-ispag-projet-creation.php:770
+msgid "New quotation request"
+msgstr "Nuova richiesta di preventivo"
 
 #: classes/class-ispag-projet-creation.php:78
 msgid "Type at least 2 characters"
@@ -3778,31 +3778,31 @@ msgstr "Digitate almeno 2 caratteri"
 msgid "No results"
 msgstr "Nessun risultato"
 
-#: classes/class-ispag-projet-creation.php:790
+#: classes/class-ispag-projet-creation.php:792
 msgid "Proposed name read by AI from the email (city - street - site): check it."
 msgstr "Nome proposto, letto dall'IA nell'e-mail (città - via - cantiere): verificatelo."
 
-#: classes/class-ispag-projet-creation.php:792
+#: classes/class-ispag-projet-creation.php:794
 msgid "The name is the email subject (the AI found no site city): rewrite it as City - Street - Site."
 msgstr "Il nome è l'oggetto dell'e-mail (l'IA non ha trovato la città del cantiere): riscrivetelo come Città - Via - Cantiere."
 
-#: classes/class-ispag-projet-creation.php:794
+#: classes/class-ispag-projet-creation.php:796
 msgid "Prefilled from a received email. Check the details, then save: the request files are attached to the project and the analysis starts automatically."
 msgstr "Precompilato da un'e-mail ricevuta. Controllate i dati e salvate: i file della richiesta vengono allegati al progetto e l'analisi parte automaticamente."
 
-#: classes/class-ispag-projet-creation.php:796
+#: classes/class-ispag-projet-creation.php:798
 msgid "Files to attach:"
 msgstr "File da allegare:"
-
-#: classes/class-ispag-projet-creation.php:799
-msgid "No PDF or Excel file in this email: nothing will be analysed."
-msgstr "Nessun file PDF o Excel in questa e-mail: nulla verrà analizzato."
 
 #: classes/class-ispag-projet-creation.php:80
 msgid "Give the project a name."
 msgstr "Date un nome al progetto."
 
-#: classes/class-ispag-projet-creation.php:806
+#: classes/class-ispag-projet-creation.php:801
+msgid "No PDF or Excel file in this email: nothing will be analysed."
+msgstr "Nessun file PDF o Excel in questa e-mail: nulla verrà analizzato."
+
+#: classes/class-ispag-projet-creation.php:808
 msgid "(optional)"
 msgstr "(facoltativo)"
 
@@ -3814,7 +3814,7 @@ msgstr "Creazione…"
 msgid "Saving…"
 msgstr "Salvataggio…"
 
-#: classes/class-ispag-projet-creation.php:829
+#: classes/class-ispag-projet-creation.php:831
 msgid "New company"
 msgstr "Nuova azienda"
 
@@ -3822,23 +3822,23 @@ msgstr "Nuova azienda"
 msgid "A company with this website already exists."
 msgstr "Esiste già un'azienda con questo sito web."
 
-#: classes/class-ispag-projet-creation.php:848
-msgid "Company name"
-msgstr "Nome dell'azienda"
-
 #: classes/class-ispag-projet-creation.php:85
 msgid "Open it"
 msgstr "Aprilo"
 
 #: classes/class-ispag-projet-creation.php:850
+msgid "Company name"
+msgstr "Nome dell'azienda"
+
+#: classes/class-ispag-projet-creation.php:852
 msgid "Phone"
 msgstr "Telefono"
 
-#: classes/class-ispag-projet-creation.php:851
+#: classes/class-ispag-projet-creation.php:853
 msgid "Email"
 msgstr "E-mail"
 
-#: classes/class-ispag-projet-creation.php:855
+#: classes/class-ispag-projet-creation.php:857
 msgid "Create"
 msgstr "Crea"
 
@@ -3846,7 +3846,7 @@ msgstr "Crea"
 msgid "Similar projects already exist:"
 msgstr "Esistono già progetti simili:"
 
-#: classes/class-ispag-projet-creation.php:863
+#: classes/class-ispag-projet-creation.php:865
 msgid "New contact"
 msgstr "Nuovo contatto"
 
@@ -3858,11 +3858,11 @@ msgstr "Dettagli copiati dal progetto. Verificateli, poi salvate."
 msgid "(copy)"
 msgstr "(copia)"
 
-#: classes/class-ispag-projet-creation.php:883
+#: classes/class-ispag-projet-creation.php:885
 msgid "First name"
 msgstr "Nome"
 
-#: classes/class-ispag-projet-creation.php:884
+#: classes/class-ispag-projet-creation.php:886
 msgid "Last name"
 msgstr "Cognome"
 
@@ -3874,7 +3874,7 @@ msgstr "Questo contatto esiste già: è stato selezionato."
 msgid "Contacts of this company are suggested first."
 msgstr "I contatti di questa azienda vengono proposti per primi."
 
-#: classes/class-ispag-projet-creation.php:903
+#: classes/class-ispag-projet-creation.php:905
 msgid "In submission"
 msgstr "In gara"
 
@@ -3929,6 +3929,10 @@ msgstr "ID della trattativa mancante"
 #: classes/class-ispag-purchase-request-generator.php:70
 msgid "Order generated"
 msgstr "Ordine generato"
+
+#: classes/class-ispag-reference-tables.php:112
+msgid "Enamel"
+msgstr "Smalto"
 
 #: classes/class-ispag-site-work-alerts.php:84
 msgid "tank not delivered: %s"
