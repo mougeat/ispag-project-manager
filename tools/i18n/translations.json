@@ -48589,5 +48589,59 @@
     "fr": "Ignoré : suite d'un mail précédent",
     "de": "Ignoriert: Folge einer früheren E-Mail",
     "it": "Ignorata: seguito di un'e-mail precedente"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Not a request",
+    "msgid_plural": "",
+    "fr": "Pas une demande",
+    "de": "Keine Anfrage",
+    "it": "Non è una richiesta"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Already handled",
+    "msgid_plural": "",
+    "fr": "Déjà traitée",
+    "de": "Bereits bearbeitet",
+    "it": "Già gestita"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Force: create the project",
+    "msgid_plural": "",
+    "fr": "Forcer : créer le projet",
+    "de": "Erzwingen: Projekt erstellen",
+    "it": "Forza: crea il progetto"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Dismissed: not a request",
+    "msgid_plural": "",
+    "fr": "Écartée : pas une demande",
+    "de": "Verworfen: keine Anfrage",
+    "it": "Scartata: non è una richiesta"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Dismissed: already handled",
+    "msgid_plural": "",
+    "fr": "Écartée : déjà traitée",
+    "de": "Verworfen: bereits bearbeitet",
+    "it": "Scartata: già gestita"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Forced as a request",
+    "msgid_plural": "",
+    "fr": "Forcée comme demande",
+    "de": "Als Anfrage erzwungen",
+    "it": "Forzata come richiesta"
   }
 ]
