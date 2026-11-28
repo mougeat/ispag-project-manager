@@ -242,7 +242,7 @@ class ISPAG_Publishable_Projects {
         self::log('digest (' . count($attachments) . ' photos)');
         set_transient('ispag_pub_digest_count', $count + 1, DAY_IN_SECONDS);
         // Par le système de notification du CRM (cloche / push) : le mail direct ne part pas de façon fiable. Les photos sont alors copiées
-        // dans le dossier d'envois et montrées dans le rapport (Telegram, cloche, push) ; le mail avec pièces jointes ne sert plus que si le CRM est absent.
+        // dans le dossier d'envois et montrées dans le rapport (cloche, push) ; le mail avec pièces jointes ne sert plus que si le CRM est absent.
         $ok = false;
         $users = class_exists('ISPAG_Report_Notifier') ? ISPAG_Report_Notifier::recipients($to) : [];
         if ($users) {

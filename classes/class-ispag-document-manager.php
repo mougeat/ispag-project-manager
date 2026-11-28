@@ -1402,26 +1402,12 @@ class ISPAG_Document_Manager
                         'article_id' => $article_id,
                         'attach_id' => $attach_id
                     ], $user_id);
-
-                    if (!current_user_can('manage_order')) {
-                        do_action('ispag_send_telegram_notification', null, 'drawing_validated', true, true, $deal_id, true);
-                        $this->logger->log_user_action(self::LOG_NAME, 'telegram_notification_sent', [
-                            'notification' => 'drawing_validated'
-                        ], $user_id);
-                    }
                 } elseif (in_array($doc_type, ['drawingModification', 'sketch', 'product_drawing'])) {
                     do_action('ispag_save_drawing', '', $article_id, $attach_id, $user_id, $doc_type);
                     $this->logger->log_user_action(self::LOG_NAME, 'drawing_save_triggered', [
                         'article_id' => $article_id,
                         'attach_id' => $attach_id
                     ], $user_id);
-
-                    if (!current_user_can('manage_order')) {
-                        do_action('ispag_send_telegram_notification', null, 'newDocUploaded', true, true, $deal_id, true);
-                        $this->logger->log_user_action(self::LOG_NAME, 'telegram_notification_sent', [
-                            'notification' => 'newDocUploaded'
-                        ], $user_id);
-                    }
                 }
 
             } catch (Exception $e) {
