@@ -149,6 +149,7 @@ class ISPAG_Calendar_Livraisons {
                 'Id'         => $id,
                 'prestation' => $ev->prestation,
                 'image'      => $ev->type_image,
+                'icon'       => $ev->icon ?? '',
             ], 'thumbnail');
         }
         return $cache[$id];
@@ -172,7 +173,7 @@ class ISPAG_Calendar_Livraisons {
 
         $results = $wpdb->get_results($wpdb->prepare("
             SELECT d.Id, d.TimestampDateDeLivraison, d.TimestampDateDeLivraisonFin, d.hubspot_deal_id,
-                   d.Type AS type_id, t.color, t.prestation, t.image AS type_image
+                   d.Type AS type_id, t.color, t.prestation, t.image AS type_image, " . ISPAG_Reference_Tables::type_icon_select('t') . "
             FROM {$wpdb->prefix}achats_details_commande d
             LEFT JOIN {$wpdb->prefix}achats_type_prestations t ON d.Type = t.Id
             WHERE (d.TimestampDateDeLivraison <= %d AND d.TimestampDateDeLivraisonFin >= %d)

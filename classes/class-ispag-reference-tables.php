@@ -21,6 +21,7 @@ defined('ABSPATH') || exit;
  *     'on_change'   => callable,                        // facultatif : appelé après ajout / modification / suppression
  *     'sortable'    => true,                            // facultatif : glisser-déposer des lignes (la colonne 'order' doit être de type int ; elle est renumérotée 1, 2, 3…)
  *     'duplicable'  => true,                            // facultatif : lien « Duplicate » (copie placée juste après la ligne d'origine)
+ *     'on_copy'     => callable($data, $row),           // facultatif : ajuste les valeurs d'une copie avant son enregistrement (même clés que $data)
  *     'name_column' => 'colonne',                       // facultatif : colonne à laquelle « (copy) » est ajouté à la duplication (sinon la 1re colonne texte obligatoire)
  *   ]
  * Colonne avec 'no_copy' => true : remise à sa valeur par défaut dans une copie (ex. traductions, pastille matériau).
@@ -46,10 +47,17 @@ class ISPAG_Reference_Tables {
 
     /** Colonnes ajoutées aux types d'article : « fournisseur par défaut » et « choisissable par les utilisateurs sans droit de gestion ». */
     public static function ensure_columns() {
-        if (get_option('ispag_ref_default_supplier_col') && get_option('ispag_ref_user_selectable_col') && get_option('ispag_ref_type_i18n_col') && get_option('ispag_ref_type_material_col')) return;
+        if (get_option('ispag_ref_default_supplier_col') && get_option('ispag_ref_user_selectable_col') && get_option('ispag_ref_type_i18n_col') && get_option('ispag_ref_type_material_col') && get_option('ispag_ref_type_icon_col')) return;
         global $wpdb;
         $table = $wpdb->prefix . 'achats_type_prestations';
         if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $table)) !== $table) return;
+        // Icône du plugin choisie pour le type (nom de fichier sans .svg ; '' = automatique : par Id de type, puis par code « prestation »)
+        if (!$wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'icon'")) {
+            $wpdb->query("ALTER TABLE `{$table}` ADD COLUMN `icon` VARCHAR(60) NOT NULL DEFAULT ''");
+        }
+        if ($wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'icon'")) {
+            update_option('ispag_ref_type_icon_col', 1, true);
+        }
         // Pastille « matériau » affichée sur l'icône du type dans la fenêtre de choix ('' = aucune, 'v4a', 'enamel')
         if (!$wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'material'")) {
             $wpdb->query("ALTER TABLE `{$table}` ADD COLUMN `material` VARCHAR(20) NOT NULL DEFAULT ''");
@@ -94,6 +102,36 @@ class ISPAG_Reference_Tables {
     public static function type_i18n_select($alias = '') {
         $col = ($alias !== '' ? $alias . '.' : '') . 'type_i18n';
         return self::has_type_i18n() ? $col . ' AS type_i18n' : 'NULL AS type_i18n';
+    }
+
+    // ------------------------------------------------------------------ Icône du plugin (types d'article)
+
+    /** La colonne icon existe-t-elle ? (créée par ensure_columns) */
+    public static function has_type_icon() {
+        return (bool) get_option('ispag_ref_type_icon_col');
+    }
+
+    /** Fragment SQL pour récupérer l'icône choisie d'un type ; colonne absente : chaîne vide (icône automatique). */
+    public static function type_icon_select($alias = '') {
+        return self::has_type_icon() ? ($alias !== '' ? $alias . '.' : '') . 'icon AS icon' : "'' AS icon";
+    }
+
+    /**
+     * Duplication d'un type : sans image choisie, l'icône affichée venait de l'Id de l'original (ou de son code « prestation »),
+     * ce que la copie n'a pas : on fixe donc l'icône de l'original sur la copie.
+     */
+    public static function copy_type_icon(array $data, $row) {
+        if (self::has_type_icon() && array_key_exists('icon', $data) && empty($row->image) && (string) ($row->icon ?? '') === '' && class_exists('ISPAG_Type_Icons')) {
+            $data['icon'] = ISPAG_Type_Icons::name($row);
+        }
+        return $data;
+    }
+
+    /** Choix du champ « Plugin icon » : automatique + icônes fournies. */
+    private static function icon_options() {
+        $opts = ['' => '— Automatic —'];
+        if (class_exists('ISPAG_Type_Icons')) foreach (ISPAG_Type_Icons::available() as $n) $opts[$n] = $n;
+        return $opts;
     }
 
     // ------------------------------------------------------------------ Pastille matériau (types d'article)
@@ -206,7 +244,7 @@ class ISPAG_Reference_Tables {
         return [
             'type_prestations' => [
                 'title' => 'Article types', 'table' => 'achats_type_prestations', 'pk' => 'Id', 'order' => 'sort',
-                'sortable' => true, 'duplicable' => true, 'name_column' => 'type',
+                'sortable' => true, 'duplicable' => true, 'name_column' => 'type', 'on_copy' => [self::class, 'copy_type_icon'],
                 'description' => 'Families of articles (product, insulation, welding…). The « service » code is used by the program: change it with care.',
                 'columns' => [
                     'type'          => ['label' => 'Name', 'type' => 'text', 'required' => true, 'list' => true, 'help' => 'Base name, in English.'],
@@ -219,7 +257,9 @@ class ISPAG_Reference_Tables {
                     'sort'          => ['label' => 'Order', 'type' => 'int', 'list' => true],
                     'color'         => ['label' => 'Color', 'type' => 'color', 'list' => true],
                     'image'         => ['label' => 'Image', 'type' => 'media', 'list' => true, 'help' => 'Chosen from the media library. Without an image, the icon supplied with the plugin is used.', 'fallback' => ['ISPAG_Type_Icons', 'url']],
-                ] + (self::has_type_material() ? [
+                ] + (self::has_type_icon() ? [
+                    'icon'          => ['label' => 'Plugin icon', 'type' => 'select', 'default' => '', 'options' => self::icon_options(), 'help' => 'Icon supplied with the plugin, used when no image is chosen above. Automatic: by type Id, then by service code.'],
+                ] : []) + (self::has_type_material() ? [
                     'material'      => ['label' => 'Material badge', 'type' => 'select', 'list' => true, 'default' => '', 'no_copy' => true, 'options' => ['' => '— None —', 'v4a' => 'V4A (stainless steel)', 'enamel' => 'Enamel'], 'help' => 'Small badge shown on the icon of this type in the « Select article type » window.'],
                 ] : []) + [
                     'delivery_time' => ['label' => 'Delivery time', 'type' => 'text', 'help' => 'Default delivery time shown for this type.'],
@@ -736,6 +776,7 @@ class ISPAG_Reference_Tables {
             elseif (!empty($c['unique']) && $data[$name] !== '') $data[$name] = self::unique_copy_value($t, $name, $data[$name]);
             $fmt[] = $format;
         }
+        if (!empty($t['on_copy']) && is_callable($t['on_copy'])) $data = call_user_func($t['on_copy'], $data, $row);
         return [$data, $fmt];
     }
 
