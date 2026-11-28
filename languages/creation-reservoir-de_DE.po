@@ -1631,135 +1631,135 @@ msgstr "Keine Gruppe"
 msgid "No title"
 msgstr "Kein Titel"
 
-#: classes/class-ispag-full-cost-pricing.php:454
+#: classes/class-ispag-full-cost-pricing.php:483
 msgid "Database error: the amounts below are not reliable."
 msgstr "Datenbankfehler: Die folgenden Beträge sind nicht zuverlässig."
 
-#: classes/class-ispag-full-cost-pricing.php:459
+#: classes/class-ispag-full-cost-pricing.php:488
 msgid "Current calculation"
 msgstr "Aktuelle Berechnung"
 
-#: classes/class-ispag-full-cost-pricing.php:459
+#: classes/class-ispag-full-cost-pricing.php:488
 msgid "Full-cost calculation"
 msgstr "Vollkostenberechnung"
 
-#: classes/class-ispag-full-cost-pricing.php:460
+#: classes/class-ispag-full-cost-pricing.php:489
 msgid "Total Sales"
 msgstr "Gesamtverkauf"
 
-#: classes/class-ispag-full-cost-pricing.php:461
+#: classes/class-ispag-full-cost-pricing.php:490
 msgid "Total Cost"
 msgstr "Gesamtkosten"
 
-#: classes/class-ispag-full-cost-pricing.php:462
+#: classes/class-ispag-full-cost-pricing.php:491
 msgid "Project Gain"
 msgstr "Projektgewinn"
 
-#: classes/class-ispag-full-cost-pricing.php:463
+#: classes/class-ispag-full-cost-pricing.php:492
 msgid "Margin %"
 msgstr "Marge %"
 
-#: classes/class-ispag-full-cost-pricing.php:467
+#: classes/class-ispag-full-cost-pricing.php:496
 msgid "Estimated (full-cost calculation)"
 msgstr "Geschätzt (Vollkostenberechnung)"
 
-#: classes/class-ispag-full-cost-pricing.php:467
+#: classes/class-ispag-full-cost-pricing.php:496
 msgid "Real (purchase order lines)"
 msgstr "Tatsächlich (Zeilen der Lieferantenbestellungen)"
 
-#: classes/class-ispag-full-cost-pricing.php:468
+#: classes/class-ispag-full-cost-pricing.php:497
 msgid "Transport"
 msgstr "Transport"
 
-#: classes/class-ispag-full-cost-pricing.php:469
+#: classes/class-ispag-full-cost-pricing.php:498
 msgid "Customs clearance"
 msgstr "Verzollung"
 
-#: classes/class-ispag-full-cost-pricing.php:473
+#: classes/class-ispag-full-cost-pricing.php:502
 msgid "Article"
 msgstr "Artikel"
 
-#: classes/class-ispag-full-cost-pricing.php:474
+#: classes/class-ispag-full-cost-pricing.php:503
 msgid "Qty"
 msgstr "Menge"
 
-#: classes/class-ispag-full-cost-pricing.php:475
+#: classes/class-ispag-full-cost-pricing.php:504
 msgid "Purchase"
 msgstr "Einkauf"
 
-#: classes/class-ispag-full-cost-pricing.php:478
+#: classes/class-ispag-full-cost-pricing.php:507
 msgid "Current net price"
 msgstr "Aktueller Nettopreis"
 
-#: classes/class-ispag-full-cost-pricing.php:479
+#: classes/class-ispag-full-cost-pricing.php:508
 msgid "Full-cost net price"
 msgstr "Vollkosten-Nettopreis"
 
-#: classes/class-ispag-full-cost-pricing.php:481
+#: classes/class-ispag-full-cost-pricing.php:510
 msgid "Use the formula (new gross price)"
 msgstr "Formel verwenden (neuer Bruttopreis)"
 
-#: classes/class-ispag-full-cost-pricing.php:483
+#: classes/class-ispag-full-cost-pricing.php:512
 msgid "Manual price"
 msgstr "Manueller Preis"
 
-#: classes/class-ispag-full-cost-pricing.php:484
+#: classes/class-ispag-full-cost-pricing.php:513
 msgid "Full-cost formula active"
 msgstr "Vollkosten-Formel aktiv"
 
-#: classes/class-ispag-full-cost-pricing.php:485
+#: classes/class-ispag-full-cost-pricing.php:514
 msgid "Sub-article"
 msgstr "Unterartikel"
 
-#: classes/class-ispag-full-cost-pricing.php:486
+#: classes/class-ispag-full-cost-pricing.php:515
 msgid "Standard article"
 msgstr "Standardartikel"
 
-#: classes/class-ispag-full-cost-pricing.php:487
+#: classes/class-ispag-full-cost-pricing.php:516
 msgid "No purchase price"
 msgstr "Kein Einkaufspreis"
 
-#: classes/class-ispag-full-cost-pricing.php:514
+#: classes/class-ispag-full-cost-pricing.php:543
 msgid "Switch %d line(s) to the full-cost formula? Their price changes everywhere (project dashboard, offers, PDF); sub-articles stay added. Untick “Full-cost formula” in the article window to go back."
 msgstr "%d Zeile(n) auf die Vollkosten-Formel umstellen? Ihr Preis ändert sich überall (Projekt-Dashboard, Angebote, PDF); Unterartikel werden weiterhin addiert. Zum Zurückgehen „Vollkosten-Formel“ im Artikelfenster abwählen."
 
-#: classes/class-ispag-full-cost-pricing.php:515
+#: classes/class-ispag-full-cost-pricing.php:544
 msgid "No line selected."
 msgstr "Keine Zeile ausgewählt."
 
-#: classes/class-ispag-full-cost-pricing.php:516
+#: classes/class-ispag-full-cost-pricing.php:545
 msgid "Use the full-cost formula on the selected lines"
 msgstr "Vollkosten-Formel für die gewählten Zeilen verwenden"
 
-#: classes/class-ispag-full-cost-pricing.php:520
+#: classes/class-ispag-full-cost-pricing.php:549
 msgid "Net prices are per unit, after the customer discount. The gross price is before the customer discount and includes the sub-articles."
 msgstr "Die Nettopreise gelten pro Stück, nach Kundenrabatt. Der Bruttopreis gilt vor Kundenrabatt und enthält die Unterartikel."
 
-#: classes/class-ispag-full-cost-pricing.php:524
+#: classes/class-ispag-full-cost-pricing.php:553
 msgid "Parameters used: coefficient %1$s, customs %2$s %%, transport %3$s per started 1000 L, EUR → CHF rate %4$s (1 = no conversion). Standard-price and manual-price articles are identical in both calculations."
 msgstr "Verwendete Parameter: Koeffizient %1$s, Verzollung %2$s %%, Transport %3$s pro angefangene 1000 L, Kurs EUR → CHF %4$s (1 = keine Umrechnung). Standardpreis- und manuelle Preisartikel sind in beiden Berechnungen identisch."
 
-#: classes/class-ispag-full-cost-pricing.php:539
+#: classes/class-ispag-full-cost-pricing.php:568
 msgid "Full-cost price (test, administrators only)"
 msgstr "Vollkostenpreis (Test, nur Administratoren)"
 
-#: classes/class-ispag-full-cost-pricing.php:541
+#: classes/class-ispag-full-cost-pricing.php:570
 msgid "Compare with the current calculation"
 msgstr "Mit der aktuellen Berechnung vergleichen"
 
-#: classes/class-ispag-full-cost-pricing.php:556
+#: classes/class-ispag-full-cost-pricing.php:585
 msgid "You do not have the necessary rights for this action."
 msgstr "Sie haben nicht die erforderlichen Rechte für diese Aktion."
 
-#: classes/class-ispag-full-cost-pricing.php:609
+#: classes/class-ispag-full-cost-pricing.php:638
 msgid "No line was switched (lines not eligible)."
 msgstr "Keine Zeile umgestellt (Zeilen nicht zulässig)."
 
-#: classes/class-ispag-full-cost-pricing.php:615
+#: classes/class-ispag-full-cost-pricing.php:644
 msgid "%d line(s) now use the full-cost formula. Reload the page to see the new prices."
 msgstr "%d Zeile(n) verwenden jetzt die Vollkosten-Formel. Laden Sie die Seite neu, um die neuen Preise zu sehen."
 
-#: classes/class-ispag-full-cost-pricing.php:628
+#: classes/class-ispag-full-cost-pricing.php:657
 msgid "No project specified."
 msgstr "Kein Projekt angegeben."
 
@@ -3734,15 +3734,15 @@ msgstr "Änderungen anwenden"
 msgid "Add product"
 msgstr "Produkt hinzufügen"
 
-#: classes/class-ispag-projet-creation.php:642
+#: classes/class-ispag-projet-creation.php:655
 msgid "📋 New project created: %s"
 msgstr "📋 Neues Projekt erstellt: %s"
 
-#: classes/class-ispag-projet-creation.php:647
+#: classes/class-ispag-projet-creation.php:660
 msgid "A new project has been created by <strong>%1$s</strong>:<br>\n                        - <strong>Project name</strong>: %2$s<br>\n                        - <strong>Company</strong>: %3$s<br>\n                        - <strong>Contact</strong>: %4$s<br>\n                        - <strong>Type</strong>: %5$s"
 msgstr "Ein neues Projekt wurde von <strong>%1$s</strong> erstellt:<br>\n                        - <strong>Projektname</strong>: %2$s<br>\n                        - <strong>Unternehmen</strong>: %3$s<br>\n                        - <strong>Kontakt</strong>: %4$s<br>\n                        - <strong>Typ</strong>: %5$s"
 
-#: classes/class-ispag-projet-creation.php:659
+#: classes/class-ispag-projet-creation.php:672
 msgid "Quotation"
 msgstr "Offerte"
 
@@ -3754,101 +3754,101 @@ msgstr "Firmennamen eingeben…"
 msgid "Search a contact…"
 msgstr "Kontakt suchen…"
 
-#: classes/class-ispag-projet-creation.php:755
-msgid "New project"
-msgstr "Neues Projekt"
-
-#: classes/class-ispag-projet-creation.php:755
-msgid "New quotation request"
-msgstr "Neue Offertanfrage"
-
 #: classes/class-ispag-projet-creation.php:76
 msgid "Search an engineering office…"
 msgstr "Ingenieurbüro suchen…"
+
+#: classes/class-ispag-projet-creation.php:768
+msgid "New project"
+msgstr "Neues Projekt"
+
+#: classes/class-ispag-projet-creation.php:768
+msgid "New quotation request"
+msgstr "Neue Offertanfrage"
 
 #: classes/class-ispag-projet-creation.php:77
 msgid "Search a project to start from…"
 msgstr "Projekt als Vorlage suchen…"
 
-#: classes/class-ispag-projet-creation.php:776
-msgid "Prefilled from a received email. Check the details, then save: the request files are attached to the project and the analysis starts automatically."
-msgstr "Aus einer erhaltenen E-Mail vorausgefüllt. Prüfen Sie die Angaben und speichern Sie: Die Anfragedateien werden dem Projekt angehängt und die Analyse startet automatisch."
-
-#: classes/class-ispag-projet-creation.php:778
-msgid "Files to attach:"
-msgstr "Anzuhängende Dateien:"
-
 #: classes/class-ispag-projet-creation.php:78
 msgid "Type at least 2 characters"
 msgstr "Mindestens 2 Zeichen eingeben"
-
-#: classes/class-ispag-projet-creation.php:781
-msgid "No PDF or Excel file in this email: nothing will be analysed."
-msgstr "Keine PDF- oder Excel-Datei in dieser E-Mail: nichts wird analysiert."
-
-#: classes/class-ispag-projet-creation.php:788
-msgid "(optional)"
-msgstr "(optional)"
 
 #: classes/class-ispag-projet-creation.php:79
 msgid "No results"
 msgstr "Keine Ergebnisse"
 
+#: classes/class-ispag-projet-creation.php:790
+msgid "Proposed name read by AI from the email (city - street - site): check it."
+msgstr "Vom KI aus der E-Mail gelesener Namensvorschlag (Ort - Strasse - Baustelle): bitte prüfen."
+
+#: classes/class-ispag-projet-creation.php:792
+msgid "The name is the email subject (the AI found no site city): rewrite it as City - Street - Site."
+msgstr "Der Name ist der E-Mail-Betreff (die KI fand keinen Baustellenort): schreiben Sie ihn als Ort - Strasse - Baustelle um."
+
+#: classes/class-ispag-projet-creation.php:794
+msgid "Prefilled from a received email. Check the details, then save: the request files are attached to the project and the analysis starts automatically."
+msgstr "Aus einer erhaltenen E-Mail vorausgefüllt. Prüfen Sie die Angaben und speichern Sie: Die Anfragedateien werden dem Projekt angehängt und die Analyse startet automatisch."
+
+#: classes/class-ispag-projet-creation.php:796
+msgid "Files to attach:"
+msgstr "Anzuhängende Dateien:"
+
+#: classes/class-ispag-projet-creation.php:799
+msgid "No PDF or Excel file in this email: nothing will be analysed."
+msgstr "Keine PDF- oder Excel-Datei in dieser E-Mail: nichts wird analysiert."
+
 #: classes/class-ispag-projet-creation.php:80
 msgid "Give the project a name."
 msgstr "Geben Sie dem Projekt einen Namen."
+
+#: classes/class-ispag-projet-creation.php:806
+msgid "(optional)"
+msgstr "(optional)"
 
 #: classes/class-ispag-projet-creation.php:81
 msgid "Creating…"
 msgstr "Wird erstellt…"
 
-#: classes/class-ispag-projet-creation.php:811
-msgid "New company"
-msgstr "Neues Unternehmen"
-
 #: classes/class-ispag-projet-creation.php:82
 msgid "Saving…"
 msgstr "Wird gespeichert…"
 
-#: classes/class-ispag-projet-creation.php:830
-msgid "Company name"
-msgstr "Firmenname"
-
-#: classes/class-ispag-projet-creation.php:832
-msgid "Phone"
-msgstr "Telefon"
-
-#: classes/class-ispag-projet-creation.php:833
-msgid "Email"
-msgstr "E-Mail"
-
-#: classes/class-ispag-projet-creation.php:837
-msgid "Create"
-msgstr "Erstellen"
+#: classes/class-ispag-projet-creation.php:829
+msgid "New company"
+msgstr "Neues Unternehmen"
 
 #: classes/class-ispag-projet-creation.php:84
 msgid "A company with this website already exists."
 msgstr "Ein Unternehmen mit dieser Website existiert bereits."
 
-#: classes/class-ispag-projet-creation.php:845
-msgid "New contact"
-msgstr "Neuer Kontakt"
+#: classes/class-ispag-projet-creation.php:848
+msgid "Company name"
+msgstr "Firmenname"
 
 #: classes/class-ispag-projet-creation.php:85
 msgid "Open it"
 msgstr "Öffnen"
 
+#: classes/class-ispag-projet-creation.php:850
+msgid "Phone"
+msgstr "Telefon"
+
+#: classes/class-ispag-projet-creation.php:851
+msgid "Email"
+msgstr "E-Mail"
+
+#: classes/class-ispag-projet-creation.php:855
+msgid "Create"
+msgstr "Erstellen"
+
 #: classes/class-ispag-projet-creation.php:86
 msgid "Similar projects already exist:"
 msgstr "Ähnliche Projekte existieren bereits:"
 
-#: classes/class-ispag-projet-creation.php:865
-msgid "First name"
-msgstr "Vorname"
-
-#: classes/class-ispag-projet-creation.php:866
-msgid "Last name"
-msgstr "Nachname"
+#: classes/class-ispag-projet-creation.php:863
+msgid "New contact"
+msgstr "Neuer Kontakt"
 
 #: classes/class-ispag-projet-creation.php:87
 msgid "Details copied from the project. Check them, then save."
@@ -3858,9 +3858,13 @@ msgstr "Details aus dem Projekt übernommen. Bitte prüfen und speichern."
 msgid "(copy)"
 msgstr "(Kopie)"
 
-#: classes/class-ispag-projet-creation.php:885
-msgid "In submission"
-msgstr "In Submission"
+#: classes/class-ispag-projet-creation.php:883
+msgid "First name"
+msgstr "Vorname"
+
+#: classes/class-ispag-projet-creation.php:884
+msgid "Last name"
+msgstr "Nachname"
 
 #: classes/class-ispag-projet-creation.php:89
 msgid "This contact already exists: it has been selected."
@@ -3869,6 +3873,10 @@ msgstr "Dieser Kontakt existiert bereits: er wurde ausgewählt."
 #: classes/class-ispag-projet-creation.php:90
 msgid "Contacts of this company are suggested first."
 msgstr "Kontakte dieses Unternehmens werden zuerst vorgeschlagen."
+
+#: classes/class-ispag-projet-creation.php:903
+msgid "In submission"
+msgstr "In Submission"
 
 #: classes/class-ispag-projet-progress-bar.php:57
 msgid "No delivery date"

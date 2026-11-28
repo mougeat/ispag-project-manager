@@ -399,13 +399,13 @@ class ISPAG_Projet_Creation
      * Note du CRM (mail reçu) à l'origine d'une création de projet : contact, entreprise, titre et fichiers de demande.
      * Réservé aux utilisateurs qui gèrent les commandes. Retourne null si la note est introuvable.
      */
-    public static function get_note_source($note_id)
+    public static function get_note_source($note_id, $with_ai = true)
     {
         $note_id = absint($note_id);
         if (!$note_id || !current_user_can('manage_order')) return null;
         global $wpdb;
         $table = $wpdb->prefix . 'ispag_contact_notes';
-        $note = $wpdb->get_row($wpdb->prepare("SELECT id, title, contact_id, company_id, media_ids FROM {$table} WHERE id = %d", $note_id));
+        $note = $wpdb->get_row($wpdb->prepare("SELECT id, title, content, contact_id, company_id, media_ids FROM {$table} WHERE id = %d", $note_id));
         if (!$note) return null;
 
         $first_int = function ($list) {
@@ -436,7 +436,20 @@ class ISPAG_Projet_Creation
         // Titre du mail sans les préfixes de réponse / transfert (RE:, TR :, FW:, WG:, AW:, I:)
         $title = trim((string) preg_replace('/^(\s*(re|tr|fw|fwd|wg|aw|i)\s*:\s*)+/i', '', (string) $note->title));
 
-        return ['id' => (int) $note->id, 'title' => $title, 'contact_id' => $contact_id, 'company_id' => $company_id, 'files' => $files];
+        // Nom proposé « Ville - Rue - Chantier » lu par l'IA (Gemini, côté CRM) ; sinon l'objet du mail nettoyé. Mis en cache : un seul appel par mail.
+        $proposed = '';
+        if ($with_ai && class_exists('ISPAG_Crm_Gemini') && method_exists('ISPAG_Crm_Gemini', 'propose_project_name')) {
+            $ckey = 'ispag_pn_' . (int) $note->id;
+            $cached = get_transient($ckey);
+            if ($cached === false) {
+                $cached = (string) ISPAG_Crm_Gemini::propose_project_name($title, (string) $note->content);
+                if ($cached !== '') set_transient($ckey, $cached, DAY_IN_SECONDS);   // un échec n'est pas mis en cache : nouvel essai au prochain affichage
+            }
+            $proposed = (string) $cached;
+        }
+        if ($proposed !== '') $title = $proposed;
+
+        return ['id' => (int) $note->id, 'title' => $title, 'name_from_ai' => $proposed !== '', 'contact_id' => $contact_id, 'company_id' => $company_id, 'files' => $files];
     }
 
     /**
@@ -448,7 +461,7 @@ class ISPAG_Projet_Creation
     {
         global $wpdb;
         $user_id = get_current_user_id();
-        $src = self::get_note_source($note_id);
+        $src = self::get_note_source($note_id, false);   // pas d'appel IA à l'enregistrement : on a seulement besoin des fichiers
         if (!$src || empty($src['files'])) {
             $this->logger->log_user_action(self::LOG_NAME, 'note_files_none', ['note_id' => $note_id], $user_id);
             return;
@@ -773,6 +786,11 @@ class ISPAG_Projet_Creation
             <?php if ($note_src): ?>
                 <input type="hidden" name="ispag_from_note" value="<?php echo esc_attr($note_src['id']); ?>">
                 <div class="pc-notice">
+                    <?php if (!empty($note_src['name_from_ai'])): ?>
+                        <strong><?php _e('Proposed name read by AI from the email (city - street - site): check it.', 'creation-reservoir'); ?></strong><br>
+                    <?php else: ?>
+                        <strong><?php _e('The name is the email subject (the AI found no site city): rewrite it as City - Street - Site.', 'creation-reservoir'); ?></strong><br>
+                    <?php endif; ?>
                     <?php _e('Prefilled from a received email. Check the details, then save: the request files are attached to the project and the analysis starts automatically.', 'creation-reservoir'); ?>
                     <?php if ($note_src['files']): ?>
                         <br><strong><?php _e('Files to attach:', 'creation-reservoir'); ?></strong>
