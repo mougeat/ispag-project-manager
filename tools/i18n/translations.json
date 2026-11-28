@@ -48490,5 +48490,104 @@
     "fr": "Le nom est l'objet du mail (l'IA n'a pas trouvé la ville du chantier) : réécrivez-le sous la forme Ville - Rue - Chantier.",
     "de": "Der Name ist der E-Mail-Betreff (die KI fand keinen Baustellenort): schreiben Sie ihn als Ort - Strasse - Baustelle um.",
     "it": "Il nome è l'oggetto dell'e-mail (l'IA non ha trovato la città del cantiere): riscrivetelo come Città - Via - Cantiere."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Emails detected as quotation requests, shown even when notifications are turned off (weekend). Only the first email of a request appears.",
+    "msgid_plural": "",
+    "fr": "Mails détectés comme demandes d'offre, affichés même quand les notifications sont coupées (week-end). Seul le premier mail d'une demande apparaît.",
+    "de": "Als Offertanfragen erkannte E-Mails, auch bei ausgeschalteten Benachrichtigungen (Wochenende) sichtbar. Nur die erste E-Mail einer Anfrage erscheint.",
+    "it": "E-mail rilevate come richieste di offerta, visibili anche con le notifiche disattivate (weekend). Compare solo la prima e-mail di una richiesta."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Show only requests to handle",
+    "msgid_plural": "",
+    "fr": "Afficher seulement les demandes à traiter",
+    "de": "Nur zu bearbeitende Anfragen anzeigen",
+    "it": "Mostra solo le richieste da gestire"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Also show handled and ignored emails",
+    "msgid_plural": "",
+    "fr": "Afficher aussi les mails traités et ignorés",
+    "de": "Auch bearbeitete und ignorierte E-Mails anzeigen",
+    "it": "Mostra anche le e-mail gestite e ignorate"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Files",
+    "msgid_plural": "",
+    "fr": "Fichiers",
+    "de": "Dateien",
+    "it": "File"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "No quotation request to handle.",
+    "msgid_plural": "",
+    "fr": "Aucune demande d'offre à traiter.",
+    "de": "Keine Offertanfrage zu bearbeiten.",
+    "it": "Nessuna richiesta di offerta da gestire."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Project created (%d)",
+    "msgid_plural": "",
+    "fr": "Projet créé (%d)",
+    "de": "Projekt erstellt (%d)",
+    "it": "Progetto creato (%d)"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Create the project",
+    "msgid_plural": "",
+    "fr": "Créer le projet",
+    "de": "Projekt erstellen",
+    "it": "Crea il progetto"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Notification sent",
+    "msgid_plural": "",
+    "fr": "Notification envoyée",
+    "de": "Benachrichtigung gesendet",
+    "it": "Notifica inviata"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Detected, notification not delivered (weekend or preferences)",
+    "msgid_plural": "",
+    "fr": "Détectée, notification non livrée (week-end ou préférences)",
+    "de": "Erkannt, Benachrichtigung nicht zugestellt (Wochenende oder Einstellungen)",
+    "it": "Rilevata, notifica non consegnata (weekend o preferenze)"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Ignored: supplier",
+    "msgid_plural": "",
+    "fr": "Ignoré : fournisseur",
+    "de": "Ignoriert: Lieferant",
+    "it": "Ignorata: fornitore"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Ignored: follow-up of an earlier email",
+    "msgid_plural": "",
+    "fr": "Ignoré : suite d'un mail précédent",
+    "de": "Ignoriert: Folge einer früheren E-Mail",
+    "it": "Ignorata: seguito di un'e-mail precedente"
   }
 ]
