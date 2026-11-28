@@ -48643,5 +48643,14 @@
     "fr": "Forcée comme demande",
     "de": "Als Anfrage erzwungen",
     "it": "Forzata come richiesta"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Enamel",
+    "msgid_plural": "",
+    "fr": "Émail",
+    "de": "Emaille",
+    "it": "Smalto"
   }
 ]

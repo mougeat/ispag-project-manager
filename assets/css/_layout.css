@@ -370,7 +370,27 @@
     background: #f0f0f1;
     border-radius: var(--ispag-badge-border-radius);
     overflow: hidden;
+    position: relative;
 }
+
+/* Pastille matériau dans le coin de l'icône (V4A, émail) */
+.ispag-type-badge {
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    padding: 2px 9px;
+    border: 1.5px solid #ffffff;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: .02em;
+    color: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    pointer-events: none;
+}
+.ispag-type-badge--v4a { background: #334155; }      /* inox : gris acier foncé */
+.ispag-type-badge--enamel { background: #1e40af; }   /* émail : bleu */
 
 /* Image du produit */
 .ispag-type-img {
