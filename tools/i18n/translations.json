@@ -48472,5 +48472,23 @@
     "fr": "Coût minimum de transport par commande, dans la devise du fournisseur (ex. 750 pour TML en EUR). Utilisé quand le transport est calculé automatiquement. Vide = pas de minimum.",
     "de": "Mindesttransportkosten pro Bestellung, in der Währung des Lieferanten (z. B. 750 für TML in EUR). Wird verwendet, wenn der Transport automatisch berechnet wird. Leer = kein Mindestbetrag.",
     "it": "Costo minimo di trasporto per ordine, nella valuta del fornitore (es. 750 per TML in EUR). Usato quando il trasporto è calcolato automaticamente. Vuoto = nessun minimo."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Proposed name read by AI from the email (city - street - site): check it.",
+    "msgid_plural": "",
+    "fr": "Nom proposé, lu par l'IA dans le mail (ville - rue - chantier) : vérifiez-le.",
+    "de": "Vom KI aus der E-Mail gelesener Namensvorschlag (Ort - Strasse - Baustelle): bitte prüfen.",
+    "it": "Nome proposto, letto dall'IA nell'e-mail (città - via - cantiere): verificatelo."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "The name is the email subject (the AI found no site city): rewrite it as City - Street - Site.",
+    "msgid_plural": "",
+    "fr": "Le nom est l'objet du mail (l'IA n'a pas trouvé la ville du chantier) : réécrivez-le sous la forme Ville - Rue - Chantier.",
+    "de": "Der Name ist der E-Mail-Betreff (die KI fand keinen Baustellenort): schreiben Sie ihn als Ort - Strasse - Baustelle um.",
+    "it": "Il nome è l'oggetto dell'e-mail (l'IA non ha trovato la città del cantiere): riscrivetelo come Città - Via - Cantiere."
   }
 ]
