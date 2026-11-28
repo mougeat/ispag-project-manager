@@ -567,7 +567,7 @@ class ISPAG_Project_Manager {
 
         $sql = "
             SELECT d.Id, d.Type, d.Description, d.hubspot_deal_id, d.Qty, d.TimestampDateDeLivraisonFin,
-                c.ObjetCommande, t.type AS TypeLabel,
+                c.ObjetCommande, t.type AS TypeLabel, " . ISPAG_Reference_Tables::type_i18n_select('t') . ",
                 c.created_by
             FROM {$wpdb->prefix}achats_details_commande d
             LEFT JOIN {$wpdb->prefix}achats_liste_commande c ON d.hubspot_deal_id = c.hubspot_deal_id
@@ -589,7 +589,7 @@ class ISPAG_Project_Manager {
         foreach ($results as $row) {
             $type_label = $row->TypeLabel ?: 'Type inconnu';
             $project_name = $row->ObjetCommande ?: 'Projet inconnu';
-            $key = __($type_label, 'creation-reservoir') . " ({$project_name})";
+            $key = ISPAG_Reference_Tables::localize($type_label, $row->type_i18n) . " ({$project_name})";
 
             if (!isset($grouped[$key])) {
                 $grouped[$key] = [];

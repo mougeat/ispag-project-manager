@@ -988,7 +988,7 @@ class ISPAG_Ajax_Handler
         $table_prestation = $wpdb->prefix . 'achats_type_prestations';
         // Sans le droit manage_order : seulement les types cochés « Selectable by all users » (colonne user_selectable)
         $only_selectable = current_user_can('manage_order') || !$wpdb->get_var("SHOW COLUMNS FROM `{$table_prestation}` LIKE 'user_selectable'") ? '' : ' WHERE user_selectable = 1';
-        $types = $wpdb->get_results("SELECT Id, type, prestation, color, image FROM $table_prestation{$only_selectable} ORDER BY sort ASC");
+        $types = $wpdb->get_results("SELECT Id, type, " . ISPAG_Reference_Tables::type_i18n_select() . ", prestation, color, image FROM $table_prestation{$only_selectable} ORDER BY sort ASC");
         self::$logger->log_db_change('ajax_handler', $table_prestation, 'SELECT_TYPES', ['count' => count($types)], $user_id);
 
         $user = wp_get_current_user();
@@ -1007,15 +1007,17 @@ class ISPAG_Ajax_Handler
         {
             // Image choisie dans la médiathèque, sinon icône fournie avec le plugin (voir ISPAG_Type_Icons)
             $image_url = ISPAG_Type_Icons::image_url($type);
+            // Nom dans la langue du visiteur (traductions saisies dans Reference tables → Article types)
+            $type_label = ISPAG_Reference_Tables::localize($type->type, $type->type_i18n);
 
             self::$logger->log_user_action('ajax_handler', 'type_card_rendered', ['type_id' => $type->Id, 'type' => $type->type, 'has_image' => !empty($image_url)], $user_id);
 
-            echo '<div class="ispag-type-card" data-id="' . esc_attr($type->Id) . '" data-card-titel="' . esc_html__($type->type, 'creation-reservoir') . '" data-selector-type="product_type" data-is-admin="' . $isAdmin . '">';
+            echo '<div class="ispag-type-card" data-id="' . esc_attr($type->Id) . '" data-card-titel="' . esc_attr($type_label) . '" data-selector-type="product_type" data-is-admin="' . $isAdmin . '">';
             $bg = preg_match('/^#[0-9a-fA-F]{3,8}$/', (string) $type->color) ? ' style="background:' . esc_attr($type->color) . ';"' : '';
             echo '  <div class="ispag-type-image-wrapper"' . $bg . '>';
             if ($image_url)
             {
-                echo '    <img src="' . esc_url($image_url) . '" alt="' . esc_attr($type->type) . '" class="ispag-type-img">';
+                echo '    <img src="' . esc_url($image_url) . '" alt="' . esc_attr($type_label) . '" class="ispag-type-img">';
             }
             else
             {
@@ -1023,7 +1025,7 @@ class ISPAG_Ajax_Handler
                 echo '    <span class="dashicons dashicons-' . esc_attr($icons[$type->prestation] ?? 'archive') . '"></span>';
             }
             echo '  </div>';
-            echo '  <span class="ispag-type-label">' . esc_html__($type->type, 'creation-reservoir') . '</span>';
+            echo '  <span class="ispag-type-label">' . esc_html($type_label) . '</span>';
             echo '</div>';
         }
 
