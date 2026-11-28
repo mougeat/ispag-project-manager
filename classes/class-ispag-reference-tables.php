@@ -103,13 +103,13 @@ class ISPAG_Reference_Tables {
     }
 
     /**
-     * Pastille d'un matériau : ['label' => texte, 'class' => suffixe CSS], ou null (aucune pastille).
+     * Pastille d'un matériau : ['label' => texte, 'class' => suffixe CSS, 'bg' => couleur de fond], ou null (aucune pastille).
      * V4A : désignation courante de l'inox des produits ISPAG (non traduite) ; Enamel : traduit (FR Émail, DE Emaille, IT Smalto).
      */
     public static function material_badge($material) {
         switch ((string) $material) {
-            case 'v4a':    return ['label' => 'V4A', 'class' => 'v4a'];
-            case 'enamel': return ['label' => __('Enamel', 'creation-reservoir'), 'class' => 'enamel'];
+            case 'v4a':    return ['label' => 'V4A', 'class' => 'v4a', 'bg' => '#334155'];                                   // inox : gris acier foncé
+            case 'enamel': return ['label' => __('Enamel', 'creation-reservoir'), 'class' => 'enamel', 'bg' => '#1e40af'];   // émail : bleu
         }
         return null;
     }
