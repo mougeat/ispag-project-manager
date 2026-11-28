@@ -40,6 +40,7 @@ class ISPAG_Mistral
 
         // On expose l'action AJAX à WordPress pour les utilisateurs connectés
         add_action('wp_ajax_check_analysis_status', [self::class, 'ajax_check_analysis_status']);
+        add_action('wp_ajax_ispag_project_analysis_state', [self::class, 'ajax_project_analysis_state']);
 
         // Journal détaillé des analyses + page de détail (administrateurs)
         ISPAG_Mistral_Runs::init();
@@ -536,5 +537,118 @@ class ISPAG_Mistral
 
         $status_data = self::check_analysis_status($task_id);
         wp_send_json_success($status_data);
+    }
+    /** Durée au-delà de laquelle une analyse de projet sans résultat est considérée comme perdue (secondes). */
+    const PROJECT_ANALYSIS_MAX_AGE = 900;
+
+    /**
+     * État de l'analyse IA lancée à la création d'un projet (demande d'offre reçue par mail).
+     * Retourne none | processing | completed | failed | lost. Les états terminaux sont consommés : la page ne les affiche qu'une fois.
+     */
+    public static function project_analysis_state($deal_id)
+    {
+        $key = 'ispag_pending_analysis_' . (int) $deal_id;
+        $marker = get_option($key);
+        if (!is_array($marker) || empty($marker['task_id'])) {
+            return ['state' => 'none'];
+        }
+        $task_id = $marker['task_id'];
+        $status  = get_option('status_' . $task_id);
+        $age     = time() - (int) ($marker['started'] ?? 0);
+
+        if (is_array($status) && ($status['status'] ?? '') === 'completed') {
+            delete_option($key);
+            delete_option('status_' . $task_id);
+            return ['state' => 'completed'];
+        }
+        if (is_array($status) && ($status['status'] ?? '') === 'failed') {
+            $out = ['state' => 'failed', 'error' => (string) ($status['error'] ?? '')];
+            if (current_user_can('manage_options')) {
+                $out['detail_url'] = ISPAG_Mistral_Runs::detail_url($task_id);
+            }
+            delete_option($key);
+            delete_option('status_' . $task_id);
+            return $out;
+        }
+        if (!is_array($status) || $age > self::PROJECT_ANALYSIS_MAX_AGE) {
+            delete_option($key);
+            return ['state' => 'lost'];
+        }
+        return ['state' => 'processing'];
+    }
+
+    /** Bandeau de suivi à afficher en haut de la page projet tant qu'une analyse est en cours (chaîne vide sinon). */
+    public static function project_analysis_banner($deal_id)
+    {
+        $deal_id = (int) $deal_id;
+        $marker = get_option('ispag_pending_analysis_' . $deal_id);
+        if (!is_array($marker) || empty($marker['task_id'])) {
+            return '';
+        }
+        $cfg = [
+            'url'    => admin_url('admin-ajax.php'),
+            'deal'   => $deal_id,
+            'done'   => __('Analysis complete. Loading the articles…', 'creation-reservoir'),
+            'failed' => __('The analysis failed:', 'creation-reservoir'),
+            'lost'   => __('The analysis was lost (no result found). You can start it again from the request document.', 'creation-reservoir'),
+            'detail' => __('See the detail', 'creation-reservoir'),
+        ];
+        ob_start();
+        ?>
+        <div id="ispag-analysis-banner" style="margin:0 0 16px;padding:12px 16px;border-radius:8px;background:#eef6ff;border:1px solid #b6d4fe;color:#084298;">
+            <span id="ispag-analysis-banner-text">⏳ <?php echo esc_html__('AI analysis in progress: the articles will appear here when it is finished (usually a few minutes). You can leave this page.', 'creation-reservoir'); ?></span>
+        </div>
+        <script>
+        (function () {
+            var cfg = <?php echo wp_json_encode($cfg); ?>;
+            var box = document.getElementById('ispag-analysis-banner');
+            var txt = document.getElementById('ispag-analysis-banner-text');
+            if (!box || !txt) return;
+            var busy = false, stopped = false;
+            function stop(bg, border, color, html) {
+                stopped = true;
+                box.style.background = bg; box.style.borderColor = border; box.style.color = color;
+                txt.innerHTML = html;
+            }
+            function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+            function poll() {
+                if (stopped || busy) return;
+                busy = true;
+                var body = new URLSearchParams({ action: 'ispag_project_analysis_state', deal_id: cfg.deal });
+                fetch(cfg.url, { method: 'POST', credentials: 'same-origin', body: body })
+                    .then(function (r) { return r.json(); })
+                    .then(function (res) {
+                        busy = false;
+                        var d = res && res.success ? res.data : null;
+                        if (!d) return;
+                        if (d.state === 'completed') {
+                            stop('#d1e7dd', '#badbcc', '#0f5132', '✅ ' + esc(cfg.done));
+                            setTimeout(function () { window.location.reload(); }, 1200);
+                        } else if (d.state === 'failed') {
+                            var more = d.detail_url ? ' <a href="' + esc(d.detail_url) + '" target="_blank" rel="noopener">' + esc(cfg.detail) + '</a>' : '';
+                            stop('#f8d7da', '#f5c2c7', '#842029', '⚠️ ' + esc(cfg.failed) + ' ' + esc(d.error || '') + more);
+                        } else if (d.state === 'lost' || d.state === 'none') {
+                            stop('#fff3cd', '#ffecb5', '#664d03', '⚠️ ' + esc(cfg.lost));
+                        }
+                    })
+                    .catch(function () { busy = false; });
+            }
+            setInterval(poll, 5000);
+        })();
+        </script>
+        <?php
+        return ob_get_clean();
+    }
+
+    public static function ajax_project_analysis_state()
+    {
+        if (!is_user_logged_in() || !current_user_can('manage_order')) {
+            wp_send_json_error(['message' => 'Unauthorized'], 403);
+        }
+        $deal_id = absint($_POST['deal_id'] ?? 0);
+        if (!$deal_id) {
+            wp_send_json_error(['message' => 'Missing deal_id'], 400);
+        }
+        wp_send_json_success(self::project_analysis_state($deal_id));
     }
 }

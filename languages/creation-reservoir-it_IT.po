@@ -1037,23 +1037,23 @@ msgstr "Conferma la fine dei lavori"
 msgid "Invalid signature."
 msgstr "Firma non valida."
 
-#: classes/class-ispag-detail-page.php:1000
+#: classes/class-ispag-detail-page.php:1002
 msgid "In production"
 msgstr "In produzione"
 
-#: classes/class-ispag-detail-page.php:1008
+#: classes/class-ispag-detail-page.php:1010
 msgid "To be delivered"
 msgstr "Da consegnare"
 
-#: classes/class-ispag-detail-page.php:1013
+#: classes/class-ispag-detail-page.php:1015
 msgid "Waiting"
 msgstr "In attesa"
 
-#: classes/class-ispag-detail-page.php:1170
+#: classes/class-ispag-detail-page.php:1172
 msgid "Error while updating project"
 msgstr "Errore durante l'aggiornamento del progetto"
 
-#: classes/class-ispag-detail-page.php:1250
+#: classes/class-ispag-detail-page.php:1252
 msgid "Delete project"
 msgstr "Elimina il progetto"
 
@@ -1061,15 +1061,15 @@ msgstr "Elimina il progetto"
 msgid "Variant: not counted in the total"
 msgstr "Variante: non conteggiata nel totale"
 
-#: classes/class-ispag-detail-page.php:1271
+#: classes/class-ispag-detail-page.php:1273
 msgid "Project Id missing"
 msgstr "ID del progetto mancante"
 
-#: classes/class-ispag-detail-page.php:1282
+#: classes/class-ispag-detail-page.php:1284
 msgid "Project successfully deleted"
 msgstr "Progetto eliminato con successo"
 
-#: classes/class-ispag-detail-page.php:1300
+#: classes/class-ispag-detail-page.php:1302
 msgid "Anonymous"
 msgstr "Anonimo"
 
@@ -1077,7 +1077,7 @@ msgstr "Anonimo"
 msgid "Yes"
 msgstr "Sì"
 
-#: classes/class-ispag-detail-page.php:1314
+#: classes/class-ispag-detail-page.php:1316
 msgid "Modifications to Article #%d by %s (Project: %s)"
 msgstr "Modifiche all'articolo n. %d da parte di %s (progetto: %s)"
 
@@ -1085,7 +1085,7 @@ msgstr "Modifiche all'articolo n. %d da parte di %s (progetto: %s)"
 msgid "Apply"
 msgstr "Applica"
 
-#: classes/class-ispag-detail-page.php:1321
+#: classes/class-ispag-detail-page.php:1323
 msgid "%s has modified an article (Article #%d, Deal #%s).%sHere are the changes:%s"
 msgstr "%s ha modificato un articolo (articolo n. %d, trattativa n. %s).%sEcco le modifiche:%s"
 
@@ -1149,7 +1149,7 @@ msgstr "Volete davvero eliminare questo acquisto?"
 msgid "Continue"
 msgstr "Continua"
 
-#: classes/class-ispag-detail-page.php:1510
+#: classes/class-ispag-detail-page.php:1512
 msgid "Project tracking: %s"
 msgstr "Monitoraggio del progetto: %s"
 
@@ -1201,19 +1201,19 @@ msgstr "Elaborazione IA"
 msgid "Generating"
 msgstr "Generazione in corso"
 
-#: classes/class-ispag-detail-page.php:1658
-msgid "Triggers email sending"
-msgstr "Attiva l'invio di un'e-mail"
-
 #: classes/class-ispag-detail-page.php:166
 msgid "Sketch"
 msgstr "Schizzo"
 
-#: classes/class-ispag-detail-page.php:1662
+#: classes/class-ispag-detail-page.php:1660
+msgid "Triggers email sending"
+msgstr "Attiva l'invio di un'e-mail"
+
+#: classes/class-ispag-detail-page.php:1664
 msgid "Automatic step"
 msgstr "Fase automatica"
 
-#: classes/class-ispag-detail-page.php:1665
+#: classes/class-ispag-detail-page.php:1667
 msgid "Realized on: "
 msgstr "Realizzato il: "
 
@@ -1221,13 +1221,13 @@ msgstr "Realizzato il: "
 msgid "Download"
 msgstr "Scarica"
 
-#: classes/class-ispag-detail-page.php:1688
-msgid "No phase defined for this project"
-msgstr "Nessuna fase definita per questo progetto"
-
 #: classes/class-ispag-detail-page.php:169
 msgid "Archive"
 msgstr "Archivia"
+
+#: classes/class-ispag-detail-page.php:1690
+msgid "No phase defined for this project"
+msgstr "Nessuna fase definita per questo progetto"
 
 #: classes/class-ispag-detail-page.php:170
 msgid "Unarchive"
@@ -1289,27 +1289,27 @@ msgstr "Inserite un motivo prima di confermare."
 msgid "you are modifying"
 msgstr "state modificando"
 
-#: classes/class-ispag-detail-page.php:1858
+#: classes/class-ispag-detail-page.php:1860
 msgid "Generate purchase request"
 msgstr "Genera la richiesta d'acquisto"
 
-#: classes/class-ispag-detail-page.php:1923
+#: classes/class-ispag-detail-page.php:1925
 msgid "Send final invoice"
 msgstr "Invia la fattura finale"
 
-#: classes/class-ispag-detail-page.php:1933
+#: classes/class-ispag-detail-page.php:1935
 msgid "Send partial invoice request"
 msgstr "Invia la richiesta di fattura parziale"
 
-#: classes/class-ispag-detail-page.php:2109
+#: classes/class-ispag-detail-page.php:2111
 msgid "No items selected"
 msgstr "Nessun articolo selezionato"
 
-#: classes/class-ispag-detail-page.php:2120
+#: classes/class-ispag-detail-page.php:2122
 msgid "Check the delivery information: it is used for this document only."
 msgstr "Verificate le informazioni di consegna: servono solo per questo documento."
 
-#: classes/class-ispag-detail-page.php:2149
+#: classes/class-ispag-detail-page.php:2151
 msgid "Generate the delivery note"
 msgstr "Genera la bolla di consegna"
 
@@ -1333,73 +1333,73 @@ msgstr "Progetto non trovato. ID della trattativa mancante"
 msgid "Unable to load project details."
 msgstr "Impossibile caricare i dettagli del progetto."
 
-#: classes/class-ispag-detail-page.php:530
+#: classes/class-ispag-detail-page.php:532
 msgid "To purchase"
 msgstr "Agli acquisti"
 
-#: classes/class-ispag-detail-page.php:537
+#: classes/class-ispag-detail-page.php:539
 msgid "Force price display"
 msgstr "Forza la visualizzazione dei prezzi"
 
-#: classes/class-ispag-detail-page.php:540
+#: classes/class-ispag-detail-page.php:542
 msgid "Hide prices"
 msgstr "Nascondi i prezzi"
 
-#: classes/class-ispag-detail-page.php:553
+#: classes/class-ispag-detail-page.php:555
 msgid "Follow up"
 msgstr "Seguito"
 
-#: classes/class-ispag-detail-page.php:554
+#: classes/class-ispag-detail-page.php:556
 msgid "Document flow"
 msgstr "Flusso documentale"
 
-#: classes/class-ispag-detail-page.php:683
+#: classes/class-ispag-detail-page.php:685
 msgid "Open company page"
 msgstr "Apri la scheda azienda"
 
-#: classes/class-ispag-detail-page.php:710
+#: classes/class-ispag-detail-page.php:712
 msgid "Subscribers"
 msgstr "Abbonati"
 
-#: classes/class-ispag-detail-page.php:783
+#: classes/class-ispag-detail-page.php:785
 msgid "Collapse / expand"
 msgstr "Comprimi / espandi"
 
-#: classes/class-ispag-detail-page.php:795
+#: classes/class-ispag-detail-page.php:797
 msgid "%d variant"
 msgid_plural "%d variants"
 msgstr[0] "%d variante"
 msgstr[1] "%d varianti"
 
-#: classes/class-ispag-detail-page.php:795
+#: classes/class-ispag-detail-page.php:797
 msgid "Not counted in the total sales price, nor its purchases in the project costs"
 msgstr "Non conteggiata nel prezzo di vendita totale, e i suoi acquisti non sono conteggiati nei costi del progetto"
 
-#: classes/class-ispag-detail-page.php:884
+#: classes/class-ispag-detail-page.php:886
 msgid "ISPAG Compliance Analysis"
 msgstr "Analisi di conformità ISPAG"
 
-#: classes/class-ispag-detail-page.php:906
+#: classes/class-ispag-detail-page.php:908
 msgid "Invoiced"
 msgstr "Fatturato"
 
-#: classes/class-ispag-detail-page.php:906
+#: classes/class-ispag-detail-page.php:908
 msgid "Not invoiced"
 msgstr "Non fatturato"
 
-#: classes/class-ispag-detail-page.php:978
+#: classes/class-ispag-detail-page.php:980
 msgid "Delivered"
 msgstr "Consegnato"
 
-#: classes/class-ispag-detail-page.php:983
+#: classes/class-ispag-detail-page.php:985
 msgid "In delivery"
 msgstr "In consegna"
 
-#: classes/class-ispag-detail-page.php:990
+#: classes/class-ispag-detail-page.php:992
 msgid "Waiting drawing modification"
 msgstr "In attesa di modifica del disegno"
 
-#: classes/class-ispag-detail-page.php:995
+#: classes/class-ispag-detail-page.php:997
 msgid "Waiting drawing approval"
 msgstr "In attesa di approvazione del disegno"
 
@@ -2932,57 +2932,73 @@ msgstr "JSON dopo la pulizia"
 msgid "Raw HTTP response"
 msgstr "Risposta HTTP grezza"
 
-#: classes/class-ispag-mistral.php:230
-msgid "The tanks and equipment have been added."
-msgstr "I serbatoi e le apparecchiature sono stati aggiunti."
-
-#: classes/class-ispag-mistral.php:243
-msgid "AI analysis complete"
-msgstr "Analisi IA completata"
-
-#: classes/class-ispag-mistral.php:244
-msgid "The document has been successfully processed."
-msgstr "Il documento è stato elaborato con successo."
-
-#: classes/class-ispag-mistral.php:267
-msgid "Analysis failed"
-msgstr "Analisi non riuscita"
-
-#: classes/class-ispag-mistral.php:268
-msgid "The AI ​​was unable to extract the data from the document. Please try again."
-msgstr "L'IA non è riuscita a estrarre i dati dal documento. Riprovate."
-
-#: classes/class-ispag-mistral.php:49
-msgid "The analysis stopped unexpectedly (PHP error or time limit exceeded)."
-msgstr "L'analisi si è interrotta in modo imprevisto (errore PHP o tempo massimo superato)."
-
-#: classes/class-ispag-mistral.php:78
-msgid "Mistral API key is missing in the settings."
-msgstr "La chiave API Mistral manca nelle impostazioni."
-
-#: classes/class-ispag-mistral.php:80
-msgid "Could not reach Mistral: %s"
-msgstr "Mistral non raggiungibile: %s"
-
-#: classes/class-ispag-mistral.php:82
-msgid "Mistral answered with HTTP error %s."
-msgstr "Mistral ha risposto con l'errore HTTP %s."
-
-#: classes/class-ispag-mistral.php:85
-msgid "Mistral returned no answer text."
-msgstr "Mistral non ha restituito alcun testo di risposta."
-
-#: classes/class-ispag-mistral.php:89
+#: classes/class-ispag-mistral.php:102
 msgid "The answer was cut off (length limit reached), so the JSON is incomplete."
 msgstr "La risposta è stata troncata (limite di lunghezza raggiunto): il JSON è incompleto."
 
-#: classes/class-ispag-mistral.php:91
+#: classes/class-ispag-mistral.php:104
 msgid "The answer is not valid JSON (%s)."
 msgstr "La risposta non è un JSON valido (%s)."
 
-#: classes/class-ispag-mistral.php:93
+#: classes/class-ispag-mistral.php:106
 msgid "Unknown error while contacting Mistral."
 msgstr "Errore sconosciuto durante la chiamata a Mistral."
+
+#: classes/class-ispag-mistral.php:243
+msgid "The tanks and equipment have been added."
+msgstr "I serbatoi e le apparecchiature sono stati aggiunti."
+
+#: classes/class-ispag-mistral.php:256
+msgid "AI analysis complete"
+msgstr "Analisi IA completata"
+
+#: classes/class-ispag-mistral.php:257
+msgid "The document has been successfully processed."
+msgstr "Il documento è stato elaborato con successo."
+
+#: classes/class-ispag-mistral.php:280
+msgid "Analysis failed"
+msgstr "Analisi non riuscita"
+
+#: classes/class-ispag-mistral.php:281
+msgid "The AI ​​was unable to extract the data from the document. Please try again."
+msgstr "L'IA non è riuscita a estrarre i dati dal documento. Riprovate."
+
+#: classes/class-ispag-mistral.php:591
+msgid "Analysis complete. Loading the articles…"
+msgstr "Analisi completata. Caricamento degli articoli…"
+
+#: classes/class-ispag-mistral.php:592
+msgid "The analysis failed:"
+msgstr "L'analisi è fallita:"
+
+#: classes/class-ispag-mistral.php:593
+msgid "The analysis was lost (no result found). You can start it again from the request document."
+msgstr "L'analisi è andata persa (nessun risultato trovato). Potete riavviarla dal documento della richiesta."
+
+#: classes/class-ispag-mistral.php:599
+msgid "AI analysis in progress: the articles will appear here when it is finished (usually a few minutes). You can leave this page."
+msgstr "Analisi IA in corso: gli articoli compariranno qui al termine (di solito qualche minuto). Potete lasciare questa pagina."
+
+#: classes/class-ispag-mistral.php:62
+msgid "The analysis stopped unexpectedly (PHP error or time limit exceeded)."
+msgstr "L'analisi si è interrotta in modo imprevisto (errore PHP o tempo massimo superato)."
+
+#: classes/class-ispag-mistral.php:91
+msgid "Mistral API key is missing in the settings."
+msgstr "La chiave API Mistral manca nelle impostazioni."
+
+#: classes/class-ispag-mistral.php:93
+msgid "Could not reach Mistral: %s"
+msgstr "Mistral non raggiungibile: %s"
+
+#: classes/class-ispag-mistral.php:95
+msgid "Mistral answered with HTTP error %s."
+msgstr "Mistral ha risposto con l'errore HTTP %s."
+
+#: classes/class-ispag-mistral.php:98
+msgid "Mistral returned no answer text."
+msgstr "Mistral non ha restituito alcun testo di risposta."
 
 #: classes/class-ispag-mobile-app.php:231
 msgid "Notifications are working ✓"
@@ -3734,15 +3750,15 @@ msgstr "Applica le modifiche"
 msgid "Add product"
 msgstr "Aggiungi un prodotto"
 
-#: classes/class-ispag-projet-creation.php:655
+#: classes/class-ispag-projet-creation.php:659
 msgid "📋 New project created: %s"
 msgstr "📋 Nuovo progetto creato: %s"
 
-#: classes/class-ispag-projet-creation.php:660
+#: classes/class-ispag-projet-creation.php:664
 msgid "A new project has been created by <strong>%1$s</strong>:<br>\n                        - <strong>Project name</strong>: %2$s<br>\n                        - <strong>Company</strong>: %3$s<br>\n                        - <strong>Contact</strong>: %4$s<br>\n                        - <strong>Type</strong>: %5$s"
 msgstr "Un nuovo progetto è stato creato da <strong>%1$s</strong>:<br>\n                        - <strong>Nome del progetto</strong>: %2$s<br>\n                        - <strong>Azienda</strong>: %3$s<br>\n                        - <strong>Contatto</strong>: %4$s<br>\n                        - <strong>Tipo</strong>: %5$s"
 
-#: classes/class-ispag-projet-creation.php:672
+#: classes/class-ispag-projet-creation.php:676
 msgid "Quotation"
 msgstr "Preventivo"
 
@@ -3762,11 +3778,11 @@ msgstr "Cerca uno studio di ingegneria…"
 msgid "Search a project to start from…"
 msgstr "Cerca un progetto da cui partire…"
 
-#: classes/class-ispag-projet-creation.php:770
+#: classes/class-ispag-projet-creation.php:774
 msgid "New project"
 msgstr "Nuovo progetto"
 
-#: classes/class-ispag-projet-creation.php:770
+#: classes/class-ispag-projet-creation.php:774
 msgid "New quotation request"
 msgstr "Nuova richiesta di preventivo"
 
@@ -3778,43 +3794,43 @@ msgstr "Digitate almeno 2 caratteri"
 msgid "No results"
 msgstr "Nessun risultato"
 
-#: classes/class-ispag-projet-creation.php:792
+#: classes/class-ispag-projet-creation.php:796
 msgid "Proposed name read by AI from the email (city - street - site): check it."
 msgstr "Nome proposto, letto dall'IA nell'e-mail (città - via - cantiere): verificatelo."
 
-#: classes/class-ispag-projet-creation.php:794
+#: classes/class-ispag-projet-creation.php:798
 msgid "The name is the email subject (the AI found no site city): rewrite it as City - Street - Site."
 msgstr "Il nome è l'oggetto dell'e-mail (l'IA non ha trovato la città del cantiere): riscrivetelo come Città - Via - Cantiere."
-
-#: classes/class-ispag-projet-creation.php:796
-msgid "Prefilled from a received email. Check the details, then save: the request files are attached to the project and the analysis starts automatically."
-msgstr "Precompilato da un'e-mail ricevuta. Controllate i dati e salvate: i file della richiesta vengono allegati al progetto e l'analisi parte automaticamente."
-
-#: classes/class-ispag-projet-creation.php:798
-msgid "Files to attach:"
-msgstr "File da allegare:"
 
 #: classes/class-ispag-projet-creation.php:80
 msgid "Give the project a name."
 msgstr "Date un nome al progetto."
 
-#: classes/class-ispag-projet-creation.php:801
+#: classes/class-ispag-projet-creation.php:800
+msgid "Prefilled from a received email. Check the details, then save: the request files are attached to the project and the analysis starts automatically."
+msgstr "Precompilato da un'e-mail ricevuta. Controllate i dati e salvate: i file della richiesta vengono allegati al progetto e l'analisi parte automaticamente."
+
+#: classes/class-ispag-projet-creation.php:802
+msgid "Files to attach:"
+msgstr "File da allegare:"
+
+#: classes/class-ispag-projet-creation.php:805
 msgid "No PDF or Excel file in this email: nothing will be analysed."
 msgstr "Nessun file PDF o Excel in questa e-mail: nulla verrà analizzato."
-
-#: classes/class-ispag-projet-creation.php:808
-msgid "(optional)"
-msgstr "(facoltativo)"
 
 #: classes/class-ispag-projet-creation.php:81
 msgid "Creating…"
 msgstr "Creazione…"
 
+#: classes/class-ispag-projet-creation.php:812
+msgid "(optional)"
+msgstr "(facoltativo)"
+
 #: classes/class-ispag-projet-creation.php:82
 msgid "Saving…"
 msgstr "Salvataggio…"
 
-#: classes/class-ispag-projet-creation.php:831
+#: classes/class-ispag-projet-creation.php:835
 msgid "New company"
 msgstr "Nuova azienda"
 
@@ -3826,27 +3842,27 @@ msgstr "Esiste già un'azienda con questo sito web."
 msgid "Open it"
 msgstr "Aprilo"
 
-#: classes/class-ispag-projet-creation.php:850
+#: classes/class-ispag-projet-creation.php:854
 msgid "Company name"
 msgstr "Nome dell'azienda"
 
-#: classes/class-ispag-projet-creation.php:852
+#: classes/class-ispag-projet-creation.php:856
 msgid "Phone"
 msgstr "Telefono"
 
-#: classes/class-ispag-projet-creation.php:853
+#: classes/class-ispag-projet-creation.php:857
 msgid "Email"
 msgstr "E-mail"
-
-#: classes/class-ispag-projet-creation.php:857
-msgid "Create"
-msgstr "Crea"
 
 #: classes/class-ispag-projet-creation.php:86
 msgid "Similar projects already exist:"
 msgstr "Esistono già progetti simili:"
 
-#: classes/class-ispag-projet-creation.php:865
+#: classes/class-ispag-projet-creation.php:861
+msgid "Create"
+msgstr "Crea"
+
+#: classes/class-ispag-projet-creation.php:869
 msgid "New contact"
 msgstr "Nuovo contatto"
 
@@ -3858,23 +3874,23 @@ msgstr "Dettagli copiati dal progetto. Verificateli, poi salvate."
 msgid "(copy)"
 msgstr "(copia)"
 
-#: classes/class-ispag-projet-creation.php:885
+#: classes/class-ispag-projet-creation.php:889
 msgid "First name"
 msgstr "Nome"
-
-#: classes/class-ispag-projet-creation.php:886
-msgid "Last name"
-msgstr "Cognome"
 
 #: classes/class-ispag-projet-creation.php:89
 msgid "This contact already exists: it has been selected."
 msgstr "Questo contatto esiste già: è stato selezionato."
 
+#: classes/class-ispag-projet-creation.php:890
+msgid "Last name"
+msgstr "Cognome"
+
 #: classes/class-ispag-projet-creation.php:90
 msgid "Contacts of this company are suggested first."
 msgstr "I contatti di questa azienda vengono proposti per primi."
 
-#: classes/class-ispag-projet-creation.php:905
+#: classes/class-ispag-projet-creation.php:909
 msgid "In submission"
 msgstr "In gara"
 

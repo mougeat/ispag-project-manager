@@ -504,6 +504,8 @@ class ISPAG_Detail_Page
         ob_start();
         ?>
 
+        <?php if ($can_manage_order && class_exists('ISPAG_Mistral')) { echo ISPAG_Mistral::project_analysis_banner($deal_id); } ?>
+
         <div id="ispag_project_contact_datas" class="ispag-achat-header">
             <?php if ($can_manage_order): ?>
                 <h2 id="editable-project-title"

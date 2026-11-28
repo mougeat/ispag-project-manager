@@ -48652,5 +48652,41 @@
     "fr": "Émail",
     "de": "Emaille",
     "it": "Smalto"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "AI analysis in progress: the articles will appear here when it is finished (usually a few minutes). You can leave this page.",
+    "msgid_plural": "",
+    "fr": "Analyse IA en cours : les articles s'afficheront ici dès qu'elle sera terminée (en général quelques minutes). Vous pouvez quitter cette page.",
+    "de": "KI-Analyse läuft: Die Artikel erscheinen hier, sobald sie abgeschlossen ist (in der Regel einige Minuten). Sie können diese Seite verlassen.",
+    "it": "Analisi IA in corso: gli articoli compariranno qui al termine (di solito qualche minuto). Potete lasciare questa pagina."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Analysis complete. Loading the articles…",
+    "msgid_plural": "",
+    "fr": "Analyse terminée. Chargement des articles…",
+    "de": "Analyse abgeschlossen. Artikel werden geladen…",
+    "it": "Analisi completata. Caricamento degli articoli…"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "The analysis failed:",
+    "msgid_plural": "",
+    "fr": "L'analyse a échoué :",
+    "de": "Die Analyse ist fehlgeschlagen:",
+    "it": "L'analisi è fallita:"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "The analysis was lost (no result found). You can start it again from the request document.",
+    "msgid_plural": "",
+    "fr": "L'analyse a été perdue (aucun résultat trouvé). Vous pouvez la relancer depuis le document de la demande.",
+    "de": "Die Analyse ging verloren (kein Ergebnis gefunden). Sie können sie über das Anfragedokument erneut starten.",
+    "it": "L'analisi è andata persa (nessun risultato trovato). Potete riavviarla dal documento della richiesta."
   }
 ]
