@@ -81,7 +81,7 @@ msgstr "Zur Startseite"
 msgid "No registered activity"
 msgstr "Keine erfasste Aktivität"
 
-#: classes/class-ispag-detail-page.php:550
+#: classes/class-ispag-detail-page.php:552
 msgid "Activities"
 msgstr "Aktivitäten"
 
@@ -209,10 +209,10 @@ msgstr "Besprechung vorbereiten"
 msgid "Save"
 msgstr "Speichern"
 
-#: ispag-project-manager.php:402
+#: ispag-project-manager.php:405
 msgid "AI Analysis..."
 msgstr "KI-Analyse..."
 
-#: ispag-project-manager.php:403
+#: ispag-project-manager.php:406
 msgid "Loading…"
 msgstr "Wird geladen…"

@@ -70,6 +70,11 @@ jQuery(function ($) {
         };
     }
 
+    // Modification en masse : case « tout sélectionner »
+    $(document).on('change', '.ispag-ref-sel-all', function () {
+        $(this).closest('table').find('.ispag-ref-sel').prop('checked', this.checked);
+    });
+
     $(document).on('click', '.ispag-ref-clear', function (e) {
         e.preventDefault();
         var $box = $(this).closest('.ispag-ref-media');

@@ -133,31 +133,31 @@ msgstr "Modalità simulazione"
 msgid "In simulation mode, no data is modified. Uncheck to actually apply the changes."
 msgstr "In modalità simulazione nessun dato viene modificato. Deselezionate per applicare realmente le modifiche."
 
-#: classes/class-ispag-sales-price-import-admin.php:323
+#: classes/class-ispag-sales-price-import-admin.php:300
 msgid "%d row(s) updated, %d skipped (same price and date, or not found), %d error(s).%s"
 msgstr "%d riga/e aggiornata/e, %d ignorata/e (stesso prezzo e stessa data, o non trovata), %d errore/i.%s"
 
-#: classes/class-ispag-sales-price-import-admin.php:344
+#: classes/class-ispag-sales-price-import-admin.php:495
 msgid "Article import / update"
 msgstr "Importazione / aggiornamento degli articoli"
 
-#: classes/class-ispag-sales-price-import-admin.php:366
+#: classes/class-ispag-sales-price-import-admin.php:517
 msgid "Import an articles CSV file"
 msgstr "Importa un file CSV di articoli"
 
-#: classes/class-ispag-sales-price-import-admin.php:368
+#: classes/class-ispag-sales-price-import-admin.php:519
 msgid "Expected columns (separator ; or ,):"
 msgstr "Colonne attese (separatore ; o ,):"
 
-#: classes/class-ispag-sales-price-import-admin.php:371
+#: classes/class-ispag-sales-price-import-admin.php:522
 msgid "If an article with the same ref_article_ispag already exists, it is updated. Otherwise, it is created. The \"conception\" column must contain valid JSON (wrap it in quotes in the CSV). The \"sales_price\" column is optional: if present and filled on a row, a new sales price is recorded in the history, as in the price import."
 msgstr "Se esiste già un articolo con lo stesso ref_article_ispag, viene aggiornato. Altrimenti viene creato. La colonna «conception» deve contenere JSON valido (da racchiudere tra virgolette nel CSV). La colonna «sales_price» è facoltativa: se presente e compilata su una riga, un nuovo prezzo di vendita viene registrato nello storico, come nell'importazione dei prezzi."
 
-#: classes/class-ispag-sales-price-import-admin.php:392
+#: classes/class-ispag-sales-price-import-admin.php:543
 msgid "Price effective date"
 msgstr "Data di entrata in vigore del prezzo"
 
-#: classes/class-ispag-sales-price-import-admin.php:398
+#: classes/class-ispag-sales-price-import-admin.php:549
 msgid "Only used if the sales_price column is present in the file."
 msgstr "Usato solo se la colonna sales_price è presente nel file."
 
@@ -165,13 +165,13 @@ msgstr "Usato solo se la colonna sales_price è presente nel file."
 msgid "Import tarifs vente"
 msgstr "Importazione dei listini di vendita"
 
-#: classes/class-ispag-sales-price-import-admin.php:596
-msgid "%d article(s) created, %d updated, %d sales price(s) updated, %d error(s).%s"
-msgstr "%d articolo/i creato/i, %d aggiornato/i, %d prezzo/i di vendita aggiornato/i, %d errore/i.%s"
-
 #: classes/class-ispag-sales-price-import-admin.php:66
 msgid "Import articles"
 msgstr "Importazione degli articoli"
+
+#: classes/class-ispag-sales-price-import-admin.php:747
+msgid "%d article(s) created, %d updated, %d sales price(s) updated, %d error(s).%s"
+msgstr "%d articolo/i creato/i, %d aggiornato/i, %d prezzo/i di vendita aggiornato/i, %d errore/i.%s"
 
 #: classes/class-ispag-sales-price-import-admin.php:88
 msgid "Sales price import"

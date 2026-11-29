@@ -48814,5 +48814,95 @@
     "fr": "Résistance électrique",
     "de": "Elektroheizstab",
     "it": "Resistenza elettrica"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "With the ticked articles of this page:",
+    "msgid_plural": "",
+    "fr": "Pour les articles cochés de cette page :",
+    "de": "Für die angekreuzten Artikel dieser Seite:",
+    "it": "Per gli articoli selezionati di questa pagina:"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "— Leave unchanged —",
+    "msgid_plural": "",
+    "fr": "— Ne pas modifier —",
+    "de": "— Unverändert lassen —",
+    "it": "— Lascia invariato —"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Activate",
+    "msgid_plural": "",
+    "fr": "Activer",
+    "de": "Aktivieren",
+    "it": "Attiva"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Disable",
+    "msgid_plural": "",
+    "fr": "Désactiver",
+    "de": "Deaktivieren",
+    "it": "Disattiva"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Unchanged",
+    "msgid_plural": "",
+    "fr": "Inchangé",
+    "de": "Unverändert",
+    "it": "Invariato"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Apply to selected",
+    "msgid_plural": "",
+    "fr": "Appliquer à la sélection",
+    "de": "Auf Auswahl anwenden",
+    "it": "Applica alla selezione"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Select %s",
+    "msgid_plural": "",
+    "fr": "Sélectionner %s",
+    "de": "%s auswählen",
+    "it": "Seleziona %s"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Tick at least one article first.",
+    "msgid_plural": "",
+    "fr": "Cochez d'abord au moins un article.",
+    "de": "Bitte zuerst mindestens einen Artikel ankreuzen.",
+    "it": "Seleziona prima almeno un articolo."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Choose at least one change to apply.",
+    "msgid_plural": "",
+    "fr": "Choisissez au moins une modification à appliquer.",
+    "de": "Wählen Sie mindestens eine Änderung aus.",
+    "it": "Scegli almeno una modifica da applicare."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "%1$d article(s) updated, %2$d failed.",
+    "msgid_plural": "",
+    "fr": "%1$d article(s) modifié(s), %2$d en échec.",
+    "de": "%1$d Artikel aktualisiert, %2$d fehlgeschlagen.",
+    "it": "%1$d articolo/i aggiornato/i, %2$d non riuscito/i."
   }
 ]

@@ -42,6 +42,7 @@ class ISPAG_Standard_Articles_Pages {
             'remove_document'      => 'ajax_remove_document',
             'export'               => 'ajax_export',
             'save_threshold'       => 'ajax_save_threshold',
+            'bulk'                 => 'ajax_bulk',
         ] as $action => $method) {
             add_action('wp_ajax_ispag_std_' . $action, [self::class, $method]);
         }
@@ -102,6 +103,49 @@ class ISPAG_Standard_Articles_Pages {
         wp_send_json_success(['min' => $s['min'], 'reorder' => $s['reorder'], 'free' => $s['free'], 'low' => $s['min'] > 0 && $s['free'] <= $s['min'] + 0.004]);
     }
 
+    /**
+     * Modification en masse des articles cochés dans la liste : activer / désactiver, changer de type, seuil de stock minimum.
+     * Chaque champ « inchangé » (valeur absente) n'est pas touché. Droits : édition des ventes pour l'état et le type, gestion du stock pour le seuil.
+     */
+    public static function ajax_bulk() {
+        self::guard('can_view');
+        $ids = array_slice(array_values(array_unique(array_filter(array_map('absint', (array) ($_POST['ids'] ?? []))))), 0, 500);
+        if (!$ids) wp_send_json_error(['message' => __('Tick at least one article first.', 'creation-reservoir')]);
+
+        $active = (string) wp_unslash($_POST['active'] ?? '__keep');
+        $type   = (string) wp_unslash($_POST['type'] ?? '__keep');
+        $min    = trim((string) wp_unslash($_POST['min'] ?? ''));
+
+        $do_active = in_array($active, ['0', '1'], true);
+        $do_type   = $type !== '__keep' && $type !== '';
+        $do_min    = $min !== '';
+        if ($do_type) {
+            $valid = array_map(function ($t) { return (int) $t->Id; }, ISPAG_Standard_Article_Service::types());
+            if (!in_array((int) $type, $valid, true)) wp_send_json_error(['message' => __('Invalid data', 'creation-reservoir')]);
+        }
+        if ($do_min && !is_numeric(str_replace(',', '.', $min))) wp_send_json_error(['message' => __('Invalid data', 'creation-reservoir')]);
+        if (!$do_active && !$do_type && !$do_min) wp_send_json_error(['message' => __('Choose at least one change to apply.', 'creation-reservoir')]);
+        if (($do_active || $do_type) && !self::can_edit_sales()) wp_send_json_error(['message' => __('Unauthorized', 'creation-reservoir')], 403);
+        if ($do_min && !self::can_manage_stock()) wp_send_json_error(['message' => __('Unauthorized', 'creation-reservoir')], 403);
+
+        $min_val = max(0.0, (float) str_replace(',', '.', $min));
+        $th      = $do_min ? ISPAG_Stock_Rules::thresholds() : [];
+        $done = 0;
+        $failed = 0;
+        foreach ($ids as $id) {
+            if (!ISPAG_Standard_Article_Service::get($id)) { $failed++; continue; }
+            $ok = true;
+            if ($do_active && ISPAG_Standard_Article_Service::update_sales_field($id, 'is_active', $active) === null) $ok = false;
+            if ($do_type && ISPAG_Standard_Article_Service::update_sales_field($id, 'TypeArticle', $type) === null) $ok = false;
+            if ($do_min) {
+                $cur = $th[$id] ?? ['reorder' => 0, 'supplier' => 0];
+                if (is_wp_error(ISPAG_Stock_Rules::save_threshold($id, $min_val, (float) $cur['reorder'], (int) $cur['supplier']))) $ok = false;
+            }
+            $ok ? $done++ : $failed++;
+        }
+        wp_send_json_success(['done' => $done, 'failed' => $failed]);
+    }
+
     private static function guard($cap_check) {
         if (!check_ajax_referer(self::NONCE, 'nonce', false)) {
             wp_send_json_error(['message' => __('Security check failed. Please reload the page.', 'creation-reservoir')], 403);
@@ -136,6 +180,8 @@ class ISPAG_Standard_Articles_Pages {
             'confirm_delete_article'  => __('Delete this article? This cannot be undone.', 'creation-reservoir'),
             'confirm_delete_purchase' => __('Remove this supplier from the article?', 'creation-reservoir'),
             'low_stock'   => __('Free stock at or below the minimum', 'creation-reservoir'),
+            'bulk_none'   => __('Tick at least one article first.', 'creation-reservoir'),
+            'bulk_done'   => __('%1$d article(s) updated, %2$d failed.', 'creation-reservoir'),
         ]);
     }
 
