@@ -117,62 +117,62 @@ msgstr "Scarica un file modello"
 msgid "Export the current prices (same format, to edit and re-import)"
 msgstr "Esporta i prezzi attuali (stesso formato, da modificare e reimportare)"
 
-#: classes/class-ispag-sales-price-import-admin.php:111
+#: classes/class-ispag-sales-price-import-admin.php:112
 msgid "Expected format (separator ; or ,):"
 msgstr "Formato atteso (separatore ; o ,):"
 
-#: classes/class-ispag-sales-price-import-admin.php:123
+#: classes/class-ispag-sales-price-import-admin.php:129
 msgid "Fichier CSV"
 msgstr "File CSV"
 
-#: classes/class-ispag-sales-price-import-admin.php:143
+#: classes/class-ispag-sales-price-import-admin.php:149
 msgid "Mode simulation"
 msgstr "Modalità simulazione"
 
-#: classes/class-ispag-sales-price-import-admin.php:151
+#: classes/class-ispag-sales-price-import-admin.php:157
 msgid "In simulation mode, no data is modified. Uncheck to actually apply the changes."
 msgstr "In modalità simulazione nessun dato viene modificato. Deselezionate per applicare realmente le modifiche."
 
-#: classes/class-ispag-sales-price-import-admin.php:269
-msgid "%d row(s) updated, %d skipped (same price or not found), %d error(s).%s"
-msgstr "%d riga/e aggiornata/e, %d ignorata/e (stesso prezzo o non trovata), %d errore/i.%s"
+#: classes/class-ispag-sales-price-import-admin.php:323
+msgid "%d row(s) updated, %d skipped (same price and date, or not found), %d error(s).%s"
+msgstr "%d riga/e aggiornata/e, %d ignorata/e (stesso prezzo e stessa data, o non trovata), %d errore/i.%s"
 
-#: classes/class-ispag-sales-price-import-admin.php:290
+#: classes/class-ispag-sales-price-import-admin.php:344
 msgid "Article import / update"
 msgstr "Importazione / aggiornamento degli articoli"
 
-#: classes/class-ispag-sales-price-import-admin.php:312
+#: classes/class-ispag-sales-price-import-admin.php:366
 msgid "Import an articles CSV file"
 msgstr "Importa un file CSV di articoli"
 
-#: classes/class-ispag-sales-price-import-admin.php:314
+#: classes/class-ispag-sales-price-import-admin.php:368
 msgid "Expected columns (separator ; or ,):"
 msgstr "Colonne attese (separatore ; o ,):"
 
-#: classes/class-ispag-sales-price-import-admin.php:317
+#: classes/class-ispag-sales-price-import-admin.php:371
 msgid "If an article with the same ref_article_ispag already exists, it is updated. Otherwise, it is created. The \"conception\" column must contain valid JSON (wrap it in quotes in the CSV). The \"sales_price\" column is optional: if present and filled on a row, a new sales price is recorded in the history, as in the price import."
 msgstr "Se esiste già un articolo con lo stesso ref_article_ispag, viene aggiornato. Altrimenti viene creato. La colonna «conception» deve contenere JSON valido (da racchiudere tra virgolette nel CSV). La colonna «sales_price» è facoltativa: se presente e compilata su una riga, un nuovo prezzo di vendita viene registrato nello storico, come nell'importazione dei prezzi."
 
-#: classes/class-ispag-sales-price-import-admin.php:338
+#: classes/class-ispag-sales-price-import-admin.php:392
 msgid "Price effective date"
 msgstr "Data di entrata in vigore del prezzo"
 
-#: classes/class-ispag-sales-price-import-admin.php:344
+#: classes/class-ispag-sales-price-import-admin.php:398
 msgid "Only used if the sales_price column is present in the file."
 msgstr "Usato solo se la colonna sales_price è presente nel file."
 
-#: classes/class-ispag-sales-price-import-admin.php:542
-msgid "%d article(s) created, %d updated, %d sales price(s) updated, %d error(s).%s"
-msgstr "%d articolo/i creato/i, %d aggiornato/i, %d prezzo/i di vendita aggiornato/i, %d errore/i.%s"
-
-#: classes/class-ispag-sales-price-import-admin.php:56
+#: classes/class-ispag-sales-price-import-admin.php:57
 msgid "Import tarifs vente"
 msgstr "Importazione dei listini di vendita"
 
-#: classes/class-ispag-sales-price-import-admin.php:65
+#: classes/class-ispag-sales-price-import-admin.php:596
+msgid "%d article(s) created, %d updated, %d sales price(s) updated, %d error(s).%s"
+msgstr "%d articolo/i creato/i, %d aggiornato/i, %d prezzo/i di vendita aggiornato/i, %d errore/i.%s"
+
+#: classes/class-ispag-sales-price-import-admin.php:66
 msgid "Import articles"
 msgstr "Importazione degli articoli"
 
-#: classes/class-ispag-sales-price-import-admin.php:87
+#: classes/class-ispag-sales-price-import-admin.php:88
 msgid "Sales price import"
 msgstr "Importazione dei prezzi di vendita"
