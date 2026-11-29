@@ -569,6 +569,14 @@ class ISPAG_Article_Pricing {
 
         // 6. Appliquer le coefficient du projet UNE SEULE FOIS
         $nouveau_prix_vente = $total * ($coef / $coef_standard);
+        // Plancher de marge (réglage « Minimum margin ») : jamais sous coût complet ÷ (1 − marge minimale), quel que soit le coefficient du projet
+        if (class_exists('ISPAG_Full_Cost_Pricing')) {
+            $floor = ISPAG_Full_Cost_Pricing::price_floor($article_id, (array) $secondaires);
+            if ($floor > $nouveau_prix_vente) {
+                $this->logger->log_user_action(self::LOG_NAME, 'margin_floor_applied', ['article_id' => $article_id, 'price' => $nouveau_prix_vente, 'floor' => $floor], $user_id);
+                $nouveau_prix_vente = $floor;
+            }
+        }
         $this->logger->log_user_action(self::LOG_NAME, 'project_coef_applied', ['total_before_coef' => $total, 'coef' => $coef, 'nouveau_prix_vente' => $nouveau_prix_vente], $user_id);
 
         return round($nouveau_prix_vente, 0);
