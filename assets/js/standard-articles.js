@@ -38,16 +38,31 @@
         if (row && !e.target.closest('a, button, input, select')) window.location.href = row.dataset.href;
     });
 
-    // Modification en masse : « tout sélectionner » et bouton « Apply to selected »
+    // Modification en masse : la barre n'apparaît que si au moins une case est cochée
     var selAll = document.getElementById('ispag-std-sel-all');
+    var bulkBar = document.getElementById('ispag-std-bulk');
+    var refreshBulk = function () {
+        var boxes = document.querySelectorAll('.ispag-std-sel'), n = document.querySelectorAll('.ispag-std-sel:checked').length;
+        if (selAll) { selAll.checked = n > 0 && n === boxes.length; selAll.indeterminate = n > 0 && n < boxes.length; }
+        if (!bulkBar) return;
+        bulkBar.style.display = n > 0 ? 'flex' : 'none';
+        bulkBar.querySelector('.ispag-std-bulk-count').textContent = ispagStd.bulk_count.replace('%d', n);
+    };
     if (selAll) {
         selAll.addEventListener('change', function () {
             document.querySelectorAll('.ispag-std-sel').forEach(function (c) { c.checked = selAll.checked; });
+            refreshBulk();
         });
     }
+    document.addEventListener('change', function (e) { if (e.target.closest('.ispag-std-sel')) refreshBulk(); });
+    var bulkClose = document.getElementById('ispag-std-bulk-close');
+    if (bulkClose) bulkClose.addEventListener('click', function () {
+        document.querySelectorAll('.ispag-std-sel').forEach(function (c) { c.checked = false; });
+        refreshBulk();
+    });
     var bulkBtn = document.getElementById('ispag-std-bulk-apply');
     if (bulkBtn) {
-        var bulkBar = document.getElementById('ispag-std-bulk'), bulkMsg = bulkBar.querySelector('.ispag-std-bulk-msg');
+        var bulkMsg = bulkBar.querySelector('.ispag-std-bulk-msg');
         var bulkSay = function (text, isError) { bulkMsg.textContent = text; bulkMsg.classList.toggle('is-error', !!isError); };
         bulkBtn.addEventListener('click', function () {
             var ids = Array.prototype.map.call(document.querySelectorAll('.ispag-std-sel:checked'), function (c) { return c.value; });

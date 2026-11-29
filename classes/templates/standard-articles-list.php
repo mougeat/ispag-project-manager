@@ -102,17 +102,17 @@ $link = function (array $extra) use ($base_url, $filters) {
 
     <?php $bulk = $can_edit || (!empty($show_stock) && !empty($can_stock)); ?>
     <?php if ($bulk): ?>
-        <div class="ispag-std-bulk" id="ispag-std-bulk">
-            <strong><?php esc_html_e('With the ticked articles of this page:', 'creation-reservoir'); ?></strong>
+        <div class="ispag-std-bulk" id="ispag-std-bulk" style="display:none;">
+            <strong class="ispag-std-bulk-count"></strong>
             <?php if ($can_edit): ?>
-                <label><?php esc_html_e('Status', 'creation-reservoir'); ?>
+                <label><span class="dashicons dashicons-visibility"></span> <?php esc_html_e('Status', 'creation-reservoir'); ?>
                     <select data-bulk="active">
                         <option value="__keep"><?php esc_html_e('— Leave unchanged —', 'creation-reservoir'); ?></option>
                         <option value="1"><?php esc_html_e('Activate', 'creation-reservoir'); ?></option>
                         <option value="0"><?php esc_html_e('Disable', 'creation-reservoir'); ?></option>
                     </select>
                 </label>
-                <label><?php esc_html_e('Type', 'creation-reservoir'); ?>
+                <label><span class="dashicons dashicons-category"></span> <?php esc_html_e('Type', 'creation-reservoir'); ?>
                     <select data-bulk="type">
                         <option value="__keep"><?php esc_html_e('— Leave unchanged —', 'creation-reservoir'); ?></option>
                         <?php foreach ($types as $t): ?>
@@ -122,12 +122,13 @@ $link = function (array $extra) use ($base_url, $filters) {
                 </label>
             <?php endif; ?>
             <?php if (!empty($show_stock) && !empty($can_stock)): ?>
-                <label title="<?php esc_attr_e('Minimum free stock: below it, a purchase request is created automatically (0 = none)', 'creation-reservoir'); ?>"><?php esc_html_e('Min. stock', 'creation-reservoir'); ?>
+                <label title="<?php esc_attr_e('Minimum free stock: below it, a purchase request is created automatically (0 = none)', 'creation-reservoir'); ?>"><span class="dashicons dashicons-archive"></span> <?php esc_html_e('Min. stock', 'creation-reservoir'); ?>
                     <input type="number" min="0" step="any" data-bulk="min" placeholder="<?php esc_attr_e('Unchanged', 'creation-reservoir'); ?>">
                 </label>
             <?php endif; ?>
-            <button type="button" class="ispag-btn ispag-btn-primary" id="ispag-std-bulk-apply"><?php esc_html_e('Apply to selected', 'creation-reservoir'); ?></button>
+            <button type="button" class="ispag-btn ispag-btn-primary" id="ispag-std-bulk-apply"><span class="dashicons dashicons-yes-alt"></span> <?php esc_html_e('Apply to selected', 'creation-reservoir'); ?></button>
             <span class="ispag-std-bulk-msg" role="status" aria-live="polite"></span>
+            <button type="button" class="ispag-std-bulk-close" id="ispag-std-bulk-close" title="<?php esc_attr_e('Clear selection', 'creation-reservoir'); ?>" aria-label="<?php esc_attr_e('Clear selection', 'creation-reservoir'); ?>">&times;</button>
         </div>
     <?php endif; ?>
 

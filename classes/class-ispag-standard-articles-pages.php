@@ -180,6 +180,7 @@ class ISPAG_Standard_Articles_Pages {
             'confirm_delete_article'  => __('Delete this article? This cannot be undone.', 'creation-reservoir'),
             'confirm_delete_purchase' => __('Remove this supplier from the article?', 'creation-reservoir'),
             'low_stock'   => __('Free stock at or below the minimum', 'creation-reservoir'),
+            'bulk_count'  => __('%d article(s) selected', 'creation-reservoir'),
             'bulk_none'   => __('Tick at least one article first.', 'creation-reservoir'),
             'bulk_done'   => __('%1$d article(s) updated, %2$d failed.', 'creation-reservoir'),
         ]);
