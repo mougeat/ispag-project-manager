@@ -17,6 +17,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             'article' => 'Article', 'price' => 'Prix [%s]', 'volume' => 'Volume [l]', 'erp' => 'ErP', 'exchanger' => 'Surface [m²]', 'pressure' => 'Pression [bar]',
             'power' => 'Puissance [kW]', 'immersion' => 'Immersion [mm]', 'exchanger_note' => 'Surface d\'échange : serpentin haut / serpentin bas.',
             'material' => ['v4a' => 'Inox', 'enamel' => 'Émaillé', 's235jr' => 'Acier', '' => 'Autres'],
+            'notes_title' => ['NOTES', 'TECHNIQUES'], 'notes_online' => 'CONFIGURATEUR EN LIGNE', 'notes_text' => 'Plans et fiches techniques sur',
             'tech_title' => 'Données techniques', 'tech_dim' => 'Dimensions', 'tech_conn' => 'Raccords',
             'tech' => ['volume' => 'Volume [l]', 'pressure' => 'Pression nominale [bar]', 'exchanger' => 'Surface d\'échange [m²]', 'erp' => 'Classe ErP',
                        'd_in' => 'Ød [mm]', 'd_out' => 'ØD [mm]', 'height' => 'Hauteur [mm]', 'tilt' => 'Côte de basculement [mm]', 'flange' => 'Bride de révision'],
@@ -31,6 +32,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             'article' => 'Artikel', 'price' => 'Preis [%s]', 'volume' => 'Volumen [l]', 'erp' => 'ErP', 'exchanger' => 'Fläche [m²]', 'pressure' => 'Druck [bar]',
             'power' => 'Leistung [kW]', 'immersion' => 'Eintauchtiefe [mm]', 'exchanger_note' => 'Wärmetauscherfläche: oberer / unterer Register.',
             'material' => ['v4a' => 'Edelstahl', 'enamel' => 'Emailliert', 's235jr' => 'Stahl', '' => 'Andere'],
+            'notes_title' => ['TECHNISCHE', 'NOTIZEN'], 'notes_online' => 'ONLINE-KONFIGURATOR', 'notes_text' => 'Pläne und technische Datenblätter auf',
             'tech_title' => 'Technische Daten', 'tech_dim' => 'Abmessungen', 'tech_conn' => 'Anschlüsse',
             'tech' => ['volume' => 'Volumen [l]', 'pressure' => 'Nenndruck [bar]', 'exchanger' => 'Wärmetauscherfläche [m²]', 'erp' => 'ErP-Klasse',
                        'd_in' => 'Ød [mm]', 'd_out' => 'ØD [mm]', 'height' => 'Höhe [mm]', 'tilt' => 'Kippmass [mm]', 'flange' => 'Revisionsflansch'],
@@ -134,6 +136,8 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     }
 
     protected function chapter($key, array $group, array $ch) {
+        // Un chapitre commence toujours sur une page paire (recto-verso) : si la prochaine page est impaire, on insère une page de notes
+        if (($this->PageNo() + 1) % 2 === 1) $this->notes_page();
         $this->AddPage();
         $this->chapter_pages[$key] = $this->PageNo();
         if (isset($this->links[$key])) $this->SetLink($this->links[$key], 0, $this->PageNo());
@@ -144,18 +148,143 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $label = $this->cleanStr(mb_strtoupper($this->material_name($group['material']), 'UTF-8'));
         $this->Cell($this->GetStringWidth($label) + 8, 6, $label, 0, 1, 'C', true);
         $this->Ln(2);
+
+        // Photo du type (image de la médiathèque), à droite du titre et de la description
+        $photo = $this->photo_file($ch['image_id'] ?? 0);
+        $top   = $this->GetY();
+        $text_w = 0;                       // 0 = jusqu'à la marge droite
+        $bottom = $top;
+        if ($photo) {
+            $box = 52;
+            $dims = $this->fit_image($photo['file'], $box, $box);
+            $x = $this->lMargin + $this->usable_width() - $dims[0];
+            try {
+                $this->Image($photo['file'], $x, $top, $dims[0], $dims[1], $photo['type']);   // le type est donné : un fichier temporaire n'a pas d'extension
+                $bottom = $top + $dims[1] + 4;
+                $text_w = $this->usable_width() - $box - 6;
+            } catch (Exception $e) {
+                // image illisible : le chapitre s'imprime sans photo
+            }
+        }
         $this->SetFont('Arial', 'B', 16);
         $this->SetTextColor(...self::DARK);
-        $this->Cell(0, 9, $this->cleanStr($ch['name']), 0, 1, 'L');
+        $this->MultiCell($text_w, 9, $this->cleanStr($ch['name']), 0, 'L');
         if ($ch['description'] !== '') {
             $this->SetFont('Arial', '', 9.5);
             $this->SetTextColor(...self::MID);
-            $this->MultiCell(0, 4.8, $this->cleanStr($ch['description']), 0, 'L');
+            $this->MultiCell($text_w, 4.8, $this->cleanStr($ch['description']), 0, 'L');
             $this->Ln(2);
         }
+        if ($this->GetY() < $bottom) $this->SetY($bottom);
+        $this->SetX($this->lMargin);
         $this->SetTextColor(0);
         if ($ch['rows']) $this->article_table($ch['columns'], $ch['rows']);
         if (!empty($ch['tech'])) $this->tech_pages($ch['name'], $ch['tech']);
+        if (isset($photo['tmp'])) @unlink($photo['tmp']);
+    }
+
+    /**
+     * Fichier image utilisable par FPDF (JPEG / PNG / GIF) pour une pièce jointe de la médiathèque ; WebP converti en PNG temporaire (extension GD).
+     * @return array|null ['file' => chemin, 'tmp' => chemin à supprimer (si converti)]
+     */
+    protected function photo_file($attachment_id) {
+        $attachment_id = (int) $attachment_id;
+        if ($attachment_id <= 0 || !function_exists('get_attached_file')) return null;
+        $file = get_attached_file($attachment_id);
+        if (!$file || !is_readable($file)) return null;
+        $info = @getimagesize($file);
+        if (!$info) return null;
+        $types = [IMAGETYPE_JPEG => 'jpg', IMAGETYPE_PNG => 'png', IMAGETYPE_GIF => 'gif'];
+        if (isset($types[$info[2]])) return ['file' => $file, 'type' => $types[$info[2]]];
+        if ($info[2] === IMAGETYPE_WEBP && function_exists('imagecreatefromwebp') && function_exists('imagepng')) {
+            $im = @imagecreatefromwebp($file);
+            if ($im) {
+                $tmp = tempnam(sys_get_temp_dir(), 'ispagpl');
+                imagesavealpha($im, true);
+                if ($tmp && @imagepng($im, $tmp)) { imagedestroy($im); return ['file' => $tmp, 'tmp' => $tmp, 'type' => 'png']; }
+                imagedestroy($im);
+            }
+        }
+        return null;
+    }
+
+    /** Dimensions (mm) de l'image dans une boîte $w × $h, proportions conservées. */
+    protected function fit_image($file, $w, $h) {
+        $info = @getimagesize($file);
+        if (!$info || $info[0] < 1 || $info[1] < 1) return [$w, $h];
+        $ratio = min($w / $info[0], $h / $info[1]);
+        return [$info[0] * $ratio, $info[1] * $ratio];
+    }
+
+    /** Page de notes (comme le V02) : titre, grille à carreaux, QR code et lien vers l'application. */
+    protected function notes_page() {
+        $this->AddPage();
+        $w = $this->usable_width();
+        $this->SetFont('Arial', 'B', 17);
+        $this->SetTextColor(...self::DARK);
+        $first = $this->cleanStr($this->t_notes(0) . ' ');
+        $this->Cell($this->GetStringWidth($first), 9, $first, 0, 0, 'L');
+        $this->SetTextColor(...$this->accent);
+        $this->Cell(0, 9, $this->cleanStr($this->t_notes(1)), 0, 1, 'L');
+        $this->Ln(2);
+
+        // Grille à carreaux de 5 mm
+        $x0 = $this->lMargin;
+        $y0 = $this->GetY();
+        $y1 = $this->PageBreakTrigger - 22;
+        $step = 5;
+        $cols = (int) floor($w / $step);
+        $rows = (int) floor(($y1 - $y0) / $step);
+        $gw = $cols * $step;
+        $gh = $rows * $step;
+        $this->SetDrawColor(225, 225, 225);
+        $this->SetLineWidth(0.15);
+        for ($i = 0; $i <= $cols; $i++) $this->Line($x0 + $i * $step, $y0, $x0 + $i * $step, $y0 + $gh);
+        for ($j = 0; $j <= $rows; $j++) $this->Line($x0, $y0 + $j * $step, $x0 + $gw, $y0 + $j * $step);
+        $this->SetLineWidth(0.2);
+
+        // QR code + lien vers l'application (le site qui produit la liste)
+        $url  = function_exists('home_url') ? home_url('/') : '';
+        $host = $url ? preg_replace('#^https?://#', '', rtrim($url, '/')) : '';
+        $qy   = $y0 + $gh + 5;
+        if ($url) {
+            $this->drawQr($url, $x0, $qy, 20);
+            $this->Link($x0, $qy, 20, 20, $url);
+        }
+        $this->SetXY($x0 + 24, $qy + 4);
+        $this->SetFont('Arial', 'B', 8.5);
+        $this->SetTextColor(...self::DARK);
+        $this->Cell(0, 4.5, $this->cleanStr($this->t('notes_online')), 0, 2, 'L');
+        $this->SetFont('Arial', '', 8.5);
+        $this->Cell(0, 4.5, $this->cleanStr($this->t('notes_text')), 0, 2, 'L');
+        $this->SetFont('Arial', 'B', 8.5);
+        $this->Cell(0, 4.5, $this->cleanStr($host), 0, 1, 'L', false, $url);
+        $this->SetTextColor(0);
+        $this->SetDrawColor(...self::LINE);
+    }
+
+    protected function t_notes($i) {
+        return self::STRINGS[$this->lang]['notes_title'][$i] ?? '';
+    }
+
+    /** QR code vectoriel (rectangles), fond blanc et marge. Même rendu que le bon de livraison. */
+    protected function drawQr($text, $x, $y, $size) {
+        try {
+            $m = ISPAG_QR_Code::matrix((string) $text);
+        } catch (Throwable $e) {
+            return;
+        }
+        $n     = count($m);
+        $quiet = 2;
+        $cell  = $size / ($n + 2 * $quiet);
+        $this->SetFillColor(255, 255, 255);
+        $this->Rect($x, $y, $size, $size, 'F');
+        $this->SetFillColor(0, 0, 0);
+        for ($r = 0; $r < $n; $r++) {
+            for ($c = 0; $c < $n; $c++) {
+                if ($m[$r][$c]) $this->Rect($x + ($c + $quiet) * $cell, $y + ($r + $quiet) * $cell, $cell + 0.02, $cell + 0.02, 'F');
+            }
+        }
     }
 
     // ------------------------------------------------------------------ Tableau
