@@ -47,7 +47,7 @@ class ISPAG_Reference_Tables {
 
     /** Colonnes ajoutées aux types d'article : « fournisseur par défaut » et « choisissable par les utilisateurs sans droit de gestion ». */
     public static function ensure_columns() {
-        if (get_option('ispag_ref_default_supplier_col') && get_option('ispag_ref_user_selectable_col') && get_option('ispag_ref_type_i18n_col') && get_option('ispag_ref_type_material_col') && get_option('ispag_ref_type_icon_col') && get_option('ispag_ref_type_price_list_col')) return;
+        if (get_option('ispag_ref_default_supplier_col') && get_option('ispag_ref_user_selectable_col') && get_option('ispag_ref_type_i18n_col') && get_option('ispag_ref_type_material_col') && get_option('ispag_ref_type_icon_col') && get_option('ispag_ref_type_price_list_col') && get_option('ispag_ref_type_desc_i18n_col')) return;
         global $wpdb;
         $table = $wpdb->prefix . 'achats_type_prestations';
         if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $table)) !== $table) return;
@@ -57,6 +57,13 @@ class ISPAG_Reference_Tables {
         }
         if ($wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'icon'")) {
             update_option('ispag_ref_type_icon_col', 1, true);
+        }
+        // Traductions de la description du type (JSON {"fr":"…","de":"…"}) : la description de base (colonne « description ») reste en anglais
+        if (!$wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'description_i18n'")) {
+            $wpdb->query("ALTER TABLE `{$table}` ADD COLUMN `description_i18n` LONGTEXT NULL");
+        }
+        if ($wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'description_i18n'")) {
+            update_option('ispag_ref_type_desc_i18n_col', 1, true);
         }
         // Case « Include in price list » : 0 par défaut (aucun type n'entre dans la liste de prix tant qu'on ne l'a pas coché)
         if (!$wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'in_price_list'")) {
@@ -142,6 +149,31 @@ class ISPAG_Reference_Tables {
     }
 
     // ------------------------------------------------------------------ Pastille matériau (types d'article)
+
+    /** La colonne description_i18n existe-t-elle ? (créée par ensure_columns) */
+    public static function has_type_description_i18n() {
+        return (bool) get_option('ispag_ref_type_desc_i18n_col');
+    }
+
+    /** Alias SQL de la colonne description_i18n ('' si l'alias est vide) ; colonne absente : NULL. */
+    public static function type_description_i18n_select($alias = '') {
+        return self::has_type_description_i18n() ? ($alias !== '' ? $alias . '.' : '') . 'description_i18n AS description_i18n' : 'NULL AS description_i18n';
+    }
+
+    /**
+     * Description d'un type d'article dans la langue demandée (langue de la page par défaut).
+     * Ordre : traduction saisie → description de base (anglais). Pas de repli gettext : c'est un texte libre.
+     * @param string            $description Description de base (colonne « description »)
+     * @param string|array|null $i18n        Contenu de la colonne description_i18n (JSON ou tableau langue => texte)
+     */
+    public static function localize_description($description, $i18n = null, $lang = '') {
+        $lang = $lang !== '' ? strtolower($lang) : self::current_lang();
+        $map  = is_array($i18n) ? $i18n : (is_string($i18n) && $i18n !== '' ? json_decode($i18n, true) : []);
+        if (is_array($map) && isset($map[$lang]) && trim((string) $map[$lang]) !== '') {
+            return trim((string) $map[$lang]);
+        }
+        return trim((string) $description);
+    }
 
     /** La colonne in_price_list existe-t-elle ? (créée par ensure_columns) */
     public static function has_type_price_list() {
@@ -285,6 +317,9 @@ class ISPAG_Reference_Tables {
                 ] : []) + [
                     'prestation'    => ['label' => 'Service code', 'type' => 'text', 'list' => true, 'help' => 'Used by the program (e.g. Product, Isol, Welding, div).'],
                     'description'   => ['label' => 'Description', 'type' => 'textarea'],
+                ] + (self::has_type_description_i18n() ? [
+                    'description_i18n' => ['label' => 'Description (translations)', 'type' => 'i18n', 'multiline' => true, 'no_copy' => true, 'help' => 'Description in the visitor\'s language (used for the intro text of each chapter of the price list). If a language is left empty, the English description above is used.'],
+                ] : []) + [
                     'stockManaged'  => ['label' => 'Stock managed', 'type' => 'bool', 'list' => true],
                     'sort'          => ['label' => 'Order', 'type' => 'int', 'list' => true],
                     'color'         => ['label' => 'Color', 'type' => 'color', 'list' => true],
@@ -607,6 +642,11 @@ class ISPAG_Reference_Tables {
                     $map = json_decode((string) $value, true);
                     $map = is_array($map) ? $map : [];
                     foreach (self::languages() as $l) {
+                        if (!empty($c['multiline'])) {
+                            printf('<p style="margin:0 0 6px;"><label><span style="display:inline-block;width:32px;font-weight:600;vertical-align:top;">%1$s</span><textarea id="%2$s" name="%3$s" rows="4" class="large-text" style="max-width:600px;" lang="%5$s">%4$s</textarea></label></p>',
+                                esc_html(strtoupper($l)), esc_attr($fid . '-' . $l), esc_attr($field . '[' . $l . ']'), esc_textarea($map[$l] ?? ''), esc_attr($l));
+                            continue;
+                        }
                         printf('<p style="margin:0 0 6px;"><label><span style="display:inline-block;width:32px;font-weight:600;">%1$s</span><input type="text" id="%2$s" name="%3$s" value="%4$s" class="regular-text" lang="%5$s"></label></p>',
                             esc_html(strtoupper($l)), esc_attr($fid . '-' . $l), esc_attr($field . '[' . $l . ']'), esc_attr($map[$l] ?? ''), esc_attr($l));
                     }
@@ -649,7 +689,8 @@ class ISPAG_Reference_Tables {
                 $in  = is_array($raw) ? $raw : [];
                 $map = [];
                 foreach (self::languages() as $l) {
-                    $v = trim(sanitize_text_field(wp_unslash((string) ($in[$l] ?? ''))));
+                    $raw_l = wp_unslash((string) ($in[$l] ?? ''));
+                    $v = trim(!empty($c['multiline']) ? sanitize_textarea_field($raw_l) : sanitize_text_field($raw_l));
                     if ($v !== '') $map[$l] = $v;
                 }
                 return [$map ? wp_json_encode($map, JSON_UNESCAPED_UNICODE) : '', '%s'];
