@@ -190,11 +190,18 @@ class ISPAG_Price_List_Check {
                 elseif ($col === 'power' && $cells['power'] === '') $w[] = 'Power missing';
             }
             $out[] = [
-                'id' => (int) $a['Id'], 'ref' => (string) $a['ref'], 'title' => (string) $a['title'], 'cells' => $cells,
+                'id' => (int) $a['Id'], 'ref' => (string) $a['ref'], 'short' => self::short_name($c), 'title' => (string) $a['title'], 'cells' => $cells,
                 'price' => $a['price'], 'valid_from' => $a['valid_from'] ?? null, 'warnings' => $w,
             ];
         }
         return $out;
+    }
+
+    /** Désignation courte « série + volume nominal » (ex. « ATX 200 »), comme l'en-tête du tableau technique ; '' si la série ou le volume manque. */
+    public static function short_name(array $c) {
+        $series = is_string($c['series'] ?? null) ? trim($c['series']) : '';
+        $vol    = self::whole($c['nominal_volume_l'] ?? null);
+        return ($series !== '' && $vol !== '') ? $series . ' ' . $vol : '';
     }
 
     /** Libellé du groupe de matériau. */
