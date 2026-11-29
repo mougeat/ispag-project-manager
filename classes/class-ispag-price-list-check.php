@@ -454,6 +454,17 @@ class ISPAG_Price_List_Check {
         return ($id > 0 && wp_attachment_is_image($id)) ? $id : 0;
     }
 
+    const OPT_QUOTE_URL = 'ispag_pl_quote_url';
+    const OPT_CONF_URL  = 'ispag_pl_configurator_url';
+
+    /** Liens du bloc de contact du sommaire : lien du QR code (vide = pas de QR code) et adresse du configurateur affichée. */
+    public static function contact_links() {
+        return [
+            'quote'        => esc_url_raw((string) get_option(self::OPT_QUOTE_URL, '')),
+            'configurator' => sanitize_text_field((string) get_option(self::OPT_CONF_URL, '')),
+        ];
+    }
+
     /** Ligne de réglage « image de la médiathèque » (aperçu, choisir, retirer). */
     private static function render_image_row($label, $name, $empty) {
         $id  = (int) get_option($name, 0);
@@ -477,6 +488,8 @@ class ISPAG_Price_List_Check {
         foreach (['fr' => 'FR', 'de' => 'DE'] as $l => $L) self::render_image_row('Logo — ' . $L, self::logo_option($l), 'Site logo');
         self::render_image_row('Cover photo (FR and DE)', self::photo_option('cover'), 'No photo');
         self::render_image_row('End page photo (FR and DE)', self::photo_option('end'), 'No photo');
+        echo '<tr><th scope="row">Quick offer request link (QR code)</th><td><input type="url" class="regular-text" name="' . esc_attr(self::OPT_QUOTE_URL) . '" value="' . esc_attr((string) get_option(self::OPT_QUOTE_URL, '')) . '" placeholder="https://"> <span class="description">Without a link, the QR code is left out.</span></td></tr>';
+        echo '<tr><th scope="row">Configurator address (shown in the contact block)</th><td><input type="text" class="regular-text" name="' . esc_attr(self::OPT_CONF_URL) . '" value="' . esc_attr((string) get_option(self::OPT_CONF_URL, '')) . '" placeholder="app.example.ch"></td></tr>';
         foreach (self::FIXED_POSITIONS as $pos => $label) {
             foreach (['fr' => 'FR', 'de' => 'DE'] as $l => $L) {
                 $name = self::fixed_option($pos, $l);
@@ -512,6 +525,8 @@ class ISPAG_Price_List_Check {
             if ($id && !wp_attachment_is_image($id)) $id = 0;                          // seulement une image de la médiathèque
             update_option($name, $id, false);
         }
+        update_option(self::OPT_QUOTE_URL, esc_url_raw(trim((string) wp_unslash($_POST[self::OPT_QUOTE_URL] ?? ''))), false);
+        update_option(self::OPT_CONF_URL, sanitize_text_field(wp_unslash($_POST[self::OPT_CONF_URL] ?? '')), false);
         foreach (array_keys(self::FIXED_POSITIONS) as $pos) {
             foreach (['fr', 'de'] as $l) {
                 $name = self::fixed_option($pos, $l);
@@ -534,7 +549,7 @@ class ISPAG_Price_List_Check {
         if (!$data['groups']) {
             wp_die(esc_html__('No type is included in the price list yet.', 'creation-reservoir'), '', ['response' => 404]);
         }
-        $pdf = ISPAG_Price_List_Catalog_PDF::generate($data, $date, $lang, self::fixed_files($lang), self::logo_id($lang), ['cover' => self::photo_id('cover'), 'end' => self::photo_id('end')]);
+        $pdf = ISPAG_Price_List_Catalog_PDF::generate($data, $date, $lang, self::fixed_files($lang), self::logo_id($lang), ['cover' => self::photo_id('cover'), 'end' => self::photo_id('end')], self::contact_links());
         while (ob_get_level()) ob_end_clean();
         nocache_headers();
         $pdf->Output('I', 'ISPAG-Price-list-' . $date . '-' . $lang . '.pdf');
