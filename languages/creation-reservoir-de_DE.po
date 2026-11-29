@@ -4074,55 +4074,59 @@ msgstr "Diesen Lieferanten vom Artikel entfernen?"
 msgid "Free stock at or below the minimum"
 msgstr "Freier Bestand auf oder unter dem Minimum"
 
-#: classes/class-ispag-standard-articles-pages.php:184
+#: classes/class-ispag-standard-articles-pages.php:183
+msgid "%d article(s) selected"
+msgstr "%d Artikel ausgewählt"
+
+#: classes/class-ispag-standard-articles-pages.php:185
 msgid "%1$d article(s) updated, %2$d failed."
 msgstr "%1$d Artikel aktualisiert, %2$d fehlgeschlagen."
 
-#: classes/class-ispag-standard-articles-pages.php:192
+#: classes/class-ispag-standard-articles-pages.php:193
 msgid "You do not have permission to view this page."
 msgstr "Sie haben keine Berechtigung, diese Seite anzuzeigen."
 
-#: classes/class-ispag-standard-articles-pages.php:296
+#: classes/class-ispag-standard-articles-pages.php:297
 msgid "Failed to create article"
 msgstr "Artikel konnte nicht erstellt werden"
 
-#: classes/class-ispag-standard-articles-pages.php:335
+#: classes/class-ispag-standard-articles-pages.php:336
 msgid "This article is used in projects and cannot be deleted."
 msgstr "Dieser Artikel wird in Projekten verwendet und kann nicht gelöscht werden."
 
-#: classes/class-ispag-standard-articles-pages.php:339
+#: classes/class-ispag-standard-articles-pages.php:340
 msgid "Failed to delete article"
 msgstr "Artikel konnte nicht gelöscht werden"
 
-#: classes/class-ispag-standard-articles-pages.php:361
+#: classes/class-ispag-standard-articles-pages.php:362
 msgid "This supplier is already linked to this article."
 msgstr "Dieser Lieferant ist bereits mit diesem Artikel verknüpft."
 
-#: classes/class-ispag-standard-articles-pages.php:414
+#: classes/class-ispag-standard-articles-pages.php:415
 msgid "From"
 msgstr "Von"
 
-#: classes/class-ispag-standard-articles-pages.php:414
+#: classes/class-ispag-standard-articles-pages.php:415
 msgid "Price"
 msgstr "Preis"
 
-#: classes/class-ispag-standard-articles-pages.php:414
+#: classes/class-ispag-standard-articles-pages.php:415
 msgid "To"
 msgstr "Bis"
 
-#: classes/class-ispag-standard-articles-pages.php:417
+#: classes/class-ispag-standard-articles-pages.php:418
 msgid "Currency"
 msgstr "Währung"
 
-#: classes/class-ispag-standard-articles-pages.php:419
+#: classes/class-ispag-standard-articles-pages.php:420
 msgid "By"
 msgstr "Durch"
 
-#: classes/class-ispag-standard-articles-pages.php:426
+#: classes/class-ispag-standard-articles-pages.php:427
 msgid "No history"
 msgstr "Kein Verlauf"
 
-#: classes/class-ispag-standard-articles-pages.php:431
+#: classes/class-ispag-standard-articles-pages.php:432
 msgid "current"
 msgstr "aktuell"
 
@@ -5010,10 +5014,6 @@ msgstr "Entfernen"
 msgid "Clear Filters"
 msgstr "Filter löschen"
 
-#: classes/templates/standard-articles-list.php:106
-msgid "With the ticked articles of this page:"
-msgstr "Für die angekreuzten Artikel dieser Seite:"
-
 #: classes/templates/standard-articles-list.php:110
 msgid "— Leave unchanged —"
 msgstr "— Unverändert lassen —"
@@ -5042,63 +5042,67 @@ msgstr "Unverändert"
 msgid "Apply to selected"
 msgstr "Auf Auswahl anwenden"
 
-#: classes/templates/standard-articles-list.php:141
+#: classes/templates/standard-articles-list.php:131
+msgid "Clear selection"
+msgstr "Auswahl aufheben"
+
+#: classes/templates/standard-articles-list.php:142
 msgid "ISPAG Reference"
 msgstr "ISPAG-Referenz"
 
-#: classes/templates/standard-articles-list.php:143
+#: classes/templates/standard-articles-list.php:144
 msgid "Sales price"
 msgstr "Verkaufspreis"
 
-#: classes/templates/standard-articles-list.php:144
+#: classes/templates/standard-articles-list.php:145
 msgid "Weight"
 msgstr "Gewicht"
 
-#: classes/templates/standard-articles-list.php:145
+#: classes/templates/standard-articles-list.php:146
 msgid "Delivery Time"
 msgstr "Lieferzeit"
 
-#: classes/templates/standard-articles-list.php:146
+#: classes/templates/standard-articles-list.php:147
 msgid "Suppliers"
 msgstr "Lieferanten"
 
-#: classes/templates/standard-articles-list.php:148
+#: classes/templates/standard-articles-list.php:149
 msgid "Stock"
 msgstr "Bestand"
 
-#: classes/templates/standard-articles-list.php:150
+#: classes/templates/standard-articles-list.php:151
 msgid "Order qty"
 msgstr "Bestellmenge"
 
-#: classes/templates/standard-articles-list.php:150
+#: classes/templates/standard-articles-list.php:151
 msgid "Quantity ordered when the minimum is reached"
 msgstr "Bestellte Menge bei Erreichen des Minimums"
 
-#: classes/templates/standard-articles-list.php:156
+#: classes/templates/standard-articles-list.php:157
 msgid "No articles found."
 msgstr "Keine Artikel gefunden."
 
-#: classes/templates/standard-articles-list.php:161
+#: classes/templates/standard-articles-list.php:162
 msgid "Select %s"
 msgstr "%s auswählen"
 
-#: classes/templates/standard-articles-list.php:165
+#: classes/templates/standard-articles-list.php:166
 msgid "Disabled"
 msgstr "Deaktiviert"
 
-#: classes/templates/standard-articles-list.php:165
+#: classes/templates/standard-articles-list.php:166
 msgid "Not offered when creating an article"
 msgstr "Wird beim Erstellen eines Artikels nicht angeboten"
 
-#: classes/templates/standard-articles-list.php:168
+#: classes/templates/standard-articles-list.php:169
 msgid "days"
 msgstr "Tage"
 
-#: classes/templates/standard-articles-list.php:182
+#: classes/templates/standard-articles-list.php:183
 msgid "In stock %1$s, reserved %2$s, free %3$s"
 msgstr "Bestand %1$s, reserviert %2$s, frei %3$s"
 
-#: classes/templates/standard-articles-list.php:184
+#: classes/templates/standard-articles-list.php:185
 msgid "%s reserved"
 msgstr "%s reserviert"
 

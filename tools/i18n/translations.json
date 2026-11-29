@@ -48818,15 +48818,6 @@
   {
     "domain": "creation-reservoir",
     "msgctxt": "",
-    "msgid": "With the ticked articles of this page:",
-    "msgid_plural": "",
-    "fr": "Pour les articles cochés de cette page :",
-    "de": "Für die angekreuzten Artikel dieser Seite:",
-    "it": "Per gli articoli selezionati di questa pagina:"
-  },
-  {
-    "domain": "creation-reservoir",
-    "msgctxt": "",
     "msgid": "— Leave unchanged —",
     "msgid_plural": "",
     "fr": "— Ne pas modifier —",
@@ -48904,5 +48895,23 @@
     "fr": "%1$d article(s) modifié(s), %2$d en échec.",
     "de": "%1$d Artikel aktualisiert, %2$d fehlgeschlagen.",
     "it": "%1$d articolo/i aggiornato/i, %2$d non riuscito/i."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "%d article(s) selected",
+    "msgid_plural": "",
+    "fr": "%d article(s) sélectionné(s)",
+    "de": "%d Artikel ausgewählt",
+    "it": "%d articolo/i selezionato/i"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Clear selection",
+    "msgid_plural": "",
+    "fr": "Effacer la sélection",
+    "de": "Auswahl aufheben",
+    "it": "Annulla la selezione"
   }
 ]

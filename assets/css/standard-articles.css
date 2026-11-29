@@ -81,11 +81,14 @@
 .ispag-std-activefield input[type=checkbox] { width: 1.2rem; height: 1.2rem; }
 .ispag-std-activefield small { color: #646970; line-height: 1.35; }
 
-/* Modification en masse */
-.ispag-std-bulk { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:flex-end; margin:0 0 12px; padding:10px 14px; background:#fff; border:1px solid #dcdcde; border-radius:6px; }
-.ispag-std-bulk strong { flex-basis:100%; }
-.ispag-std-bulk label { display:flex; flex-direction:column; gap:3px; font-size:12px; }
+/* Modification en masse : barre affichée seulement quand au moins une ligne est cochée */
+.ispag-std-bulk { display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center; margin:0 0 14px; padding:10px 16px; background:#fff; border:1px solid #e2e4e7; border-radius:10px; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+.ispag-std-bulk-count { font-weight:700; }
+.ispag-std-bulk label { display:flex; align-items:center; gap:6px; font-size:13px; }
+.ispag-std-bulk label .dashicons, .ispag-std-bulk .ispag-btn .dashicons { font-size:16px; width:16px; height:16px; }
 .ispag-std-bulk input[type=number] { width:110px; }
 .ispag-std-bulk-msg { font-size:13px; color:#1a7f37; }
 .ispag-std-bulk-msg.is-error { color:#b32d2e; }
+.ispag-std-bulk-close { margin-left:auto; background:none; border:0; font-size:22px; line-height:1; cursor:pointer; color:#50575e; padding:0 4px; }
+.ispag-std-bulk-close:hover { color:#1d2327; }
 .ispag-std-sel-col { width:28px; text-align:center; }
