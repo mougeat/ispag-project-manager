@@ -67,6 +67,63 @@ class ISPAG_Price_List_Check {
         return $f == floor($f) ? number_format($f, 0, '.', "'") : number_format($f, 2, '.', "'");
     }
 
+    /** Prix du PDF : « 1'111.- » sans décimale, « 1'111.11 » avec ; ne renvoie rien d'arrondi. null : ''. */
+    public static function price_ch($p) {
+        if ($p === null || $p === '' || !is_numeric($p)) return '';
+        $f = round((float) $p, 2);
+        return $f == floor($f) ? number_format($f, 0, '.', "'") . '.-' : number_format($f, 2, '.', "'");
+    }
+
+    /** Clés de `connections` lues pour le tableau des données techniques (ordre d'affichage). Rien d'autre n'est lu dans `connections`. */
+    const CONNECTION_KEYS = [
+        'cold_water_in_u_hot_out', 'hp_exchanger', 'hp_and_solar_exchangers', 'primary_exchanger', 'upper_exchanger', 'lower_solar_exchanger', 'exchangers',
+        'recirculation', 'drain', 'anode', 'sensor', 'electric_heater', 'service', 'heating_and_service', 'system_in_out', 'vent_safety',
+        'control_instruments', 'service_electric_heater',
+    ];
+
+    /** « 1"¼ » (saisie en base) -> « 1¼" » (écriture du V02). */
+    public static function inch($v) {
+        $v = trim((string) $v);
+        return preg_replace('/^(\d+)"([¼½¾])$/u', '$1$2"', $v);
+    }
+
+    /**
+     * Données techniques d'un type (une colonne par article, comme la page « Données techniques » du V02).
+     * Lit uniquement : série, volume nominal / effectif, pression, surfaces d'échange, ErP, Ø, hauteur, cote de basculement, bride de révision et
+     * les raccords listés dans CONNECTION_KEYS. Jamais la marque, le pays d'origine ni le code douanier ; pas de positions de raccords (mm).
+     * @return array [['series','vol','v' => ['volume','pressure','exchanger','erp','d_in','d_out','height','tilt','flange','conn' => [clé => '1¼"']]], …] ; [] si rien de technique
+     */
+    public static function tech(array $articles) {
+        $cols = [];
+        $any  = false;
+        foreach ($articles as $a) {
+            $c     = is_array($a['conception'] ?? null) ? $a['conception'] : [];
+            $cells = self::cells($c);
+            $conn  = [];
+            if (is_array($c['connections'] ?? null)) {
+                foreach (self::CONNECTION_KEYS as $k) {
+                    if (isset($c['connections'][$k]) && is_string($c['connections'][$k]) && trim($c['connections'][$k]) !== '') $conn[$k] = self::inch($c['connections'][$k]);
+                }
+            }
+            $flange = isset($c['inspection_flange']) && is_string($c['inspection_flange']) ? trim($c['inspection_flange']) : '';
+            $v = [
+                'volume'   => self::whole($c['effective_volume_l'] ?? null),
+                'pressure' => self::whole($c['max_pressure_bar'] ?? null),
+                'exchanger' => $cells['exchanger'],
+                'erp'      => $cells['erp'],
+                'd_in'     => self::whole($c['diameter_mm'] ?? null),
+                'd_out'    => self::whole($c['ext_diameter_mm'] ?? null),
+                'height'   => self::whole($c['height_mm'] ?? null),
+                'tilt'     => self::whole($c['tilt_height_mm'] ?? null),
+                'flange'   => $flange,
+                'conn'     => $conn,
+            ];
+            if ($v['volume'] !== '' || $v['d_in'] !== '' || $v['d_out'] !== '' || $v['height'] !== '' || $v['tilt'] !== '' || $conn) $any = true;
+            $cols[] = ['series' => is_string($c['series'] ?? null) ? trim($c['series']) : '', 'vol' => self::whole($c['nominal_volume_l'] ?? null), 'v' => $v];
+        }
+        return $any ? $cols : [];
+    }
+
     /**
      * Colonnes à afficher pour un type d'après ses articles. Une colonne apparaît si au moins un article porte la clé ; « Pressure » seulement si
      * le type contient plusieurs pressions (sinon la valeur est la même sur toutes les lignes).
@@ -214,7 +271,7 @@ class ISPAG_Price_List_Check {
                 $chapter = [
                     'id' => (int) $id, 'name' => ISPAG_Reference_Tables::localize($r->type, $r->type_i18n ?? null, $lang),
                     'description' => ISPAG_Reference_Tables::localize_description($r->description, $r->description_i18n ?? null, $lang),
-                    'columns' => $columns, 'rows' => $rows, 'warnings' => $warn, 'material' => $m,
+                    'columns' => $columns, 'rows' => $rows, 'tech' => self::tech($articles), 'warnings' => $warn, 'material' => $m,
                 ];
                 $groups[$m]['material'] = $m;
                 $groups[$m]['label'] = self::material_label($m);
