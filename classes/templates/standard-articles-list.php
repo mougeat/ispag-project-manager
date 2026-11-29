@@ -120,6 +120,17 @@ $link = function (array $extra) use ($base_url, $filters) {
                         <?php endforeach; ?>
                     </select>
                 </label>
+                <div class="ispag-std-link" id="ispag-std-link">
+                    <button type="button" class="ispag-btn ispag-btn-secondary-outlined" id="ispag-std-link-toggle"><span class="dashicons dashicons-admin-links"></span> <?php esc_html_e('Accessory links…', 'creation-reservoir'); ?></button>
+                    <div class="ispag-std-link-panel" id="ispag-std-link-panel" hidden>
+                        <p class="description"><?php esc_html_e('The ticked articles are the accessories. Search the articles they belong to (for example the tank), pick them, then link or unlink.', 'creation-reservoir'); ?></p>
+                        <input type="search" id="ispag-std-link-q" placeholder="<?php esc_attr_e('Search an article (reference or title)…', 'creation-reservoir'); ?>" autocomplete="off">
+                        <ul class="ispag-std-link-results" id="ispag-std-link-results"></ul>
+                        <div class="ispag-std-link-picked" id="ispag-std-link-picked"></div>
+                        <button type="button" class="ispag-btn ispag-btn-primary" data-link-mode="link"><?php esc_html_e('Link to these articles', 'creation-reservoir'); ?></button>
+                        <button type="button" class="ispag-btn ispag-btn-secondary-outlined" data-link-mode="unlink"><?php esc_html_e('Remove these links', 'creation-reservoir'); ?></button>
+                    </div>
+                </div>
             <?php endif; ?>
             <?php if (!empty($show_stock) && !empty($can_stock)): ?>
                 <label title="<?php esc_attr_e('Minimum free stock: below it, a purchase request is created automatically (0 = none)', 'creation-reservoir'); ?>"><span class="dashicons dashicons-archive"></span> <?php esc_html_e('Min. stock', 'creation-reservoir'); ?>

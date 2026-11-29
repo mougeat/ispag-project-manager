@@ -92,3 +92,19 @@
 .ispag-std-bulk-close { margin-left:auto; background:none; border:0; font-size:22px; line-height:1; cursor:pointer; color:#50575e; padding:0 4px; }
 .ispag-std-bulk-close:hover { color:#1d2327; }
 .ispag-std-sel-col { width:28px; text-align:center; }
+
+/* Liens accessoire -> article (barre de mass edit) */
+.ispag-std-link { position:relative; }
+.ispag-std-link-panel { margin-top:8px; padding:12px; background:#fff; border:1px solid #e2e4e7; border-radius:10px; box-shadow:0 4px 14px rgba(0,0,0,.12); min-width:360px; max-width:520px; position:absolute; z-index:20; }
+.ispag-std-link-panel[hidden] { display:none; }
+.ispag-std-link-panel input[type=search] { width:100%; margin:6px 0; }
+.ispag-std-link-results { list-style:none; margin:0 0 8px; padding:0; max-height:180px; overflow:auto; }
+.ispag-std-link-results li { padding:5px 8px; cursor:pointer; border-radius:6px; font-size:13px; }
+.ispag-std-link-results li:hover { background:#f0f4fa; }
+.ispag-std-link-results li.is-empty { color:#50575e; cursor:default; }
+.ispag-std-link-picked { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+.ispag-std-link-chip { background:#eef2f9; border-radius:12px; padding:2px 4px 2px 10px; font-size:12px; }
+.ispag-std-link-chip button { background:none; border:0; cursor:pointer; font-size:15px; line-height:1; color:#50575e; }
+.ispag-std-linked { list-style:none; margin:0; padding:0; }
+.ispag-std-linked li { display:flex; gap:8px; align-items:center; padding:4px 0; border-bottom:1px solid #eef0f2; }
+.ispag-std-unlink { margin-left:auto; background:none; border:0; cursor:pointer; color:#b32d2e; font-size:16px; line-height:1; }

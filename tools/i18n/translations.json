@@ -48922,5 +48922,122 @@
     "fr": "Aucun type n'est encore inclus dans la liste de prix.",
     "de": "Es ist noch kein Typ in der Preisliste enthalten.",
     "it": "Nessun tipo è ancora incluso nel listino prezzi."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "%d link(s) changed.",
+    "msgid_plural": "",
+    "fr": "%d lien(s) modifié(s).",
+    "de": "%d Verknüpfung(en) geändert.",
+    "it": "%d collegamento/i modificato/i."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Search and pick at least one article to link to.",
+    "msgid_plural": "",
+    "fr": "Recherchez et choisissez au moins un article à lier.",
+    "de": "Suchen und wählen Sie mindestens einen Artikel zum Verknüpfen.",
+    "it": "Cerca e scegli almeno un articolo da collegare."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "No article found.",
+    "msgid_plural": "",
+    "fr": "Aucun article trouvé.",
+    "de": "Kein Artikel gefunden.",
+    "it": "Nessun articolo trovato."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Remove this link?",
+    "msgid_plural": "",
+    "fr": "Supprimer ce lien ?",
+    "de": "Diese Verknüpfung entfernen?",
+    "it": "Rimuovere questo collegamento?"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Accessory links…",
+    "msgid_plural": "",
+    "fr": "Liens d'accessoires…",
+    "de": "Zubehör-Verknüpfungen…",
+    "it": "Collegamenti accessori…"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "The ticked articles are the accessories. Search the articles they belong to (for example the tank), pick them, then link or unlink.",
+    "msgid_plural": "",
+    "fr": "Les articles cochés sont les accessoires. Recherchez les articles auxquels ils se rapportent (par exemple le réservoir), choisissez-les, puis liez ou déliez.",
+    "de": "Die angekreuzten Artikel sind das Zubehör. Suchen Sie die Artikel, zu denen sie gehören (z. B. den Speicher), wählen Sie sie aus und verknüpfen oder lösen Sie die Verknüpfung.",
+    "it": "Gli articoli selezionati sono gli accessori. Cerca gli articoli a cui appartengono (ad esempio il serbatoio), sceglili, poi collega o scollega."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Search an article (reference or title)…",
+    "msgid_plural": "",
+    "fr": "Rechercher un article (référence ou titre)…",
+    "de": "Artikel suchen (Referenz oder Titel)…",
+    "it": "Cerca un articolo (riferimento o titolo)…"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Link to these articles",
+    "msgid_plural": "",
+    "fr": "Lier à ces articles",
+    "de": "Mit diesen Artikeln verknüpfen",
+    "it": "Collega a questi articoli"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Remove these links",
+    "msgid_plural": "",
+    "fr": "Supprimer ces liens",
+    "de": "Diese Verknüpfungen entfernen",
+    "it": "Rimuovi questi collegamenti"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Linked articles (price list accessories)",
+    "msgid_plural": "",
+    "fr": "Articles liés (accessoires de la liste de prix)",
+    "de": "Verknüpfte Artikel (Zubehör der Preisliste)",
+    "it": "Articoli collegati (accessori del listino prezzi)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "This article is an accessory of:",
+    "msgid_plural": "",
+    "fr": "Cet article est un accessoire de :",
+    "de": "Dieser Artikel ist Zubehör von:",
+    "it": "Questo articolo è un accessorio di:"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Accessories linked to this article:",
+    "msgid_plural": "",
+    "fr": "Accessoires liés à cet article :",
+    "de": "Mit diesem Artikel verknüpftes Zubehör:",
+    "it": "Accessori collegati a questo articolo:"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Remove this link",
+    "msgid_plural": "",
+    "fr": "Supprimer ce lien",
+    "de": "Diese Verknüpfung entfernen",
+    "it": "Rimuovi questo collegamento"
   }
 ]

@@ -20,6 +20,7 @@ class ISPAG_Standard_Articles_Pages {
 
     public static function init() {
         ISPAG_Standard_Article_Service::ensure_active_column();
+        ISPAG_Article_Links::ensure_table();
         add_shortcode('ispag_standard_articles', [self::class, 'shortcode_list']);
         add_shortcode('ispag_standard_article', [self::class, 'shortcode_sheet']);
         add_shortcode('ispag_articles_table', [self::class, 'shortcode_list']); // ancien nom
@@ -43,6 +44,8 @@ class ISPAG_Standard_Articles_Pages {
             'export'               => 'ajax_export',
             'save_threshold'       => 'ajax_save_threshold',
             'bulk'                 => 'ajax_bulk',
+            'link_search'          => 'ajax_link_search',
+            'link'                 => 'ajax_link',
         ] as $action => $method) {
             add_action('wp_ajax_ispag_std_' . $action, [self::class, $method]);
         }
@@ -146,6 +149,29 @@ class ISPAG_Standard_Articles_Pages {
         wp_send_json_success(['done' => $done, 'failed' => $failed]);
     }
 
+    /** Recherche d'articles pour choisir les produits à lier (au moins 2 caractères). */
+    public static function ajax_link_search() {
+        self::guard('can_view');
+        wp_send_json_success(['items' => ISPAG_Article_Links::search_articles(sanitize_text_field(wp_unslash($_POST['q'] ?? '')))]);
+    }
+
+    /**
+     * Lie ou délie des accessoires (ids) à des articles (targets). mode = link | unlink.
+     * Droit : édition des articles standard. Les mêmes liens servent à la liste de prix PDF.
+     */
+    public static function ajax_link() {
+        self::guard('can_view');
+        if (!self::can_edit_sales()) wp_send_json_error(['message' => __('Unauthorized', 'creation-reservoir')], 403);
+        $ids     = array_slice(array_map('absint', (array) ($_POST['ids'] ?? [])), 0, 500);
+        $targets = array_slice(array_map('absint', (array) ($_POST['targets'] ?? [])), 0, 200);
+        $mode    = (string) wp_unslash($_POST['mode'] ?? 'link');
+        if (!array_filter($ids) || !array_filter($targets) || !in_array($mode, ['link', 'unlink'], true)) {
+            wp_send_json_error(['message' => __('Invalid data', 'creation-reservoir')]);
+        }
+        $n = $mode === 'unlink' ? ISPAG_Article_Links::unlink($ids, $targets) : ISPAG_Article_Links::link($ids, $targets);
+        wp_send_json_success(['changed' => $n]);
+    }
+
     private static function guard($cap_check) {
         if (!check_ajax_referer(self::NONCE, 'nonce', false)) {
             wp_send_json_error(['message' => __('Security check failed. Please reload the page.', 'creation-reservoir')], 403);
@@ -183,6 +209,10 @@ class ISPAG_Standard_Articles_Pages {
             'bulk_count'  => __('%d article(s) selected', 'creation-reservoir'),
             'bulk_none'   => __('Tick at least one article first.', 'creation-reservoir'),
             'bulk_done'   => __('%1$d article(s) updated, %2$d failed.', 'creation-reservoir'),
+            'link_done'   => __('%d link(s) changed.', 'creation-reservoir'),
+            'link_pick'   => __('Search and pick at least one article to link to.', 'creation-reservoir'),
+            'link_none'   => __('No article found.', 'creation-reservoir'),
+            'confirm_unlink' => __('Remove this link?', 'creation-reservoir'),
         ]);
     }
 

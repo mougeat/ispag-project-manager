@@ -78,6 +78,59 @@
         });
     }
 
+    // Liens accessoire → article : les articles cochés sont les accessoires ; on cherche les articles auxquels ils se rapportent
+    var linkToggle = document.getElementById('ispag-std-link-toggle');
+    if (linkToggle && bulkBar) {
+        var linkPanel = document.getElementById('ispag-std-link-panel'), linkQ = document.getElementById('ispag-std-link-q');
+        var linkRes = document.getElementById('ispag-std-link-results'), linkPicked = document.getElementById('ispag-std-link-picked');
+        var picked = {}, linkTimer = null;
+        var bulkMsgLink = function (text, isError) { var m = bulkBar.querySelector('.ispag-std-bulk-msg'); m.textContent = text; m.classList.toggle('is-error', !!isError); };
+        var renderPicked = function () {
+            linkPicked.innerHTML = '';
+            Object.keys(picked).forEach(function (id) {
+                var chip = document.createElement('span'); chip.className = 'ispag-std-link-chip'; chip.textContent = picked[id] + ' ';
+                var x = document.createElement('button'); x.type = 'button'; x.textContent = '\u00d7'; x.dataset.id = id; chip.appendChild(x); linkPicked.appendChild(chip);
+            });
+        };
+        linkToggle.addEventListener('click', function () { linkPanel.hidden = !linkPanel.hidden; if (!linkPanel.hidden) linkQ.focus(); });
+        linkQ.addEventListener('input', function () {
+            clearTimeout(linkTimer);
+            linkTimer = setTimeout(function () {
+                if (linkQ.value.trim().length < 2) { linkRes.innerHTML = ''; return; }
+                post('link_search', { q: linkQ.value.trim() }).then(function (d) {
+                    linkRes.innerHTML = '';
+                    if (!d.items.length) { var li = document.createElement('li'); li.className = 'is-empty'; li.textContent = ispagStd.link_none; linkRes.appendChild(li); return; }
+                    d.items.forEach(function (it) {
+                        var li = document.createElement('li'); li.dataset.id = it.Id; li.dataset.label = (it.ref ? it.ref + ' \u2014 ' : '') + it.title; li.textContent = li.dataset.label; linkRes.appendChild(li);
+                    });
+                }).catch(function (err) { bulkMsgLink(err.message, true); });
+            }, 250);
+        });
+        linkRes.addEventListener('click', function (e) { var li = e.target.closest('li[data-id]'); if (!li) return; picked[li.dataset.id] = li.dataset.label; renderPicked(); });
+        linkPicked.addEventListener('click', function (e) { var b = e.target.closest('button[data-id]'); if (!b) return; delete picked[b.dataset.id]; renderPicked(); });
+        linkPanel.addEventListener('click', function (e) {
+            var btn = e.target.closest('[data-link-mode]'); if (!btn) return;
+            var ids = Array.prototype.map.call(document.querySelectorAll('.ispag-std-sel:checked'), function (c) { return c.value; });
+            if (!ids.length) { bulkMsgLink(ispagStd.bulk_none, true); return; }
+            if (!Object.keys(picked).length) { bulkMsgLink(ispagStd.link_pick, true); return; }
+            btn.disabled = true; bulkMsgLink('\u2026', false);
+            post('link', { ids: ids, targets: Object.keys(picked), mode: btn.dataset.linkMode }).then(function (d) {
+                btn.disabled = false; bulkMsgLink(ispagStd.link_done.replace('%d', d.changed), false);
+            }).catch(function (err) { btn.disabled = false; bulkMsgLink(err.message, true); });
+        });
+    }
+
+    // Fiche article : retirer un lien d'accessoire
+    document.addEventListener('click', function (e) {
+        var b = e.target.closest('.ispag-std-unlink');
+        if (!b) return;
+        e.preventDefault();
+        if (!window.confirm(ispagStd.confirm_unlink)) return;
+        post('link', { ids: [b.dataset.accessory], targets: [b.dataset.article], mode: 'unlink' }).then(function () {
+            var li = b.closest('li'); if (li) li.remove();
+        }).catch(function (err) { window.alert(err.message); });
+    });
+
     // Stock : seuil minimum et quantité à commander, modifiables dans la liste (enregistrés dès que la case perd le focus)
     document.addEventListener('change', function (e) {
         var inp = e.target.closest('.ispag-std-th');
