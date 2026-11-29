@@ -58,7 +58,7 @@ class ISPAG_Reference_Tables {
         if ($wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'icon'")) {
             update_option('ispag_ref_type_icon_col', 1, true);
         }
-        // Pastille « matériau » affichée sur l'icône du type dans la fenêtre de choix ('' = aucune, 'v4a', 'enamel')
+        // Pastille « matériau » affichée sur l'icône du type dans la fenêtre de choix ('' = aucune, 'v4a', 'enamel', 's235jr')
         if (!$wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'material'")) {
             $wpdb->query("ALTER TABLE `{$table}` ADD COLUMN `material` VARCHAR(20) NOT NULL DEFAULT ''");
         }
@@ -148,12 +148,13 @@ class ISPAG_Reference_Tables {
 
     /**
      * Pastille d'un matériau : ['label' => texte, 'class' => suffixe CSS, 'bg' => couleur de fond], ou null (aucune pastille).
-     * V4A : désignation courante de l'inox des produits ISPAG (non traduite) ; Enamel : traduit (FR Émail, DE Emaille, IT Smalto).
+     * S235JR : désignation de l'acier des accus (non traduite) ; V4A : désignation courante de l'inox des produits ISPAG (non traduite) ; Enamel : traduit (FR Émail, DE Emaille, IT Smalto).
      */
     public static function material_badge($material) {
         switch ((string) $material) {
             case 'v4a':    return ['label' => 'V4A', 'class' => 'v4a', 'bg' => '#334155'];                                   // inox : gris acier foncé
             case 'enamel': return ['label' => __('Enamel', 'creation-reservoir'), 'class' => 'enamel', 'bg' => '#1e40af'];   // émail : bleu
+            case 's235jr': return ['label' => 'S235JR', 'class' => 's235jr', 'bg' => '#7c2d12'];                            // acier carbone (accus) : brun rouille
         }
         return null;
     }
@@ -260,7 +261,7 @@ class ISPAG_Reference_Tables {
                 ] + (self::has_type_icon() ? [
                     'icon'          => ['label' => 'Plugin icon', 'type' => 'select', 'default' => '', 'options' => self::icon_options(), 'help' => 'Icon supplied with the plugin, used when no image is chosen above. Automatic: by type Id, then by service code.'],
                 ] : []) + (self::has_type_material() ? [
-                    'material'      => ['label' => 'Material badge', 'type' => 'select', 'list' => true, 'default' => '', 'no_copy' => true, 'options' => ['' => '— None —', 'v4a' => 'V4A (stainless steel)', 'enamel' => 'Enamel'], 'help' => 'Small badge shown on the icon of this type in the « Select article type » window.'],
+                    'material'      => ['label' => 'Material badge', 'type' => 'select', 'list' => true, 'default' => '', 'no_copy' => true, 'options' => ['' => '— None —', 'v4a' => 'V4A (stainless steel)', 'enamel' => 'Enamel', 's235jr' => 'S235JR (carbon steel)'], 'help' => 'Small badge shown on the icon of this type in the « Select article type » window.'],
                 ] : []) + [
                     'delivery_time' => ['label' => 'Delivery time', 'type' => 'text', 'help' => 'Default delivery time shown for this type.'],
                     'user_selectable' => ['label' => 'Selectable by all users', 'type' => 'bool', 'list' => true, 'help' => 'When unchecked, only users who can manage orders can pick this type when adding an article.'],
