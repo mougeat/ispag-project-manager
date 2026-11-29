@@ -3,7 +3,7 @@ defined('ABSPATH') || exit;
 
 /**
  * Icônes fournies avec le plugin pour les types d'articles (assets/img/article-types/*.svg).
- * Utilisées quand un type n'a pas d'image choisie dans la médiathèque (Reference tables → Article types → Image).
+ * Seules images de type affichées dans l'application. L'image chargée sur le type (Reference tables → Article types → Image) sert uniquement à la liste de prix PDF.
  * Correspondance par icône choisie sur le type (Reference tables → « Plugin icon »), sinon par Id de type (base de production), sinon par le code « prestation » (Product / Isol / Welding / div).
  */
 class ISPAG_Type_Icons {
@@ -67,10 +67,11 @@ class ISPAG_Type_Icons {
         return $ver ? add_query_arg('v', $ver, $url) : $url;
     }
 
-    /** URL de l'image d'un type : image de la médiathèque si elle existe, sinon l'icône fournie. */
+    /**
+     * URL de l'image d'un type dans l'application : toujours l'icône fournie avec le plugin.
+     * L'image de la médiathèque (colonne image) est réservée à la liste de prix PDF ; $size est conservé pour les appels existants.
+     */
     public static function image_url($type, $size = 'thumbnail') {
-        $type = (array) $type;
-        $img  = !empty($type['image']) ? wp_get_attachment_image_url((int) $type['image'], $size) : '';
-        return $img ?: self::url($type);
+        return self::url((array) $type);
     }
 }
