@@ -14,7 +14,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
 
     const STRINGS = [
         'fr' => [
-            'range' => '%s à %s litres', 'range_one' => '%s litres',
+            'cover_1' => 'Données techniques', 'range' => '%s à %s litres', 'range_one' => '%s litres',
             'title' => 'Liste de prix', 'valid' => 'Prix valables dès le %s', 'excl' => 'Prix en %s, hors TVA', 'toc' => 'Sommaire', 'page' => 'Page',
             'article' => 'Article', 'short' => 'Réf.', 'price' => 'Prix [%s]', 'volume' => 'Volume [l]', 'erp' => 'ErP', 'exchanger' => 'Surface [m²]', 'pressure' => 'Pression [bar]',
             'power' => 'Puissance [kW]', 'immersion' => 'Immersion [mm]', 'exchanger_note' => 'Surface d\'échange : serpentin haut / serpentin bas.',
@@ -30,7 +30,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
                        'control_instruments' => 'Instruments de contrôle', 'service_electric_heater' => 'Service / corps de chauffe électrique'],
         ],
         'de' => [
-            'range' => '%s bis %s Liter', 'range_one' => '%s Liter',
+            'cover_1' => 'Technische Daten', 'range' => '%s bis %s Liter', 'range_one' => '%s Liter',
             'title' => 'Preisliste', 'valid' => 'Preise gültig ab %s', 'excl' => 'Preise in %s, exkl. MwSt.', 'toc' => 'Inhalt', 'page' => 'Seite',
             'article' => 'Artikel', 'short' => 'Ref.', 'price' => 'Preis [%s]', 'volume' => 'Volumen [l]', 'erp' => 'ErP', 'exchanger' => 'Fläche [m²]', 'pressure' => 'Druck [bar]',
             'power' => 'Leistung [kW]', 'immersion' => 'Eintauchtiefe [mm]', 'exchanger_note' => 'Wärmetauscherfläche: oberer / unterer Register.',
@@ -67,9 +67,10 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
      * @param array $data résultat de ISPAG_Price_List_Check::build()
      * @param array $fixed fichiers PDF de pages fixes : ['front' => chemin, 'back' => chemin] (vide = aucun). « front » vient après le sommaire,
      *                     « back » après le dernier chapitre. Sans la bibliothèque FPDI utilisable, la liste se génère sans pages fixes.
+     * @param array $photos photos de la médiathèque : ['cover' => id, 'end' => id] (les mêmes pour FR et DE) ; absentes : couverture et page de fin sans photo
      * @param int $logo_id logo de la médiathèque pour cette langue ; 0 ou illisible = logo du site (comportement de ISPAG_PDF_Generator)
      */
-    public static function generate(array $data, $date, $lang, array $fixed = [], $logo_id = 0) {
+    public static function generate(array $data, $date, $lang, array $fixed = [], $logo_id = 0, array $photos = []) {
         $lang  = isset(self::STRINGS[$lang]) ? $lang : 'fr';
         $fixed = array_filter(['front' => (string) ($fixed['front'] ?? ''), 'back' => (string) ($fixed['back'] ?? '')]);
         $class = self::class;
@@ -86,14 +87,14 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $pdf = new $class('P', 'sales');
             $pdf->setup($lang, $date);
             $pdf->use_logo($logo_id);
-            $pdf->cover($date);
+            $pdf->cover($date, (int) ($photos['cover'] ?? 0));
             $pdf->toc($data, $pages);
             if (!empty($fixed['front'])) $pdf->import_fixed($fixed['front']);
             foreach ($data['groups'] as $gi => $g) {
                 foreach ($g['chapters'] as $ch) $pdf->chapter($gi . '-' . $ch['id'], $g, $ch);
             }
             if (!empty($fixed['back'])) $pdf->import_fixed($fixed['back']);
-            $pdf->pad_booklet();
+            $pdf->pad_booklet((int) ($photos['end'] ?? 0));
             $pages = $pdf->chapter_pages;
         }
         return $pdf;
@@ -132,9 +133,10 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         return 0;
     }
 
-    /** Livret : le nombre total de pages doit être un multiple de 4 ; on complète avec des pages de notes à la fin (après les chapitres, le sommaire n'est pas décalé). */
-    protected function pad_booklet() {
-        while ($this->PageNo() % 4 !== 0) $this->notes_page();
+    /** Livret : le nombre total de pages doit être un multiple de 4 : pages de notes à la fin, puis la page de fin (dernière page). Le sommaire n'est pas décalé. */
+    protected function pad_booklet($end_photo_id = 0) {
+        while (($this->PageNo() + 1) % 4 !== 0) $this->notes_page();
+        $this->end_page($end_photo_id);
     }
 
     protected function setup($lang, $date) {
@@ -155,18 +157,112 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
 
     // ------------------------------------------------------------------ Pages
 
-    protected function cover($date) {
+    /** Pages sans en-tête ni pied de page (couverture, page de fin) : numéro de page => true. */
+    protected $plain_pages = [];
+    protected $next_plain  = false;
+
+    function Header() {
+        if ($this->next_plain) {                 // la page qui vient d'être ajoutée est une page « plein cadre »
+            $this->plain_pages[$this->page] = true;
+            $this->next_plain = false;
+            return;
+        }
+        parent::Header();
+    }
+
+    function Footer() {
+        if (!empty($this->plain_pages[$this->page])) return;
+        parent::Footer();
+    }
+
+    /** Photo en « cover » : remplit la boîte $w × $h (proportions conservées), l'excédent est rogné. */
+    protected function image_cover(array $img, $x, $y, $w, $h) {
+        $info = @getimagesize($img['file']);
+        if (!$info || $info[0] < 1 || $info[1] < 1) return;
+        $ratio = max($w / $info[0], $h / $info[1]);
+        $dw = $info[0] * $ratio;
+        $dh = $info[1] * $ratio;
+        $k  = $this->k;
+        $this->_out(sprintf('q %.2F %.2F %.2F %.2F re W n', $x * $k, ($this->h - ($y + $h)) * $k, $w * $k, $h * $k));
+        $this->Image($img['file'], $x + ($w - $dw) / 2, $y + ($h - $dh) / 2, $dw, $dh, $img['type']);
+        $this->_out('Q');
+    }
+
+    /** Couverture : photo pleine page (si choisie), logo dans un cadre blanc, deux blocs rouges et cadre de validité, comme le V02. */
+    protected function cover($date, $photo_id = 0) {
+        $this->next_plain = true;
         $this->AddPage();
-        $this->SetY(90);
-        $this->SetFont('Arial', 'B', 34);
-        $this->SetTextColor(...$this->accent);
-        $this->Cell(0, 16, $this->cleanStr($this->t('title')), 0, 1, 'C');
-        $this->SetFont('Arial', '', 15);
+        $img = $this->photo_file($photo_id);
+        if ($img) {
+            try { $this->image_cover($img, 0, 0, 210, 297); } catch (\Throwable $e) { /* photo illisible : page sans photo */ }
+            if (isset($img['tmp'])) @unlink($img['tmp']);
+        }
+        // Logo dans un cadre blanc arrondi (lisible sur n'importe quelle photo)
+        $this->SetFillColor(255, 255, 255);
+        $this->rrect(14, 14, 74, 30, 3.5, 'F');
+        $this->drawLogo(18, 18, 66, 22);
+        // Blocs rouges à texte blanc
+        $this->SetFillColor(...$this->accent);
+        $this->SetTextColor(255);
+        $y = 176;
+        foreach ([mb_strtoupper($this->t('cover_1'), 'UTF-8'), mb_strtoupper($this->t('title'), 'UTF-8')] as $line) {
+            $txt = $this->cleanStr($line);
+            $this->SetFont('Arial', '', 26);
+            $w = $this->GetStringWidth($txt) + 14;
+            $this->Rect(14, $y, $w, 17, 'F');
+            $this->Text(21, $y + 12, $txt);
+            $y += 21;
+        }
+        // Cadre blanc : validité des prix
+        $v1 = $this->cleanStr(sprintf($this->t('valid'), date('d.m.Y', strtotime($date))));
+        $v2 = $this->cleanStr(sprintf($this->t('excl'), $this->currency));
+        $this->SetFont('Arial', 'B', 11);
+        $bw = max($this->GetStringWidth($v1), 0) + 12;
+        $this->SetFont('Arial', '', 9.5);
+        $bw = max($bw, $this->GetStringWidth($v2) + 12);
+        $this->SetFillColor(255, 255, 255);
+        $this->rrect(14, $y + 4, $bw, 20, 2.5, 'F');
         $this->SetTextColor(...self::DARK);
-        $this->Cell(0, 9, $this->cleanStr(sprintf($this->t('valid'), date('d.m.Y', strtotime($date)))), 0, 1, 'C');
-        $this->SetFont('Arial', '', 11);
+        $this->SetFont('Arial', 'B', 11);
+        $this->Text(20, $y + 12.5, $v1);
+        $this->SetFont('Arial', '', 9.5);
         $this->SetTextColor(...self::MID);
-        $this->Cell(0, 7, $this->cleanStr(sprintf($this->t('excl'), $this->currency)), 0, 1, 'C');
+        $this->Text(20, $y + 19, $v2);
+        $this->SetTextColor(0);
+    }
+
+    /** Page de fin : photo (si choisie) en haut, puis logo et coordonnées de l'entreprise (réglages de l'entreprise) sur fond blanc. */
+    protected function end_page($photo_id = 0) {
+        $this->next_plain = true;
+        $this->AddPage();
+        $img = $this->photo_file($photo_id);
+        if ($img) {
+            try { $this->image_cover($img, 0, 0, 210, 190); } catch (\Throwable $e) { /* photo illisible */ }
+            if (isset($img['tmp'])) @unlink($img['tmp']);
+        }
+        $this->SetDrawColor(...$this->accent);
+        $this->SetLineWidth(1.2);
+        $this->Line(0, 190, 210, 190);
+        $this->SetLineWidth(0.2);
+        $this->drawLogo(14, 204, 70, 26);
+        $lines = array_filter([
+            get_option('wpcb_companyName'),
+            get_option('wpcb_companyAdress'),
+            trim(get_option('wpcb_companyNIP') . ' ' . get_option('wpcb_companyCity')),
+            get_option('wpcb_companyCountry'),
+            '',
+            get_option('wpcb_companyMail'),
+            get_option('wpcb_companyPhone'),
+            get_option('wpcb_companyWebsite'),
+        ], function ($l) { return $l !== false && $l !== null; });
+        $y = 242;
+        foreach ($lines as $l) {
+            if ($l === '') { $y += 3; continue; }
+            $this->SetFont('Arial', $y === 242 ? 'B' : '', 10.5);
+            $this->SetTextColor(...self::DARK);
+            $this->Text(14, $y, $this->cleanStr((string) $l));
+            $y += 5.6;
+        }
         $this->SetTextColor(0);
     }
 
