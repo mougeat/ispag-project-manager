@@ -3460,9 +3460,13 @@ msgstr "Scadenza di restituzione"
 msgid "Would notify"
 msgstr "Notificherebbe"
 
-#: classes/class-ispag-price-list-check.php:247
+#: classes/class-ispag-price-list-check.php:249
 msgid "Access denied"
 msgstr "Accesso negato"
+
+#: classes/class-ispag-price-list-check.php:351
+msgid "No type is included in the price list yet."
+msgstr "Nessun tipo è ancora incluso nel listino prezzi."
 
 #: classes/class-ispag-pricing-files.php:73
 msgid "Not found"

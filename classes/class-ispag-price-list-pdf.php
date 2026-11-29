@@ -31,6 +31,7 @@ class ISPAG_Price_List_PDF extends ISPAG_PDF_Generator {
     protected $accent = self::RED;
     protected $accent_dark = [150, 0, 0];
     protected $tint = self::GREY;
+    protected $page_word = 'Page';
 
     /** @param string $theme 'sales' (rouge ISPAG, liste clients) ou 'purchase' (bleu, usage interne) */
     public function __construct($orientation = 'P', $theme = 'sales') {
@@ -107,7 +108,7 @@ class ISPAG_Price_List_PDF extends ISPAG_PDF_Generator {
         $line2 = implode(' - ', array_filter([get_option('wpcb_companyMail'), get_option('wpcb_companyPhone'), get_option('wpcb_companyWebsite')]));
         $this->Cell($w, 4, $this->cleanStr($line1), 0, 1, 'C');
         $this->Cell($w, 4, $this->cleanStr($line2), 0, 1, 'C');
-        $this->Cell($w, 4, $this->cleanStr(($this->purchase ? 'Document interne - ne pas diffuser - ' : '') . 'Page ' . $this->PageNo() . ' / {nb}'), 0, 0, 'C');
+        $this->Cell($w, 4, $this->cleanStr(($this->purchase ? 'Document interne - ne pas diffuser - ' : '') . $this->page_word . ' ' . $this->PageNo() . ' / {nb}'), 0, 0, 'C');
         $this->SetTextColor(0);
     }
 

@@ -3460,9 +3460,13 @@ msgstr "Rücksendefrist"
 msgid "Would notify"
 msgstr "Würde benachrichtigen"
 
-#: classes/class-ispag-price-list-check.php:247
+#: classes/class-ispag-price-list-check.php:249
 msgid "Access denied"
 msgstr "Zugriff verweigert"
+
+#: classes/class-ispag-price-list-check.php:351
+msgid "No type is included in the price list yet."
+msgstr "Es ist noch kein Typ in der Preisliste enthalten."
 
 #: classes/class-ispag-pricing-files.php:73
 msgid "Not found"

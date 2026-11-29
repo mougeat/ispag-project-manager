@@ -48913,5 +48913,14 @@
     "fr": "Effacer la sélection",
     "de": "Auswahl aufheben",
     "it": "Annulla la selezione"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "No type is included in the price list yet.",
+    "msgid_plural": "",
+    "fr": "Aucun type n'est encore inclus dans la liste de prix.",
+    "de": "Es ist noch kein Typ in der Preisliste enthalten.",
+    "it": "Nessun tipo è ancora incluso nel listino prezzi."
   }
 ]

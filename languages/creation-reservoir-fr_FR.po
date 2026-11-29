@@ -3460,9 +3460,13 @@ msgstr "Échéance de retour"
 msgid "Would notify"
 msgstr "Notifierait"
 
-#: classes/class-ispag-price-list-check.php:247
+#: classes/class-ispag-price-list-check.php:249
 msgid "Access denied"
 msgstr "Accès refusé"
+
+#: classes/class-ispag-price-list-check.php:351
+msgid "No type is included in the price list yet."
+msgstr "Aucun type n'est encore inclus dans la liste de prix."
 
 #: classes/class-ispag-pricing-files.php:73
 msgid "Not found"
