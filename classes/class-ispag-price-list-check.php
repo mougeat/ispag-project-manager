@@ -429,15 +429,49 @@ class ISPAG_Price_List_Check {
         return $out;
     }
 
+    public static function logo_option($lang) {
+        return 'ispag_pl_logo_' . $lang;
+    }
+
+    /** Id du logo de la liste pour une langue (image de la médiathèque), 0 si non choisi : le PDF prend alors le logo du site. */
+    public static function logo_id($lang) {
+        $id = (int) get_option(self::logo_option($lang), 0);
+        return ($id > 0 && wp_attachment_is_image($id)) ? $id : 0;
+    }
+
+    public static function photo_option($key) {
+        return 'ispag_pl_photo_' . $key;
+    }
+
+    /** Id de la photo de couverture ('cover') ou de fin ('end') : 0 si non choisie. Les mêmes pour FR et DE. */
+    public static function photo_id($key) {
+        $id = (int) get_option(self::photo_option($key), 0);
+        return ($id > 0 && wp_attachment_is_image($id)) ? $id : 0;
+    }
+
+    /** Ligne de réglage « image de la médiathèque » (aperçu, choisir, retirer). */
+    private static function render_image_row($label, $name, $empty) {
+        $id  = (int) get_option($name, 0);
+        $url = $id ? wp_get_attachment_image_url($id, 'thumbnail') : '';
+        echo '<tr><th scope="row">' . esc_html($label) . '</th><td class="ispag-pl-img" data-empty="' . esc_attr($empty) . '">'
+            . '<input type="hidden" name="' . esc_attr($name) . '" value="' . esc_attr((string) $id) . '"> '
+            . '<span class="ispag-pl-img-prev">' . ($url ? '<img src="' . esc_url($url) . '" alt="" style="height:36px;width:auto;vertical-align:middle">' : '<em>' . esc_html($empty) . '</em>') . '</span> '
+            . '<button type="button" class="button ispag-pl-img-pick">Choose image</button> '
+            . '<button type="button" class="button-link ispag-pl-img-clear">Remove</button></td></tr>';
+    }
+
     private static function render_fixed() {
         wp_enqueue_media();
-        echo '<details style="margin:12px 0;max-width:900px"' . (isset($_GET['fixed_saved']) ? ' open' : '') . '><summary style="cursor:pointer;font-weight:600">Fixed pages (PDF to insert in the price list)</summary>';
-        echo '<p class="description">PDF files exported from Canva, one per language and position, A4 portrait. The price list adds its own header (logo, title, validity date) and footer on top of each page: '
+        echo '<details style="margin:12px 0;max-width:900px"' . (isset($_GET['fixed_saved']) ? ' open' : '') . '><summary style="cursor:pointer;font-weight:600">Logo and fixed pages (PDF to insert in the price list)</summary>';
+        echo '<p class="description">Logo: image from the media library for each language (PNG, JPEG, GIF or WebP); without one, the site logo is used. Cover and end page photos: the same for both languages; without a photo the page has no picture. Fixed pages: PDF files exported from Canva, one per language and position, A4 portrait. The price list adds its own header (logo, title, validity date) and footer on top of each page: '
             . 'leave about 30 mm free at the top and 20 mm at the bottom. Without a PDF for a language and position, nothing is inserted.</p>';
         if (isset($_GET['fixed_saved'])) echo '<div class="notice notice-success inline"><p>Fixed pages saved.</p></div>';
         echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '"><input type="hidden" name="action" value="' . esc_attr(self::ACTION_FIXED) . '">';
         wp_nonce_field(self::ACTION_FIXED);
         echo '<table class="form-table" role="presentation"><tbody>';
+        foreach (['fr' => 'FR', 'de' => 'DE'] as $l => $L) self::render_image_row('Logo — ' . $L, self::logo_option($l), 'Site logo');
+        self::render_image_row('Cover photo (FR and DE)', self::photo_option('cover'), 'No photo');
+        self::render_image_row('End page photo (FR and DE)', self::photo_option('end'), 'No photo');
         foreach (self::FIXED_POSITIONS as $pos => $label) {
             foreach (['fr' => 'FR', 'de' => 'DE'] as $l => $L) {
                 $name = self::fixed_option($pos, $l);
@@ -456,12 +490,22 @@ class ISPAG_Price_List_Check {
             . 'var f=wp.media({title:"Choose PDF",button:{text:"Select"},multiple:false,library:{type:"application/pdf"}});'
             . 'f.on("select",function(){var a=f.state().get("selection").first().toJSON();$c.find("input[type=hidden]").val(a.id);$c.find(".ispag-pl-fixed-name").text(a.filename||a.title);});f.open();});'
             . '$(".ispag-pl-fixed-clear").on("click",function(e){e.preventDefault();var $c=$(this).closest(".ispag-pl-fixed");$c.find("input[type=hidden]").val("0");$c.find(".ispag-pl-fixed-name").text("—");});'
+            . '$(".ispag-pl-img-pick").on("click",function(e){e.preventDefault();var $c=$(this).closest(".ispag-pl-img");'
+            . 'var f=wp.media({title:"Choose image",button:{text:"Select"},multiple:false,library:{type:"image"}});'
+            . 'f.on("select",function(){var a=f.state().get("selection").first().toJSON();var u=(a.sizes&&a.sizes.thumbnail)?a.sizes.thumbnail.url:a.url;$c.find("input[type=hidden]").val(a.id);$c.find(".ispag-pl-img-prev").html($("<img>").attr("src",u).css({height:"36px",width:"auto","vertical-align":"middle"}));});f.open();});'
+            . '$(".ispag-pl-img-clear").on("click",function(e){e.preventDefault();var $c=$(this).closest(".ispag-pl-img");$c.find("input[type=hidden]").val("0");$c.find(".ispag-pl-img-prev").html($("<em>").text($c.data("empty")));});'
             . '});</script>';
     }
 
     public static function handle_fixed_save() {
         if (!current_user_can('manage_options') || !wp_verify_nonce($_POST['_wpnonce'] ?? '', self::ACTION_FIXED)) {
             wp_die(esc_html__('Access denied', 'creation-reservoir'), '', ['response' => 403]);
+        }
+        $img_options = [self::logo_option('fr'), self::logo_option('de'), self::photo_option('cover'), self::photo_option('end')];
+        foreach ($img_options as $name) {
+            $id   = absint($_POST[$name] ?? 0);
+            if ($id && !wp_attachment_is_image($id)) $id = 0;                          // seulement une image de la médiathèque
+            update_option($name, $id, false);
         }
         foreach (array_keys(self::FIXED_POSITIONS) as $pos) {
             foreach (['fr', 'de'] as $l) {
@@ -485,7 +529,7 @@ class ISPAG_Price_List_Check {
         if (!$data['groups']) {
             wp_die(esc_html__('No type is included in the price list yet.', 'creation-reservoir'), '', ['response' => 404]);
         }
-        $pdf = ISPAG_Price_List_Catalog_PDF::generate($data, $date, $lang, self::fixed_files($lang));
+        $pdf = ISPAG_Price_List_Catalog_PDF::generate($data, $date, $lang, self::fixed_files($lang), self::logo_id($lang), ['cover' => self::photo_id('cover'), 'end' => self::photo_id('end')]);
         while (ob_get_level()) ob_end_clean();
         nocache_headers();
         $pdf->Output('I', 'ISPAG-Price-list-' . $date . '-' . $lang . '.pdf');
