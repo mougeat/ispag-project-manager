@@ -55,6 +55,8 @@ ISPAG_Admin_Groups::init();
 ISPAG_Pricing_Files::init();
 // Listes de prix PDF (isolations, soudures) : boutons dans ISPAG Settings
 ISPAG_Price_List_Export::init();
+// Contrôle de la liste de prix (aperçu des types cochés « Include in price list », avertissements, export CSV)
+ISPAG_Price_List_Check::init();
 ISPAG_Home_Page::init();
 
 // Édition des tables de référence (menu ISPAG Settings → Reference tables)

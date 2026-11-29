@@ -1,0 +1,338 @@
+<?php
+defined('ABSPATH') || exit;
+
+/**
+ * Contrôle de la liste de prix (ISPAG Settings → Imports & tools → Price list check) : aperçu, par matériau puis par type d'article,
+ * de ce que contiendra la liste de prix, avec les avertissements (prix absent ou à 0, volume absent, description manquante) et un export CSV.
+ * Aucun PDF : c'est l'étape de vérification des données avant la mise en page.
+ *
+ * Quels types ? Ceux de ISPAG_Reference_Tables::price_list_type_ids() (case « Include in price list » cochée ET « Selectable by all users » cochée).
+ * Quels articles ? Les articles actifs de ces types. Quel prix ? Le prix de vente de l'historique valable à la date choisie ; un article sans
+ * aucun historique garde le prix de la fiche (même règle que ISPAG_Price_List_Export). Un article sans prix valable est AFFICHÉ avec un avertissement
+ * (l'export PDF des isolations / soudures, lui, l'omet).
+ *
+ * Le champ « conception » n'est jamais imprimé en entier : seules les clés de ISPAG_Price_List_Check::KEYS sont lues (jamais la marque, le pays
+ * d'origine ni le code douanier).
+ *
+ * Droit requis : manage_options.
+ */
+class ISPAG_Price_List_Check {
+
+    const PAGE   = 'ispag-price-list-check';
+    const ACTION = 'ispag_price_list_check_csv';
+
+    /** Clés de conception lisibles (liste blanche) : clé => libellé de colonne. */
+    const KEYS = [
+        'nominal_volume_l'    => 'Volume [l]',
+        'erp_class'           => 'ErP class',
+        'exchanger_upper_m2'  => 'Exchange surface, upper [m²]',
+        'exchanger_lower_m2'  => 'Exchange surface, lower [m²]',
+        'max_pressure_bar'    => 'Pressure [bar]',
+        'power_kw'            => 'Power [kW]',
+        'immersion_length_mm' => 'Immersion [mm]',
+    ];
+
+    public static function init() {
+        add_action('admin_menu', [self::class, 'admin_menu'], 20);
+        add_action('admin_post_' . self::ACTION, [self::class, 'handle_csv']);
+    }
+
+    public static function admin_menu() {
+        $title = __('Price list check', 'creation-reservoir');
+        add_submenu_page(ISPAG_Settings::PAGE, $title, $title, 'manage_options', self::PAGE, [self::class, 'render']);
+    }
+
+    // ------------------------------------------------------------------ Logique pure (sans base de données : testable seule)
+
+    /** Nombre à afficher : au moins une décimale (« 6.0 », « 2.4 », « 0.85 ») ; null / non numérique : ''. */
+    public static function num($v) {
+        if ($v === null || $v === '' || !is_numeric($v)) return '';
+        $s = (string) (float) $v;
+        return strpos($s, '.') === false ? $s . '.0' : $s;
+    }
+
+    /** Volume : entier si possible (« 200 »). */
+    public static function whole($v) {
+        if ($v === null || $v === '' || !is_numeric($v)) return '';
+        $f = (float) $v;
+        return $f == floor($f) ? (string) (int) $f : (string) $f;
+    }
+
+    /** Prix : sans décimales s'il est entier (« 3'431 »), sinon 2 décimales : aucun arrondi caché. '' si absent. */
+    public static function price($p) {
+        if ($p === null) return '';
+        $f = (float) $p;
+        return $f == floor($f) ? number_format($f, 0, '.', "'") : number_format($f, 2, '.', "'");
+    }
+
+    /**
+     * Colonnes à afficher pour un type d'après ses articles. Une colonne apparaît si au moins un article porte la clé ; « Pressure » seulement si
+     * le type contient plusieurs pressions (sinon la valeur est la même sur toutes les lignes).
+     * @param array $articles objets / tableaux avec 'conception' (tableau)
+     * @return string[] colonnes parmi : volume, erp, exchanger, pressure, power, immersion
+     */
+    public static function columns_for(array $articles) {
+        $has = function ($key) use ($articles) {
+            foreach ($articles as $a) {
+                $c = is_array($a) ? ($a['conception'] ?? []) : ($a->conception ?? []);
+                if (is_array($c) && array_key_exists($key, $c)) return true;
+            }
+            return false;
+        };
+        $cols = [];
+        if ($has('nominal_volume_l')) $cols[] = 'volume';
+        if ($has('erp_class')) $cols[] = 'erp';
+        if ($has('exchanger_lower_m2') || $has('exchanger_upper_m2')) $cols[] = 'exchanger';
+        $pressures = [];
+        foreach ($articles as $a) {
+            $c = is_array($a) ? ($a['conception'] ?? []) : ($a->conception ?? []);
+            if (is_array($c) && isset($c['max_pressure_bar']) && is_numeric($c['max_pressure_bar'])) $pressures[(string) (float) $c['max_pressure_bar']] = 1;
+        }
+        if (count($pressures) > 1) $cols[] = 'pressure';
+        if ($has('power_kw')) $cols[] = 'power';
+        if ($has('immersion_length_mm')) $cols[] = 'immersion';
+        return $cols;
+    }
+
+    /** Valeurs affichables d'un article pour chaque clé de la liste blanche (chaînes ; '' = absent, « - » = valeur explicitement vide pour la classe ErP). */
+    public static function cells(array $c) {
+        $erp = '';
+        if (array_key_exists('erp_class', $c)) $erp = trim((string) $c['erp_class']) !== '' ? trim((string) $c['erp_class']) : '-';
+        $lower = self::num($c['exchanger_lower_m2'] ?? null);
+        $upper = self::num($c['exchanger_upper_m2'] ?? null);
+        return [
+            'volume'    => self::whole($c['nominal_volume_l'] ?? null),
+            'erp'       => $erp,
+            'upper'     => $upper,
+            'lower'     => $lower,
+            // Comme le V02 : « haut / bas » avec deux serpentins, une seule valeur avec un
+            'exchanger' => $upper !== '' && $lower !== '' ? $upper . ' / ' . $lower : ($lower !== '' ? $lower : $upper),
+            'pressure'  => self::whole($c['max_pressure_bar'] ?? null),
+            'power'     => self::num($c['power_kw'] ?? null),
+            'immersion' => self::whole($c['immersion_length_mm'] ?? null),
+        ];
+    }
+
+    /**
+     * Lignes d'un type : cellules + avertissements.
+     * @param array $articles tableaux avec Id, ref, title, conception (tableau), price (float|null), valid_from
+     * @return array [['id','ref','title','cells','price','valid_from','warnings'=>[…]], …]
+     */
+    public static function rows(array $articles, array $columns) {
+        $out = [];
+        foreach ($articles as $a) {
+            $c = is_array($a['conception'] ?? null) ? $a['conception'] : [];
+            $cells = self::cells($c);
+            $w = [];
+            if ($a['price'] === null || (float) $a['price'] <= 0) $w[] = 'No valid price';
+            foreach ($columns as $col) {
+                if ($col === 'exchanger' && $cells['exchanger'] === '') $w[] = 'Exchange surface missing';
+                elseif ($col === 'volume' && $cells['volume'] === '') $w[] = 'Volume missing';
+                elseif ($col === 'power' && $cells['power'] === '') $w[] = 'Power missing';
+            }
+            $out[] = [
+                'id' => (int) $a['Id'], 'ref' => (string) $a['ref'], 'title' => (string) $a['title'], 'cells' => $cells,
+                'price' => $a['price'], 'valid_from' => $a['valid_from'] ?? null, 'warnings' => $w,
+            ];
+        }
+        return $out;
+    }
+
+    /** Libellé du groupe de matériau. */
+    public static function material_label($m) {
+        $labels = ['v4a' => 'Stainless steel (V4A)', 'enamel' => 'Enamel', 's235jr' => 'Carbon steel (S235JR)'];
+        return $labels[(string) $m] ?? 'Other materials';
+    }
+
+    /** Ordre des groupes : inox, émail, acier, autres. */
+    public static function material_rank($m) {
+        $rank = ['v4a' => 1, 'enamel' => 2, 's235jr' => 3];
+        return $rank[(string) $m] ?? 9;
+    }
+
+    // ------------------------------------------------------------------ Données (base de données)
+
+    /** Articles actifs d'un type avec leur prix à la date (null si aucun prix valable). Même règle que ISPAG_Price_List_Export::articles(), sans écarter les articles sans prix. */
+    private static function articles($type_id, $date) {
+        global $wpdb;
+        $a = $wpdb->prefix . 'achats_articles';
+        $h = $wpdb->prefix . 'achats_articles_price_history';
+        $active = $wpdb->get_var("SHOW COLUMNS FROM `{$a}` LIKE 'is_active'") ? ' AND a.is_active = 1' : '';
+        $sql = "SELECT a.Id, a.ref_article_ispag, a.TitreArticle, a.conception, a.sales_price AS base_price,
+                       (SELECT COUNT(*) FROM {$h} hc WHERE hc.article_id = a.Id) AS nb_history,
+                       (SELECT hh.sales_price FROM {$h} hh WHERE hh.article_id = a.Id AND hh.valid_from <= %s AND (hh.valid_to IS NULL OR hh.valid_to >= %s)
+                         ORDER BY hh.valid_from DESC, hh.Id DESC LIMIT 1) AS price_at,
+                       (SELECT hh2.valid_from FROM {$h} hh2 WHERE hh2.article_id = a.Id AND hh2.valid_from <= %s AND (hh2.valid_to IS NULL OR hh2.valid_to >= %s)
+                         ORDER BY hh2.valid_from DESC, hh2.Id DESC LIMIT 1) AS valid_from
+                FROM {$a} a
+                WHERE a.TypeArticle = %d{$active}
+                ORDER BY a.Id ASC";
+        $out = [];
+        foreach ((array) $wpdb->get_results($wpdb->prepare($sql, $date, $date, $date, $date, (int) $type_id)) as $r) {
+            $price = $r->price_at !== null ? (float) $r->price_at : ((int) $r->nb_history === 0 ? (float) $r->base_price : null);
+            $conception = json_decode((string) $r->conception, true);
+            $out[] = [
+                'Id' => (int) $r->Id, 'ref' => (string) $r->ref_article_ispag, 'title' => ISPAG_Price_List_Export::text($r->TitreArticle),
+                'conception' => is_array($conception) ? $conception : [], 'price' => $price, 'valid_from' => $r->valid_from,
+            ];
+        }
+        return $out;
+    }
+
+    /**
+     * Données de la liste à une date et dans une langue.
+     * @return array ['groups' => [['material','label','chapters'=>[…]]], 'ignored' => [noms des types cochés mais réservés aux gestionnaires], 'articles' => n, 'warnings' => n]
+     */
+    public static function build($date, $lang) {
+        global $wpdb;
+        $t = $wpdb->prefix . 'achats_type_prestations';
+        $ids = ISPAG_Reference_Tables::price_list_type_ids();
+        $groups = [];
+        $nb_articles = $nb_warnings = 0;
+        if ($ids) {
+            $sel = 'Id, type, description, sort, ' . ISPAG_Reference_Tables::type_i18n_select() . ', ' . ISPAG_Reference_Tables::type_description_i18n_select() . ', ' . ISPAG_Reference_Tables::type_material_select();
+            $types = [];
+            foreach ((array) $wpdb->get_results("SELECT {$sel} FROM `{$t}` WHERE Id IN (" . implode(',', array_map('intval', $ids)) . ')') as $r) $types[(int) $r->Id] = $r;
+            foreach ($ids as $id) {                       // ordre « sort » déjà fixé par price_list_type_ids()
+                if (!isset($types[$id])) continue;
+                $r = $types[$id];
+                $articles = self::articles($id, $date);
+                $columns  = self::columns_for($articles);
+                $rows     = self::rows($articles, $columns);
+                $missing  = [];
+                foreach (['fr', 'de'] as $l) {
+                    $map = json_decode((string) ($r->description_i18n ?? ''), true);
+                    if (!is_array($map) || trim((string) ($map[$l] ?? '')) === '') $missing[] = strtoupper($l);
+                }
+                $warn = [];
+                if (!$rows) $warn[] = 'No active article in this type';
+                if (trim((string) $r->description) === '' && count($missing) === 2) $warn[] = 'No description';
+                elseif ($missing && trim((string) $r->description) !== '') $warn[] = 'Description not translated: ' . implode(', ', $missing);
+                $m = (string) ($r->material ?? '');
+                $chapter = [
+                    'id' => (int) $id, 'name' => ISPAG_Reference_Tables::localize($r->type, $r->type_i18n ?? null, $lang),
+                    'description' => ISPAG_Reference_Tables::localize_description($r->description, $r->description_i18n ?? null, $lang),
+                    'columns' => $columns, 'rows' => $rows, 'warnings' => $warn, 'material' => $m,
+                ];
+                $groups[$m]['material'] = $m;
+                $groups[$m]['label'] = self::material_label($m);
+                $groups[$m]['chapters'][] = $chapter;
+                $nb_articles += count($rows);
+                foreach ($rows as $row) $nb_warnings += count($row['warnings']);
+                $nb_warnings += count($warn);
+            }
+        }
+        uasort($groups, function ($x, $y) { return self::material_rank($x['material']) <=> self::material_rank($y['material']); });
+
+        $ignored = [];
+        if (ISPAG_Reference_Tables::has_type_price_list() && ISPAG_Reference_Tables::has_user_selectable()) {
+            foreach ((array) $wpdb->get_results("SELECT Id, type FROM `{$t}` WHERE in_price_list = 1 AND user_selectable = 0 ORDER BY sort ASC, Id ASC") as $r) $ignored[] = (string) $r->type;
+        }
+        return ['groups' => array_values($groups), 'ignored' => $ignored, 'articles' => $nb_articles, 'warnings' => $nb_warnings];
+    }
+
+    // ------------------------------------------------------------------ Page
+
+    private static function request_date() {
+        $d = (string) wp_unslash($_REQUEST['date'] ?? '');
+        return (preg_match('/^\d{4}-\d{2}-\d{2}$/', $d) && strtotime($d)) ? $d : current_time('Y-m-d');
+    }
+
+    private static function request_lang() {
+        $l = sanitize_key(wp_unslash($_REQUEST['lang'] ?? 'fr'));
+        return in_array($l, ['fr', 'de'], true) ? $l : 'fr';
+    }
+
+    public static function render() {
+        if (!current_user_can('manage_options')) wp_die(esc_html__('Access denied', 'creation-reservoir'), '', ['response' => 403]);
+        $date = self::request_date();
+        $lang = self::request_lang();
+        $data = self::build($date, $lang);
+
+        echo '<div class="wrap"><h1>Price list check</h1>';
+        echo '<p class="description" style="max-width:900px">What the sales price list will contain, with warnings. Types appear here when « Include in price list » <strong>and</strong> « Selectable by all users » are checked in Reference tables → Article types. '
+            . 'Prices are the sales prices valid on the chosen date (price history); an article without any history keeps the price of its sheet. Nothing is rounded: a price with centimes is shown with centimes. '
+            . 'Only a fixed list of technical values is read from each article (never the brand, the country of origin or the customs code).</p>';
+        echo '<form method="get" style="margin:12px 0"><input type="hidden" name="page" value="' . esc_attr(self::PAGE) . '">';
+        echo '<label>Prices valid on <input type="date" name="date" value="' . esc_attr($date) . '"></label> ';
+        echo '<label>Language <select name="lang"><option value="fr"' . selected($lang, 'fr', false) . '>FR</option><option value="de"' . selected($lang, 'de', false) . '>DE</option></select></label> ';
+        echo '<button class="button">Refresh</button> ';
+        echo '<a class="button button-primary" href="' . esc_url(wp_nonce_url(add_query_arg(['action' => self::ACTION, 'date' => $date, 'lang' => $lang], admin_url('admin-post.php')), self::ACTION)) . '">Export CSV</a></form>';
+
+        if (!ISPAG_Reference_Tables::has_type_price_list()) {
+            echo '<div class="notice notice-warning inline"><p>The « Include in price list » column does not exist yet: open Reference tables → Article types once to create it.</p></div></div>';
+            return;
+        }
+        printf('<p><strong>%d</strong> article(s) in %d type(s) — <strong style="color:%s">%d warning(s)</strong></p>',
+            (int) $data['articles'], array_sum(array_map(function ($g) { return count($g['chapters']); }, $data['groups'])), $data['warnings'] ? '#b32d2e' : '#1a7f37', (int) $data['warnings']);
+        if ($data['ignored']) {
+            echo '<div class="notice notice-warning inline"><p>Checked « Include in price list » but <strong>left out</strong> because « Selectable by all users » is unchecked: ' . esc_html(implode(', ', $data['ignored'])) . '.</p></div>';
+        }
+        if (!$data['groups']) echo '<p>No type is included yet. Check « Include in price list » on the types to publish.</p>';
+
+        foreach ($data['groups'] as $g) {
+            echo '<h2 style="margin-top:28px;border-bottom:2px solid #c3c4c7;padding-bottom:4px">' . esc_html($g['label']) . '</h2>';
+            foreach ($g['chapters'] as $ch) self::render_chapter($ch);
+        }
+        echo '</div>';
+    }
+
+    private static function render_chapter(array $ch) {
+        $labels = ['volume' => 'Volume [l]', 'erp' => 'ErP', 'exchanger' => 'Surface [m²] (upper / lower)', 'pressure' => 'Pressure [bar]', 'power' => 'Power [kW]', 'immersion' => 'Immersion [mm]'];
+        echo '<h3 style="margin-bottom:2px">' . esc_html($ch['name']) . ' <span style="font-weight:normal;color:#646970">#' . (int) $ch['id'] . '</span></h3>';
+        foreach ($ch['warnings'] as $w) echo '<p style="color:#b32d2e;margin:2px 0">⚠ ' . esc_html($w) . '</p>';
+        if ($ch['description'] !== '') echo '<p style="max-width:900px;white-space:pre-line;margin:4px 0 8px">' . esc_html($ch['description']) . '</p>';
+        if (!$ch['rows']) return;
+        echo '<table class="widefat striped" style="max-width:1100px"><thead><tr><th>Ref</th><th>Title</th>';
+        foreach ($ch['columns'] as $c) echo '<th>' . esc_html($labels[$c]) . '</th>';
+        echo '<th style="text-align:right">Price</th><th>Valid from</th><th></th></tr></thead><tbody>';
+        foreach ($ch['rows'] as $r) {
+            echo '<tr><td>' . esc_html($r['ref']) . '</td><td>' . esc_html($r['title']) . '</td>';
+            foreach ($ch['columns'] as $c) echo '<td>' . esc_html($r['cells'][$c] !== '' ? $r['cells'][$c] : '—') . '</td>';
+            echo '<td style="text-align:right"><strong>' . esc_html($r['price'] !== null && (float) $r['price'] > 0 ? self::price($r['price']) : '—') . '</strong></td>';
+            echo '<td>' . esc_html((string) ($r['valid_from'] ?: '')) . '</td>';
+            echo '<td style="color:#b32d2e">' . esc_html(implode(' · ', $r['warnings'])) . '</td></tr>';
+        }
+        echo '</tbody></table>';
+    }
+
+    // ------------------------------------------------------------------ Export CSV
+
+    /** Valeur de cellule CSV : neutralise les formules (=, +, -, @) ouvertes dans un tableur. */
+    public static function csv_safe($v) {
+        $v = (string) $v;
+        return ($v !== '' && strpos("=+-@\t\r", $v[0]) !== false && !is_numeric($v)) ? "'" . $v : $v;
+    }
+
+    /** Lignes du CSV (en-tête comprise) : une ligne par article, toutes colonnes autorisées. */
+    public static function csv_lines(array $data) {
+        $lines = [['Material', 'Type', 'Ref', 'Title', 'Volume [l]', 'ErP class', 'Exchange surface, upper [m²]', 'Exchange surface, lower [m²]', 'Pressure [bar]', 'Power [kW]', 'Immersion [mm]', 'Price (exact)', 'Valid from', 'Warnings']];
+        foreach ($data['groups'] as $g) {
+            foreach ($g['chapters'] as $ch) {
+                foreach ($ch['rows'] as $r) {
+                    $c = $r['cells'];
+                    $lines[] = [$g['label'], $ch['name'], $r['ref'], $r['title'], $c['volume'], $c['erp'], $c['upper'], $c['lower'], $c['pressure'], $c['power'], $c['immersion'],
+                        $r['price'] !== null ? number_format((float) $r['price'], 2, '.', '') : '', (string) ($r['valid_from'] ?: ''), implode(' | ', $r['warnings'])];
+                }
+            }
+        }
+        return $lines;
+    }
+
+    public static function handle_csv() {
+        if (!current_user_can('manage_options') || !wp_verify_nonce($_REQUEST['_wpnonce'] ?? '', self::ACTION)) {
+            wp_die(esc_html__('Access denied', 'creation-reservoir'), '', ['response' => 403]);
+        }
+        $date = self::request_date();
+        $data = self::build($date, self::request_lang());
+        while (ob_get_level()) ob_end_clean();
+        nocache_headers();
+        header('Content-Type: text/csv; charset=UTF-8');
+        header('Content-Disposition: attachment; filename="ISPAG-Price-list-check-' . $date . '.csv"');
+        $out = fopen('php://output', 'w');
+        fwrite($out, "\xEF\xBB\xBF");                       // BOM UTF-8 : Excel reconnaît les accents
+        foreach (self::csv_lines($data) as $line) fputcsv($out, array_map([self::class, 'csv_safe'], $line), ';');
+        fclose($out);
+        exit;
+    }
+}

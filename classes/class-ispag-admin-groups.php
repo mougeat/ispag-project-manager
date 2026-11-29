@@ -32,7 +32,7 @@ class ISPAG_Admin_Groups {
             'tanks' => [__('Tanks & simulator', 'creation-reservoir'), ['ispag-tank-data', 'ispag-tank-rules', 'ispag-tank-standard-fittings', 'ispag-tank-simulator-settings', 'ispag-sim-licences', 'ispag-logbook-dashboard']],
             'crm' => [__('CRM settings', 'creation-reservoir'), ['ispag-crm-follow-up', 'ispag-week-plan', 'ispag-whatsapp-settings', 'ispag-agenda-sync', 'ispag-calendar-sync', 'ispag-carddav']],
             'ai' => [__('AI', 'creation-reservoir'), ['ispag-ai']],
-            'tools' => [__('Imports & tools', 'creation-reservoir'), ['ispag_import_projects', 'ispag_import_companies', 'ispag_article_import', 'ispag_purchase_price_import', 'ispag_sales_price_import', 'ispag-simap-sync', 'ispag-uid-validation', 'ispag-regen-display-names', 'ispag-valves-stats']],
+            'tools' => [__('Imports & tools', 'creation-reservoir'), ['ispag_import_projects', 'ispag_import_companies', 'ispag_article_import', 'ispag_purchase_price_import', 'ispag_sales_price_import', 'ispag-price-list-check', 'ispag-simap-sync', 'ispag-uid-validation', 'ispag-regen-display-names', 'ispag-valves-stats']],
         ];
         return (array) apply_filters('ispag_admin_groups', $groups);
     }
