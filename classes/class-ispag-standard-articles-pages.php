@@ -232,25 +232,36 @@ class ISPAG_Standard_Articles_Pages {
         $page     = isset($_GET['pg']) ? max(1, absint($_GET['pg'])) : 1;
         $status   = isset($_GET['status']) && in_array($_GET['status'], ['active', 'inactive'], true) ? $_GET['status'] : '';
 
+        $types     = ISPAG_Standard_Article_Service::types();
+        // Famille : celle du type choisi si un type est choisi, sinon celle de l'adresse (liste des types de la famille)
+        $family    = isset($_GET['family']) ? ISPAG_Standard_Article_Service::clean_family(wp_unslash($_GET['family'])) : '';
+        if ($type) {
+            $family = '';
+            foreach ($types as $t) {
+                if ((int) $t->Id === $type) { $family = $t->family !== '' ? $t->family : 'other'; break; }
+            }
+        }
+
         $show_stock = self::can_view_stock();
         $low        = $show_stock && !empty($_GET['low']);
         $args       = compact('type', 'search', 'supplier', 'page', 'outdated', 'status') + ['no_purchase' => $no_purch];
+        if (!$type && $family !== '') $args['types'] = ISPAG_Standard_Article_Service::type_ids_of_family($family);
         if ($low) $args['ids'] = self::low_stock_ids();
         $result    = ISPAG_Standard_Article_Service::search($args);
         $stock      = $show_stock ? self::stock_data(array_map(function ($r) { return (int) $r->Id; }, $result['rows'])) : [];
         $locations  = $show_stock ? ISPAG_Stock_Locations::all(true) : [];
         $can_stock  = self::can_manage_stock();
-        $types     = ISPAG_Standard_Article_Service::types();
         $type_name = ISPAG_Standard_Article_Service::type_names();
+        $type_counts = ISPAG_Standard_Article_Service::type_counts();
         $suppliers = self::can_purchase() ? ISPAG_Standard_Article_Service::suppliers() : [];
         $can_edit  = self::can_edit_sales();
         $can_purch = self::can_purchase();
         $currency  = get_option('wpcb_currency', '€');
-        $filters   = compact('type', 'search', 'supplier', 'no_purch', 'outdated', 'status', 'low');
+        $filters   = compact('type', 'family', 'search', 'supplier', 'no_purch', 'outdated', 'status', 'low');
         $outdated_months = ISPAG_Standard_Article_Service::outdated_months();
         $export_url = add_query_arg(array_filter([
             'action' => 'ispag_std_export', 'nonce' => wp_create_nonce(self::NONCE),
-            'type' => $type, 'q' => $search, 'supplier' => $supplier, 'no_purchase' => $no_purch ? 1 : 0, 'outdated' => $outdated ? 1 : 0,
+            'type' => $type, 'family' => $family, 'q' => $search, 'supplier' => $supplier, 'no_purchase' => $no_purch ? 1 : 0, 'outdated' => $outdated ? 1 : 0,
         ]), admin_url('admin-ajax.php'));
 
         ob_start();
@@ -505,8 +516,11 @@ class ISPAG_Standard_Articles_Pages {
             wp_die(esc_html__('Unauthorized', 'creation-reservoir'), '', ['response' => 403]);
         }
         $with_purchase = self::can_purchase();
+        $exp_type   = absint($_GET['type'] ?? 0);
+        $exp_family = $exp_type ? '' : ISPAG_Standard_Article_Service::clean_family(wp_unslash($_GET['family'] ?? ''));
         $rows = ISPAG_Standard_Article_Service::export_rows([
-            'type'        => absint($_GET['type'] ?? 0),
+            'type'        => $exp_type,
+            'types'       => $exp_family !== '' ? ISPAG_Standard_Article_Service::type_ids_of_family($exp_family) : null,
             'search'      => sanitize_text_field(wp_unslash($_GET['q'] ?? '')),
             'supplier'    => $with_purchase ? absint($_GET['supplier'] ?? 0) : 0,
             'no_purchase' => $with_purchase && !empty($_GET['no_purchase']),

@@ -49039,5 +49039,59 @@
     "fr": "Supprimer ce lien",
     "de": "Diese Verknüpfung entfernen",
     "it": "Rimuovi questo collegamento"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Custom tanks",
+    "msgid_plural": "",
+    "fr": "Réservoirs sur mesure",
+    "de": "Maßgefertigte Behälter",
+    "it": "Serbatoi su misura"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Domestic hot water",
+    "msgid_plural": "",
+    "fr": "Eau chaude sanitaire",
+    "de": "Warmwasser (sanitär)",
+    "it": "Acqua calda sanitaria"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Energy and cold storage",
+    "msgid_plural": "",
+    "fr": "Accumulateurs d'énergie et eau froide",
+    "de": "Energie- und Kaltwasserspeicher",
+    "it": "Accumuli di energia e acqua fredda"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Heat exchangers",
+    "msgid_plural": "",
+    "fr": "Échangeurs de chaleur",
+    "de": "Wärmetauscher",
+    "it": "Scambiatori di calore"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Services",
+    "msgid_plural": "",
+    "fr": "Prestations",
+    "de": "Dienstleistungen",
+    "it": "Servizi"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Article families",
+    "msgid_plural": "",
+    "fr": "Familles d'articles",
+    "de": "Artikelfamilien",
+    "it": "Famiglie di articoli"
   }
 ]
