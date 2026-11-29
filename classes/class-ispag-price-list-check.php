@@ -20,6 +20,7 @@ class ISPAG_Price_List_Check {
 
     const PAGE   = 'ispag-price-list-check';
     const ACTION = 'ispag_price_list_check_csv';
+    const ACTION_PDF = 'ispag_price_list_check_pdf';
 
     /** Clés de conception lisibles (liste blanche) : clé => libellé de colonne. */
     const KEYS = [
@@ -35,6 +36,7 @@ class ISPAG_Price_List_Check {
     public static function init() {
         add_action('admin_menu', [self::class, 'admin_menu'], 20);
         add_action('admin_post_' . self::ACTION, [self::class, 'handle_csv']);
+        add_action('admin_post_' . self::ACTION_PDF, [self::class, 'handle_pdf']);
     }
 
     public static function admin_menu() {
@@ -257,7 +259,8 @@ class ISPAG_Price_List_Check {
         echo '<label>Prices valid on <input type="date" name="date" value="' . esc_attr($date) . '"></label> ';
         echo '<label>Language <select name="lang"><option value="fr"' . selected($lang, 'fr', false) . '>FR</option><option value="de"' . selected($lang, 'de', false) . '>DE</option></select></label> ';
         echo '<button class="button">Refresh</button> ';
-        echo '<a class="button button-primary" href="' . esc_url(wp_nonce_url(add_query_arg(['action' => self::ACTION, 'date' => $date, 'lang' => $lang], admin_url('admin-post.php')), self::ACTION)) . '">Export CSV</a></form>';
+        echo '<a class="button" href="' . esc_url(wp_nonce_url(add_query_arg(['action' => self::ACTION, 'date' => $date, 'lang' => $lang], admin_url('admin-post.php')), self::ACTION)) . '">Export CSV</a> '
+            . '<a class="button button-primary" target="_blank" href="' . esc_url(wp_nonce_url(add_query_arg(['action' => self::ACTION_PDF, 'date' => $date, 'lang' => $lang], admin_url('admin-post.php')), self::ACTION_PDF)) . '">Export PDF</a></form>';
 
         if (!ISPAG_Reference_Tables::has_type_price_list()) {
             echo '<div class="notice notice-warning inline"><p>The « Include in price list » column does not exist yet: open Reference tables → Article types once to create it.</p></div></div>';
@@ -333,6 +336,24 @@ class ISPAG_Price_List_Check {
         fwrite($out, "\xEF\xBB\xBF");                       // BOM UTF-8 : Excel reconnaît les accents
         foreach (self::csv_lines($data) as $line) fputcsv($out, array_map([self::class, 'csv_safe'], $line), ';');
         fclose($out);
+        exit;
+    }
+
+    /** PDF de la liste de prix (mêmes données que cette page : date et langue choisies). */
+    public static function handle_pdf() {
+        if (!current_user_can('manage_options') || !wp_verify_nonce($_REQUEST['_wpnonce'] ?? '', self::ACTION_PDF)) {
+            wp_die(esc_html__('Access denied', 'creation-reservoir'), '', ['response' => 403]);
+        }
+        $date = self::request_date();
+        $lang = self::request_lang();
+        $data = self::build($date, $lang);
+        if (!$data['groups']) {
+            wp_die(esc_html__('No type is included in the price list yet.', 'creation-reservoir'), '', ['response' => 404]);
+        }
+        $pdf = ISPAG_Price_List_Catalog_PDF::generate($data, $date, $lang);
+        while (ob_get_level()) ob_end_clean();
+        nocache_headers();
+        $pdf->Output('I', 'ISPAG-Price-list-' . $date . '-' . $lang . '.pdf');
         exit;
     }
 }
