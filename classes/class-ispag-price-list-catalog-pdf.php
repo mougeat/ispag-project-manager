@@ -13,6 +13,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
 
     const STRINGS = [
         'fr' => [
+            'range' => '%s à %s litres', 'range_one' => '%s litres',
             'title' => 'Liste de prix', 'valid' => 'Prix valables dès le %s', 'excl' => 'Prix en %s, hors TVA', 'toc' => 'Sommaire', 'page' => 'Page',
             'article' => 'Article', 'price' => 'Prix [%s]', 'volume' => 'Volume [l]', 'erp' => 'ErP', 'exchanger' => 'Surface [m²]', 'pressure' => 'Pression [bar]',
             'power' => 'Puissance [kW]', 'immersion' => 'Immersion [mm]', 'exchanger_note' => 'Surface d\'échange : serpentin haut / serpentin bas.',
@@ -28,6 +29,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
                        'control_instruments' => 'Instruments de contrôle', 'service_electric_heater' => 'Service / corps de chauffe électrique'],
         ],
         'de' => [
+            'range' => '%s bis %s Liter', 'range_one' => '%s Liter',
             'title' => 'Preisliste', 'valid' => 'Preise gültig ab %s', 'excl' => 'Preise in %s, exkl. MwSt.', 'toc' => 'Inhalt', 'page' => 'Seite',
             'article' => 'Artikel', 'price' => 'Preis [%s]', 'volume' => 'Volumen [l]', 'erp' => 'ErP', 'exchanger' => 'Fläche [m²]', 'pressure' => 'Druck [bar]',
             'power' => 'Leistung [kW]', 'immersion' => 'Eintauchtiefe [mm]', 'exchanger_note' => 'Wärmetauscherfläche: oberer / unterer Register.',
@@ -47,6 +49,11 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     /** Largeur (mm) des colonnes techniques ; la colonne « Article » prend le reste. */
     const COL_W = ['volume' => 22, 'erp' => 14, 'exchanger' => 26, 'pressure' => 22, 'power' => 24, 'immersion' => 26];
     const PRICE_W = 26;
+
+    /** Habillage : cadre bleu clair des tableaux, onglet latéral gris, ombre des photos. */
+    const FRAME = [205, 216, 238];
+    const TAB   = [118, 118, 124];
+    const HEAD  = [246, 248, 252];
 
     protected $lang = 'fr';
     protected $currency = 'CHF';
@@ -141,34 +148,38 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->AddPage();
         $this->chapter_pages[$key] = $this->PageNo();
         if (isset($this->links[$key])) $this->SetLink($this->links[$key], 0, $this->PageNo());
-        // Pastille du matériau
-        $this->SetFillColor(...$this->accent_dark);
+        $this->side_tab($this->material_name($group['material']));
+        // Pastille arrondie du matériau
+        $this->SetFillColor(...$this->accent);
         $this->SetTextColor(255);
         $this->SetFont('Arial', 'B', 8.5);
         $label = $this->cleanStr(mb_strtoupper($this->material_name($group['material']), 'UTF-8'));
-        $this->Cell($this->GetStringWidth($label) + 8, 6, $label, 0, 1, 'C', true);
+        $pw = $this->GetStringWidth($label) + 9;
+        $this->rrect($this->lMargin, $this->GetY(), $pw, 6, 3, 'F');
+        $this->Cell($pw, 6, $label, 0, 1, 'C');
         $this->Ln(2);
 
-        // Photo du type (image de la médiathèque), à droite du titre et de la description
+        // Photo du type (médiathèque) dans un cadre arrondi avec ombre, à droite du titre et de la description
         $photo = $this->photo_file($ch['image_id'] ?? 0);
         $top   = $this->GetY();
         $text_w = 0;                       // 0 = jusqu'à la marge droite
         $bottom = $top;
         if ($photo) {
-            $box = 52;
+            $box = 48;
             $dims = $this->fit_image($photo['file'], $box, $box);
-            $x = $this->lMargin + $this->usable_width() - $dims[0];
+            $fw = $dims[0] + 5;
+            $fh = $dims[1] + 5;
+            $fx = $this->lMargin + $this->usable_width() - $fw - 1.2;
             try {
-                $this->Image($photo['file'], $x, $top, $dims[0], $dims[1], $photo['type']);   // le type est donné : un fichier temporaire n'a pas d'extension
-                $bottom = $top + $dims[1] + 4;
-                $text_w = $this->usable_width() - $box - 6;
+                $this->photo_frame($fx, $top, $fw, $fh);
+                $this->Image($photo['file'], $fx + 2.5, $top + 2.5, $dims[0], $dims[1], $photo['type']);   // le type est donné : un fichier temporaire n'a pas d'extension
+                $bottom = $top + $fh + 4;
+                $text_w = $this->usable_width() - $fw - 7;
             } catch (Exception $e) {
                 // image illisible : le chapitre s'imprime sans photo
             }
         }
-        $this->SetFont('Arial', 'B', 16);
-        $this->SetTextColor(...self::DARK);
-        $this->MultiCell($text_w, 9, $this->cleanStr($ch['name']), 0, 'L');
+        $this->chapter_title($ch['name'], $this->volume_range($ch['tech'] ?? []), $text_w ?: $this->usable_width());
         if ($ch['description'] !== '') {
             $this->SetFont('Arial', '', 9.5);
             $this->SetTextColor(...self::MID);
@@ -206,6 +217,122 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             }
         }
         return null;
+    }
+
+    // ------------------------------------------------------------------ Habillage
+
+    /** Rectangle à coins arrondis ($style : 'F' remplissage, 'D' contour, 'FD' les deux). */
+    protected function rrect($x, $y, $w, $h, $r, $style = 'F') {
+        $k = $this->k;
+        $hp = $this->h;
+        $r = min($r, $w / 2, $h / 2);
+        $c = 4 / 3 * (M_SQRT2 - 1);
+        $op = $style === 'F' ? 'f' : (($style === 'FD' || $style === 'DF') ? 'B' : 'S');
+        $arc = function ($x1, $y1, $x2, $y2, $x3, $y3) use ($k, $hp) {
+            $this->_out(sprintf('%.2F %.2F %.2F %.2F %.2F %.2F c', $x1 * $k, ($hp - $y1) * $k, $x2 * $k, ($hp - $y2) * $k, $x3 * $k, ($hp - $y3) * $k));
+        };
+        $this->_out(sprintf('%.2F %.2F m', ($x + $r) * $k, ($hp - $y) * $k));
+        $this->_out(sprintf('%.2F %.2F l', ($x + $w - $r) * $k, ($hp - $y) * $k));
+        $arc($x + $w - $r + $r * $c, $y, $x + $w, $y + $r - $r * $c, $x + $w, $y + $r);
+        $this->_out(sprintf('%.2F %.2F l', ($x + $w) * $k, ($hp - ($y + $h - $r)) * $k));
+        $arc($x + $w, $y + $h - $r + $r * $c, $x + $w - $r + $r * $c, $y + $h, $x + $w - $r, $y + $h);
+        $this->_out(sprintf('%.2F %.2F l', ($x + $r) * $k, ($hp - ($y + $h)) * $k));
+        $arc($x + $r - $r * $c, $y + $h, $x, $y + $h - $r + $r * $c, $x, $y + $h - $r);
+        $this->_out(sprintf('%.2F %.2F l', $x * $k, ($hp - ($y + $r)) * $k));
+        $arc($x, $y + $r - $r * $c, $x + $r - $r * $c, $y, $x + $r, $y);
+        $this->_out($op);
+    }
+
+    /** Cadre bleu clair arrondi autour d'un tableau (dessiné après les cellules). */
+    protected function table_frame($x, $y0, $w, $y1) {
+        if ($y1 <= $y0) return;
+        $this->SetDrawColor(...self::FRAME);
+        $this->SetLineWidth(0.9);
+        $this->rrect($x - 0.45, $y0 - 0.45, $w + 0.9, $y1 - $y0 + 0.9, 2.6, 'D');
+        $this->SetLineWidth(0.2);
+        $this->SetDrawColor(...self::LINE);
+    }
+
+    /** Photo : fond blanc arrondi, liseré et ombre légère (traits gris superposés, sans transparence). */
+    protected function photo_frame($x, $y, $w, $h) {
+        foreach ([[2.0, 238], [1.4, 230], [0.8, 222]] as [$d, $g]) {
+            $this->SetFillColor($g, $g, $g);
+            $this->rrect($x + $d, $y + $d, $w, $h, 3.2, 'F');
+        }
+        $this->SetFillColor(255, 255, 255);
+        $this->SetDrawColor(...self::LINE);
+        $this->SetLineWidth(0.25);
+        $this->rrect($x, $y, $w, $h, 3.2, 'FD');
+        $this->SetLineWidth(0.2);
+    }
+
+    /** Onglet gris arrondi sur le bord gauche de la page, texte vertical (de bas en haut). */
+    protected function side_tab($text) {
+        $label = $this->cleanStr(mb_strtoupper($text, 'UTF-8'));
+        $this->SetFont('Arial', 'B', 11);
+        $len = max(40, $this->GetStringWidth($label) + 16);
+        $y = 36;
+        $this->SetFillColor(...self::TAB);
+        $this->rrect(-6, $y, 15, $len, 3.5, 'F');
+        $this->SetTextColor(255);
+        $tx = 5.6;
+        $ty = $y + $len - ($len - $this->GetStringWidth($label)) / 2;
+        $a = deg2rad(90);
+        $cx = $tx * $this->k;
+        $cy = ($this->h - $ty) * $this->k;
+        $this->_out(sprintf('q %.5F %.5F %.5F %.5F %.2F %.2F cm 1 0 0 1 %.2F %.2F cm', cos($a), sin($a), -sin($a), cos($a), $cx, $cy, -$cx, -$cy));
+        $this->Text($tx, $ty, $label);
+        $this->_out('Q');
+        $this->SetTextColor(0);
+    }
+
+    /** « 200 à 2000 litres » d'après les volumes nominaux des articles ; '' sans volume. */
+    protected function volume_range(array $tech) {
+        $vols = [];
+        foreach ($tech as $c) {
+            $v = preg_replace('/[^0-9]/', '', (string) ($c['vol'] ?? ''));
+            if ($v !== '') $vols[] = (int) $v;
+        }
+        if (!$vols) return '';
+        $min = min($vols);
+        $max = max($vols);
+        $f = function ($n) { return (string) $n; };
+        return $min === $max ? sprintf($this->t('range_one'), $f($min)) : sprintf($this->t('range'), $f($min), $f($max));
+    }
+
+    /** Titre du chapitre : nom en gros + plage de volume en rouge sur la même ligne si ça tient, sinon la plage dessous. */
+    protected function chapter_title($name, $range, $w) {
+        $name_c  = $this->cleanStr($name);
+        $range_c = $this->cleanStr($range);
+        $x = $this->lMargin;
+        $y = $this->GetY();
+        if ($range_c !== '') {
+            $this->SetFont('Arial', '', 12);
+            $rw = $this->GetStringWidth($range_c);
+            for ($fs = 24; $fs >= 15; $fs -= 1) {
+                $this->SetFont('Arial', 'B', $fs);
+                if ($this->GetStringWidth($name_c) + 4 + $rw <= $w) {
+                    $nw = $this->GetStringWidth($name_c);
+                    $this->SetTextColor(...self::DARK);
+                    $this->Text($x, $y + $fs * 0.3528 * 0.85 + 1, $name_c);
+                    $this->SetFont('Arial', '', 12);
+                    $this->SetTextColor(...$this->accent);
+                    $this->Text($x + $nw + 4, $y + $fs * 0.3528 * 0.85 + 1, $range_c);
+                    $this->SetY($y + $fs * 0.3528 * 1.15 + 3);
+                    $this->SetTextColor(0);
+                    return;
+                }
+            }
+        }
+        $this->SetFont('Arial', 'B', 16);
+        $this->SetTextColor(...self::DARK);
+        $this->MultiCell($w, 9, $name_c, 0, 'L');
+        if ($range_c !== '') {
+            $this->SetFont('Arial', '', 12);
+            $this->SetTextColor(...$this->accent);
+            $this->Cell($w, 6, $range_c, 0, 1, 'L');
+        }
+        $this->SetTextColor(0);
     }
 
     /** Dimensions (mm) de l'image dans une boîte $w × $h, proportions conservées. */
@@ -308,46 +435,55 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         foreach ($columns as $c) $widths[$c] = self::COL_W[$c];
         $title_w = $this->usable_width() - array_sum($widths) - self::PRICE_W;
         $x0 = $this->lMargin;
-        $rh = 6.4;
+        $rh = 6.6;
 
         $head = function () use ($columns, $widths, $title_w, $x0) {
-            $this->SetFillColor(...$this->accent);
-            $this->SetTextColor(255);
-            $this->SetDrawColor(255);
+            // En-tête clair (le cadre arrondi reste propre aux angles), filet rouge dessous
+            $this->SetFillColor(...self::HEAD);
+            $this->SetTextColor(...self::DARK);
+            $this->SetDrawColor(...self::LINE);
             $this->SetFont('Arial', 'B', 8.5);
             $this->SetX($x0);
-            $this->Cell($title_w, 7, $this->cleanStr($this->t('article')), 1, 0, 'L', true);
-            foreach ($columns as $c) $this->Cell($widths[$c], 7, $this->cleanStr($this->t($c)), 1, 0, 'C', true);
-            $this->Cell(self::PRICE_W, 7, $this->cleanStr(sprintf($this->t('price'), $this->currency)), 1, 1, 'R', true);
-            $this->SetTextColor(0);
+            $this->Cell($title_w, 7.5, $this->cleanStr('  ' . $this->t('article')), 0, 0, 'L', true);
+            foreach ($columns as $c) $this->Cell($widths[$c], 7.5, $this->cleanStr($this->t($c)), 0, 0, 'C', true);
+            $this->Cell(self::PRICE_W, 7.5, $this->cleanStr(sprintf($this->t('price'), $this->currency)) . ' ', 0, 1, 'R', true);
+            $this->SetDrawColor(...$this->accent);
+            $this->SetLineWidth(0.4);
+            $this->Line($x0, $this->GetY(), $x0 + $this->usable_width(), $this->GetY());
+            $this->SetLineWidth(0.2);
             $this->SetDrawColor(...self::LINE);
         };
 
+        $seg = $this->GetY();
         $head();
-        $i = 0;
         $has_both = false;
-        foreach ($rows as $r) {
+        $n = count($rows);
+        foreach ($rows as $k => $r) {
             if ($this->GetY() + $rh > $this->PageBreakTrigger) {
+                $this->table_frame($x0, $seg, $this->usable_width(), $this->GetY());
                 $this->AddPage();
                 $this->SetY(33);
+                $seg = $this->GetY();
                 $head();
             }
-            $fill = ($i++ % 2) === 1;
-            $this->SetFillColor(...$this->tint);
+            $last = $k === $n - 1;
+            $bd = $last ? 0 : 'B';           // pas de filet sous la dernière ligne : le cadre la ferme
             $this->SetTextColor(...self::DARK);
             $this->SetX($x0);
             $txt = $this->fit($r['title'], $title_w, 8.5);
-            $this->Cell($title_w, $rh, '  ' . $txt, 'B', 0, 'L', $fill);
+            $this->Cell($title_w, $rh, '  ' . $txt, $bd, 0, 'L');
             $this->SetFont('Arial', '', 8.5);
             foreach ($columns as $c) {
                 $v = (string) ($r['cells'][$c] ?? '');
                 if ($c === 'exchanger' && strpos($v, ' / ') !== false) $has_both = true;
-                $this->Cell($widths[$c], $rh, $this->cleanStr($v !== '' ? $v : '-'), 'B', 0, 'C', $fill);
+                $this->Cell($widths[$c], $rh, $this->cleanStr($v !== '' ? $v : '-'), $bd, 0, 'C');
             }
             $ok = $r['price'] !== null && (float) $r['price'] > 0;
             $this->SetFont('Arial', 'B', 9);
-            $this->Cell(self::PRICE_W, $rh, $ok ? $this->cleanStr(ISPAG_Price_List_Check::price_ch($r['price'])) . ' ' : '-', 'B', 1, 'R', $fill);
+            $this->Cell(self::PRICE_W, $rh, $ok ? $this->cleanStr(ISPAG_Price_List_Check::price_ch($r['price'])) . ' ' : '-', $bd, 1, 'R');
         }
+        $this->table_frame($x0, $seg, $this->usable_width(), $this->GetY());
+        $this->Ln(1.5);
         $this->SetTextColor(...self::MID);
         $this->SetFont('Arial', '', 8);
         if ($has_both) $this->Cell(0, 5, $this->cleanStr($this->t('exchanger_note')), 0, 1, 'L');
@@ -421,47 +557,55 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $cw = ($this->usable_width() - self::TECH_LABEL_W) / $n;
             $x0 = $this->lMargin;
 
-            // En-tête : série (1re ligne) et volume nominal (2e ligne), comme « RET 200 » du V02
+            // En-tête : série (1re ligne) et volume nominal (2e ligne), comme « RET 200 » du V02 ; fond clair, filet rouge dessous
             $y = $this->GetY();
-            $this->SetFillColor(...$this->accent);
-            $this->SetTextColor(255);
-            $this->SetDrawColor(255);
+            $seg = $y;
+            $this->SetFillColor(...self::HEAD);
+            $this->SetTextColor(...self::DARK);
+            $this->SetDrawColor(...self::LINE);
             $this->SetFont('Arial', 'B', 8);
             $this->SetXY($x0, $y);
-            $this->Cell(self::TECH_LABEL_W, 11, $this->cleanStr($this->t('article')), 1, 0, 'L', true);
+            $this->Cell(self::TECH_LABEL_W, 11, $this->cleanStr('  ' . $this->t('article')), 0, 0, 'L', true);
             foreach ($block as $i => $c) {
                 $this->SetXY($x0 + self::TECH_LABEL_W + $i * $cw, $y);
-                $this->Cell($cw, 5.5, $this->fit($c['series'], $cw, 8, 'B'), 'LTR', 0, 'C', true);
+                $this->Cell($cw, 5.5, $this->fit($c['series'], $cw, 8, 'B'), 0, 0, 'C', true);
             }
             foreach ($block as $i => $c) {
                 $this->SetXY($x0 + self::TECH_LABEL_W + $i * $cw, $y + 5.5);
-                $this->Cell($cw, 5.5, $this->fit($c['vol'], $cw, 8, 'B'), 'LBR', 0, 'C', true);
+                $this->Cell($cw, 5.5, $this->fit($c['vol'], $cw, 8, 'B'), 0, 0, 'C', true);
             }
+            $this->SetDrawColor(...$this->accent);
+            $this->SetLineWidth(0.4);
+            $this->Line($x0, $y + 11, $x0 + $this->usable_width(), $y + 11);
+            $this->SetLineWidth(0.2);
             $this->SetXY($x0, $y + 11);
             $this->SetTextColor(...self::DARK);
             $this->SetDrawColor(...self::LINE);
 
-            $i = 0;
-            foreach ($lines as $l) {
-                if ($this->GetY() + $rh > $this->PageBreakTrigger) $this->tech_heading($name);
+            $nl = count($lines);
+            foreach ($lines as $li => $l) {
+                if ($this->GetY() + $rh > $this->PageBreakTrigger) {
+                    $this->table_frame($x0, $seg, $this->usable_width(), $this->GetY());
+                    $this->tech_heading($name);
+                    $seg = $this->GetY();
+                }
                 $this->SetX($x0);
+                $bd = $li === $nl - 1 ? 0 : 'B';     // le cadre ferme la dernière ligne
                 if ($l['type'] === 'section') {
                     $this->SetFillColor(...$this->tint);
                     $this->SetTextColor(...$this->accent);
                     $this->SetFont('Arial', 'B', 8.5);
-                    $this->Cell($this->usable_width(), $rh, $this->cleanStr('  ' . $l['label']), 'B', 1, 'L', true);
+                    $this->Cell($this->usable_width(), $rh, $this->cleanStr('  ' . $l['label']), $bd, 1, 'L', true);
                     $this->SetTextColor(...self::DARK);
-                    $i = 0;
                     continue;
                 }
-                $fill = ($i++ % 2) === 1;
-                $this->SetFillColor(247, 247, 247);
                 $this->SetFont('Arial', '', 8);
-                $this->Cell(self::TECH_LABEL_W, $rh, $this->fit('  ' . $l['label'], self::TECH_LABEL_W, 8), 'B', 0, 'L', $fill);
+                $this->Cell(self::TECH_LABEL_W, $rh, $this->fit('  ' . $l['label'], self::TECH_LABEL_W, 8), $bd, 0, 'L');
                 $this->SetFont('Arial', '', 8);
-                foreach ($l['vals'] as $v) $this->Cell($cw, $rh, $this->fit($v !== '' ? $v : '-', $cw, 8), 'B', 0, 'C', $fill);
+                foreach ($l['vals'] as $v) $this->Cell($cw, $rh, $this->fit($v !== '' ? $v : '-', $cw, 8), $bd, 0, 'C');
                 $this->Ln($rh);
             }
+            $this->table_frame($x0, $seg, $this->usable_width(), $this->GetY());
             $this->Ln(6);
         }
         $this->SetTextColor(0);
