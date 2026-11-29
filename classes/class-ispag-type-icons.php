@@ -59,7 +59,12 @@ class ISPAG_Type_Icons {
     /** URL de l'icône fournie, ou '' si aucune. */
     public static function url($type) {
         $name = self::name($type);
-        return $name === '' ? '' : plugins_url('assets/img/article-types/' . $name . '.svg', __DIR__);
+        if ($name === '') return '';
+        $url  = plugins_url('assets/img/article-types/' . $name . '.svg', __DIR__);
+        $file = dirname(__DIR__) . '/assets/img/article-types/' . $name . '.svg';
+        // Version = date du fichier : une icône modifiée est rechargée par le navigateur (même nom de fichier, sinon l'ancienne reste en cache).
+        $ver  = is_readable($file) ? (int) filemtime($file) : 0;
+        return $ver ? add_query_arg('v', $ver, $url) : $url;
     }
 
     /** URL de l'image d'un type : image de la médiathèque si elle existe, sinon l'icône fournie. */
