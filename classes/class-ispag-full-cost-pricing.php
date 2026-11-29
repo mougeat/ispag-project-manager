@@ -22,6 +22,8 @@ class ISPAG_Full_Cost_Pricing {
     const OPT_COEF      = 'ispag_full_cost_coef';
     const OPT_CUSTOMS   = 'ispag_full_cost_customs';
     const OPT_TRANSPORT = 'ispag_full_cost_transport';
+    const OPT_MIN_MARGIN = 'ispag_min_margin';
+    const DEFAULT_MIN_MARGIN = 20;
     const DEFAULT_COEF  = 2.6;
     const NONCE         = 'ispag_full_cost_preview';
 
@@ -122,6 +124,7 @@ class ISPAG_Full_Cost_Pricing {
     public static function general_fields() {
         return [
             self::OPT_COEF => ['Sales coefficient, full-cost formula', 'number', self::DEFAULT_COEF, 'Sales price = full cost (purchase + customs + transport) × this coefficient, for the articles ticked “Full-cost formula” and in the comparison of the Project Dashboard. 2.5 gives a 60 % margin on the sales price, 2.6 gives 61.5 %, 2.8 gives 64 %. Changing it changes the price of all these articles at once, also in existing projects.'],
+            self::OPT_MIN_MARGIN => ['Minimum margin on the sales price (%)', 'number', self::DEFAULT_MIN_MARGIN, 'Floor for every automatically priced line (also with a reseller coefficient): the price is never below full cost ÷ (1 − this margin). 20 gives a price of at least 1.25 × full cost. 0 = no floor. Not applied to manual prices, and not applied to a supplier in EUR as long as the EUR → CHF rate is 1 (the cost would be overstated).'],
         ];
     }
 
@@ -141,6 +144,33 @@ class ISPAG_Full_Cost_Pricing {
     public static function coef() {
         $v = (float) get_option(self::OPT_COEF, self::DEFAULT_COEF);
         return $v > 0 ? $v : self::DEFAULT_COEF;
+    }
+
+    /** Marge minimale sur le prix de vente, en % (0 = pas de plancher). */
+    public static function min_margin() {
+        $v = (float) get_option(self::OPT_MIN_MARGIN, self::DEFAULT_MIN_MARGIN);
+        return ($v > 0 && $v < 100) ? $v : 0.0;
+    }
+
+    /**
+     * Plancher de prix d'une ligne : coût complet de l'article et de ses sous-articles achetés ÷ (1 − marge minimale).
+     * 0 = pas de plancher (réglage à 0, aucun achat, ou coût en EUR non converti donc surévalué).
+     * @param int   $article_id article principal
+     * @param array $sub_rows   lignes des sous-articles (Id, Qty)
+     */
+    public static function price_floor($article_id, array $sub_rows = []) {
+        $margin = self::min_margin();
+        if ($margin <= 0) return 0.0;
+        $cost = 0.0;
+        $items = [[(int) $article_id, 1]];
+        foreach ($sub_rows as $sub) $items[] = [(int) $sub->Id, max(1, (int) $sub->Qty)];
+        foreach ($items as [$id, $qty]) {
+            $b = self::breakdown($id);
+            if (!empty($b['error']) || $b['full'] <= 0) continue;
+            if ($b['currency'] === 'EUR') return 0.0;   // taux EUR → CHF non appliqué : coût surévalué, pas de plancher
+            $cost += $b['full'] * $qty;
+        }
+        return $cost > 0 ? $cost / (1 - $margin / 100) : 0.0;
     }
 
     public static function customs_rate() {
