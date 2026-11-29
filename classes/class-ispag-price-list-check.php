@@ -411,7 +411,12 @@ class ISPAG_Price_List_Check {
     /** PDF de la liste de prix (mêmes données que cette page : date et langue choisies). */
     // ------------------------------------------------------------------ Pages fixes (PDF fournis)
 
-    const FIXED_POSITIONS = ['front' => 'Before the chapters (after the table of contents)', 'back' => 'After the chapters'];
+    const FIXED_POSITIONS = [
+        'inside_front' => '2nd cover (page 2, before the table of contents; no header or footer)',
+        'front'        => 'Before the chapters (after the table of contents)',
+        'back'         => 'After the chapters',
+        'inside_back'  => '3rd cover (before the last page; no header or footer)',
+    ];
 
     public static function fixed_option($pos, $lang) {
         return 'ispag_pl_fixed_' . $pos . '_' . $lang;

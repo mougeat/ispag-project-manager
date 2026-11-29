@@ -65,14 +65,18 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     /**
      * Construit le document. Deux passes : la première relève la page de chaque chapitre, la seconde écrit le sommaire avec ces numéros.
      * @param array $data résultat de ISPAG_Price_List_Check::build()
-     * @param array $fixed fichiers PDF de pages fixes : ['front' => chemin, 'back' => chemin] (vide = aucun). « front » vient après le sommaire,
-     *                     « back » après le dernier chapitre. Sans la bibliothèque FPDI utilisable, la liste se génère sans pages fixes.
+     * @param array $fixed fichiers PDF de pages fixes (vide = aucun) : « inside_front » = 2e de couverture (juste après la couverture, avant le sommaire),
+     *                     « front » après le sommaire, « back » après le dernier chapitre, « inside_back » = 3e de couverture (juste avant la page de fin).
+     *                     Les 2e et 3e de couverture n'ont ni en-tête ni pied de page. Sans la bibliothèque FPDI utilisable, la liste se génère sans pages fixes.
      * @param array $photos photos de la médiathèque : ['cover' => id, 'end' => id] (les mêmes pour FR et DE) ; absentes : couverture et page de fin sans photo
      * @param int $logo_id logo de la médiathèque pour cette langue ; 0 ou illisible = logo du site (comportement de ISPAG_PDF_Generator)
      */
     public static function generate(array $data, $date, $lang, array $fixed = [], $logo_id = 0, array $photos = []) {
         $lang  = isset(self::STRINGS[$lang]) ? $lang : 'fr';
-        $fixed = array_filter(['front' => (string) ($fixed['front'] ?? ''), 'back' => (string) ($fixed['back'] ?? '')]);
+        $fixed = array_filter([
+            'inside_front' => (string) ($fixed['inside_front'] ?? ''), 'front' => (string) ($fixed['front'] ?? ''),
+            'back' => (string) ($fixed['back'] ?? ''), 'inside_back' => (string) ($fixed['inside_back'] ?? ''),
+        ]);
         $class = self::class;
         if ($fixed) {
             try {
@@ -88,13 +92,14 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $pdf->setup($lang, $date);
             $pdf->use_logo($logo_id);
             $pdf->cover($date, (int) ($photos['cover'] ?? 0));
+            if (!empty($fixed['inside_front'])) $pdf->import_fixed($fixed['inside_front'], true);
             $pdf->toc($data, $pages);
             if (!empty($fixed['front'])) $pdf->import_fixed($fixed['front']);
             foreach ($data['groups'] as $gi => $g) {
                 foreach ($g['chapters'] as $ch) $pdf->chapter($gi . '-' . $ch['id'], $g, $ch);
             }
             if (!empty($fixed['back'])) $pdf->import_fixed($fixed['back']);
-            $pdf->pad_booklet((int) ($photos['end'] ?? 0));
+            $pdf->pad_booklet((int) ($photos['end'] ?? 0), (string) ($fixed['inside_back'] ?? ''));
             $pages = $pdf->chapter_pages;
         }
         return $pdf;
@@ -129,13 +134,20 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     }
 
     /** Import des pages d'un PDF fourni (pages fixes) : seule la sous-classe FPDI le fait ; ici rien. @return int pages importées */
-    protected function import_fixed($file) {
+    protected function import_fixed($file, $plain = false) {
         return 0;
     }
 
-    /** Livret : le nombre total de pages doit être un multiple de 4 : pages de notes à la fin, puis la page de fin (dernière page). Le sommaire n'est pas décalé. */
-    protected function pad_booklet($end_photo_id = 0) {
-        while (($this->PageNo() + 1) % 4 !== 0) $this->notes_page();
+    /** Nombre de pages d'un PDF de pages fixes (0 si illisible ou sans FPDI). */
+    protected function fixed_page_count($file) {
+        return 0;
+    }
+
+    /** Livret : le nombre total de pages doit être un multiple de 4 : pages de notes à la fin, puis la 3e de couverture, puis la page de fin (dernière page). Le sommaire n'est pas décalé. */
+    protected function pad_booklet($end_photo_id = 0, $inside_back = '') {
+        $n = $inside_back !== '' ? $this->fixed_page_count($inside_back) : 0;       // pages de la 3e de couverture, comptées avant de compléter
+        while (($this->PageNo() + $n + 1) % 4 !== 0) $this->notes_page();
+        if ($n) $this->import_fixed($inside_back, true);
         $this->end_page($end_photo_id);
     }
 
@@ -237,7 +249,11 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->AddPage();
         $img = $this->photo_file($photo_id);
         if ($img) {
-            try { $this->image_cover($img, 0, 0, 210, 190); } catch (\Throwable $e) { /* photo illisible */ }
+            // Photo entière (proportions conservées, pas de rognage), centrée dans la zone du haut (210 × 190 mm)
+            try {
+                $d = $this->fit_image($img['file'], 210, 190);
+                $this->Image($img['file'], (210 - $d[0]) / 2, (190 - $d[1]) / 2, $d[0], $d[1], $img['type']);
+            } catch (\Throwable $e) { /* photo illisible */ }
             if (isset($img['tmp'])) @unlink($img['tmp']);
         }
         $this->SetDrawColor(...$this->accent);
