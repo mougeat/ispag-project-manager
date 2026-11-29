@@ -14,6 +14,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
 
     const STRINGS = [
         'fr' => [
+            'quick_offer' => 'Demande d\'offre rapide', 'support' => 'SUPPORT', 'configurator' => 'CONFIGURATEUR APP',
             'cover_1' => 'Données techniques', 'range' => '%s à %s litres', 'range_one' => '%s litres',
             'title' => 'Liste de prix', 'valid' => 'Prix valables dès le %s', 'excl' => 'Prix en %s, hors TVA', 'toc' => 'Sommaire', 'page' => 'Page',
             'article' => 'Article', 'short' => 'Réf.', 'price' => 'Prix [%s]', 'volume' => 'Volume [l]', 'erp' => 'ErP', 'exchanger' => 'Surface [m²]', 'pressure' => 'Pression [bar]',
@@ -30,6 +31,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
                        'control_instruments' => 'Instruments de contrôle', 'service_electric_heater' => 'Service / corps de chauffe électrique'],
         ],
         'de' => [
+            'quick_offer' => 'Schnelle Offertanfrage', 'support' => 'SUPPORT', 'configurator' => 'KONFIGURATOR APP',
             'cover_1' => 'Technische Daten', 'range' => '%s bis %s Liter', 'range_one' => '%s Liter',
             'title' => 'Preisliste', 'valid' => 'Preise gültig ab %s', 'excl' => 'Preise in %s, exkl. MwSt.', 'toc' => 'Inhalt', 'page' => 'Seite',
             'article' => 'Artikel', 'short' => 'Ref.', 'price' => 'Preis [%s]', 'volume' => 'Volumen [l]', 'erp' => 'ErP', 'exchanger' => 'Fläche [m²]', 'pressure' => 'Druck [bar]',
@@ -71,7 +73,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
      * @param array $photos photos de la médiathèque : ['cover' => id, 'end' => id] (les mêmes pour FR et DE) ; absentes : couverture et page de fin sans photo
      * @param int $logo_id logo de la médiathèque pour cette langue ; 0 ou illisible = logo du site (comportement de ISPAG_PDF_Generator)
      */
-    public static function generate(array $data, $date, $lang, array $fixed = [], $logo_id = 0, array $photos = []) {
+    public static function generate(array $data, $date, $lang, array $fixed = [], $logo_id = 0, array $photos = [], array $links = []) {
         $lang  = isset(self::STRINGS[$lang]) ? $lang : 'fr';
         $fixed = array_filter([
             'inside_front' => (string) ($fixed['inside_front'] ?? ''), 'front' => (string) ($fixed['front'] ?? ''),
@@ -91,6 +93,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $pdf = new $class('P', 'sales');
             $pdf->setup($lang, $date);
             $pdf->use_logo($logo_id);
+            $pdf->links_info = $links;
             $pdf->cover($date, (int) ($photos['cover'] ?? 0));
             if (!empty($fixed['inside_front'])) $pdf->import_fixed($fixed['inside_front'], true);
             $pdf->toc($data, $pages);
@@ -106,6 +109,9 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     }
 
     protected $pl_logo = null;
+
+    /** Liens du bloc de contact du sommaire : ['quote' => URL du QR code, 'configurator' => adresse affichée]. */
+    public $links_info = [];
 
     /** Logo propre à la liste (choisi par langue dans la médiathèque). Sans logo valide, le logo du site reste utilisé. */
     protected function use_logo($attachment_id) {
@@ -307,7 +313,75 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             }
             $this->Ln(3);
         }
+        $this->toc_contact_block();
         $this->SetTextColor(0);
+    }
+
+    /**
+     * Bloc de contact en bas du sommaire (demande d'offre rapide en QR code, support, configurateur) : seulement s'il reste assez de place sur la page,
+     * sans quoi il est omis (jamais de page supplémentaire). Le QR code n'est dessiné que si un lien est réglé.
+     */
+    protected function toc_contact_block() {
+        $h    = 40;
+        $x    = $this->lMargin;
+        $w    = $this->usable_width();
+        $y    = $this->PageBreakTrigger - $h - 2;
+        if ($this->GetY() + 4 > $y) return;                 // pas assez de place sous le sommaire
+        $quote = trim((string) ($this->links_info['quote'] ?? ''));
+        $conf  = trim((string) ($this->links_info['configurator'] ?? ''));
+        $mail  = trim((string) get_option('wpcb_companyMail'));
+        $tel   = trim((string) get_option('wpcb_companyPhone'));
+        $web   = trim((string) get_option('wpcb_companyWebsite'));
+        $support = array_values(array_filter([$mail, $tel, $web], function ($v) { return $v !== ''; }));
+        if ($quote === '' && !$support && $conf === '') return;
+
+        // Cadre extérieur
+        $this->SetFillColor(...self::HEAD);
+        $this->SetDrawColor(...self::FRAME);
+        $this->SetLineWidth(0.4);
+        $this->rrect($x, $y, $w, $h, 4, 'FD');
+        $this->SetLineWidth(0.2);
+
+        $card_w = 46;
+        $gap    = 5;
+        $cards  = ($support ? 1 : 0) + ($conf !== '' ? 1 : 0);
+        $cx     = $x + $w - 5 - $cards * $card_w - max(0, $cards - 1) * $gap;
+
+        // Demande d'offre rapide + QR code
+        if ($quote !== '') {
+            $this->SetFont('Arial', 'B', 9);
+            $this->SetTextColor(...$this->accent);
+            $this->Text($x + 7, $y + 9, $this->cleanStr($this->t('quick_offer')));
+            $this->drawQr($quote, $x + 9, $y + 12, 26);
+        }
+
+        $card = function ($cx, $title) use ($y, $h, $card_w) {
+            $this->SetFillColor(255, 255, 255);
+            $this->SetDrawColor(...self::FRAME);
+            $this->rrect($cx, $y + 5, $card_w, $h - 10, 3, 'FD');
+            $this->SetFont('Arial', 'B', 8.5);
+            $this->SetTextColor(...self::TAB);
+            $this->Text($cx + 3, $y + 12, $this->cleanStr($title));
+        };
+        if ($support) {
+            $card($cx, $this->t('support'));
+            $this->SetFont('Arial', 'B', 8.5);
+            $this->SetTextColor(...self::DARK);
+            $ty = $y + 21;
+            foreach ($support as $line) { $this->Text($cx + 3, $ty, $this->cleanStr($line)); $ty += 4.6; }
+            $cx += $card_w + $gap;
+        }
+        if ($conf !== '') {
+            $card($cx, $this->t('configurator'));
+            $this->SetFont('Arial', 'B', 8.5);
+            $this->SetTextColor(...self::DARK);
+            $this->Text($cx + 3, $y + 26, $this->cleanStr($conf));
+            $this->SetDrawColor(...$this->accent);
+            $this->SetLineWidth(0.8);
+            $this->Line($cx + 3, $y + 31, $cx + $card_w - 3, $y + 31);
+            $this->SetLineWidth(0.2);
+        }
+        $this->SetDrawColor(...self::LINE);
     }
 
     protected function chapter($key, array $group, array $ch) {
