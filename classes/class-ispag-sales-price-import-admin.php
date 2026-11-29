@@ -269,48 +269,25 @@ class ISPAG_Sales_Price_Import_Admin {
                 continue;
             }
 
-            // ── Vérification si le prix OU sa date d'effet a changé ──
-            // Un prix identique n'est ignoré que si la date d'effet est identique aussi ;
-            // même prix mais autre date => on historise une nouvelle ligne (changement de validité).
-            $current     = $this->get_current_price($article->Id);
-            $same_price  = $current && (float)$current->sales_price === $sales_price;
-            $date_change = false;
+            // ── Chronologie de l'historique : prix valable à la date d'effet + prix qui démarre après ──
+            // Un prix futur déjà saisi (ex. valable dès le 01.12) ne doit pas bloquer un tarif daté d'avant :
+            // le nouveau prix est inséré AVANT lui, sans toucher les périodes qui ne le concernent pas.
+            $effective = $this->get_price_valid_on($article->Id, $valid_from);
+            $next      = $this->get_next_price_after($article->Id, $valid_from);
+            $plan      = self::plan_price_change($effective, $next, $sales_price, $valid_from);
 
-            if ($same_price) {
-                $current_from = (string) $current->valid_from;
-
-                if ($current_from === $valid_from) {
-                    $details[] = ['ok' => true, 'msg' => "Line $line_num ($ref) : same price ({$sales_price}) and same effective date ({$valid_from}), no change."];
-                    $skipped++;
-                    continue;
-                }
-
-                if ($valid_from < $current_from) {
-                    // Clôturer le prix actif la veille d'une date antérieure à son début donnerait une période invalide.
-                    $details[] = ['ok' => false, 'msg' => "Line $line_num ($ref) : same price ({$sales_price}) but the effective date {$valid_from} is earlier than the current price's start date ({$current_from}) — skipped."];
-                    $errors++;
-                    continue;
-                }
-
-                $date_change = true;
+            if ($plan['action'] === 'skip') {
+                $details[] = ['ok' => true, 'msg' => "Line $line_num ($ref) : same price ({$sales_price}) and same effective date ({$valid_from}), no change."];
+                $skipped++;
+                continue;
             }
 
             // ── Application ──
-            if (!$dry_run) {
-                $ok = $this->apply_price_update($article->Id, $sales_price, $valid_from, $note);
-            } else {
-                $ok = true;
-            }
-
-            $ancien = $current ? $current->sales_price : '—';
+            $ok = $dry_run ? true : $this->execute_price_plan($article->Id, $plan, $sales_price, $valid_from, $note);
 
             if ($ok) {
-                $label = $dry_run ? '[DRY RUN] ' : '';
-                if ($date_change) {
-                    $details[] = ['ok' => true, 'msg' => "Line $line_num ($ref) : {$label}same price ({$sales_price}), effective date {$current_from} → {$valid_from}."];
-                } else {
-                    $details[] = ['ok' => true, 'msg' => "Line $line_num ($ref) : {$label}price updated {$ancien} → {$sales_price}."];
-                }
+                $label     = $dry_run ? '[DRY RUN] ' : '';
+                $details[] = ['ok' => true, 'msg' => "Line $line_num ($ref) : {$label}" . self::describe_price_plan($plan, $effective, $next, $sales_price, $valid_from)];
                 $updated++;
             } else {
                 $details[] = ['ok' => false, 'msg' => "Line $line_num ($ref) : error while updating the database."];
@@ -325,6 +302,180 @@ class ISPAG_Sales_Price_Import_Admin {
         );
 
         $this->redirect_with_result($errors > 0 ? 'warning' : 'success', $msg, $details);
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // CHRONOLOGIE DES PRIX (import des tarifs de vente)
+    // ─────────────────────────────────────────────────────────────────────────
+
+    private static function day_before(string $date): string {
+        return date('Y-m-d', strtotime($date . ' -1 day'));
+    }
+
+    /**
+     * Décide quoi faire pour un prix $price valable dès $date, sachant :
+     *  - $effective : la ligne d'historique valable à $date (ou null) ;
+     *  - $next      : la première ligne qui démarre après $date (ou null).
+     * Retourne ['action' => 'skip' | 'correct' | 'insert' | 'merge_next', ...].
+     *
+     *  - skip       : une ligne démarre déjà à $date avec le même prix ;
+     *  - correct    : une ligne démarre déjà à $date avec un autre prix => on corrige son prix ;
+     *  - insert     : la ligne valable à $date est arrêtée la veille ; le nouveau prix court jusqu'à la fin de cette ligne
+     *                 (ou la veille du prix suivant, ou sans fin) ;
+     *  - merge_next : comme insert, mais le prix suivant est identique et contigu => on avance son début à $date
+     *                 (pas de ligne en double).
+     * Un prix identique mais démarrant à une autre date que celui déjà valable est historisé (changement de validité).
+     */
+    public static function plan_price_change(?object $effective, ?object $next, float $price, string $date): array {
+        if ($effective && (string) $effective->valid_from === $date) {
+            if ((float) $effective->sales_price === $price) {
+                return ['action' => 'skip'];
+            }
+            return ['action' => 'correct', 'row_id' => (int) $effective->Id];
+        }
+
+        if ($effective) {
+            $new_to = $effective->valid_to !== null ? (string) $effective->valid_to : null;
+        } elseif ($next) {
+            $new_to = self::day_before((string) $next->valid_from);
+        } else {
+            $new_to = null;
+        }
+
+        $plan = [
+            'action'   => 'insert',
+            'close_id' => $effective ? (int) $effective->Id : null,
+            'close_to' => self::day_before($date),
+            'new_to'   => $new_to,
+        ];
+
+        if ($next && (float) $next->sales_price === $price
+            && $new_to !== null && $new_to === self::day_before((string) $next->valid_from)) {
+            $plan['action']  = 'merge_next';
+            $plan['next_id'] = (int) $next->Id;
+        }
+
+        return $plan;
+    }
+
+    /** Texte de détail (une ligne) pour un plan appliqué ou simulé. */
+    public static function describe_price_plan(array $plan, ?object $effective, ?object $next, float $price, string $date): string {
+        if ($plan['action'] === 'correct') {
+            return "price corrected {$effective->sales_price} → {$price} (price starting on {$date}).";
+        }
+
+        $until = !empty($plan['new_to']) ? " until {$plan['new_to']}" : '';
+        $same  = $effective && (float) $effective->sales_price === $price;
+
+        if ($plan['action'] === 'merge_next') {
+            return "price {$price} now valid from {$date} (start date of the existing price moved from {$next->valid_from})"
+                . ($effective ? "; previous price {$effective->sales_price} ends on {$plan['close_to']}." : '.');
+        }
+
+        if ($same) {
+            return "same price ({$price}), effective date {$effective->valid_from} → {$date}{$until}.";
+        }
+
+        $ancien = $effective ? $effective->sales_price : '—';
+        return "price updated {$ancien} → {$price}, valid from {$date}{$until}.";
+    }
+
+    /** Ligne d'historique valable à $date. */
+    private function get_price_valid_on(int $article_id, string $date): ?object {
+        global $wpdb;
+        return $wpdb->get_row($wpdb->prepare(
+            "SELECT Id, sales_price, valid_from, valid_to
+             FROM {$this->table_history}
+             WHERE article_id = %d AND valid_from <= %s AND (valid_to IS NULL OR valid_to >= %s)
+             ORDER BY valid_from DESC, Id DESC
+             LIMIT 1",
+            $article_id, $date, $date
+        ));
+    }
+
+    /** Première ligne d'historique qui démarre strictement après $date. */
+    private function get_next_price_after(int $article_id, string $date): ?object {
+        global $wpdb;
+        return $wpdb->get_row($wpdb->prepare(
+            "SELECT Id, sales_price, valid_from, valid_to
+             FROM {$this->table_history}
+             WHERE article_id = %d AND valid_from > %s
+             ORDER BY valid_from ASC, Id ASC
+             LIMIT 1",
+            $article_id, $date
+        ));
+    }
+
+    /** Applique un plan de plan_price_change() ; retourne false si une écriture échoue. */
+    private function execute_price_plan(int $article_id, array $plan, float $price, string $valid_from, string $note): bool {
+        global $wpdb;
+        $ok = true;
+
+        if ($plan['action'] === 'correct') {
+            $ok = $wpdb->update(
+                $this->table_history,
+                ['sales_price' => $price, 'note' => $note ?: 'Import CSV', 'changed_by' => get_current_user_id()],
+                ['Id' => $plan['row_id']],
+                ['%f', '%s', '%d'],
+                ['%d']
+            ) !== false;
+        } else {
+            if (!empty($plan['close_id'])) {
+                $ok = $wpdb->update(
+                    $this->table_history,
+                    ['valid_to' => $plan['close_to']],
+                    ['Id' => $plan['close_id']],
+                    ['%s'],
+                    ['%d']
+                ) !== false;
+            }
+
+            if ($ok && $plan['action'] === 'merge_next') {
+                $ok = $wpdb->update(
+                    $this->table_history,
+                    ['valid_from' => $valid_from],
+                    ['Id' => $plan['next_id']],
+                    ['%s'],
+                    ['%d']
+                ) !== false;
+            } elseif ($ok) {
+                $ok = (bool) $wpdb->insert(
+                    $this->table_history,
+                    [
+                        'article_id'  => $article_id,
+                        'sales_price' => $price,
+                        'valid_from'  => $valid_from,
+                        'valid_to'    => $plan['new_to'],
+                        'changed_by'  => get_current_user_id(),
+                        'note'        => $note ?: 'Import CSV',
+                        'created_at'  => current_time('mysql'),
+                    ],
+                    ['%d', '%f', '%s', $plan['new_to'] === null ? null : '%s', '%d', '%s', '%s']
+                );
+            }
+        }
+
+        if ($ok) {
+            $this->sync_main_price($article_id);
+        }
+        return $ok;
+    }
+
+    /** Rétrocompatibilité : la table principale reflète le prix valable aujourd'hui (inchangée s'il n'y en a pas). */
+    private function sync_main_price(int $article_id): void {
+        global $wpdb;
+        $today = current_time('Y-m-d');
+        $price = $wpdb->get_var($wpdb->prepare(
+            "SELECT sales_price
+             FROM {$this->table_history}
+             WHERE article_id = %d AND valid_from <= %s AND (valid_to IS NULL OR valid_to >= %s)
+             ORDER BY valid_from DESC, Id DESC
+             LIMIT 1",
+            $article_id, $today, $today
+        ));
+        if ($price !== null) {
+            $wpdb->update($this->table_articles, ['sales_price' => (float) $price], ['Id' => $article_id], ['%f'], ['%d']);
+        }
     }
 
     // ─────────────────────────────────────────────────────────────────────────
