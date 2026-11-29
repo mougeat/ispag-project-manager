@@ -8,6 +8,7 @@ defined('ABSPATH') || exit;
  * Contenu : couverture (titre, date de validité), sommaire avec numéros de page, puis un chapitre par type
  * (une nouvelle page, pastille du matériau, nom, description, tableau de prix). Un article sans prix valable affiche « - ».
  * Langues : FR et DE (textes de la liste ci-dessous, indépendants de la langue du site).
+ * Livret : nombre de pages multiple de 4 (pages de notes ajoutées à la fin) ; chaque chapitre commence sur une page paire.
  */
 class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
 
@@ -77,9 +78,15 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             foreach ($data['groups'] as $gi => $g) {
                 foreach ($g['chapters'] as $ch) $pdf->chapter($gi . '-' . $ch['id'], $g, $ch);
             }
+            $pdf->pad_booklet();
             $pages = $pdf->chapter_pages;
         }
         return $pdf;
+    }
+
+    /** Livret : le nombre total de pages doit être un multiple de 4 ; on complète avec des pages de notes à la fin (après les chapitres, le sommaire n'est pas décalé). */
+    protected function pad_booklet() {
+        while ($this->PageNo() % 4 !== 0) $this->notes_page();
     }
 
     protected function setup($lang, $date) {
