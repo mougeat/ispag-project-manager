@@ -48688,5 +48688,131 @@
     "fr": "L'analyse a été perdue (aucun résultat trouvé). Vous pouvez la relancer depuis le document de la demande.",
     "de": "Die Analyse ging verloren (kein Ergebnis gefunden). Sie können sie über das Anfragedokument erneut starten.",
     "it": "L'analisi è andata persa (nessun risultato trovato). Potete riavviarla dal documento della richiesta."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "effective capacity",
+    "msgid_plural": "",
+    "fr": "capacité effective",
+    "de": "effektives Fassungsvermögen",
+    "it": "capacità effettiva"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Insulated diameter",
+    "msgid_plural": "",
+    "fr": "Diamètre isolé",
+    "de": "Durchmesser mit Isolation",
+    "it": "Diametro isolato"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Empty weight",
+    "msgid_plural": "",
+    "fr": "Poids à vide",
+    "de": "Leergewicht",
+    "it": "Peso a vuoto"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Max. service",
+    "msgid_plural": "",
+    "fr": "Service max.",
+    "de": "Max. Betrieb",
+    "it": "Esercizio max."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Inspection flange",
+    "msgid_plural": "",
+    "fr": "Bride d'inspection",
+    "de": "Inspektionsflansch",
+    "it": "Flangia d'ispezione"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Stainless steel",
+    "msgid_plural": "",
+    "fr": "Acier inoxydable",
+    "de": "Edelstahl",
+    "it": "Acciaio inox"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Rigid polyurethane PU",
+    "msgid_plural": "",
+    "fr": "Polyuréthane rigide PU",
+    "de": "Hart-Polyurethan PU",
+    "it": "Poliuretano rigido PU"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Cold water inlet / hot water outlet",
+    "msgid_plural": "",
+    "fr": "Entrée eau froide / sortie ECS",
+    "de": "Kaltwassereintritt / Warmwasseraustritt",
+    "it": "Ingresso acqua fredda / uscita ACS"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Recirculation",
+    "msgid_plural": "",
+    "fr": "Recirculation",
+    "de": "Zirkulation",
+    "it": "Ricircolo"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Drain",
+    "msgid_plural": "",
+    "fr": "Vidange",
+    "de": "Entleerung",
+    "it": "Scarico"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Service connection",
+    "msgid_plural": "",
+    "fr": "Service",
+    "de": "Service",
+    "it": "Servizio"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Anode",
+    "msgid_plural": "",
+    "fr": "Anode",
+    "de": "Anode",
+    "it": "Anodo"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Sensor",
+    "msgid_plural": "",
+    "fr": "Sonde",
+    "de": "Fühler",
+    "it": "Sonda"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Electric heater",
+    "msgid_plural": "",
+    "fr": "Résistance électrique",
+    "de": "Elektroheizstab",
+    "it": "Resistenza elettrica"
   }
 ]
