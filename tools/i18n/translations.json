@@ -10622,11 +10622,11 @@
   {
     "domain": "ispag",
     "msgctxt": "",
-    "msgid": "%d row(s) updated, %d skipped (same price or not found), %d error(s).%s",
+    "msgid": "%d row(s) updated, %d skipped (same price and date, or not found), %d error(s).%s",
     "msgid_plural": "",
-    "fr": "%d ligne(s) mise(s) à jour, %d ignorée(s) (même prix ou introuvable), %d erreur(s).%s",
-    "de": "%d Zeile(n) aktualisiert, %d übersprungen (gleicher Preis oder nicht gefunden), %d Fehler.%s",
-    "it": "%d riga/e aggiornata/e, %d ignorata/e (stesso prezzo o non trovata), %d errore/i.%s"
+    "fr": "%d ligne(s) mise(s) à jour, %d ignorée(s) (même prix et même date, ou introuvable), %d erreur(s).%s",
+    "de": "%d Zeile(n) aktualisiert, %d übersprungen (gleicher Preis und gleiches Datum oder nicht gefunden), %d Fehler.%s",
+    "it": "%d riga/e aggiornata/e, %d ignorata/e (stesso prezzo e stessa data, o non trovata), %d errore/i.%s"
   },
   {
     "domain": "ispag",

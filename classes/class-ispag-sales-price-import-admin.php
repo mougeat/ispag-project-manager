@@ -43,6 +43,7 @@ class ISPAG_Sales_Price_Import_Admin {
         }
         add_action('admin_menu',                            [self::$instance, 'register_menu']);
         add_action('admin_post_ispag_sales_price_import',  [self::$instance, 'handle_import']);
+        add_action('admin_post_ispag_sales_price_template', [self::$instance, 'handle_template']);
         add_action('admin_post_ispag_article_import',      [self::$instance, 'handle_article_import']);
     }
 
@@ -109,9 +110,14 @@ class ISPAG_Sales_Price_Import_Admin {
                 <h2 style="margin-top:0"><?= esc_html__('Import a CSV file', 'ispag') ?></h2>
 
                 <p><?= esc_html__('Expected format (separator ; or ,):', 'ispag') ?></p>
-                <code style="display:block;background:#f0f0f0;padding:8px;margin-bottom:16px;">
+                <code style="display:block;background:#f0f0f0;padding:8px;margin-bottom:8px;">
                     ref_article_ispag ; sales_price ; note
                 </code>
+                <p style="margin-top:0;margin-bottom:16px;">
+                    <a href="<?= esc_url(wp_nonce_url(admin_url('admin-post.php?action=ispag_sales_price_template'), $this->nonce_action)) ?>">
+                        <?= esc_html__('Download a template file', 'ispag') ?>
+                    </a>
+                </p>
 
                 <form method="post" action="<?= esc_url(admin_url('admin-post.php')) ?>" enctype="multipart/form-data">
                     <?php wp_nonce_field($this->nonce_action, 'ispag_nonce') ?>
@@ -179,6 +185,33 @@ class ISPAG_Sales_Price_Import_Admin {
         <?php
     }
 
+    /**
+     * Télécharge un fichier modèle : en-tête + exemples (mêmes lignes que l'exemple affiché sur la page).
+     * UTF-8 avec BOM, séparateur « ; » (reconnu par l'import et ouvert correctement par Excel).
+     */
+    public function handle_template(): void {
+        if (!current_user_can('manage_options')) wp_die(__('Access denied'));
+        check_admin_referer($this->nonce_action);
+
+        $rows = [
+            ['ref_article_ispag', 'sales_price', 'note'],
+            ['REF-ABC-001', '125.50', 'Tarif 2026'],
+            ['REF-ABC-002', '89.00', ''],
+            ['XYZ-999', '440.00', 'Hausse matière'],
+        ];
+
+        nocache_headers();
+        header('Content-Type: text/csv; charset=utf-8');
+        header('Content-Disposition: attachment; filename="sales-prices-template.csv"');
+        $out = fopen('php://output', 'w');
+        fwrite($out, "\xEF\xBB\xBF");
+        foreach ($rows as $row) {
+            fputcsv($out, $row, ';', '"', '\\');
+        }
+        fclose($out);
+        exit;
+    }
+
     public function handle_import(): void {
         if (!current_user_can('manage_options')) wp_die(__('Access denied'));
         check_admin_referer($this->nonce_action, 'ispag_nonce');
@@ -236,13 +269,30 @@ class ISPAG_Sales_Price_Import_Admin {
                 continue;
             }
 
-            // ── Vérification si le prix a changé ──
-            $current = $this->get_current_price($article->Id);
+            // ── Vérification si le prix OU sa date d'effet a changé ──
+            // Un prix identique n'est ignoré que si la date d'effet est identique aussi ;
+            // même prix mais autre date => on historise une nouvelle ligne (changement de validité).
+            $current     = $this->get_current_price($article->Id);
+            $same_price  = $current && (float)$current->sales_price === $sales_price;
+            $date_change = false;
 
-            if ($current && (float)$current->sales_price === $sales_price) {
-                $details[] = ['ok' => true, 'msg' => "Line $line_num ($ref) : prix identique ({$sales_price}), aucune modification."];
-                $skipped++;
-                continue;
+            if ($same_price) {
+                $current_from = (string) $current->valid_from;
+
+                if ($current_from === $valid_from) {
+                    $details[] = ['ok' => true, 'msg' => "Line $line_num ($ref) : same price ({$sales_price}) and same effective date ({$valid_from}), no change."];
+                    $skipped++;
+                    continue;
+                }
+
+                if ($valid_from < $current_from) {
+                    // Clôturer le prix actif la veille d'une date antérieure à son début donnerait une période invalide.
+                    $details[] = ['ok' => false, 'msg' => "Line $line_num ($ref) : same price ({$sales_price}) but the effective date {$valid_from} is earlier than the current price's start date ({$current_from}) — skipped."];
+                    $errors++;
+                    continue;
+                }
+
+                $date_change = true;
             }
 
             // ── Application ──
@@ -255,8 +305,12 @@ class ISPAG_Sales_Price_Import_Admin {
             $ancien = $current ? $current->sales_price : '—';
 
             if ($ok) {
-                $label     = $dry_run ? '[DRY RUN] ' : '';
-                $details[] = ['ok' => true, 'msg' => "Line $line_num ($ref) : {$label}price updated {$ancien} → {$sales_price}."];
+                $label = $dry_run ? '[DRY RUN] ' : '';
+                if ($date_change) {
+                    $details[] = ['ok' => true, 'msg' => "Line $line_num ($ref) : {$label}same price ({$sales_price}), effective date {$current_from} → {$valid_from}."];
+                } else {
+                    $details[] = ['ok' => true, 'msg' => "Line $line_num ($ref) : {$label}price updated {$ancien} → {$sales_price}."];
+                }
                 $updated++;
             } else {
                 $details[] = ['ok' => false, 'msg' => "Line $line_num ($ref) : error while updating the database."];
@@ -266,7 +320,7 @@ class ISPAG_Sales_Price_Import_Admin {
 
         $mode = $dry_run ? ' [SIMULATION MODE — nothing was written]' : '';
         $msg  = sprintf(
-            __('%d row(s) updated, %d skipped (same price or not found), %d error(s).%s', 'ispag'),
+            __('%d row(s) updated, %d skipped (same price and date, or not found), %d error(s).%s', 'ispag'),
             $updated, $skipped, $errors, $mode
         );
 
@@ -647,9 +701,10 @@ class ISPAG_Sales_Price_Import_Admin {
     private function get_current_price(int $article_id): ?object {
         global $wpdb;
         return $wpdb->get_row($wpdb->prepare(
-            "SELECT sales_price
+            "SELECT sales_price, valid_from
              FROM {$this->table_history}
              WHERE article_id = %d AND valid_to IS NULL
+             ORDER BY valid_from DESC, Id DESC
              LIMIT 1",
             $article_id
         ));
