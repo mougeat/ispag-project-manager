@@ -250,7 +250,8 @@ class ISPAG_Price_List_Check {
         $nb_articles = $nb_warnings = 0;
         if ($ids) {
             $img_col = $wpdb->get_var("SHOW COLUMNS FROM `{$t}` LIKE 'image'") ? 'image, ' : '';
-            $sel = 'Id, type, description, sort, ' . $img_col . ISPAG_Reference_Tables::type_i18n_select() . ', ' . ISPAG_Reference_Tables::type_description_i18n_select() . ', ' . ISPAG_Reference_Tables::type_material_select();
+            $sk_col  = $wpdb->get_var("SHOW COLUMNS FROM `{$t}` LIKE 'sketch'") ? 'sketch, ' : '';
+            $sel = 'Id, type, description, sort, ' . $img_col . $sk_col . ISPAG_Reference_Tables::type_i18n_select() . ', ' . ISPAG_Reference_Tables::type_description_i18n_select() . ', ' . ISPAG_Reference_Tables::type_material_select();
             $types = [];
             foreach ((array) $wpdb->get_results("SELECT {$sel} FROM `{$t}` WHERE Id IN (" . implode(',', array_map('intval', $ids)) . ')') as $r) $types[(int) $r->Id] = $r;
             foreach ($ids as $id) {                       // ordre « sort » déjà fixé par price_list_type_ids()
@@ -272,7 +273,7 @@ class ISPAG_Price_List_Check {
                 $chapter = [
                     'id' => (int) $id, 'name' => ISPAG_Reference_Tables::localize($r->type, $r->type_i18n ?? null, $lang),
                     'description' => ISPAG_Reference_Tables::localize_description($r->description, $r->description_i18n ?? null, $lang),
-                    'columns' => $columns, 'rows' => $rows, 'tech' => self::tech($articles), 'warnings' => $warn, 'material' => $m, 'image_id' => (int) ($r->image ?? 0),
+                    'columns' => $columns, 'rows' => $rows, 'tech' => self::tech($articles), 'warnings' => $warn, 'material' => $m, 'image_id' => (int) ($r->image ?? 0), 'sketch_id' => (int) ($r->sketch ?? 0),
                 ];
                 $groups[$m]['material'] = $m;
                 $groups[$m]['label'] = self::material_label($m);

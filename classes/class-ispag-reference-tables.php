@@ -49,7 +49,7 @@ class ISPAG_Reference_Tables {
 
     /** Colonnes ajoutées aux types d'article : « fournisseur par défaut » et « choisissable par les utilisateurs sans droit de gestion ». */
     public static function ensure_columns() {
-        if (get_option('ispag_ref_default_supplier_col') && get_option('ispag_ref_user_selectable_col') && get_option('ispag_ref_type_i18n_col') && get_option('ispag_ref_type_material_col') && get_option('ispag_ref_type_icon_col') && get_option('ispag_ref_type_price_list_col') && get_option('ispag_ref_type_desc_i18n_col')) return;
+        if (get_option('ispag_ref_default_supplier_col') && get_option('ispag_ref_user_selectable_col') && get_option('ispag_ref_type_i18n_col') && get_option('ispag_ref_type_material_col') && get_option('ispag_ref_type_icon_col') && get_option('ispag_ref_type_price_list_col') && get_option('ispag_ref_type_desc_i18n_col') && get_option('ispag_ref_type_sketch_col')) return;
         global $wpdb;
         $table = $wpdb->prefix . 'achats_type_prestations';
         if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $table)) !== $table) return;
@@ -73,6 +73,13 @@ class ISPAG_Reference_Tables {
         }
         if ($wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'in_price_list'")) {
             update_option('ispag_ref_type_price_list_col', 1, true);
+        }
+        // Croquis du type (id médiathèque) pour la page « données techniques » de la liste de prix
+        if (!$wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'sketch'")) {
+            $wpdb->query("ALTER TABLE `{$table}` ADD COLUMN `sketch` BIGINT UNSIGNED NOT NULL DEFAULT 0");
+        }
+        if ($wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'sketch'")) {
+            update_option('ispag_ref_type_sketch_col', 1, true);
         }
         // Pastille « matériau » affichée sur l'icône du type dans la fenêtre de choix ('' = aucune, 'v4a', 'enamel', 's235jr')
         if (!$wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'material'")) {
@@ -175,6 +182,11 @@ class ISPAG_Reference_Tables {
             return trim((string) $map[$lang]);
         }
         return trim((string) $description);
+    }
+
+    /** La colonne sketch existe-t-elle ? (créée par ensure_columns) */
+    public static function has_type_sketch() {
+        return (bool) get_option('ispag_ref_type_sketch_col');
     }
 
     /** La colonne in_price_list existe-t-elle ? (créée par ensure_columns) */
@@ -326,9 +338,11 @@ class ISPAG_Reference_Tables {
                     'stockManaged'  => ['label' => 'Stock managed', 'type' => 'bool', 'list' => true],
                     'sort'          => ['label' => 'Order', 'type' => 'int', 'list' => true],
                     'color'         => ['label' => 'Color', 'type' => 'color', 'list' => true],
-                    'image'         => ['label' => 'Image', 'type' => 'media', 'list' => true, 'help' => 'Chosen from the media library. Without an image, the icon supplied with the plugin is used.', 'fallback' => ['ISPAG_Type_Icons', 'url']],
-                ] + (self::has_type_icon() ? [
-                    'icon'          => ['label' => 'Plugin icon', 'type' => 'select', 'default' => '', 'options' => self::icon_options(), 'help' => 'Icon supplied with the plugin, used when no image is chosen above. Automatic: by type Id, then by service code.'],
+                    'image'         => ['label' => 'Image (price list)', 'type' => 'media', 'list' => true, 'help' => 'Chosen from the media library. Used only for the price list PDF (photo of the chapter); it is not shown elsewhere in the application, which keeps the plugin icon.'],
+                ] + (self::has_type_sketch() ? [
+                    'sketch'        => ['label' => 'Sketch (price list)', 'type' => 'media', 'list' => true, 'no_copy' => true, 'help' => 'Dimension sketch of the tank, from the media library. Printed at the top of the technical data page of this type in the price list PDF.'],
+                ] : []) + (self::has_type_icon() ? [
+                    'icon'          => ['label' => 'Plugin icon', 'type' => 'select', 'default' => '', 'options' => self::icon_options(), 'help' => 'Icon supplied with the plugin, shown for this type in the application. Automatic: by type Id, then by service code.'],
                 ] : []) + (self::has_type_material() ? [
                     'material'      => ['label' => 'Material badge', 'type' => 'select', 'list' => true, 'default' => '', 'no_copy' => true, 'options' => ['' => '— None —', 'v4a' => 'V4A (stainless steel)', 'enamel' => 'Enamel', 's235jr' => 'S235JR (carbon steel)'], 'help' => 'Small badge shown on the icon of this type in the « Select article type » window.'],
                 ] : []) + [

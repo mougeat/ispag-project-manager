@@ -190,7 +190,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->SetX($this->lMargin);
         $this->SetTextColor(0);
         if ($ch['rows']) $this->article_table($ch['columns'], $ch['rows']);
-        if (!empty($ch['tech'])) $this->tech_pages($ch['name'], $ch['tech']);
+        if (!empty($ch['tech'])) $this->tech_pages($ch['name'], $ch['tech'], (int) ($ch['sketch_id'] ?? 0));
         if (isset($photo['tmp'])) @unlink($photo['tmp']);
     }
 
@@ -497,7 +497,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     const TECH_LABEL_W   = 56;
 
     /** Nouvelle page « Données techniques » du chapitre : titre + nom du chapitre. */
-    protected function tech_heading($name) {
+    protected function tech_heading($name, $sketch_id = 0) {
         $this->AddPage();
         $this->SetFont('Arial', 'B', 13);
         $this->SetTextColor(...self::DARK);
@@ -512,6 +512,23 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->Cell(0, 6, $this->cleanStr($name), 0, 1, 'L');
         $this->Ln(3);
         $this->SetTextColor(0);
+        if ($sketch_id) $this->sketch($sketch_id);
+    }
+
+    /** Croquis du type en haut à droite de la page technique ; le tableau commence sous le croquis. Image illisible : ignorée. */
+    protected function sketch($attachment_id) {
+        $img = $this->photo_file($attachment_id);
+        if (!$img) return;
+        try {
+            $dims = $this->fit_image($img['file'], 80, 62);
+            $top  = 33;
+            $x    = $this->lMargin + $this->usable_width() - $dims[0];
+            $this->Image($img['file'], $x, $top, $dims[0], $dims[1], $img['type']);
+            if ($top + $dims[1] + 5 > $this->GetY()) $this->SetY($top + $dims[1] + 5);
+        } catch (Exception $e) {
+            // croquis illisible : la page s'imprime sans
+        }
+        if (isset($img['tmp'])) @unlink($img['tmp']);
     }
 
     /**
@@ -544,8 +561,8 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         return $out;
     }
 
-    protected function tech_pages($name, array $cols) {
-        $this->tech_heading($name);
+    protected function tech_pages($name, array $cols, $sketch_id = 0) {
+        $this->tech_heading($name, $sketch_id);
         $nb_blocks = (int) ceil(count($cols) / self::TECH_PER_BLOCK);            // blocs de même taille (11 articles : 6 + 5, pas 9 + 2)
         foreach (array_chunk($cols, (int) ceil(count($cols) / max(1, $nb_blocks))) as $block) {
             $lines = $this->tech_lines($block);
