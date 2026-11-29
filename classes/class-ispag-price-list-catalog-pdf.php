@@ -67,8 +67,9 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
      * @param array $data résultat de ISPAG_Price_List_Check::build()
      * @param array $fixed fichiers PDF de pages fixes : ['front' => chemin, 'back' => chemin] (vide = aucun). « front » vient après le sommaire,
      *                     « back » après le dernier chapitre. Sans la bibliothèque FPDI utilisable, la liste se génère sans pages fixes.
+     * @param int $logo_id logo de la médiathèque pour cette langue ; 0 ou illisible = logo du site (comportement de ISPAG_PDF_Generator)
      */
-    public static function generate(array $data, $date, $lang, array $fixed = []) {
+    public static function generate(array $data, $date, $lang, array $fixed = [], $logo_id = 0) {
         $lang  = isset(self::STRINGS[$lang]) ? $lang : 'fr';
         $fixed = array_filter(['front' => (string) ($fixed['front'] ?? ''), 'back' => (string) ($fixed['back'] ?? '')]);
         $class = self::class;
@@ -84,6 +85,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         for ($pass = 0; $pass < 2; $pass++) {
             $pdf = new $class('P', 'sales');
             $pdf->setup($lang, $date);
+            $pdf->use_logo($logo_id);
             $pdf->cover($date);
             $pdf->toc($data, $pages);
             if (!empty($fixed['front'])) $pdf->import_fixed($fixed['front']);
@@ -95,6 +97,34 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $pages = $pdf->chapter_pages;
         }
         return $pdf;
+    }
+
+    protected $pl_logo = null;
+
+    /** Logo propre à la liste (choisi par langue dans la médiathèque). Sans logo valide, le logo du site reste utilisé. */
+    protected function use_logo($attachment_id) {
+        $this->pl_logo = null;
+        $img = $this->photo_file($attachment_id);
+        if (!$img) return;
+        if (isset($img['tmp'])) {
+            $tmp = $img['tmp'];
+            register_shutdown_function(function () use ($tmp) { @unlink($tmp); });      // le fichier converti sert jusqu'à l'envoi du PDF
+        }
+        $this->pl_logo = $img;
+    }
+
+    /** Dessine le logo de la liste s'il est choisi, sinon celui du site. */
+    protected function drawLogo($x, $y, $max_w, $max_h = 0) {
+        if ($this->pl_logo) {
+            try {
+                $d = $this->fit_image($this->pl_logo['file'], $max_w, $max_h ?: $max_w);
+                $this->Image($this->pl_logo['file'], $x, $y, $d[0], $d[1], $this->pl_logo['type']);
+                return true;
+            } catch (\Throwable $e) {
+                // logo illisible : on retombe sur celui du site
+            }
+        }
+        return parent::drawLogo($x, $y, $max_w, $max_h);
     }
 
     /** Import des pages d'un PDF fourni (pages fixes) : seule la sous-classe FPDI le fait ; ici rien. @return int pages importées */
