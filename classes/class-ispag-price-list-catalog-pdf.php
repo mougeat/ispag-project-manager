@@ -8,6 +8,7 @@ defined('ABSPATH') || exit;
  * Contenu : couverture (titre, date de validité), sommaire avec numéros de page, puis un chapitre par type
  * (une nouvelle page, pastille du matériau, nom, description, tableau de prix). Un article sans prix valable affiche « - ».
  * Langues : FR et DE (textes de la liste ci-dessous, indépendants de la langue du site).
+ * Livret : nombre de pages multiple de 4 (pages de notes ajoutées à la fin) ; chaque chapitre commence sur une page paire.
  */
 class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
 
@@ -64,22 +65,46 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     /**
      * Construit le document. Deux passes : la première relève la page de chaque chapitre, la seconde écrit le sommaire avec ces numéros.
      * @param array $data résultat de ISPAG_Price_List_Check::build()
+     * @param array $fixed fichiers PDF de pages fixes : ['front' => chemin, 'back' => chemin] (vide = aucun). « front » vient après le sommaire,
+     *                     « back » après le dernier chapitre. Sans la bibliothèque FPDI utilisable, la liste se génère sans pages fixes.
      */
-    public static function generate(array $data, $date, $lang) {
+    public static function generate(array $data, $date, $lang, array $fixed = []) {
         $lang  = isset(self::STRINGS[$lang]) ? $lang : 'fr';
+        $fixed = array_filter(['front' => (string) ($fixed['front'] ?? ''), 'back' => (string) ($fixed['back'] ?? '')]);
+        $class = self::class;
+        if ($fixed) {
+            try {
+                if (class_exists('ISPAG_Price_List_Catalog_PDF_Fpdi')) $class = 'ISPAG_Price_List_Catalog_PDF_Fpdi';
+            } catch (\Throwable $e) {
+                $fixed = [];                      // FPDI inutilisable : pas de pages fixes, la liste reste générée
+            }
+        }
         $pages = [];
         $pdf   = null;
         for ($pass = 0; $pass < 2; $pass++) {
-            $pdf = new self('P', 'sales');
+            $pdf = new $class('P', 'sales');
             $pdf->setup($lang, $date);
             $pdf->cover($date);
             $pdf->toc($data, $pages);
+            if (!empty($fixed['front'])) $pdf->import_fixed($fixed['front']);
             foreach ($data['groups'] as $gi => $g) {
                 foreach ($g['chapters'] as $ch) $pdf->chapter($gi . '-' . $ch['id'], $g, $ch);
             }
+            if (!empty($fixed['back'])) $pdf->import_fixed($fixed['back']);
+            $pdf->pad_booklet();
             $pages = $pdf->chapter_pages;
         }
         return $pdf;
+    }
+
+    /** Import des pages d'un PDF fourni (pages fixes) : seule la sous-classe FPDI le fait ; ici rien. @return int pages importées */
+    protected function import_fixed($file) {
+        return 0;
+    }
+
+    /** Livret : le nombre total de pages doit être un multiple de 4 ; on complète avec des pages de notes à la fin (après les chapitres, le sommaire n'est pas décalé). */
+    protected function pad_booklet() {
+        while ($this->PageNo() % 4 !== 0) $this->notes_page();
     }
 
     protected function setup($lang, $date) {

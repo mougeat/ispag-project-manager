@@ -21,6 +21,7 @@ class ISPAG_Price_List_Check {
     const PAGE   = 'ispag-price-list-check';
     const ACTION = 'ispag_price_list_check_csv';
     const ACTION_PDF = 'ispag_price_list_check_pdf';
+    const ACTION_FIXED = 'ispag_price_list_fixed_save';
 
     /** Clés de conception lisibles (liste blanche) : clé => libellé de colonne. */
     const KEYS = [
@@ -37,6 +38,7 @@ class ISPAG_Price_List_Check {
         add_action('admin_menu', [self::class, 'admin_menu'], 20);
         add_action('admin_post_' . self::ACTION, [self::class, 'handle_csv']);
         add_action('admin_post_' . self::ACTION_PDF, [self::class, 'handle_pdf']);
+        add_action('admin_post_' . self::ACTION_FIXED, [self::class, 'handle_fixed_save']);
     }
 
     public static function admin_menu() {
@@ -328,6 +330,7 @@ class ISPAG_Price_List_Check {
         echo '<a class="button" href="' . esc_url(wp_nonce_url(add_query_arg(['action' => self::ACTION, 'date' => $date, 'lang' => $lang], admin_url('admin-post.php')), self::ACTION)) . '">Export CSV</a> '
             . '<a class="button button-primary" target="_blank" href="' . esc_url(wp_nonce_url(add_query_arg(['action' => self::ACTION_PDF, 'date' => $date, 'lang' => $lang], admin_url('admin-post.php')), self::ACTION_PDF)) . '">Export PDF</a></form>';
 
+        self::render_fixed();
         if (!ISPAG_Reference_Tables::has_type_price_list()) {
             echo '<div class="notice notice-warning inline"><p>The « Include in price list » column does not exist yet: open Reference tables → Article types once to create it.</p></div></div>';
             return;
@@ -406,6 +409,72 @@ class ISPAG_Price_List_Check {
     }
 
     /** PDF de la liste de prix (mêmes données que cette page : date et langue choisies). */
+    // ------------------------------------------------------------------ Pages fixes (PDF fournis)
+
+    const FIXED_POSITIONS = ['front' => 'Before the chapters (after the table of contents)', 'back' => 'After the chapters'];
+
+    public static function fixed_option($pos, $lang) {
+        return 'ispag_pl_fixed_' . $pos . '_' . $lang;
+    }
+
+    /** Chemins des PDF de pages fixes pour une langue : ['front' => chemin, 'back' => chemin] (positions sans PDF valide omises). */
+    public static function fixed_files($lang) {
+        $out = [];
+        foreach (array_keys(self::FIXED_POSITIONS) as $pos) {
+            $id = (int) get_option(self::fixed_option($pos, $lang), 0);
+            if ($id <= 0 || get_post_mime_type($id) !== 'application/pdf') continue;
+            $file = get_attached_file($id);
+            if ($file && is_readable($file)) $out[$pos] = $file;
+        }
+        return $out;
+    }
+
+    private static function render_fixed() {
+        wp_enqueue_media();
+        echo '<details style="margin:12px 0;max-width:900px"' . (isset($_GET['fixed_saved']) ? ' open' : '') . '><summary style="cursor:pointer;font-weight:600">Fixed pages (PDF to insert in the price list)</summary>';
+        echo '<p class="description">PDF files exported from Canva, one per language and position, A4 portrait. The price list adds its own header (logo, title, validity date) and footer on top of each page: '
+            . 'leave about 30 mm free at the top and 20 mm at the bottom. Without a PDF for a language and position, nothing is inserted.</p>';
+        if (isset($_GET['fixed_saved'])) echo '<div class="notice notice-success inline"><p>Fixed pages saved.</p></div>';
+        echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '"><input type="hidden" name="action" value="' . esc_attr(self::ACTION_FIXED) . '">';
+        wp_nonce_field(self::ACTION_FIXED);
+        echo '<table class="form-table" role="presentation"><tbody>';
+        foreach (self::FIXED_POSITIONS as $pos => $label) {
+            foreach (['fr' => 'FR', 'de' => 'DE'] as $l => $L) {
+                $name = self::fixed_option($pos, $l);
+                $id   = (int) get_option($name, 0);
+                $file = $id ? basename((string) get_attached_file($id)) : '';
+                echo '<tr><th scope="row">' . esc_html($label) . ' — ' . $L . '</th><td class="ispag-pl-fixed">'
+                    . '<input type="hidden" name="' . esc_attr($name) . '" value="' . esc_attr((string) $id) . '"> '
+                    . '<span class="ispag-pl-fixed-name">' . esc_html($file !== '' ? $file : '—') . '</span> '
+                    . '<button type="button" class="button ispag-pl-fixed-pick">Choose PDF</button> '
+                    . '<button type="button" class="button-link ispag-pl-fixed-clear">Remove</button></td></tr>';
+            }
+        }
+        echo '</tbody></table><p><button class="button button-primary">Save fixed pages</button></p></form></details>';
+        echo '<script>jQuery(function($){'
+            . '$(".ispag-pl-fixed-pick").on("click",function(e){e.preventDefault();var $c=$(this).closest(".ispag-pl-fixed");'
+            . 'var f=wp.media({title:"Choose PDF",button:{text:"Select"},multiple:false,library:{type:"application/pdf"}});'
+            . 'f.on("select",function(){var a=f.state().get("selection").first().toJSON();$c.find("input[type=hidden]").val(a.id);$c.find(".ispag-pl-fixed-name").text(a.filename||a.title);});f.open();});'
+            . '$(".ispag-pl-fixed-clear").on("click",function(e){e.preventDefault();var $c=$(this).closest(".ispag-pl-fixed");$c.find("input[type=hidden]").val("0");$c.find(".ispag-pl-fixed-name").text("—");});'
+            . '});</script>';
+    }
+
+    public static function handle_fixed_save() {
+        if (!current_user_can('manage_options') || !wp_verify_nonce($_POST['_wpnonce'] ?? '', self::ACTION_FIXED)) {
+            wp_die(esc_html__('Access denied', 'creation-reservoir'), '', ['response' => 403]);
+        }
+        foreach (array_keys(self::FIXED_POSITIONS) as $pos) {
+            foreach (['fr', 'de'] as $l) {
+                $name = self::fixed_option($pos, $l);
+                $id   = absint($_POST[$name] ?? 0);
+                if ($id && get_post_mime_type($id) !== 'application/pdf') $id = 0;      // seulement un PDF de la médiathèque
+                update_option($name, $id, false);
+            }
+        }
+        wp_safe_redirect(add_query_arg(['page' => self::PAGE, 'fixed_saved' => 1], admin_url('admin.php')));
+        exit;
+    }
+
     public static function handle_pdf() {
         if (!current_user_can('manage_options') || !wp_verify_nonce($_REQUEST['_wpnonce'] ?? '', self::ACTION_PDF)) {
             wp_die(esc_html__('Access denied', 'creation-reservoir'), '', ['response' => 403]);
@@ -416,7 +485,7 @@ class ISPAG_Price_List_Check {
         if (!$data['groups']) {
             wp_die(esc_html__('No type is included in the price list yet.', 'creation-reservoir'), '', ['response' => 404]);
         }
-        $pdf = ISPAG_Price_List_Catalog_PDF::generate($data, $date, $lang);
+        $pdf = ISPAG_Price_List_Catalog_PDF::generate($data, $date, $lang, self::fixed_files($lang));
         while (ob_get_level()) ob_end_clean();
         nocache_headers();
         $pdf->Output('I', 'ISPAG-Price-list-' . $date . '-' . $lang . '.pdf');
