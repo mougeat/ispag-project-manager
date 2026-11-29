@@ -17,12 +17,28 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             'article' => 'Article', 'price' => 'Prix [%s]', 'volume' => 'Volume [l]', 'erp' => 'ErP', 'exchanger' => 'Surface [m²]', 'pressure' => 'Pression [bar]',
             'power' => 'Puissance [kW]', 'immersion' => 'Immersion [mm]', 'exchanger_note' => 'Surface d\'échange : serpentin haut / serpentin bas.',
             'material' => ['v4a' => 'Inox', 'enamel' => 'Émaillé', 's235jr' => 'Acier', '' => 'Autres'],
+            'tech_title' => 'Données techniques', 'tech_dim' => 'Dimensions', 'tech_conn' => 'Raccords',
+            'tech' => ['volume' => 'Volume [l]', 'pressure' => 'Pression nominale [bar]', 'exchanger' => 'Surface d\'échange [m²]', 'erp' => 'Classe ErP',
+                       'd_in' => 'Ød [mm]', 'd_out' => 'ØD [mm]', 'height' => 'Hauteur [mm]', 'tilt' => 'Côte de basculement [mm]', 'flange' => 'Bride de révision'],
+            'conn' => ['cold_water_in_u_hot_out' => 'Eau froide / eau chaude', 'hp_exchanger' => 'Échangeur PAC', 'hp_and_solar_exchangers' => 'Échangeurs PAC et solaire',
+                       'primary_exchanger' => 'Échangeur primaire', 'upper_exchanger' => 'Échangeur haut', 'lower_solar_exchanger' => 'Échangeur bas (solaire)', 'exchangers' => 'Échangeurs',
+                       'recirculation' => 'Circulation', 'drain' => 'Vidange', 'anode' => 'Anode', 'sensor' => 'Sonde', 'electric_heater' => 'Corps de chauffe électrique',
+                       'service' => 'Service', 'heating_and_service' => 'Chauffage et service', 'system_in_out' => 'Départ / retour installation', 'vent_safety' => 'Purge / sécurité',
+                       'control_instruments' => 'Instruments de contrôle', 'service_electric_heater' => 'Service / corps de chauffe électrique'],
         ],
         'de' => [
             'title' => 'Preisliste', 'valid' => 'Preise gültig ab %s', 'excl' => 'Preise in %s, exkl. MwSt.', 'toc' => 'Inhalt', 'page' => 'Seite',
             'article' => 'Artikel', 'price' => 'Preis [%s]', 'volume' => 'Volumen [l]', 'erp' => 'ErP', 'exchanger' => 'Fläche [m²]', 'pressure' => 'Druck [bar]',
             'power' => 'Leistung [kW]', 'immersion' => 'Eintauchtiefe [mm]', 'exchanger_note' => 'Wärmetauscherfläche: oberer / unterer Register.',
             'material' => ['v4a' => 'Edelstahl', 'enamel' => 'Emailliert', 's235jr' => 'Stahl', '' => 'Andere'],
+            'tech_title' => 'Technische Daten', 'tech_dim' => 'Abmessungen', 'tech_conn' => 'Anschlüsse',
+            'tech' => ['volume' => 'Volumen [l]', 'pressure' => 'Nenndruck [bar]', 'exchanger' => 'Wärmetauscherfläche [m²]', 'erp' => 'ErP-Klasse',
+                       'd_in' => 'Ød [mm]', 'd_out' => 'ØD [mm]', 'height' => 'Höhe [mm]', 'tilt' => 'Kippmass [mm]', 'flange' => 'Revisionsflansch'],
+            'conn' => ['cold_water_in_u_hot_out' => 'Kaltwasser / Warmwasser', 'hp_exchanger' => 'Wärmetauscher WP', 'hp_and_solar_exchangers' => 'Wärmetauscher WP und Solar',
+                       'primary_exchanger' => 'Primärwärmetauscher', 'upper_exchanger' => 'Oberer Wärmetauscher', 'lower_solar_exchanger' => 'Unterer Wärmetauscher (Solar)', 'exchangers' => 'Wärmetauscher',
+                       'recirculation' => 'Zirkulation', 'drain' => 'Entleerung', 'anode' => 'Anode', 'sensor' => 'Fühler', 'electric_heater' => 'Elektro-Heizeinsatz',
+                       'service' => 'Service', 'heating_and_service' => 'Heizung und Service', 'system_in_out' => 'Vor- / Rücklauf Anlage', 'vent_safety' => 'Entlüftung / Sicherheit',
+                       'control_instruments' => 'Kontrollinstrumente', 'service_electric_heater' => 'Service / Elektro-Heizeinsatz'],
         ],
     ];
 
@@ -33,6 +49,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     protected $lang = 'fr';
     protected $currency = 'CHF';
     protected $chapter_pages = [];
+    protected $links = [];
 
     /**
      * Construit le document. Deux passes : la première relève la page de chaque chapitre, la seconde écrit le sommaire avec ces numéros.
@@ -106,8 +123,10 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
                 $this->SetFont('Arial', '', 10);
                 $this->SetTextColor(...self::DARK);
                 $this->SetDrawColor(...self::LINE);
-                $this->Cell($w - 16, 6.5, $this->cleanStr('  ' . $ch['name']), 'B', 0, 'L');
-                $this->Cell(16, 6.5, isset($pages[$gi . '-' . $ch['id']]) ? (string) $pages[$gi . '-' . $ch['id']] : '', 'B', 1, 'R');
+                $key = $gi . '-' . $ch['id'];
+                $this->links[$key] = $this->AddLink();           // lien interne vers la page du chapitre (fixé dans chapter())
+                $this->Cell($w - 16, 6.5, $this->cleanStr('  ' . $ch['name']), 'B', 0, 'L', false, $this->links[$key]);
+                $this->Cell(16, 6.5, isset($pages[$key]) ? (string) $pages[$key] : '', 'B', 1, 'R', false, $this->links[$key]);
             }
             $this->Ln(3);
         }
@@ -117,6 +136,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     protected function chapter($key, array $group, array $ch) {
         $this->AddPage();
         $this->chapter_pages[$key] = $this->PageNo();
+        if (isset($this->links[$key])) $this->SetLink($this->links[$key], 0, $this->PageNo());
         // Pastille du matériau
         $this->SetFillColor(...$this->accent_dark);
         $this->SetTextColor(255);
@@ -135,6 +155,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         }
         $this->SetTextColor(0);
         if ($ch['rows']) $this->article_table($ch['columns'], $ch['rows']);
+        if (!empty($ch['tech'])) $this->tech_pages($ch['name'], $ch['tech']);
     }
 
     // ------------------------------------------------------------------ Tableau
@@ -196,12 +217,124 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             }
             $ok = $r['price'] !== null && (float) $r['price'] > 0;
             $this->SetFont('Arial', 'B', 9);
-            $this->Cell(self::PRICE_W, $rh, $ok ? $this->cleanStr(ISPAG_Price_List_Check::price($r['price'])) . ' ' : '-', 'B', 1, 'R', $fill);
+            $this->Cell(self::PRICE_W, $rh, $ok ? $this->cleanStr(ISPAG_Price_List_Check::price_ch($r['price'])) . ' ' : '-', 'B', 1, 'R', $fill);
         }
         $this->SetTextColor(...self::MID);
         $this->SetFont('Arial', '', 8);
         if ($has_both) $this->Cell(0, 5, $this->cleanStr($this->t('exchanger_note')), 0, 1, 'L');
         $this->SetTextColor(0);
         $this->Ln(3);
+    }
+
+    // ------------------------------------------------------------------ Données techniques
+
+    const TECH_PER_BLOCK = 9;   // colonnes (articles) par tableau
+    const TECH_LABEL_W   = 56;
+
+    /** Nouvelle page « Données techniques » du chapitre : titre + nom du chapitre. */
+    protected function tech_heading($name) {
+        $this->AddPage();
+        $this->SetFont('Arial', 'B', 13);
+        $this->SetTextColor(...self::DARK);
+        $this->Cell(0, 8, $this->cleanStr(mb_strtoupper($this->t('tech_title'), 'UTF-8')), 0, 1, 'L');
+        $this->SetDrawColor(...$this->accent);
+        $this->SetLineWidth(0.6);
+        $this->Line($this->lMargin, $this->GetY(), $this->lMargin + 30, $this->GetY());
+        $this->SetLineWidth(0.2);
+        $this->SetFont('Arial', '', 9.5);
+        $this->SetTextColor(...self::MID);
+        $this->Ln(2);
+        $this->Cell(0, 6, $this->cleanStr($name), 0, 1, 'L');
+        $this->Ln(3);
+        $this->SetTextColor(0);
+    }
+
+    /**
+     * Lignes d'un bloc d'articles : [['type' => 'section', 'label'], ['type' => 'row', 'label', 'vals' => []], …]. Une ligne sans aucune valeur dans le bloc est omise.
+     * @param array $cols colonnes de ISPAG_Price_List_Check::tech()
+     */
+    protected function tech_lines(array $cols) {
+        $labels = self::STRINGS[$this->lang]['tech'];
+        $conn   = self::STRINGS[$this->lang]['conn'];
+        $get    = function ($c, $key) { return (string) ($c['v'][$key] ?? ''); };
+        $row = function ($label, $getter) use ($cols) {
+            $vals = array_map($getter, $cols);
+            return array_filter($vals, function ($v) { return $v !== ''; }) ? ['type' => 'row', 'label' => $label, 'vals' => $vals] : null;
+        };
+        $out = [];
+        foreach (['volume', 'pressure', 'exchanger', 'erp'] as $k) {
+            if ($r = $row($labels[$k], function ($c) use ($get, $k) { return $get($c, $k); })) $out[] = $r;
+        }
+        $sec = [];
+        foreach (['d_in', 'd_out', 'height', 'tilt'] as $k) {
+            if ($r = $row($labels[$k], function ($c) use ($get, $k) { return $get($c, $k); })) $sec[] = $r;
+        }
+        if ($sec) $out = array_merge($out, [['type' => 'section', 'label' => $this->t('tech_dim')]], $sec);
+        $sec = [];
+        foreach (ISPAG_Price_List_Check::CONNECTION_KEYS as $k) {
+            if ($r = $row($conn[$k] ?? $k, function ($c) use ($k) { return (string) ($c['v']['conn'][$k] ?? ''); })) $sec[] = $r;
+        }
+        if ($r = $row($labels['flange'], function ($c) use ($get) { return $get($c, 'flange'); })) $sec[] = $r;
+        if ($sec) $out = array_merge($out, [['type' => 'section', 'label' => $this->t('tech_conn')]], $sec);
+        return $out;
+    }
+
+    protected function tech_pages($name, array $cols) {
+        $this->tech_heading($name);
+        $nb_blocks = (int) ceil(count($cols) / self::TECH_PER_BLOCK);            // blocs de même taille (11 articles : 6 + 5, pas 9 + 2)
+        foreach (array_chunk($cols, (int) ceil(count($cols) / max(1, $nb_blocks))) as $block) {
+            $lines = $this->tech_lines($block);
+            if (!$lines) continue;
+            $rh = 5.6;
+            $need = 11 + count($lines) * $rh + 6;
+            if ($this->GetY() + $need > $this->PageBreakTrigger) $this->tech_heading($name);
+            $n  = count($block);
+            $cw = ($this->usable_width() - self::TECH_LABEL_W) / $n;
+            $x0 = $this->lMargin;
+
+            // En-tête : série (1re ligne) et volume nominal (2e ligne), comme « RET 200 » du V02
+            $y = $this->GetY();
+            $this->SetFillColor(...$this->accent);
+            $this->SetTextColor(255);
+            $this->SetDrawColor(255);
+            $this->SetFont('Arial', 'B', 8);
+            $this->SetXY($x0, $y);
+            $this->Cell(self::TECH_LABEL_W, 11, $this->cleanStr($this->t('article')), 1, 0, 'L', true);
+            foreach ($block as $i => $c) {
+                $this->SetXY($x0 + self::TECH_LABEL_W + $i * $cw, $y);
+                $this->Cell($cw, 5.5, $this->fit($c['series'], $cw, 8, 'B'), 'LTR', 0, 'C', true);
+            }
+            foreach ($block as $i => $c) {
+                $this->SetXY($x0 + self::TECH_LABEL_W + $i * $cw, $y + 5.5);
+                $this->Cell($cw, 5.5, $this->fit($c['vol'], $cw, 8, 'B'), 'LBR', 0, 'C', true);
+            }
+            $this->SetXY($x0, $y + 11);
+            $this->SetTextColor(...self::DARK);
+            $this->SetDrawColor(...self::LINE);
+
+            $i = 0;
+            foreach ($lines as $l) {
+                if ($this->GetY() + $rh > $this->PageBreakTrigger) $this->tech_heading($name);
+                $this->SetX($x0);
+                if ($l['type'] === 'section') {
+                    $this->SetFillColor(...$this->tint);
+                    $this->SetTextColor(...$this->accent);
+                    $this->SetFont('Arial', 'B', 8.5);
+                    $this->Cell($this->usable_width(), $rh, $this->cleanStr('  ' . $l['label']), 'B', 1, 'L', true);
+                    $this->SetTextColor(...self::DARK);
+                    $i = 0;
+                    continue;
+                }
+                $fill = ($i++ % 2) === 1;
+                $this->SetFillColor(247, 247, 247);
+                $this->SetFont('Arial', '', 8);
+                $this->Cell(self::TECH_LABEL_W, $rh, $this->fit('  ' . $l['label'], self::TECH_LABEL_W, 8), 'B', 0, 'L', $fill);
+                $this->SetFont('Arial', '', 8);
+                foreach ($l['vals'] as $v) $this->Cell($cw, $rh, $this->fit($v !== '' ? $v : '-', $cw, 8), 'B', 0, 'C', $fill);
+                $this->Ln($rh);
+            }
+            $this->Ln(6);
+        }
+        $this->SetTextColor(0);
     }
 }
