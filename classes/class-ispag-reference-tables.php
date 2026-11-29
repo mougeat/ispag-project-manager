@@ -47,7 +47,7 @@ class ISPAG_Reference_Tables {
 
     /** Colonnes ajoutées aux types d'article : « fournisseur par défaut » et « choisissable par les utilisateurs sans droit de gestion ». */
     public static function ensure_columns() {
-        if (get_option('ispag_ref_default_supplier_col') && get_option('ispag_ref_user_selectable_col') && get_option('ispag_ref_type_i18n_col') && get_option('ispag_ref_type_material_col') && get_option('ispag_ref_type_icon_col')) return;
+        if (get_option('ispag_ref_default_supplier_col') && get_option('ispag_ref_user_selectable_col') && get_option('ispag_ref_type_i18n_col') && get_option('ispag_ref_type_material_col') && get_option('ispag_ref_type_icon_col') && get_option('ispag_ref_type_price_list_col')) return;
         global $wpdb;
         $table = $wpdb->prefix . 'achats_type_prestations';
         if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $table)) !== $table) return;
@@ -57,6 +57,13 @@ class ISPAG_Reference_Tables {
         }
         if ($wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'icon'")) {
             update_option('ispag_ref_type_icon_col', 1, true);
+        }
+        // Case « Include in price list » : 0 par défaut (aucun type n'entre dans la liste de prix tant qu'on ne l'a pas coché)
+        if (!$wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'in_price_list'")) {
+            $wpdb->query("ALTER TABLE `{$table}` ADD COLUMN `in_price_list` TINYINT(1) NOT NULL DEFAULT 0");
+        }
+        if ($wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'in_price_list'")) {
+            update_option('ispag_ref_type_price_list_col', 1, true);
         }
         // Pastille « matériau » affichée sur l'icône du type dans la fenêtre de choix ('' = aucune, 'v4a', 'enamel', 's235jr')
         if (!$wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'material'")) {
@@ -135,6 +142,30 @@ class ISPAG_Reference_Tables {
     }
 
     // ------------------------------------------------------------------ Pastille matériau (types d'article)
+
+    /** La colonne in_price_list existe-t-elle ? (créée par ensure_columns) */
+    public static function has_type_price_list() {
+        return (bool) get_option('ispag_ref_type_price_list_col');
+    }
+
+    /**
+     * Ids des types d'article à intégrer à la liste de prix : case « Include in price list » cochée ET type choisissable
+     * par tous (« Selectable by all users » coché ; un type réservé aux gestionnaires n'est pas publié).
+     * Colonne pas encore créée : liste vide (rien n'est publié par défaut).
+     */
+    public static function price_list_type_ids() {
+        if (!self::has_type_price_list()) return [];
+        global $wpdb;
+        $table = $wpdb->prefix . 'achats_type_prestations';
+        $where = 'in_price_list = 1';
+        if (self::has_user_selectable()) $where .= ' AND user_selectable = 1';
+        return array_map('intval', (array) $wpdb->get_col("SELECT Id FROM `{$table}` WHERE {$where} ORDER BY sort ASC, Id ASC"));
+    }
+
+    /** La colonne user_selectable existe-t-elle ? (créée par ensure_columns) */
+    public static function has_user_selectable() {
+        return (bool) get_option('ispag_ref_user_selectable_col');
+    }
 
     /** La colonne material existe-t-elle ? (créée par ensure_columns) */
     public static function has_type_material() {
@@ -265,6 +296,9 @@ class ISPAG_Reference_Tables {
                 ] : []) + [
                     'delivery_time' => ['label' => 'Delivery time', 'type' => 'text', 'help' => 'Default delivery time shown for this type.'],
                     'user_selectable' => ['label' => 'Selectable by all users', 'type' => 'bool', 'list' => true, 'help' => 'When unchecked, only users who can manage orders can pick this type when adding an article.'],
+                ] + (self::has_type_price_list() ? [
+                    'in_price_list' => ['label' => 'Include in price list', 'type' => 'bool', 'list' => true, 'no_copy' => true, 'help' => 'Marks this type as a chapter of the sales price list. Ignored when « Selectable by all users » is unchecked. A copy of a type starts unchecked.'],
+                ] : []) + [
                     'default_supplier_id' => ['label' => 'Default supplier', 'type' => 'supplier', 'list' => true, 'help' => 'Supplier given to the articles created automatically for this type (e.g. insulation, welding). Not used for tanks.'],
                 ],
                 'usage' => [
