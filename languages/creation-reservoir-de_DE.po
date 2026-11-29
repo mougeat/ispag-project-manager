@@ -213,31 +213,31 @@ msgstr "Wählen Sie den Artikeltyp, um fortzufahren"
 msgid "No service types defined (table achats_type_prestations is empty)."
 msgstr "Keine Leistungsart definiert (die Tabelle achats_type_prestations ist leer)."
 
-#: classes/class-ispag-ajax-handler.php:1115
+#: classes/class-ispag-ajax-handler.php:1117
 msgid "This article belongs to an order, not to an offer: it cannot be deleted because purchases, plans, deliveries and invoicing may rely on it. Only an administrator can delete it."
 msgstr "Dieser Artikel gehört zu einem Auftrag und nicht zu einem Angebot: Er kann nicht gelöscht werden, da Einkäufe, Pläne, Lieferungen und die Fakturierung davon abhängen können. Nur ein Administrator kann ihn löschen."
 
-#: classes/class-ispag-ajax-handler.php:1121
+#: classes/class-ispag-ajax-handler.php:1123
 msgid "This article belongs to an order, not to an offer. Deleting it may break purchases, plans, deliveries and invoicing that rely on it, and cannot be undone. Delete it anyway?"
 msgstr "Dieser Artikel gehört zu einem Auftrag und nicht zu einem Angebot. Das Löschen kann Einkäufe, Pläne, Lieferungen und die Fakturierung stören, die davon abhängen, und ist nicht rückgängig zu machen. Trotzdem löschen?"
 
-#: classes/class-ispag-ajax-handler.php:1161
+#: classes/class-ispag-ajax-handler.php:1163
 msgid "Unauthorized or empty selection"
 msgstr "Auswahl nicht zulässig oder leer"
 
-#: classes/class-ispag-ajax-handler.php:1227
+#: classes/class-ispag-ajax-handler.php:1229
 msgid "%d article deleted"
 msgid_plural "%d articles deleted"
 msgstr[0] "%d Artikel gelöscht"
 msgstr[1] "%d Artikel gelöscht"
 
-#: classes/class-ispag-ajax-handler.php:1270
+#: classes/class-ispag-ajax-handler.php:1272
 msgid "%d selected article is concerned."
 msgid_plural "%d selected articles are concerned."
 msgstr[0] "%d ausgewählter Artikel ist betroffen."
 msgstr[1] "%d ausgewählte Artikel sind betroffen."
 
-#: classes/class-ispag-ajax-handler.php:1354
+#: classes/class-ispag-ajax-handler.php:1356
 msgid "Bulk update applied successfully"
 msgstr "Sammelaktualisierung erfolgreich angewendet"
 
@@ -301,11 +301,11 @@ msgstr "Sie sind nicht berechtigt, diese Zeile anzuzeigen"
 msgid "No deal ID defined"
 msgstr "Keine Deal-ID definiert"
 
-#: classes/class-ispag-article-repository.php:1146
+#: classes/class-ispag-article-repository.php:1153
 msgid "Article archived"
 msgstr "Artikel archiviert"
 
-#: classes/class-ispag-article-repository.php:1147
+#: classes/class-ispag-article-repository.php:1154
 msgid "Article unarchived"
 msgstr "Artikel aus dem Archiv geholt"
 
@@ -653,11 +653,11 @@ msgstr "Keine Lieferung entspricht Ihren Filtern."
 msgid "Fermer"
 msgstr "Schliessen"
 
-#: classes/class-ispag-calendar-livraisons.php:215
+#: classes/class-ispag-calendar-livraisons.php:216
 msgid "Livraison"
 msgstr "Lieferung"
 
-#: classes/class-ispag-calendar-livraisons.php:320
+#: classes/class-ispag-calendar-livraisons.php:321
 msgid "Aucune livraison ce mois-ci."
 msgstr "Keine Lieferung in diesem Monat."
 
@@ -3946,7 +3946,7 @@ msgstr "Deal-ID fehlt"
 msgid "Order generated"
 msgstr "Bestellung erstellt"
 
-#: classes/class-ispag-reference-tables.php:112
+#: classes/class-ispag-reference-tables.php:156
 msgid "Enamel"
 msgstr "Emaille"
 
@@ -3961,6 +3961,74 @@ msgstr "⚠️ Einsatz morgen, Tank nicht geliefert: %s"
 #: classes/class-ispag-site-work-alerts.php:88
 msgid "⚠️ Intervention in %1$d days, tank not delivered: %2$s"
 msgstr "⚠️ Einsatz in %1$d Tagen, Tank nicht geliefert: %2$s"
+
+#: classes/class-ispag-standard-article-description.php:106
+msgid "Inspection flange"
+msgstr "Inspektionsflansch"
+
+#: classes/class-ispag-standard-article-description.php:123
+msgid "Stainless steel"
+msgstr "Edelstahl"
+
+#: classes/class-ispag-standard-article-description.php:135
+msgid "Rigid polyurethane PU"
+msgstr "Hart-Polyurethan PU"
+
+#: classes/class-ispag-standard-article-description.php:152
+msgid "Cold water inlet / hot water outlet"
+msgstr "Kaltwassereintritt / Warmwasseraustritt"
+
+#: classes/class-ispag-standard-article-description.php:153
+msgid "Recirculation"
+msgstr "Zirkulation"
+
+#: classes/class-ispag-standard-article-description.php:154
+msgid "Drain"
+msgstr "Entleerung"
+
+#: classes/class-ispag-standard-article-description.php:155
+msgid "Service connection"
+msgstr "Service"
+
+#: classes/class-ispag-standard-article-description.php:156
+msgid "Anode"
+msgstr "Anode"
+
+#: classes/class-ispag-standard-article-description.php:157
+msgid "Sensor"
+msgstr "Fühler"
+
+#: classes/class-ispag-standard-article-description.php:158
+msgid "Electric heater"
+msgstr "Elektroheizstab"
+
+#: classes/class-ispag-standard-article-description.php:60
+msgid "effective capacity"
+msgstr "effektives Fassungsvermögen"
+
+#: classes/class-ispag-standard-article-description.php:69
+msgid "Uninsulated diameter"
+msgstr "Durchmesser ohne Isolation"
+
+#: classes/class-ispag-standard-article-description.php:70
+msgid "Insulated diameter"
+msgstr "Durchmesser mit Isolation"
+
+#: classes/class-ispag-standard-article-description.php:73
+msgid "Tipping height"
+msgstr "Kipphöhe"
+
+#: classes/class-ispag-standard-article-description.php:75
+msgid "Dimensions"
+msgstr "Abmessungen"
+
+#: classes/class-ispag-standard-article-description.php:79
+msgid "Empty weight"
+msgstr "Leergewicht"
+
+#: classes/class-ispag-standard-article-description.php:93
+msgid "Max. service"
+msgstr "Max. Betrieb"
 
 #: classes/class-ispag-standard-articles-pages.php:107
 msgid "Security check failed. Please reload the page."

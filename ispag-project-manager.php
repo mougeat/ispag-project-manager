@@ -43,6 +43,7 @@ spl_autoload_register(function ($class) {
 // Schéma de base de données : créé à l'activation, et re-vérifié à chaque chargement si la version change
 register_activation_hook(__FILE__, ['ISPAG_Installer', 'install']);
 ISPAG_Installer::init();
+ISPAG_Standard_Article_Description::init();   // filtre ispag_get_standard_article_description (texte construit depuis la conception)
 
 // Réglages (entreprise, centre de coût, états initiaux, coefficients de vente…) : page « ISPAG Settings »
 register_activation_hook(__FILE__, ['ISPAG_Settings', 'on_activation']);

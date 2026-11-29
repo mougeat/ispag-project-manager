@@ -888,7 +888,7 @@ class ISPAG_Article_Repository {
         $today = current_time('Y-m-d');
 
         $sql = $this->wpdb->prepare("
-            SELECT a.TitreArticle, a.description_ispag, f.company_name AS Fournisseur, a.Id,
+            SELECT a.TitreArticle, a.description_ispag, a.conception, a.TypeArticle, f.company_name AS Fournisseur, a.Id,
                 ph.sales_price
             FROM {$this->table_article} a
             LEFT JOIN {$this->table_article_purchase} ap ON ap.article_id = a.Id
@@ -906,9 +906,16 @@ class ISPAG_Article_Repository {
             return null;
         }
 
+        // Description : construite depuis la « conception » de l'article, dans la langue de l'utilisateur, si elle est reconnue ;
+        // sinon le texte saisi (description_ispag) comme avant
+        $description = ISPAG_Standard_Article_Description::for_article($results[0]);
+        if ($description === '') {
+            $description = html_entity_decode(apply_filters('ispag_get_insulation_description', $results[0]->description_ispag, intval($results[0]->Id)));
+        }
+
         $article_info = (object) [
             'TitreArticle'        => apply_filters('ispag_get_insulation_title', $results[0]->TitreArticle, intval($results[0]->Id)),
-            'description_ispag'   => html_entity_decode(apply_filters('ispag_get_insulation_description', $results[0]->description_ispag, intval($results[0]->Id))),
+            'description_ispag'   => $description,
             'sales_price'         => $results[0]->sales_price, // ← vient maintenant de ph
             'Id_article_standard' => $results[0]->Id,
             'suppliers'           => [],
