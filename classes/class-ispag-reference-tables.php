@@ -49,7 +49,7 @@ class ISPAG_Reference_Tables {
 
     /** Colonnes ajoutées aux types d'article : « fournisseur par défaut » et « choisissable par les utilisateurs sans droit de gestion ». */
     public static function ensure_columns() {
-        if (get_option('ispag_ref_default_supplier_col') && get_option('ispag_ref_user_selectable_col') && get_option('ispag_ref_type_i18n_col') && get_option('ispag_ref_type_material_col') && get_option('ispag_ref_type_icon_col') && get_option('ispag_ref_type_price_list_col') && get_option('ispag_ref_type_desc_i18n_col') && get_option('ispag_ref_type_sketch_col')) return;
+        if (get_option('ispag_ref_default_supplier_col') && get_option('ispag_ref_user_selectable_col') && get_option('ispag_ref_type_i18n_col') && get_option('ispag_ref_type_material_col') && get_option('ispag_ref_type_icon_col') && get_option('ispag_ref_type_price_list_col') && get_option('ispag_ref_type_desc_i18n_col') && get_option('ispag_ref_type_sketch_col') && get_option('ispag_ref_type_family_col')) return;
         global $wpdb;
         $table = $wpdb->prefix . 'achats_type_prestations';
         if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $table)) !== $table) return;
@@ -80,6 +80,13 @@ class ISPAG_Reference_Tables {
         }
         if ($wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'sketch'")) {
             update_option('ispag_ref_type_sketch_col', 1, true);
+        }
+        // Famille du type (liste « Articles standard » : première ligne de sélection) : clé de ISPAG_Reference_Tables::families(), '' = Autres
+        if (!$wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'family'")) {
+            $wpdb->query("ALTER TABLE `{$table}` ADD COLUMN `family` VARCHAR(20) NOT NULL DEFAULT ''");
+        }
+        if ($wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'family'")) {
+            update_option('ispag_ref_type_family_col', 1, true);
         }
         // Pastille « matériau » affichée sur l'icône du type dans la fenêtre de choix ('' = aucune, 'v4a', 'enamel', 's235jr')
         if (!$wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'material'")) {
@@ -213,6 +220,35 @@ class ISPAG_Reference_Tables {
         return (bool) get_option('ispag_ref_user_selectable_col');
     }
 
+    /** La colonne family existe-t-elle ? (créée par ensure_columns) */
+    public static function has_type_family() {
+        return (bool) get_option('ispag_ref_type_family_col');
+    }
+
+    /** Fragment SQL pour récupérer la famille d'un type ; colonne absente : chaîne vide (tous les types sont dans « Autres »). */
+    public static function type_family_select($alias = '') {
+        return self::has_type_family() ? ($alias !== '' ? $alias . '.' : '') . 'family AS family' : "'' AS family";
+    }
+
+    /**
+     * Familles proposées pour regrouper les types d'article (clé => libellé traduit), dans l'ordre d'affichage.
+     * La clé vide (« Autres ») regroupe les types sans famille ; elle n'est pas dans cette liste.
+     */
+    public static function families() {
+        return [
+            'tank'       => __('Custom tanks', 'creation-reservoir'),
+            'dhw'        => __('Domestic hot water', 'creation-reservoir'),
+            'energy'     => __('Energy and cold storage', 'creation-reservoir'),
+            'exchangers' => __('Heat exchangers', 'creation-reservoir'),
+            'services'   => __('Services', 'creation-reservoir'),
+        ];
+    }
+
+    /** Libellé de la famille « sans famille ». */
+    public static function family_other_label() {
+        return __('Other', 'creation-reservoir');
+    }
+
     /** La colonne material existe-t-elle ? (créée par ensure_columns) */
     public static function has_type_material() {
         return (bool) get_option('ispag_ref_type_material_col');
@@ -323,7 +359,7 @@ class ISPAG_Reference_Tables {
             'type_prestations' => [
                 'title' => 'Article types', 'table' => 'achats_type_prestations', 'pk' => 'Id', 'order' => 'sort',
                 'sortable' => true, 'duplicable' => true, 'name_column' => 'type', 'on_copy' => [self::class, 'copy_type_icon'],
-                'bulk' => ['in_price_list', 'user_selectable', 'stockManaged', 'material', 'default_supplier_id'],
+                'bulk' => ['in_price_list', 'user_selectable', 'stockManaged', 'material', 'family', 'default_supplier_id'],
                 'description' => 'Families of articles (product, insulation, welding…). The « service » code is used by the program: change it with care.',
                 'columns' => [
                     'type'          => ['label' => 'Name', 'type' => 'text', 'required' => true, 'list' => true, 'help' => 'Base name, in English.'],
@@ -345,6 +381,8 @@ class ISPAG_Reference_Tables {
                     'icon'          => ['label' => 'Plugin icon', 'type' => 'select', 'default' => '', 'options' => self::icon_options(), 'help' => 'Icon supplied with the plugin, shown for this type in the application. Automatic: by type Id, then by service code.'],
                 ] : []) + (self::has_type_material() ? [
                     'material'      => ['label' => 'Material badge', 'type' => 'select', 'list' => true, 'default' => '', 'no_copy' => true, 'options' => ['' => '— None —', 'v4a' => 'V4A (stainless steel)', 'enamel' => 'Enamel', 's235jr' => 'S235JR (carbon steel)'], 'help' => 'Small badge shown on the icon of this type in the « Select article type » window.'],
+                ] : []) + (self::has_type_family() ? [
+                    'family'        => ['label' => 'Family', 'type' => 'select', 'list' => true, 'default' => '', 'options' => ['' => self::family_other_label()] + self::families(), 'help' => 'First row of the type selector on the « Standard articles » list. Types left on « Other » are grouped together.'],
                 ] : []) + [
                     'delivery_time' => ['label' => 'Delivery time', 'type' => 'text', 'help' => 'Default delivery time shown for this type.'],
                     'user_selectable' => ['label' => 'Selectable by all users', 'type' => 'bool', 'list' => true, 'help' => 'When unchecked, only users who can manage orders can pick this type when adding an article.'],

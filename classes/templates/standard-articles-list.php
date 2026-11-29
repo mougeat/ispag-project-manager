@@ -1,14 +1,15 @@
 <?php
 /**
  * Liste des articles standard.
- * Variables : $result, $types, $type_name, $suppliers, $can_edit, $can_purch, $currency, $filters (type, search, supplier, no_purch, outdated), $export_url, $outdated_months
+ * Variables : $result, $types (avec family et material), $type_name, $type_counts, $suppliers, $can_edit, $can_purch, $currency, $filters (type, family, search, supplier, no_purch, outdated), $export_url, $outdated_months
  */
 defined('ABSPATH') || exit;
 
-$base_url = remove_query_arg(['pg', 'type', 'q', 'supplier', 'no_purchase', 'outdated', 'status', 'low']);
+$base_url = remove_query_arg(['pg', 'type', 'family', 'q', 'supplier', 'no_purchase', 'outdated', 'status', 'low']);
 $link = function (array $extra) use ($base_url, $filters) {
     $args = array_filter([
         'type'        => $filters['type'],
+        'family'      => $filters['family'],
         'q'           => $filters['search'],
         'supplier'    => $filters['supplier'],
         'no_purchase' => $filters['no_purch'] ? 1 : 0,
@@ -17,6 +18,30 @@ $link = function (array $extra) use ($base_url, $filters) {
         'low'         => !empty($filters['low']) ? 1 : 0,
     ]);
     return esc_url(add_query_arg(array_filter(array_merge($args, $extra), function ($v) { return $v !== '' && $v !== 0 && $v !== null; }), $base_url));
+};
+
+// Familles (première ligne de sélection) et types de chaque famille (seconde ligne). Les types sans famille sont dans « other ».
+$groups = [];
+foreach (ISPAG_Reference_Tables::families() + ['other' => ISPAG_Reference_Tables::family_other_label()] as $fk => $flabel) {
+    $groups[$fk] = ['label' => $flabel, 'types' => [], 'count' => 0];
+}
+$type_by_id = [];
+foreach ($types as $t) {
+    $fk = $t->family !== '' ? $t->family : 'other';
+    $groups[$fk]['types'][]  = $t;
+    $groups[$fk]['count']   += $type_counts[(int) $t->Id] ?? 0;
+    $type_by_id[(int) $t->Id] = $t;
+}
+$groups      = array_filter($groups, function ($g) { return !empty($g['types']); });
+$total_count = array_sum($type_counts);
+// Une seule famille (familles pas encore attribuées dans « Reference tables ») : on affiche directement tous les types
+$show_families = count($groups) > 1;
+$types_row     = $show_families ? ($groups[$filters['family']]['types'] ?? []) : $types;
+
+/** Pastille de matériau (V4A, émail…) : distingue les types portant le même nom. */
+$mat_badge = function ($t) {
+    $b = ISPAG_Reference_Tables::material_badge($t->material ?? '');
+    return $b ? '<span class="ispag-std-mat" style="background:' . esc_attr($b['bg']) . ';">' . esc_html($b['label']) . '</span>' : '';
 };
 ?>
 <div class="ispag-std-wrap ispag-std-wrap--list">
@@ -50,20 +75,37 @@ $link = function (array $extra) use ($base_url, $filters) {
         </form>
     <?php endif; ?>
 
-    <!-- Filtre par type -->
-    <div class="ispag-std-chips">
-        <a class="ispag-std-chip <?php echo $filters['type'] ? '' : 'is-active'; ?>" href="<?php echo $link(['type' => 0]); ?>"><?php esc_html_e('All Types', 'creation-reservoir'); ?></a>
-        <?php foreach ($types as $t): ?>
-            <a class="ispag-std-chip <?php echo (int) $filters['type'] === (int) $t->Id ? 'is-active' : ''; ?>" href="<?php echo $link(['type' => (int) $t->Id]); ?>"
-               <?php echo preg_match('/^#[0-9a-fA-F]{3,8}$/', (string) $t->color) ? 'style="--chip:' . esc_attr($t->color) . ';"' : ''; ?>>
-                <?php echo esc_html($t->type); ?>
+    <!-- Sélection : famille (ligne 1) puis type (ligne 2). Un seul type à la fois ; une famille seule affiche tous ses types. -->
+    <?php if ($show_families): ?>
+        <nav class="ispag-std-families" aria-label="<?php esc_attr_e('Article families', 'creation-reservoir'); ?>">
+            <a class="ispag-std-family <?php echo $filters['family'] === '' ? 'is-active' : ''; ?>" href="<?php echo $link(['family' => '', 'type' => 0]); ?>"<?php echo $filters['family'] === '' ? ' aria-current="true"' : ''; ?>>
+                <?php esc_html_e('All Types', 'creation-reservoir'); ?> <span class="ispag-std-count"><?php echo (int) $total_count; ?></span>
             </a>
-        <?php endforeach; ?>
-    </div>
+            <?php foreach ($groups as $fk => $g): ?>
+                <a class="ispag-std-family <?php echo $filters['family'] === $fk ? 'is-active' : ''; ?>" href="<?php echo $link(['family' => $fk, 'type' => 0]); ?>"<?php echo $filters['family'] === $fk ? ' aria-current="true"' : ''; ?>>
+                    <?php echo esc_html($g['label']); ?> <span class="ispag-std-count"><?php echo (int) $g['count']; ?></span>
+                </a>
+            <?php endforeach; ?>
+        </nav>
+    <?php endif; ?>
+    <?php if ($types_row): ?>
+        <div class="ispag-std-chips ispag-std-chips--types">
+            <a class="ispag-std-chip <?php echo $filters['type'] ? '' : 'is-active'; ?>" href="<?php echo $link(['family' => $show_families ? $filters['family'] : '', 'type' => 0]); ?>">
+                <?php echo $show_families ? esc_html__('All', 'creation-reservoir') : esc_html__('All Types', 'creation-reservoir'); ?>
+            </a>
+            <?php foreach ($types_row as $t): $n = (int) ($type_counts[(int) $t->Id] ?? 0); ?>
+                <a class="ispag-std-chip <?php echo (int) $filters['type'] === (int) $t->Id ? 'is-active' : ''; ?> <?php echo $n ? '' : 'is-empty'; ?>" href="<?php echo $link(['family' => '', 'type' => (int) $t->Id]); ?>"
+                   <?php echo preg_match('/^#[0-9a-fA-F]{3,8}$/', (string) $t->color) ? 'style="--chip:' . esc_attr($t->color) . ';"' : ''; ?>>
+                    <span class="ispag-std-dot" aria-hidden="true"></span><?php echo esc_html($t->type); ?><?php echo $mat_badge($t); ?> <span class="ispag-std-count"><?php echo $n; ?></span>
+                </a>
+            <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
 
     <!-- Recherche + filtres -->
     <form method="get" class="ispag-toolbar ispag-std-toolbar">
         <?php if ($filters['type']): ?><input type="hidden" name="type" value="<?php echo (int) $filters['type']; ?>"><?php endif; ?>
+        <?php if (!$filters['type'] && $filters['family'] !== ''): ?><input type="hidden" name="family" value="<?php echo esc_attr($filters['family']); ?>"><?php endif; ?>
         <input type="search" name="q" value="<?php echo esc_attr($filters['search']); ?>" placeholder="<?php esc_attr_e('Search by title or reference...', 'creation-reservoir'); ?>" class="ispag-search-field">
         <span class="ispag-kanban-filter-wrapper">
             <select name="status" aria-label="<?php esc_attr_e('Status', 'creation-reservoir'); ?>">
@@ -172,7 +214,7 @@ $link = function (array $extra) use ($base_url, $filters) {
                 <tr class="project-row-item ispag-std-row<?php echo (int) $row->is_active ? '' : ' is-disabled'; ?>" data-href="<?php echo esc_url($url); ?>">
                     <?php if ($bulk): ?><td class="ispag-std-sel-col"><input type="checkbox" class="ispag-std-sel" value="<?php echo (int) $row->Id; ?>" aria-label="<?php echo esc_attr(sprintf(__('Select %s', 'creation-reservoir'), $row->TitreArticle)); ?>"></td><?php endif; ?>
                     <td class="thumb"><?php echo ISPAG_Standard_Articles_Pages::thumb($row->image); ?></td>
-                    <td><?php echo esc_html($type_name[(int) $row->TypeArticle] ?? '—'); ?></td>
+                    <td><?php echo esc_html($type_name[(int) $row->TypeArticle] ?? '—'); ?><?php echo isset($type_by_id[(int) $row->TypeArticle]) ? $mat_badge($type_by_id[(int) $row->TypeArticle]) : ''; ?></td>
                     <td><?php echo esc_html($row->ref_article_ispag); ?></td>
                     <td class="td-title"><strong><a href="<?php echo esc_url($url); ?>" class="project-link"><?php echo esc_html($row->TitreArticle); ?></a></strong><?php if (!(int) $row->is_active): ?> <span class="ispag-std-badge is-warn" title="<?php esc_attr_e('Not offered when creating an article', 'creation-reservoir'); ?>"><?php esc_html_e('Disabled', 'creation-reservoir'); ?></span><?php endif; ?></td>
                     <td class="num"><?php echo esc_html(ISPAG_Standard_Articles_Pages::money($row->current_price)); ?></td>

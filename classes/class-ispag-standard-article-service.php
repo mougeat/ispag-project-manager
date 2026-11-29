@@ -70,12 +70,40 @@ class ISPAG_Standard_Article_Service {
     /** Types d'article ; « type » est déjà le nom dans la langue affichée (« type_raw » = nom de base, en anglais). */
     public static function types() {
         global $wpdb;
-        $rows = (array) $wpdb->get_results('SELECT Id, type, ' . ISPAG_Reference_Tables::type_i18n_select() . ', color FROM ' . self::t('achats_type_prestations') . ' ORDER BY sort ASC, type ASC');
+        $rows = (array) $wpdb->get_results('SELECT Id, type, ' . ISPAG_Reference_Tables::type_i18n_select() . ', ' . ISPAG_Reference_Tables::type_material_select() . ', ' . ISPAG_Reference_Tables::type_family_select() . ', color FROM ' . self::t('achats_type_prestations') . ' ORDER BY sort ASC, type ASC');
+        $families = ISPAG_Reference_Tables::families();
         foreach ($rows as $r) {
             $r->type_raw = $r->type;
             $r->type     = ISPAG_Reference_Tables::localize($r->type_raw, $r->type_i18n);
+            // Famille inconnue (clé retirée de la liste) = « Autres », pour qu'aucun type ne disparaisse de la liste
+            $r->family   = isset($families[(string) $r->family]) ? (string) $r->family : '';
         }
         return $rows;
+    }
+
+    /** Clé de famille valide (clé de ISPAG_Reference_Tables::families() ou « other ») ; '' sinon. */
+    public static function clean_family($family) {
+        $family = sanitize_key((string) $family);
+        return ($family === 'other' || isset(ISPAG_Reference_Tables::families()[$family])) ? $family : '';
+    }
+
+    /** Ids des types d'une famille (clé « other » = types sans famille). */
+    public static function type_ids_of_family($family) {
+        $ids = [];
+        foreach (self::types() as $t) {
+            if (($t->family !== '' ? $t->family : 'other') === $family) $ids[] = (int) $t->Id;
+        }
+        return $ids;
+    }
+
+    /** Nombre d'articles par type (tous les articles, sans autre filtre) : [Id du type => nombre]. */
+    public static function type_counts() {
+        global $wpdb;
+        $counts = [];
+        foreach ((array) $wpdb->get_results('SELECT TypeArticle AS t, COUNT(*) AS n FROM ' . self::t('achats_articles') . ' GROUP BY TypeArticle') as $r) {
+            $counts[(int) $r->t] = (int) $r->n;
+        }
+        return $counts;
     }
 
     public static function type_names() {
@@ -95,7 +123,7 @@ class ISPAG_Standard_Article_Service {
     // ------------------------------------------------------------------ Liste
 
     /**
-     * @param array $args type (int), search (string), supplier (int), no_purchase (bool), page (int), status ('active' | 'inactive' | '' = tous)
+     * @param array $args type (int), types (int[] : types d'une famille, ignoré si type est donné), search (string), supplier (int), no_purchase (bool), page (int), status ('active' | 'inactive' | '' = tous)
      * @return array ['rows' => [...], 'total' => int, 'pages' => int]
      */
     public static function search(array $args) {
@@ -109,6 +137,9 @@ class ISPAG_Standard_Article_Service {
         if (!empty($args['type'])) {
             $where[]  = 'a.TypeArticle = %d';
             $params[] = (int) $args['type'];
+        } elseif (isset($args['types']) && is_array($args['types'])) {   // plusieurs types (une famille) ; liste vide = aucun résultat
+            $tids = array_values(array_filter(array_map('intval', $args['types'])));
+            $where[] = $tids ? 'a.TypeArticle IN (' . implode(',', $tids) . ')' : '1=0';
         }
         if (!empty($args['search'])) {
             $like     = '%' . $wpdb->esc_like($args['search']) . '%';
