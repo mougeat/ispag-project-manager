@@ -10,7 +10,10 @@
         var body = new URLSearchParams();
         body.append('action', 'ispag_std_' + action);
         body.append('nonce', ispagStd.nonce);
-        Object.keys(data).forEach(function (k) { body.append(k, data[k]); });
+        Object.keys(data).forEach(function (k) {
+            if (Array.isArray(data[k])) data[k].forEach(function (v) { body.append(k + '[]', v); });
+            else body.append(k, data[k]);
+        });
         return fetch(ispagStd.ajax_url, { method: 'POST', credentials: 'same-origin', body: body })
             .then(function (r) { return r.json(); })
             .then(function (res) {
@@ -34,6 +37,31 @@
         var row = e.target.closest('.ispag-std-row');
         if (row && !e.target.closest('a, button, input, select')) window.location.href = row.dataset.href;
     });
+
+    // Modification en masse : « tout sélectionner » et bouton « Apply to selected »
+    var selAll = document.getElementById('ispag-std-sel-all');
+    if (selAll) {
+        selAll.addEventListener('change', function () {
+            document.querySelectorAll('.ispag-std-sel').forEach(function (c) { c.checked = selAll.checked; });
+        });
+    }
+    var bulkBtn = document.getElementById('ispag-std-bulk-apply');
+    if (bulkBtn) {
+        var bulkBar = document.getElementById('ispag-std-bulk'), bulkMsg = bulkBar.querySelector('.ispag-std-bulk-msg');
+        var bulkSay = function (text, isError) { bulkMsg.textContent = text; bulkMsg.classList.toggle('is-error', !!isError); };
+        bulkBtn.addEventListener('click', function () {
+            var ids = Array.prototype.map.call(document.querySelectorAll('.ispag-std-sel:checked'), function (c) { return c.value; });
+            if (!ids.length) { bulkSay(ispagStd.bulk_none, true); return; }
+            var data = { ids: ids };
+            bulkBar.querySelectorAll('[data-bulk]').forEach(function (f) { data[f.dataset.bulk] = f.value; });
+            bulkBtn.disabled = true;
+            bulkSay('…', false);
+            post('bulk', data).then(function (d) {
+                bulkSay(ispagStd.bulk_done.replace('%1$d', d.done).replace('%2$d', d.failed), d.failed > 0);
+                setTimeout(function () { window.location.reload(); }, d.failed > 0 ? 2500 : 800);
+            }).catch(function (err) { bulkBtn.disabled = false; bulkSay(err.message, true); });
+        });
+    }
 
     // Stock : seuil minimum et quantité à commander, modifiables dans la liste (enregistrés dès que la case perd le focus)
     document.addEventListener('change', function (e) {

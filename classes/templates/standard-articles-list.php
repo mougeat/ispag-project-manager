@@ -100,10 +100,42 @@ $link = function (array $extra) use ($base_url, $filters) {
         <a href="<?php echo esc_url($base_url); ?>" class="ispag-btn ispag-btn-secondary-outlined"><?php esc_html_e('Clear Filters', 'creation-reservoir'); ?></a>
     </form>
 
+    <?php $bulk = $can_edit || (!empty($show_stock) && !empty($can_stock)); ?>
+    <?php if ($bulk): ?>
+        <div class="ispag-std-bulk" id="ispag-std-bulk">
+            <strong><?php esc_html_e('With the ticked articles of this page:', 'creation-reservoir'); ?></strong>
+            <?php if ($can_edit): ?>
+                <label><?php esc_html_e('Status', 'creation-reservoir'); ?>
+                    <select data-bulk="active">
+                        <option value="__keep"><?php esc_html_e('— Leave unchanged —', 'creation-reservoir'); ?></option>
+                        <option value="1"><?php esc_html_e('Activate', 'creation-reservoir'); ?></option>
+                        <option value="0"><?php esc_html_e('Disable', 'creation-reservoir'); ?></option>
+                    </select>
+                </label>
+                <label><?php esc_html_e('Type', 'creation-reservoir'); ?>
+                    <select data-bulk="type">
+                        <option value="__keep"><?php esc_html_e('— Leave unchanged —', 'creation-reservoir'); ?></option>
+                        <?php foreach ($types as $t): ?>
+                            <option value="<?php echo (int) $t->Id; ?>"><?php echo esc_html($t->type); ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </label>
+            <?php endif; ?>
+            <?php if (!empty($show_stock) && !empty($can_stock)): ?>
+                <label title="<?php esc_attr_e('Minimum free stock: below it, a purchase request is created automatically (0 = none)', 'creation-reservoir'); ?>"><?php esc_html_e('Min. stock', 'creation-reservoir'); ?>
+                    <input type="number" min="0" step="any" data-bulk="min" placeholder="<?php esc_attr_e('Unchanged', 'creation-reservoir'); ?>">
+                </label>
+            <?php endif; ?>
+            <button type="button" class="ispag-btn ispag-btn-primary" id="ispag-std-bulk-apply"><?php esc_html_e('Apply to selected', 'creation-reservoir'); ?></button>
+            <span class="ispag-std-bulk-msg" role="status" aria-live="polite"></span>
+        </div>
+    <?php endif; ?>
+
     <div class="ispag-table-wrapper ispag-card">
         <table class="ispag-project-table ispag-std-table">
             <thead>
                 <tr>
+                    <?php if ($bulk): ?><th class="ispag-std-sel-col"><input type="checkbox" id="ispag-std-sel-all" aria-label="<?php esc_attr_e('Select all', 'creation-reservoir'); ?>"></th><?php endif; ?>
                     <th></th>
                     <th><?php esc_html_e('Type', 'creation-reservoir'); ?></th>
                     <th><?php esc_html_e('ISPAG Reference', 'creation-reservoir'); ?></th>
@@ -121,11 +153,12 @@ $link = function (array $extra) use ($base_url, $filters) {
             </thead>
             <tbody>
             <?php if (empty($result['rows'])): ?>
-                <tr><td colspan="<?php echo 8 + (!empty($show_stock) ? 3 : 0); ?>" style="text-align:center;"><?php esc_html_e('No articles found.', 'creation-reservoir'); ?></td></tr>
+                <tr><td colspan="<?php echo 8 + ($bulk ? 1 : 0) + (!empty($show_stock) ? 3 : 0); ?>" style="text-align:center;"><?php esc_html_e('No articles found.', 'creation-reservoir'); ?></td></tr>
             <?php endif; ?>
             <?php foreach ($result['rows'] as $row):
                 $url = ISPAG_Standard_Article_Service::article_url($row->Id); ?>
                 <tr class="project-row-item ispag-std-row<?php echo (int) $row->is_active ? '' : ' is-disabled'; ?>" data-href="<?php echo esc_url($url); ?>">
+                    <?php if ($bulk): ?><td class="ispag-std-sel-col"><input type="checkbox" class="ispag-std-sel" value="<?php echo (int) $row->Id; ?>" aria-label="<?php echo esc_attr(sprintf(__('Select %s', 'creation-reservoir'), $row->TitreArticle)); ?>"></td><?php endif; ?>
                     <td class="thumb"><?php echo ISPAG_Standard_Articles_Pages::thumb($row->image); ?></td>
                     <td><?php echo esc_html($type_name[(int) $row->TypeArticle] ?? '—'); ?></td>
                     <td><?php echo esc_html($row->ref_article_ispag); ?></td>
