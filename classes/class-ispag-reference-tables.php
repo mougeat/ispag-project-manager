@@ -22,6 +22,7 @@ defined('ABSPATH') || exit;
  *     'sortable'    => true,                            // facultatif : glisser-déposer des lignes (la colonne 'order' doit être de type int ; elle est renumérotée 1, 2, 3…)
  *     'duplicable'  => true,                            // facultatif : lien « Duplicate » (copie placée juste après la ligne d'origine)
  *     'on_copy'     => callable($data, $row),           // facultatif : ajuste les valeurs d'une copie avant son enregistrement (même clés que $data)
+ *     'bulk'        => ['colonne', …],                  // facultatif : colonnes modifiables en masse (cases à cocher + barre « With the selected rows »). Types : bool, select, supplier.
  *     'name_column' => 'colonne',                       // facultatif : colonne à laquelle « (copy) » est ajouté à la duplication (sinon la 1re colonne texte obligatoire)
  *   ]
  * Colonne avec 'no_copy' => true : remise à sa valeur par défaut dans une copie (ex. traductions, pastille matériau).
@@ -38,6 +39,7 @@ class ISPAG_Reference_Tables {
         add_action('admin_post_ispag_ref_save', [self::class, 'handle_save']);
         add_action('admin_post_ispag_ref_delete', [self::class, 'handle_delete']);
         add_action('admin_post_ispag_ref_duplicate', [self::class, 'handle_duplicate']);
+        add_action('admin_post_ispag_ref_bulk', [self::class, 'handle_bulk']);
         add_action('wp_ajax_ispag_ref_reorder', [self::class, 'handle_reorder']);
         add_action('admin_enqueue_scripts', [self::class, 'enqueue']);
         add_action('init', [self::class, 'ensure_columns']);
@@ -309,6 +311,7 @@ class ISPAG_Reference_Tables {
             'type_prestations' => [
                 'title' => 'Article types', 'table' => 'achats_type_prestations', 'pk' => 'Id', 'order' => 'sort',
                 'sortable' => true, 'duplicable' => true, 'name_column' => 'type', 'on_copy' => [self::class, 'copy_type_icon'],
+                'bulk' => ['in_price_list', 'user_selectable', 'stockManaged', 'material', 'default_supplier_id'],
                 'description' => 'Families of articles (product, insulation, welding…). The « service » code is used by the program: change it with care.',
                 'columns' => [
                     'type'          => ['label' => 'Name', 'type' => 'text', 'required' => true, 'list' => true, 'help' => 'Base name, in English.'],
@@ -439,6 +442,10 @@ class ISPAG_Reference_Tables {
             .ispag-ref-handle:hover{color:#2271b1}
             .ispag-ref-list tr.ui-sortable-helper{background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.25)}
             .ispag-ref-list tr.ispag-ref-placeholder td{background:#f0f6fc;border-top:2px dashed #2271b1;border-bottom:2px dashed #2271b1}
+            .ispag-ref-bulk{background:#fff;border:1px solid #c3c4c7;border-radius:4px;padding:10px 14px;margin:12px 0 0;max-width:1100px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end}
+            .ispag-ref-bulk label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:#50575e}
+            .ispag-ref-bulk strong{flex-basis:100%}
+            .ispag-ref-sel-col{width:24px;text-align:center}
             .ispag-ref-status{margin-left:8px;color:#00a32a}
             .ispag-ref-status.is-error{color:#b32d2e}
         ');
@@ -503,6 +510,10 @@ class ISPAG_Reference_Tables {
             [$class, $text] = $map[$_GET['msg']];
             echo '<div class="notice notice-' . esc_attr($class) . ' is-dismissible"><p>' . esc_html($text) . '</p></div>';
         }
+        if (!empty($_GET['msg']) && $_GET['msg'] === 'bulk') {
+            $n = isset($_GET['n']) ? absint($_GET['n']) : 0;
+            echo '<div class="notice notice-success is-dismissible"><p>' . esc_html(sprintf('Bulk edit applied: %d row(s) changed.', $n)) . '</p></div>';
+        }
         if (!empty($_GET['err'])) {
             echo '<div class="notice notice-error"><p>' . esc_html(sanitize_text_field(wp_unslash($_GET['err']))) . '</p></div>';
         }
@@ -519,20 +530,26 @@ class ISPAG_Reference_Tables {
 
         $sortable  = self::is_sortable($t);
         $duplicate = !empty($t['duplicable']);
+        $bulk      = self::bulk_columns($t);
+        if ($bulk) self::render_bulk_bar($t, $bulk);
         if ($sortable) {
             echo '<p class="description" style="margin:8px 0 0;">Drag a row by its handle (☰) to change the order: it is saved immediately.<span class="ispag-ref-status" role="status" aria-live="polite"></span></p>';
         }
         echo '<table class="widefat striped ispag-ref-list" style="max-width:1100px;margin-top:8px;"'
            . ($sortable ? ' data-sortable="1" data-tab="' . esc_attr($t['key']) . '" data-order-col="' . esc_attr($t['order']) . '"' : '') . '><thead><tr>'
-           . ($sortable ? '<th style="width:24px;"></th>' : '') . '<th style="width:50px;">ID</th>';
+           . ($sortable ? '<th style="width:24px;"></th>' : '')
+           . ($bulk ? '<th class="ispag-ref-sel-col"><input type="checkbox" class="ispag-ref-sel-all" aria-label="Select all"></th>' : '')
+           . '<th style="width:50px;">ID</th>';
         foreach ($cols as $c) echo '<th>' . esc_html($c['label']) . '</th>';
         echo '<th style="width:' . ($duplicate ? 200 : 140) . 'px;">Actions</th></tr></thead><tbody>';
-        if (!$rows) echo '<tr><td colspan="' . (count($cols) + 2 + ($sortable ? 1 : 0)) . '">Nothing yet.</td></tr>';
+        if (!$rows) echo '<tr><td colspan="' . (count($cols) + 2 + ($sortable ? 1 : 0) + ($bulk ? 1 : 0)) . '">Nothing yet.</td></tr>';
 
         foreach ($rows as $r) {
             $id = (int) $r->{$t['pk']};
             echo '<tr data-id="' . $id . '"' . ($id === $editing ? ' style="background:#fff8e5;"' : '') . '>'
-               . ($sortable ? '<td class="ispag-ref-handle" title="Drag to reorder" aria-label="Drag to reorder">☰</td>' : '') . '<td>' . $id . '</td>';
+               . ($sortable ? '<td class="ispag-ref-handle" title="Drag to reorder" aria-label="Drag to reorder">☰</td>' : '')
+               . ($bulk ? '<td class="ispag-ref-sel-col"><input type="checkbox" class="ispag-ref-sel" name="ids[]" value="' . $id . '" form="ispag-ref-bulk" aria-label="Select row ' . $id . '"></td>' : '')
+               . '<td>' . $id . '</td>';
             foreach ($cols as $name => $c) echo '<td data-col="' . esc_attr($name) . '">' . self::cell($c, $r->$name ?? '', $r) . '</td>';
             $del = wp_nonce_url(admin_url('admin-post.php?action=ispag_ref_delete&tab=' . rawurlencode($t['key']) . '&id=' . $id), self::NONCE);
             $dup = $duplicate ? '<a href="' . esc_url(wp_nonce_url(admin_url('admin-post.php?action=ispag_ref_duplicate&tab=' . rawurlencode($t['key']) . '&id=' . $id), self::NONCE)) . '">Duplicate</a>' : '';
@@ -540,6 +557,82 @@ class ISPAG_Reference_Tables {
                . '<a href="' . esc_url($del) . '" style="color:#b32d2e;" data-ispag-confirm="Delete this entry?">Delete</a></td></tr>';
         }
         echo '</tbody></table>';
+    }
+
+    // ------------------------------------------------------------------ Modification en masse
+
+    /** Colonnes modifiables en masse d'une table : celles listées dans 'bulk' qui existent et sont de type bool / select / supplier. */
+    private static function bulk_columns(array $t) {
+        $out = [];
+        foreach ((array) ($t['bulk'] ?? []) as $name) {
+            $c = $t['columns'][$name] ?? null;
+            if ($c && in_array($c['type'], ['bool', 'select', 'supplier'], true)) $out[$name] = $c;
+        }
+        return $out;
+    }
+
+    /** Valeurs proposées pour une colonne en masse : valeur => libellé (sans l'entrée « inchangé »). */
+    private static function bulk_options(array $c) {
+        switch ($c['type']) {
+            case 'bool':
+                return ['1' => 'Yes (checked)', '0' => 'No (unchecked)'];
+            case 'supplier':
+                return ['0' => '— None —'] + array_map('strval', self::suppliers());
+            default:
+                $out = [];
+                foreach ((array) ($c['options'] ?? []) as $k => $v) $out[is_int($k) ? (string) $v : (string) $k] = (string) $v;
+                return $out;
+        }
+    }
+
+    private static function render_bulk_bar(array $t, array $bulk) {
+        echo '<form id="ispag-ref-bulk" class="ispag-ref-bulk" method="post" action="' . esc_url(admin_url('admin-post.php')) . '">';
+        wp_nonce_field(self::NONCE);
+        echo '<input type="hidden" name="action" value="ispag_ref_bulk"><input type="hidden" name="tab" value="' . esc_attr($t['key']) . '">';
+        echo '<strong>With the selected rows (tick them in the list below):</strong>';
+        foreach ($bulk as $name => $c) {
+            echo '<label>' . esc_html($c['label']) . '<select name="bulk[' . esc_attr($name) . ']"><option value="__keep">— Leave unchanged —</option>';
+            foreach (self::bulk_options($c) as $val => $label) {
+                echo '<option value="' . esc_attr($val) . '">' . esc_html($label) . '</option>';
+            }
+            echo '</select></label>';
+        }
+        echo '<button type="submit" class="button button-primary">Apply to selected</button></form>';
+    }
+
+    public static function handle_bulk() {
+        if (!current_user_can('manage_options')) wp_die(esc_html__('Access denied'));
+        check_admin_referer(self::NONCE);
+        $t = self::get_table_from_request();
+        if (!$t) wp_die('Unknown table');
+        $bulk = self::bulk_columns($t);
+        if (!$bulk) wp_die('Bulk edit is not available for this table.');
+        global $wpdb;
+
+        $ids = array_values(array_unique(array_filter(array_map('absint', (array) ($_POST['ids'] ?? [])))));
+        if (!$ids) self::back($t['key'], ['err' => rawurlencode('Tick at least one row first.')]);
+
+        $in   = isset($_POST['bulk']) && is_array($_POST['bulk']) ? wp_unslash($_POST['bulk']) : [];
+        $data = [];
+        $fmt  = [];
+        foreach ($bulk as $name => $c) {
+            $raw = isset($in[$name]) && is_scalar($in[$name]) ? (string) $in[$name] : '__keep';
+            if ($raw === '__keep' || !array_key_exists($raw, self::bulk_options($c))) continue;
+            $res = self::clean($c, $raw);
+            if ($res === null) continue;
+            $data[$name] = $res[0];
+            $fmt[]       = $res[1];
+        }
+        if (!$data) self::back($t['key'], ['err' => rawurlencode('Choose at least one change to apply.')]);
+
+        $changed = 0;
+        foreach ($ids as $id) {
+            $r = $wpdb->update($t['full'], $data, [$t['pk'] => $id], $fmt, ['%d']);
+            if ($r === false) self::back($t['key'], ['err' => rawurlencode('Database error: ' . $wpdb->last_error)]);
+            $changed += (int) $r;
+        }
+        if (!empty($t['on_change']) && is_callable($t['on_change'])) call_user_func($t['on_change']);
+        self::back($t['key'], ['msg' => 'bulk', 'n' => $changed]);
     }
 
     private static function cell(array $c, $value, $row = null) {
