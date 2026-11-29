@@ -1162,27 +1162,38 @@ class ISPAG_Article_Repository {
         }
     }
 
-    public static function get_standard_article_purchase_price($article_id = null, $supplier_id = null) {
+    /**
+     * Prix d'achat et remise d'un article standard chez un fournisseur, lus UNIQUEMENT dans l'historique
+     * (achats_articles_purchase_price_history) : la ligne valable à $date (aujourd'hui par défaut), la plus récente si plusieurs.
+     * Les colonnes purchase_price / discount de achats_articles_purchase ne sont jamais lues ici.
+     * Retourne [] s'il n'y a aucun prix en vigueur à cette date (un prix futur ou passé seulement n'est pas utilisé).
+     */
+    public static function get_standard_article_purchase_price($article_id = null, $supplier_id = null, $date = null) {
         if (empty($article_id) || empty($supplier_id)) {
             return [];
         }
 
         global $wpdb;
-        
-        // Utilisation de get_row avec ARRAY_A pour récupérer la ligne sous forme de tableau associatif
+
+        $date = (is_string($date) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) ? $date : current_time('Y-m-d');
+
         $result = $wpdb->get_row($wpdb->prepare(
-            "SELECT aph.purchase_price, aph.discount 
+            "SELECT aph.purchase_price, aph.discount
             FROM {$wpdb->prefix}achats_articles_purchase_price_history aph
-            LEFT JOIN {$wpdb->prefix}achats_articles_purchase ap
-                ON ap.Id = aph.purchase_id 
+            INNER JOIN {$wpdb->prefix}achats_articles_purchase ap
+                ON ap.Id = aph.purchase_id
             WHERE ap.article_id = %d
-            AND ap.supplier_id = %d",
+            AND ap.supplier_id = %d
+            AND aph.valid_from <= %s
+            AND (aph.valid_to IS NULL OR aph.valid_to >= %s)
+            ORDER BY aph.valid_from DESC, aph.Id DESC
+            LIMIT 1",
             $article_id,
-            $supplier_id
+            $supplier_id,
+            $date,
+            $date
         ), ARRAY_A);
 
-        // Retourne le tableau ou un tableau vide si aucun résultat n'est trouvé
         return $result ? $result : [];
     }
-
 }
