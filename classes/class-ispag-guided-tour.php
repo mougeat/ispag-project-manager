@@ -196,7 +196,7 @@ class ISPAG_Guided_Tour {
                 'page'  => 'standard_articles',
                 'title' => __('Standard articles', 'creation-reservoir'),
                 'steps' => [
-                    ['sel' => '.ispag-std-chips', 'title' => __('Article types', 'creation-reservoir'),
+                    ['sel' => '.ispag-std-nav', 'title' => __('Article types', 'creation-reservoir'),
                      'text' => __('Filter the catalogue by type of article: tanks, consumables, insulation…', 'creation-reservoir')],
                     ['sel' => '.ispag-std-toolbar', 'title' => __('Search', 'creation-reservoir'),
                      'text' => __('Search by reference or title, and filter by supplier or by articles without supplier.', 'creation-reservoir')],
