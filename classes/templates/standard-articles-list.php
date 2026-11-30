@@ -169,6 +169,7 @@ $mat_badge = function ($t) {
                         <input type="search" id="ispag-std-link-q" placeholder="<?php esc_attr_e('Search an article (reference or title)…', 'creation-reservoir'); ?>" autocomplete="off">
                         <ul class="ispag-std-link-results" id="ispag-std-link-results"></ul>
                         <div class="ispag-std-link-picked" id="ispag-std-link-picked"></div>
+                        <p class="ispag-std-link-msg" id="ispag-std-link-msg" role="status" aria-live="polite"></p>
                         <button type="button" class="ispag-btn ispag-btn-primary" data-link-mode="link"><?php esc_html_e('Link to these articles', 'creation-reservoir'); ?></button>
                         <button type="button" class="ispag-btn ispag-btn-secondary-outlined" data-link-mode="unlink"><?php esc_html_e('Remove these links', 'creation-reservoir'); ?></button>
                     </div>

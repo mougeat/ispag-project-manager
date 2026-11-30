@@ -84,7 +84,10 @@
         var linkPanel = document.getElementById('ispag-std-link-panel'), linkQ = document.getElementById('ispag-std-link-q');
         var linkRes = document.getElementById('ispag-std-link-results'), linkPicked = document.getElementById('ispag-std-link-picked');
         var picked = {}, linkTimer = null;
-        var bulkMsgLink = function (text, isError) { var m = bulkBar.querySelector('.ispag-std-bulk-msg'); m.textContent = text; m.classList.toggle('is-error', !!isError); };
+        var bulkMsgLink = function (text, isError) {
+            // Message dans le panneau (visible même si la barre est hors écran) et dans la barre
+            [document.getElementById('ispag-std-link-msg'), bulkBar.querySelector('.ispag-std-bulk-msg')].forEach(function (m) { if (!m) return; m.textContent = text; m.classList.toggle('is-error', !!isError); });
+        };
         var renderPicked = function () {
             linkPicked.innerHTML = '';
             Object.keys(picked).forEach(function (id) {
@@ -115,7 +118,7 @@
             if (!Object.keys(picked).length) { bulkMsgLink(ispagStd.link_pick, true); return; }
             btn.disabled = true; bulkMsgLink('\u2026', false);
             post('link', { ids: ids, targets: Object.keys(picked), mode: btn.dataset.linkMode }).then(function (d) {
-                btn.disabled = false; bulkMsgLink(ispagStd.link_done.replace('%d', d.changed), false);
+                btn.disabled = false; bulkMsgLink(ispagStd.link_done.replace('%1$d', d.changed).replace('%2$d', d.requested), false);
             }).catch(function (err) { btn.disabled = false; bulkMsgLink(err.message, true); });
         });
     }

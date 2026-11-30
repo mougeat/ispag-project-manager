@@ -128,3 +128,6 @@
 .ispag-std-linked { list-style:none; margin:0; padding:0; }
 .ispag-std-linked li { display:flex; gap:8px; align-items:center; padding:4px 0; border-bottom:1px solid #eef0f2; }
 .ispag-std-unlink { margin-left:auto; background:none; border:0; cursor:pointer; color:#b32d2e; font-size:16px; line-height:1; }
+.ispag-std-link-msg { margin:0 0 8px; font-size:13px; font-weight:600; color:#1a7f37; min-height:0; }
+.ispag-std-link-msg.is-error { color:#b32d2e; }
+.ispag-std-link-msg:empty { display:none; }

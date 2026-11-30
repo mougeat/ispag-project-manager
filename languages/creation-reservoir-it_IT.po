@@ -4111,8 +4111,8 @@ msgid "%1$d article(s) updated, %2$d failed."
 msgstr "%1$d articolo/i aggiornato/i, %2$d non riuscito/i."
 
 #: classes/class-ispag-standard-articles-pages.php:212
-msgid "%d link(s) changed."
-msgstr "%d collegamento/i modificato/i."
+msgid "%1$d link(s) changed out of %2$d requested (links that already existed are not counted)."
+msgstr "%1$d collegamento/i modificato/i su %2$d richiesto/i (quelli già esistenti non sono conteggiati)."
 
 #: classes/class-ispag-standard-articles-pages.php:213
 msgid "Search and pick at least one article to link to."
@@ -4882,115 +4882,115 @@ msgstr "Aggiunto da"
 msgid "on"
 msgstr "il"
 
-#: classes/templates/standard-article-sheet.php:101
-msgid "Linked articles (price list accessories)"
-msgstr "Articoli collegati (accessori del listino prezzi)"
-
-#: classes/templates/standard-article-sheet.php:103
-msgid "This article is an accessory of:"
-msgstr "Questo articolo è un accessorio di:"
-
-#: classes/templates/standard-article-sheet.php:107
-msgid "Remove this link"
-msgstr "Rimuovi questo collegamento"
-
-#: classes/templates/standard-article-sheet.php:112
-msgid "Accessories linked to this article:"
-msgstr "Accessori collegati a questo articolo:"
-
-#: classes/templates/standard-article-sheet.php:127
+#: classes/templates/standard-article-sheet.php:106
 msgid "New price"
 msgstr "Nuovo prezzo"
 
-#: classes/templates/standard-article-sheet.php:128
+#: classes/templates/standard-article-sheet.php:107
 msgid "Effective date"
 msgstr "Data di entrata in vigore"
 
-#: classes/templates/standard-article-sheet.php:131
+#: classes/templates/standard-article-sheet.php:110
 msgid "Change price"
 msgstr "Modifica il prezzo"
 
-#: classes/templates/standard-article-sheet.php:135
+#: classes/templates/standard-article-sheet.php:114
 msgid "Price history"
 msgstr "Storico dei prezzi"
 
-#: classes/templates/standard-article-sheet.php:141
+#: classes/templates/standard-article-sheet.php:120
 msgid "Technical configuration"
 msgstr "Configurazione tecnica"
 
-#: classes/templates/standard-article-sheet.php:151
+#: classes/templates/standard-article-sheet.php:130
 msgid "Suppliers and purchase prices"
 msgstr "Fornitori e prezzi d'acquisto"
 
-#: classes/templates/standard-article-sheet.php:153
+#: classes/templates/standard-article-sheet.php:132
 msgid "%1$d purchase price is older than %2$d months: please check it."
 msgid_plural "%1$d purchase prices are older than %2$d months: please check them."
 msgstr[0] "%1$d prezzo d'acquisto risale a più di %2$d mesi: verificatelo."
 msgstr[1] "%1$d prezzi d'acquisto risalgono a più di %2$d mesi: verificateli."
 
-#: classes/templates/standard-article-sheet.php:156
+#: classes/templates/standard-article-sheet.php:135
 msgid "No supplier yet for this article."
 msgstr "Nessun fornitore per questo articolo per il momento."
 
-#: classes/templates/standard-article-sheet.php:170
+#: classes/templates/standard-article-sheet.php:149
 msgid "no date"
 msgstr "senza data"
 
-#: classes/templates/standard-article-sheet.php:170
+#: classes/templates/standard-article-sheet.php:149
 msgid "since %s"
 msgstr "dal %s"
 
-#: classes/templates/standard-article-sheet.php:177
+#: classes/templates/standard-article-sheet.php:156
 msgid "Supplier reference"
 msgstr "Riferimento fornitore"
 
-#: classes/templates/standard-article-sheet.php:182
+#: classes/templates/standard-article-sheet.php:161
 msgid "Supplier description"
 msgstr "Descrizione fornitore"
 
-#: classes/templates/standard-article-sheet.php:200
+#: classes/templates/standard-article-sheet.php:179
 msgid "Add a supplier"
 msgstr "Aggiungi un fornitore"
 
-#: classes/templates/standard-article-sheet.php:209
+#: classes/templates/standard-article-sheet.php:188
 msgid "Purchase price"
 msgstr "Prezzo d'acquisto"
 
-#: classes/templates/standard-article-sheet.php:214
+#: classes/templates/standard-article-sheet.php:193
 msgid "Add"
 msgstr "Aggiungi"
 
-#: classes/templates/standard-article-sheet.php:228
+#: classes/templates/standard-article-sheet.php:207
 msgid "Stock by depot"
 msgstr "Scorta per deposito"
 
-#: classes/templates/standard-article-sheet.php:230
+#: classes/templates/standard-article-sheet.php:209
 msgid "Depot"
 msgstr "Deposito"
 
-#: classes/templates/standard-article-sheet.php:236
+#: classes/templates/standard-article-sheet.php:215
 msgid "Disabled depot #%d"
 msgstr "Deposito disattivato n. %d"
 
-#: classes/templates/standard-article-sheet.php:240
+#: classes/templates/standard-article-sheet.php:219
 msgid "In stock"
 msgstr "In magazzino"
 
-#: classes/templates/standard-article-sheet.php:241
+#: classes/templates/standard-article-sheet.php:220
 msgid "Reserved for projects"
 msgstr "Riservato per progetti"
 
-#: classes/templates/standard-article-sheet.php:242
+#: classes/templates/standard-article-sheet.php:221
 msgid "Free stock"
 msgstr "Scorta libera"
 
-#: classes/templates/standard-article-sheet.php:247
+#: classes/templates/standard-article-sheet.php:226
 msgid "Automatic reordering"
 msgstr "Riordino automatico"
 
-#: classes/templates/standard-article-sheet.php:248
+#: classes/templates/standard-article-sheet.php:227
 msgid "When the free stock (in stock minus reserved) reaches the minimum, a purchase request is created automatically (not sent). A minimum of 0 disables it."
 msgstr "Quando la scorta libera (in magazzino meno riservato) raggiunge il minimo, viene creata automaticamente una richiesta d'acquisto (non inviata). Un minimo di 0 la disattiva."
+
+#: classes/templates/standard-article-sheet.php:230
+msgid "Minimum stock"
+msgstr "Scorta minima"
+
+#: classes/templates/standard-article-sheet.php:231
+msgid "Order quantity"
+msgstr "Quantità da ordinare"
+
+#: classes/templates/standard-article-sheet.php:235
+msgid "Cheapest of the catalogue"
+msgstr "Il più economico del catalogo"
+
+#: classes/templates/standard-article-sheet.php:243
+msgid "Minimum stock %1$s · order quantity %2$s"
+msgstr "Scorta minima %1$s · quantità da ordinare %2$s"
 
 #: classes/templates/standard-article-sheet.php:25
 msgid "used on %d project line"
@@ -4998,75 +4998,83 @@ msgid_plural "used on %d project lines"
 msgstr[0] "utilizzato su %d riga di progetto"
 msgstr[1] "utilizzato su %d righe di progetto"
 
-#: classes/templates/standard-article-sheet.php:251
-msgid "Minimum stock"
-msgstr "Scorta minima"
-
 #: classes/templates/standard-article-sheet.php:252
-msgid "Order quantity"
-msgstr "Quantità da ordinare"
+msgid "Linked articles (price list accessories)"
+msgstr "Articoli collegati (accessori del listino prezzi)"
 
-#: classes/templates/standard-article-sheet.php:256
-msgid "Cheapest of the catalogue"
-msgstr "Il più economico del catalogo"
+#: classes/templates/standard-article-sheet.php:254
+msgid "No linked article. To link accessories, tick them in the list of standard articles and use « Accessory links… »."
+msgstr "Nessun articolo collegato. Per collegare accessori, selezionali nell'elenco degli articoli standard e usa « Collegamenti accessori… »."
 
-#: classes/templates/standard-article-sheet.php:264
-msgid "Minimum stock %1$s · order quantity %2$s"
-msgstr "Scorta minima %1$s · quantità da ordinare %2$s"
+#: classes/templates/standard-article-sheet.php:257
+msgid "This article is an accessory of:"
+msgstr "Questo articolo è un accessorio di:"
 
-#: classes/templates/standard-article-sheet.php:275
+#: classes/templates/standard-article-sheet.php:261
+msgid "Remove this link"
+msgstr "Rimuovi questo collegamento"
+
+#: classes/templates/standard-article-sheet.php:266
+msgid "Accessories linked to this article:"
+msgstr "Accessori collegati a questo articolo:"
+
+#: classes/templates/standard-article-sheet.php:282
 msgid "Add documents"
 msgstr "Aggiungi documenti"
 
-#: classes/templates/standard-article-sheet.php:278
+#: classes/templates/standard-article-sheet.php:285
 msgid "No documents yet."
 msgstr "Nessun documento per il momento."
 
-#: classes/templates/standard-article-sheet.php:38
+#: classes/templates/standard-article-sheet.php:39
 msgid "Sales"
 msgstr "Vendite"
 
-#: classes/templates/standard-article-sheet.php:46
+#: classes/templates/standard-article-sheet.php:47
 msgid "Purchasing"
 msgstr "Acquisti"
 
-#: classes/templates/standard-article-sheet.php:51
+#: classes/templates/standard-article-sheet.php:52
+msgid "Linked articles"
+msgstr "Articoli collegati"
+
+#: classes/templates/standard-article-sheet.php:55
 msgid "Documents"
 msgstr "Documenti"
 
-#: classes/templates/standard-article-sheet.php:68
+#: classes/templates/standard-article-sheet.php:72
 msgid "Barcode"
 msgstr "Codice a barre"
 
-#: classes/templates/standard-article-sheet.php:74
+#: classes/templates/standard-article-sheet.php:78
 msgid "Weight unit"
 msgstr "Unità di peso"
 
-#: classes/templates/standard-article-sheet.php:76
+#: classes/templates/standard-article-sheet.php:80
 msgid "Price as % of the main article"
 msgstr "Prezzo in % dell'articolo principale"
 
-#: classes/templates/standard-article-sheet.php:78
+#: classes/templates/standard-article-sheet.php:82
 msgid "0 = fixed price. Above 0, once added to the parts list of an article, the price is this percentage of the main article (e.g. 5 for a 5% surcharge)."
 msgstr "0 = prezzo fisso. Sopra 0, una volta aggiunto alla distinta di un articolo, il prezzo è questa percentuale dell'articolo principale (es. 5 per una maggiorazione del 5 %)."
 
-#: classes/templates/standard-article-sheet.php:79
+#: classes/templates/standard-article-sheet.php:83
 msgid "Offered when creating an article"
 msgstr "Proposto alla creazione di un articolo"
 
-#: classes/templates/standard-article-sheet.php:81
+#: classes/templates/standard-article-sheet.php:85
 msgid "Untick to stop offering this article in the article creation window. It stays in the catalogue and in the projects that already use it."
 msgstr "Deselezionate per non proporre più questo articolo nella finestra di creazione dell'articolo. Resta nel catalogo e nei progetti che lo utilizzano già."
 
-#: classes/templates/standard-article-sheet.php:82
+#: classes/templates/standard-article-sheet.php:86
 msgid "Image"
 msgstr "Immagine"
 
-#: classes/templates/standard-article-sheet.php:86
+#: classes/templates/standard-article-sheet.php:90
 msgid "Choose"
 msgstr "Scegli"
 
-#: classes/templates/standard-article-sheet.php:88
+#: classes/templates/standard-article-sheet.php:92
 msgid "Remove"
 msgstr "Rimuovi"
 
@@ -5130,91 +5138,91 @@ msgstr "Gli articoli selezionati sono gli accessori. Cerca gli articoli a cui ap
 msgid "Search an article (reference or title)…"
 msgstr "Cerca un articolo (riferimento o titolo)…"
 
-#: classes/templates/standard-articles-list.php:172
+#: classes/templates/standard-articles-list.php:173
 msgid "Link to these articles"
 msgstr "Collega a questi articoli"
 
-#: classes/templates/standard-articles-list.php:173
+#: classes/templates/standard-articles-list.php:174
 msgid "Remove these links"
 msgstr "Rimuovi questi collegamenti"
 
-#: classes/templates/standard-articles-list.php:178
+#: classes/templates/standard-articles-list.php:179
 msgid "Min. stock"
 msgstr "Scorta min."
 
-#: classes/templates/standard-articles-list.php:178
+#: classes/templates/standard-articles-list.php:179
 msgid "Minimum free stock: below it, a purchase request is created automatically (0 = none)"
 msgstr "Scorta libera minima: al di sotto viene creata automaticamente una richiesta d'acquisto (0 = nessuna)"
 
-#: classes/templates/standard-articles-list.php:179
+#: classes/templates/standard-articles-list.php:180
 msgid "Unchanged"
 msgstr "Invariato"
 
-#: classes/templates/standard-articles-list.php:182
+#: classes/templates/standard-articles-list.php:183
 msgid "Apply to selected"
 msgstr "Applica alla selezione"
 
-#: classes/templates/standard-articles-list.php:184
+#: classes/templates/standard-articles-list.php:185
 msgid "Clear selection"
 msgstr "Annulla la selezione"
 
-#: classes/templates/standard-articles-list.php:195
+#: classes/templates/standard-articles-list.php:196
 msgid "ISPAG Reference"
 msgstr "Riferimento ISPAG"
 
-#: classes/templates/standard-articles-list.php:197
+#: classes/templates/standard-articles-list.php:198
 msgid "Sales price"
 msgstr "Prezzo di vendita"
 
-#: classes/templates/standard-articles-list.php:198
+#: classes/templates/standard-articles-list.php:199
 msgid "Weight"
 msgstr "Peso"
 
-#: classes/templates/standard-articles-list.php:199
+#: classes/templates/standard-articles-list.php:200
 msgid "Delivery Time"
 msgstr "Tempi di consegna"
 
-#: classes/templates/standard-articles-list.php:200
+#: classes/templates/standard-articles-list.php:201
 msgid "Suppliers"
 msgstr "Fornitori"
 
-#: classes/templates/standard-articles-list.php:202
+#: classes/templates/standard-articles-list.php:203
 msgid "Stock"
 msgstr "Magazzino"
 
-#: classes/templates/standard-articles-list.php:204
+#: classes/templates/standard-articles-list.php:205
 msgid "Order qty"
 msgstr "Q.tà da ordinare"
 
-#: classes/templates/standard-articles-list.php:204
+#: classes/templates/standard-articles-list.php:205
 msgid "Quantity ordered when the minimum is reached"
 msgstr "Quantità ordinata quando viene raggiunto il minimo"
 
-#: classes/templates/standard-articles-list.php:210
+#: classes/templates/standard-articles-list.php:211
 msgid "No articles found."
 msgstr "Nessun articolo trovato."
 
-#: classes/templates/standard-articles-list.php:215
+#: classes/templates/standard-articles-list.php:216
 msgid "Select %s"
 msgstr "Seleziona %s"
 
-#: classes/templates/standard-articles-list.php:219
+#: classes/templates/standard-articles-list.php:220
 msgid "Disabled"
 msgstr "Disattivato"
 
-#: classes/templates/standard-articles-list.php:219
+#: classes/templates/standard-articles-list.php:220
 msgid "Not offered when creating an article"
 msgstr "Non proposto alla creazione di un articolo"
 
-#: classes/templates/standard-articles-list.php:222
+#: classes/templates/standard-articles-list.php:223
 msgid "days"
 msgstr "giorni"
 
-#: classes/templates/standard-articles-list.php:236
+#: classes/templates/standard-articles-list.php:237
 msgid "In stock %1$s, reserved %2$s, free %3$s"
 msgstr "In magazzino %1$s, riservato %2$s, libero %3$s"
 
-#: classes/templates/standard-articles-list.php:238
+#: classes/templates/standard-articles-list.php:239
 msgid "%s reserved"
 msgstr "%s riservato"
 
