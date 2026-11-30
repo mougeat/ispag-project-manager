@@ -222,27 +222,106 @@ class ISPAG_Price_List_Check {
 
     /** Articles actifs d'un type avec leur prix à la date (null si aucun prix valable). Même règle que ISPAG_Price_List_Export::articles(), sans écarter les articles sans prix. */
     private static function articles($type_id, $date) {
+        return self::fetch_articles('a.TypeArticle = %d', [(int) $type_id], $date);
+    }
+
+    /** Articles actifs par identifiants (accessoires liés), prix à la date ; de n'importe quel type. */
+    private static function articles_by_ids(array $ids, $date) {
+        $ids = array_values(array_unique(array_filter(array_map('absint', $ids))));
+        return $ids ? self::fetch_articles('a.Id IN (' . implode(',', $ids) . ')', [], $date) : [];
+    }
+
+    private static function fetch_articles($condition, array $cond_params, $date) {
         global $wpdb;
         $a = $wpdb->prefix . 'achats_articles';
         $h = $wpdb->prefix . 'achats_articles_price_history';
         $active = $wpdb->get_var("SHOW COLUMNS FROM `{$a}` LIKE 'is_active'") ? ' AND a.is_active = 1' : '';
-        $sql = "SELECT a.Id, a.ref_article_ispag, a.TitreArticle, a.conception, a.sales_price AS base_price,
+        $sql = "SELECT a.Id, a.TypeArticle, a.ref_article_ispag, a.TitreArticle, a.conception, a.sales_price AS base_price,
                        (SELECT COUNT(*) FROM {$h} hc WHERE hc.article_id = a.Id) AS nb_history,
                        (SELECT hh.sales_price FROM {$h} hh WHERE hh.article_id = a.Id AND hh.valid_from <= %s AND (hh.valid_to IS NULL OR hh.valid_to >= %s)
                          ORDER BY hh.valid_from DESC, hh.Id DESC LIMIT 1) AS price_at,
                        (SELECT hh2.valid_from FROM {$h} hh2 WHERE hh2.article_id = a.Id AND hh2.valid_from <= %s AND (hh2.valid_to IS NULL OR hh2.valid_to >= %s)
                          ORDER BY hh2.valid_from DESC, hh2.Id DESC LIMIT 1) AS valid_from
                 FROM {$a} a
-                WHERE a.TypeArticle = %d{$active}
+                WHERE {$condition}{$active}
                 ORDER BY a.Id ASC";
         $out = [];
-        foreach ((array) $wpdb->get_results($wpdb->prepare($sql, $date, $date, $date, $date, (int) $type_id)) as $r) {
+        foreach ((array) $wpdb->get_results($wpdb->prepare($sql, array_merge([$date, $date, $date, $date], $cond_params))) as $r) {
             $price = $r->price_at !== null ? (float) $r->price_at : ((int) $r->nb_history === 0 ? (float) $r->base_price : null);
             $conception = json_decode((string) $r->conception, true);
             $out[] = [
-                'Id' => (int) $r->Id, 'ref' => (string) $r->ref_article_ispag, 'title' => ISPAG_Price_List_Export::text($r->TitreArticle),
+                'Id' => (int) $r->Id, 'type_id' => (int) $r->TypeArticle, 'ref' => (string) $r->ref_article_ispag, 'title' => ISPAG_Price_List_Export::text($r->TitreArticle),
                 'conception' => is_array($conception) ? $conception : [], 'price' => $price, 'valid_from' => $r->valid_from,
             ];
+        }
+        return $out;
+    }
+
+
+    /**
+     * Texte de la colonne « Pour » d'un accessoire : les articles du chapitre auxquels il est lié, résumés par série
+     * (ex. « PF 300–1500 L, 4 / 6 bar »). Un article sans série ou sans volume est nommé par sa référence ou son titre.
+     */
+    public static function for_summary(array $linked) {
+        $series = [];
+        $named  = [];
+        $press  = [];
+        foreach ($linked as $a) {
+            $c = is_array($a['conception'] ?? null) ? $a['conception'] : [];
+            $s = is_string($c['series'] ?? null) ? trim($c['series']) : '';
+            $v = isset($c['nominal_volume_l']) && is_numeric($c['nominal_volume_l']) ? (float) $c['nominal_volume_l'] : null;
+            if ($s !== '' && $v !== null) {
+                $series[$s][] = $v;
+            } else {
+                $named[] = (string) ($a['ref'] !== '' ? $a['ref'] : $a['title']);
+            }
+            if (isset($c['max_pressure_bar']) && is_numeric($c['max_pressure_bar'])) $press[(string) (float) $c['max_pressure_bar']] = (float) $c['max_pressure_bar'];
+        }
+        $parts = [];
+        foreach ($series as $s => $vols) {
+            $min = min($vols); $max = max($vols);
+            $parts[] = $s . ' ' . self::whole($min) . ($max > $min ? '–' . self::whole($max) : '') . ' L';
+        }
+        $txt = implode(' / ', array_merge($parts, $named));
+        if ($press) {
+            sort($press);
+            $txt .= ', ' . implode(' / ', array_map(function ($p) { return rtrim(rtrim(number_format($p, 1, '.', ''), '0'), '.'); }, $press)) . ' bar';
+        }
+        return $txt;
+    }
+
+    /**
+     * Accessoires liés (table des liens) aux articles d'un chapitre, regroupés par type d'accessoire :
+     * [['name', 'columns', 'rows' (cellule « for » incluse), 'tech'], …]. Un accessoire sans prix valable reste listé (« - »).
+     */
+    private static function accessories_for(array $articles, $date, $lang) {
+        if (!$articles || !class_exists('ISPAG_Article_Links')) return [];
+        global $wpdb;
+        $by_id = [];
+        foreach ($articles as $a) $by_id[(int) $a['Id']] = $a;
+        $map = ISPAG_Article_Links::map_for_articles(array_keys($by_id));      // accessoire => ids des articles du chapitre
+        if (!$map) return [];
+        $acc = self::articles_by_ids(array_keys($map), $date);
+        if (!$acc) return [];
+        $t = $wpdb->prefix . 'achats_type_prestations';
+        $type_ids = array_values(array_unique(array_map(function ($a) { return (int) $a['type_id']; }, $acc)));
+        $types = [];
+        foreach ((array) $wpdb->get_results("SELECT Id, type, sort, " . ISPAG_Reference_Tables::type_i18n_select() . " FROM `{$t}` WHERE Id IN (" . implode(',', $type_ids) . ')') as $r) $types[(int) $r->Id] = $r;
+        $by_type = [];
+        foreach ($acc as $a) $by_type[$a['type_id']][] = $a;
+        uksort($by_type, function ($x, $y) use ($types) { return [(int) ($types[$x]->sort ?? 0), $x] <=> [(int) ($types[$y]->sort ?? 0), $y]; });
+        $out = [];
+        foreach ($by_type as $tid => $list) {
+            $columns = self::columns_for($list);
+            $rows    = self::rows($list, $columns);
+            foreach ($rows as $i => $row) {
+                $linked = [];
+                foreach ($map[(int) $list[$i]['Id']] ?? [] as $pid) if (isset($by_id[$pid])) $linked[] = $by_id[$pid];
+                $rows[$i]['cells']['for'] = self::for_summary($linked);
+            }
+            $columns[] = 'for';
+            $name = isset($types[$tid]) ? ISPAG_Reference_Tables::localize($types[$tid]->type, $types[$tid]->type_i18n ?? null, $lang) : '';
+            $out[] = ['name' => $name, 'columns' => $columns, 'rows' => $rows, 'tech' => self::tech($list)];
         }
         return $out;
     }
@@ -283,6 +362,7 @@ class ISPAG_Price_List_Check {
                     'id' => (int) $id, 'name' => ISPAG_Reference_Tables::localize($r->type, $r->type_i18n ?? null, $lang),
                     'description' => ISPAG_Reference_Tables::localize_description($r->description, $r->description_i18n ?? null, $lang),
                     'columns' => $columns, 'rows' => $rows, 'tech' => self::tech($articles), 'warnings' => $warn, 'material' => $m, 'image_id' => (int) ($r->image ?? 0), 'sketch_id' => (int) ($r->sketch ?? 0),
+                    'accessories' => self::accessories_for($articles, $date, $lang),
                 ];
                 $groups[$m]['material'] = $m;
                 $groups[$m]['label'] = self::material_label($m);
