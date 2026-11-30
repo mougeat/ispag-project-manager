@@ -49129,5 +49129,14 @@
     "fr": "Sans sous-famille",
     "de": "Ohne Unterfamilie",
     "it": "Senza sottofamiglia"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Sub-family",
+    "msgid_plural": "",
+    "fr": "Sous-famille",
+    "de": "Unterfamilie",
+    "it": "Sottofamiglia"
   }
 ]
