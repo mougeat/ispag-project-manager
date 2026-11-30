@@ -49,7 +49,7 @@ class ISPAG_Reference_Tables {
 
     /** Colonnes ajoutées aux types d'article : « fournisseur par défaut » et « choisissable par les utilisateurs sans droit de gestion ». */
     public static function ensure_columns() {
-        if (get_option('ispag_ref_default_supplier_col') && get_option('ispag_ref_user_selectable_col') && get_option('ispag_ref_type_i18n_col') && get_option('ispag_ref_type_material_col') && get_option('ispag_ref_type_icon_col') && get_option('ispag_ref_type_price_list_col') && get_option('ispag_ref_type_desc_i18n_col') && get_option('ispag_ref_type_sketch_col') && get_option('ispag_ref_type_family_col') && get_option('ispag_ref_type_parent_col') && get_option('ispag_ref_type_pl_cont_col')) return;
+        if (get_option('ispag_ref_default_supplier_col') && get_option('ispag_ref_user_selectable_col') && get_option('ispag_ref_type_i18n_col') && get_option('ispag_ref_type_material_col') && get_option('ispag_ref_type_icon_col') && get_option('ispag_ref_type_price_list_col') && get_option('ispag_ref_type_desc_i18n_col') && get_option('ispag_ref_type_sketch_col') && get_option('ispag_ref_type_family_col') && get_option('ispag_ref_type_parent_col') && get_option('ispag_ref_type_pl_cont_col') && get_option('ispag_ref_type_pl_toc_col')) return;
         global $wpdb;
         $table = $wpdb->prefix . 'achats_type_prestations';
         if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $table)) !== $table) return;
@@ -80,6 +80,13 @@ class ISPAG_Reference_Tables {
         }
         if ($wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'pl_continuous'")) {
             update_option('ispag_ref_type_pl_cont_col', 1, true);
+        }
+        // Case « Show in the table of contents » (cochée par défaut) : décochée, le chapitre existe mais n'a pas de ligne dans le sommaire
+        if (!$wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'pl_toc'")) {
+            $wpdb->query("ALTER TABLE `{$table}` ADD COLUMN `pl_toc` TINYINT(1) NOT NULL DEFAULT 1");
+        }
+        if ($wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'pl_toc'")) {
+            update_option('ispag_ref_type_pl_toc_col', 1, true);
         }
         // Croquis du type (id médiathèque) pour la page « données techniques » de la liste de prix
         if (!$wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'sketch'")) {
@@ -208,6 +215,11 @@ class ISPAG_Reference_Tables {
     /** La colonne sketch existe-t-elle ? (créée par ensure_columns) */
     public static function has_type_sketch() {
         return (bool) get_option('ispag_ref_type_sketch_col');
+    }
+
+    /** La colonne pl_toc existe-t-elle ? (créée par ensure_columns) */
+    public static function has_type_toc() {
+        return (bool) get_option('ispag_ref_type_pl_toc_col');
     }
 
     /** La colonne pl_continuous existe-t-elle ? (créée par ensure_columns) */
@@ -480,7 +492,7 @@ class ISPAG_Reference_Tables {
             'type_prestations' => [
                 'title' => 'Article types', 'table' => 'achats_type_prestations', 'pk' => 'Id', 'order' => 'sort', 'hide_id' => true,
                 'sortable' => true, 'duplicable' => true, 'name_column' => 'type', 'on_copy' => [self::class, 'copy_type_icon'],
-                'bulk' => ['in_price_list', 'pl_continuous', 'user_selectable', 'stockManaged', 'material', 'family', 'parent_id', 'default_supplier_id'],
+                'bulk' => ['in_price_list', 'pl_continuous', 'pl_toc', 'user_selectable', 'stockManaged', 'material', 'family', 'parent_id', 'default_supplier_id'],
                 'description' => 'Families of articles (product, insulation, welding…). The « service » code is used by the program: change it with care.',
                 'columns' => [
                     'type'          => ['label' => 'Name', 'type' => 'text', 'required' => true, 'list' => true, 'help' => 'Base name, in English.'],
@@ -513,6 +525,8 @@ class ISPAG_Reference_Tables {
                     'in_price_list' => ['label' => 'Include in price list', 'type' => 'bool', 'list' => true, 'no_copy' => true, 'help' => 'Marks this type as a chapter of the sales price list. Ignored when « Selectable by all users » is unchecked. A copy of a type starts unchecked.'],
                 ] : []) + (self::has_type_continuous() ? [
                     'pl_continuous' => ['label' => 'Price list: continue on the same page', 'list_label' => 'Same page (price list)', 'type' => 'bool', 'list' => true, 'no_copy' => true, 'help' => 'For small chapters (heating elements, accessories, miscellaneous): the chapter follows the previous one on the same page when there is room, and is not pushed to an even page (no notes page inserted). A copy of a type starts unchecked.'],
+                ] : []) + (self::has_type_toc() ? [
+                    'pl_toc' => ['label' => 'Price list: show in the table of contents', 'list_label' => 'In TOC (price list)', 'type' => 'bool', 'list' => true, 'default' => 1, 'help' => 'Checked by default. When unchecked, the family or sub-family still has its pages in the price list but no line in the table of contents.'],
                 ] : []) + [
                     'default_supplier_id' => ['label' => 'Default supplier', 'type' => 'supplier', 'help' => 'Supplier given to the articles created automatically for this type (e.g. insulation, welding). Not used for tanks.'],
                 ],

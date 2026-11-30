@@ -335,6 +335,8 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $x0 = $this->lMargin;
         $pw = 12;                                                    // largeur réservée au numéro de page
         foreach ($data['groups'] as $gi => $g) {
+            $visible = array_filter($g['chapters'], function ($c) { return !isset($c['in_toc']) || $c['in_toc']; });   // chapitres décochés « sommaire » : pas de ligne
+            if (!$visible) continue;
             if ($this->GetY() + 24 > $this->PageBreakTrigger) { $this->AddPage(); $this->SetY(33); }
             if ($g['material'] !== 'family') {                // les familles n'ont pas de titre de matériau
                 $this->SetFont('Arial', 'B', 13);
@@ -345,7 +347,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
                 $this->dots($x0 + $this->GetStringWidth($label) + 3, $x0 + $w, $y + 6);
                 $this->SetY($y + 10);
             }
-            foreach ($g['chapters'] as $ch) {
+            foreach ($visible as $ch) {
                 if ($this->GetY() + 8 > $this->PageBreakTrigger) { $this->AddPage(); $this->SetY(33); }
                 $sub = !empty($ch['parent']);                     // sous-famille : décalée et plus petite sous son type parent
                 $ind = $sub ? 7 : 0;
