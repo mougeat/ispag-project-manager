@@ -306,7 +306,8 @@ class ISPAG_Price_List_Check {
         $t = $wpdb->prefix . 'achats_type_prestations';
         $type_ids = array_values(array_unique(array_map(function ($a) { return (int) $a['type_id']; }, $acc)));
         $types = [];
-        foreach ((array) $wpdb->get_results("SELECT Id, type, sort, " . ISPAG_Reference_Tables::type_i18n_select() . " FROM `{$t}` WHERE Id IN (" . implode(',', $type_ids) . ')') as $r) $types[(int) $r->Id] = $r;
+        $img = $wpdb->get_var("SHOW COLUMNS FROM `{$t}` LIKE 'image'") ? 'image, ' : '';
+        foreach ((array) $wpdb->get_results("SELECT Id, type, sort, {$img}" . ISPAG_Reference_Tables::type_i18n_select() . " FROM `{$t}` WHERE Id IN (" . implode(',', $type_ids) . ')') as $r) $types[(int) $r->Id] = $r;
         $by_type = [];
         foreach ($acc as $a) $by_type[$a['type_id']][] = $a;
         uksort($by_type, function ($x, $y) use ($types) { return [(int) ($types[$x]->sort ?? 0), $x] <=> [(int) ($types[$y]->sort ?? 0), $y]; });
@@ -321,7 +322,7 @@ class ISPAG_Price_List_Check {
             }
             $columns[] = 'for';
             $name = isset($types[$tid]) ? ISPAG_Reference_Tables::localize($types[$tid]->type, $types[$tid]->type_i18n ?? null, $lang) : '';
-            $out[] = ['name' => $name, 'columns' => $columns, 'rows' => $rows, 'tech' => self::tech($list)];
+            $out[] = ['name' => $name, 'columns' => $columns, 'rows' => $rows, 'tech' => self::tech($list), 'image_id' => (int) ($types[$tid]->image ?? 0)];
         }
         return $out;
     }

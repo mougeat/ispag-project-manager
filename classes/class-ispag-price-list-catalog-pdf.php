@@ -584,7 +584,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->Cell(0, 6, $this->cleanStr($chapter_name . ' - ' . $g['name']), 0, 1, 'L');
         $this->Ln(3);
         $this->SetTextColor(0);
-        $this->article_table($g['columns'], $g['rows']);
+        $this->table_with_photo($g);                 // photo du type d'accessoire à gauche du tableau (pleine largeur sans photo)
         if (!empty($g['tech'])) $this->tech_pages($chapter_name . ' - ' . $g['name'], $g['tech']);
     }
 
