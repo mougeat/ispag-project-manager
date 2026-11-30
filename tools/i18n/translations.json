@@ -49093,5 +49093,23 @@
     "fr": "Familles d'articles",
     "de": "Artikelfamilien",
     "it": "Famiglie di articoli"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Linked articles",
+    "msgid_plural": "",
+    "fr": "Articles liés",
+    "de": "Verknüpfte Artikel",
+    "it": "Articoli collegati"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "No linked article. To link accessories, tick them in the list of standard articles and use « Accessory links… ».",
+    "msgid_plural": "",
+    "fr": "Aucun article lié. Pour lier des accessoires, cochez-les dans la liste des articles standard et utilisez « Liens d'accessoires… ».",
+    "de": "Kein verknüpfter Artikel. Um Zubehör zu verknüpfen, kreuzen Sie es in der Liste der Standardartikel an und nutzen Sie « Zubehör-Verknüpfungen… ».",
+    "it": "Nessun articolo collegato. Per collegare accessori, selezionali nell'elenco degli articoli standard e usa « Collegamenti accessori… »."
   }
 ]

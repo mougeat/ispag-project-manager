@@ -34,6 +34,7 @@ $conception = trim((string) $article->conception);
         <?php endif; ?>
     </div>
 
+    <?php $link_products = ISPAG_Article_Links::products_of($id); $link_accessories = ISPAG_Article_Links::accessories_of($id); ?>
     <div class="ispag-std-tabs ispag-tabs-navigation">
         <button type="button" class="ispag-std-tab ispag-tab-btn is-active active" data-tab="sales"><?php esc_html_e('Sales', 'creation-reservoir'); ?></button>
         <?php if (!empty($show_stock) && $stock !== null): ?>
@@ -47,6 +48,9 @@ $conception = trim((string) $article->conception);
                 <?php if ($nb_outdated): ?><span class="ispag-std-badge is-warn" title="<?php echo esc_attr(sprintf(__('Purchase price older than %d months', 'creation-reservoir'), $outdated_months)); ?>">⏰ <?php echo (int) $nb_outdated; ?></span><?php endif; ?>
             </button>
         <?php endif; ?>
+        <button type="button" class="ispag-std-tab ispag-tab-btn" data-tab="links">
+            <?php esc_html_e('Linked articles', 'creation-reservoir'); ?> <span class="ispag-std-badge"><?php echo count($link_products) + count($link_accessories); ?></span>
+        </button>
         <button type="button" class="ispag-std-tab ispag-tab-btn" data-tab="documents">
             <?php esc_html_e('Documents', 'creation-reservoir'); ?> <span class="ispag-std-badge"><?php echo count($documents); ?></span>
         </button>
@@ -94,31 +98,6 @@ $conception = trim((string) $article->conception);
             <label class="ispag-std-block"><span><?php esc_html_e('Description', 'creation-reservoir'); ?></span>
                 <textarea class="ispag-std-field" rows="6" data-scope="sales" data-id="<?php echo $id; ?>" data-field="description_ispag" <?php echo $ro; ?>><?php echo esc_textarea($article->description_ispag); ?></textarea></label>
         </div>
-
-        <?php $link_products = ISPAG_Article_Links::products_of($id); $link_accessories = ISPAG_Article_Links::accessories_of($id); ?>
-        <?php if ($link_products || $link_accessories): ?>
-        <div class="ispag-card">
-            <h5><?php esc_html_e('Linked articles (price list accessories)', 'creation-reservoir'); ?></h5>
-            <?php if ($link_products): ?>
-                <p class="description"><?php esc_html_e('This article is an accessory of:', 'creation-reservoir'); ?></p>
-                <ul class="ispag-std-linked">
-                <?php foreach ($link_products as $lp): ?>
-                    <li><a href="<?php echo esc_url(ISPAG_Standard_Article_Service::article_url($lp['Id'])); ?>"><?php echo esc_html(($lp['ref'] !== '' ? $lp['ref'] . ' — ' : '') . $lp['title']); ?></a>
-                        <?php if ($can_edit): ?><button type="button" class="ispag-std-unlink" data-accessory="<?php echo (int) $id; ?>" data-article="<?php echo (int) $lp['Id']; ?>" title="<?php esc_attr_e('Remove this link', 'creation-reservoir'); ?>">&times;</button><?php endif; ?></li>
-                <?php endforeach; ?>
-                </ul>
-            <?php endif; ?>
-            <?php if ($link_accessories): ?>
-                <p class="description"><?php esc_html_e('Accessories linked to this article:', 'creation-reservoir'); ?></p>
-                <ul class="ispag-std-linked">
-                <?php foreach ($link_accessories as $la): ?>
-                    <li><a href="<?php echo esc_url(ISPAG_Standard_Article_Service::article_url($la['Id'])); ?>"><?php echo esc_html(($la['ref'] !== '' ? $la['ref'] . ' — ' : '') . $la['title']); ?></a>
-                        <?php if ($can_edit): ?><button type="button" class="ispag-std-unlink" data-accessory="<?php echo (int) $la['Id']; ?>" data-article="<?php echo (int) $id; ?>" title="<?php esc_attr_e('Remove this link', 'creation-reservoir'); ?>">&times;</button><?php endif; ?></li>
-                <?php endforeach; ?>
-                </ul>
-            <?php endif; ?>
-        </div>
-        <?php endif; ?>
 
         <div class="ispag-card">
             <h5><?php esc_html_e('Sales price', 'creation-reservoir'); ?>: <strong><?php echo esc_html(ISPAG_Standard_Articles_Pages::money($sales_price)); ?> <?php echo esc_html($currency); ?></strong></h5>
@@ -266,6 +245,34 @@ $conception = trim((string) $article->conception);
         </div>
     </div>
     <?php endif; ?>
+
+    <!-- ============ ARTICLES LIES ============ -->
+    <div class="ispag-std-pane" data-pane="links" hidden>
+        <div class="ispag-card">
+            <h5><?php esc_html_e('Linked articles (price list accessories)', 'creation-reservoir'); ?></h5>
+            <?php if (!$link_products && !$link_accessories): ?>
+                <p class="description"><?php esc_html_e('No linked article. To link accessories, tick them in the list of standard articles and use « Accessory links… ».', 'creation-reservoir'); ?></p>
+            <?php endif; ?>
+            <?php if ($link_products): ?>
+                <p class="description"><?php esc_html_e('This article is an accessory of:', 'creation-reservoir'); ?></p>
+                <ul class="ispag-std-linked">
+                <?php foreach ($link_products as $lp): ?>
+                    <li><a href="<?php echo esc_url(ISPAG_Standard_Article_Service::article_url($lp['Id'])); ?>"><?php echo esc_html(($lp['ref'] !== '' ? $lp['ref'] . ' — ' : '') . $lp['title']); ?></a>
+                        <?php if ($can_edit): ?><button type="button" class="ispag-std-unlink" data-accessory="<?php echo (int) $id; ?>" data-article="<?php echo (int) $lp['Id']; ?>" title="<?php esc_attr_e('Remove this link', 'creation-reservoir'); ?>">&times;</button><?php endif; ?></li>
+                <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
+            <?php if ($link_accessories): ?>
+                <p class="description"><?php esc_html_e('Accessories linked to this article:', 'creation-reservoir'); ?></p>
+                <ul class="ispag-std-linked">
+                <?php foreach ($link_accessories as $la): ?>
+                    <li><a href="<?php echo esc_url(ISPAG_Standard_Article_Service::article_url($la['Id'])); ?>"><?php echo esc_html(($la['ref'] !== '' ? $la['ref'] . ' — ' : '') . $la['title']); ?></a>
+                        <?php if ($can_edit): ?><button type="button" class="ispag-std-unlink" data-accessory="<?php echo (int) $la['Id']; ?>" data-article="<?php echo (int) $id; ?>" title="<?php esc_attr_e('Remove this link', 'creation-reservoir'); ?>">&times;</button><?php endif; ?></li>
+                <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
+        </div>
+    </div>
 
     <!-- ============ DOCUMENTS ============ -->
     <div class="ispag-std-pane" data-pane="documents" hidden>
