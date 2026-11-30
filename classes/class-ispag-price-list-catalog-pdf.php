@@ -570,6 +570,24 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         if (!$g['rows']) return;
         $this->AddPage();
         $this->SetY(33);
+        // Photo du type d'accessoire en haut à droite, à la hauteur du titre : le tableau garde toute sa largeur
+        $photo = $this->photo_file($g['image_id'] ?? 0);
+        $top = $this->GetY();
+        $ph_bottom = $top;
+        if ($photo) {
+            $dims = $this->fit_image($photo['file'], 26, 26);
+            $fw = $dims[0] + 5;
+            $fh = $dims[1] + 5;
+            try {
+                $fx = $this->lMargin + $this->usable_width() - $fw - 1.2;
+                $this->photo_frame($fx, $top, $fw, $fh);
+                $this->Image($photo['file'], $fx + 2.5, $top + 2.5, $dims[0], $dims[1], $photo['type']);
+                $ph_bottom = $top + $fh + 4;
+            } catch (Exception $e) {
+                // image illisible : la page s'imprime sans photo
+            }
+            if (isset($photo['tmp'])) @unlink($photo['tmp']);
+        }
         $this->SetFont('Arial', 'B', 13);
         $this->SetTextColor(...self::DARK);
         $this->Cell(0, 8, $this->cleanStr(mb_strtoupper($this->t('accessories'), 'UTF-8')), 0, 1, 'L');
@@ -582,8 +600,9 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->Ln(2);
         $this->Cell(0, 6, $this->cleanStr($chapter_name . ' - ' . $g['name']), 0, 1, 'L');
         $this->Ln(3);
+        if ($this->GetY() < $ph_bottom) $this->SetY($ph_bottom);
         $this->SetTextColor(0);
-        $this->table_with_photo($g, 22);             // petite photo du type d'accessoire à gauche du tableau (pleine largeur sans photo)
+        $this->article_table($g['columns'], $g['rows']);
         if (!empty($g['tech'])) $this->tech_pages($chapter_name . ' - ' . $g['name'], $g['tech']);
     }
 
