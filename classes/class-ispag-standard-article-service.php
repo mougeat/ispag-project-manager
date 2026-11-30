@@ -72,11 +72,19 @@ class ISPAG_Standard_Article_Service {
         global $wpdb;
         $rows = (array) $wpdb->get_results('SELECT Id, type, ' . ISPAG_Reference_Tables::type_i18n_select() . ', ' . ISPAG_Reference_Tables::type_material_select() . ', ' . ISPAG_Reference_Tables::type_family_select() . ', color FROM ' . self::t('achats_type_prestations') . ' ORDER BY sort ASC, type ASC');
         $families = ISPAG_Reference_Tables::families();
+        $by_id    = [];
         foreach ($rows as $r) {
             $r->type_raw = $r->type;
             $r->type     = ISPAG_Reference_Tables::localize($r->type_raw, $r->type_i18n);
             // Famille inconnue (clé retirée de la liste) = « Autres », pour qu'aucun type ne disparaisse de la liste
             $r->family   = isset($families[(string) $r->family]) ? (string) $r->family : '';
+            // Type parent (0 = type de premier niveau) : Reference tables → Parent type
+            $r->parent   = ISPAG_Reference_Tables::parent_of((int) $r->Id);
+            $by_id[(int) $r->Id] = $r;
+        }
+        // Une sous-famille est classée dans le groupe de son parent
+        foreach ($rows as $r) {
+            if ($r->parent && isset($by_id[$r->parent])) $r->family = $by_id[$r->parent]->family;
         }
         return $rows;
     }

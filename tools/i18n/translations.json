@@ -49111,5 +49111,23 @@
     "fr": "Aucun article lié. Pour lier des accessoires, cochez-les dans la liste des articles standard et utilisez « Liens d'accessoires… ».",
     "de": "Kein verknüpfter Artikel. Um Zubehör zu verknüpfen, kreuzen Sie es in der Liste der Standardartikel an und nutzen Sie « Zubehör-Verknüpfungen… ».",
     "it": "Nessun articolo collegato. Per collegare accessori, selezionali nell'elenco degli articoli standard e usa « Collegamenti accessori… »."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Sub-families of %s",
+    "msgid_plural": "",
+    "fr": "Sous-familles de %s",
+    "de": "Unterfamilien von %s",
+    "it": "Sottofamiglie di %s"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "No sub-family",
+    "msgid_plural": "",
+    "fr": "Sans sous-famille",
+    "de": "Ohne Unterfamilie",
+    "it": "Senza sottofamiglia"
   }
 ]
