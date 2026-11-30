@@ -123,6 +123,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
 
     public function end_run() {
         $this->flush_tech();
+        $this->resolve_pending();
         $this->prev_continuous = false;
     }
 
@@ -435,14 +436,30 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->SetDrawColor(...self::LINE);
     }
 
+    protected $pending_keys = [];         // chapitres sans page (type parent vide « à la suite ») : ils pointent vers la page du chapitre suivant
+
+    protected function resolve_pending() {
+        foreach ($this->pending_keys as $k) {
+            $this->chapter_pages[$k] = $this->PageNo();
+            if (isset($this->links[$k])) $this->SetLink($this->links[$k], 0, $this->PageNo());
+        }
+        $this->pending_keys = [];
+    }
+
     protected function chapter($key, array $group, array $ch) {
         $cont = !empty($ch['continuous']);
+        // Type parent sans article, sans données techniques ni accessoires, coché « à la suite » : pas de page à lui ; le sommaire renvoie à la page suivante
+        if ($cont && empty($ch['rows']) && empty($ch['tech']) && empty($ch['accessories'])) {
+            $this->pending_keys[] = $key;
+            return;
+        }
         // Chapitre « à la suite » (petits chapitres : corps de chauffe, accessoires, divers) : il reste sur la page du chapitre précédent
         // s'il est « à la suite » lui aussi et qu'il reste de la place (60 mm au moins) ; sinon nouvelle page, sans règle de la page paire
         if ($cont && $this->prev_continuous && $this->PageNo() > 0 && $this->PageBreakTrigger - $this->GetY() >= 60) {
             $this->Ln(6);
             $this->chapter_pages[$key] = $this->PageNo();
             if (isset($this->links[$key])) $this->SetLink($this->links[$key], $this->GetY(), $this->PageNo());
+            $this->resolve_pending();
             $this->SetX($this->lMargin);
             $this->chapter_title($ch['name'], '', $this->usable_width());
             if ($ch['description'] !== '') {
@@ -464,6 +481,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->AddPage();
         $this->chapter_pages[$key] = $this->PageNo();
         if (isset($this->links[$key])) $this->SetLink($this->links[$key], 0, $this->PageNo());
+        $this->resolve_pending();
         // Chapitre d'une famille : matériau propre au type (le type parent n'en a pas : ni onglet ni pastille)
         $mat = $group['material'] === 'family' ? (string) ($ch['material'] ?? '') : $group['material'];
         if ($group['material'] !== 'family' || $mat !== '') {
