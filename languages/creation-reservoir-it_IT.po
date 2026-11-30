@@ -205,43 +205,55 @@ msgstr "Restrizioni tecniche e materiali (file tank_data.json del configuratore 
 msgid "The article could not be moved."
 msgstr "Impossibile spostare l'articolo."
 
-#: classes/class-ispag-ajax-handler.php:1008
+#: classes/class-ispag-ajax-handler.php:1061
+msgid "Sub-families"
+msgstr "Sottofamiglie"
+
+#: classes/class-ispag-ajax-handler.php:1065
 msgid "Select article type to continue"
 msgstr "Selezionate il tipo di articolo per continuare"
 
-#: classes/class-ispag-ajax-handler.php:1011
+#: classes/class-ispag-ajax-handler.php:1068
 msgid "No article type has an active article. Reactivate an article in the standard articles list."
 msgstr "Nessun tipo di articolo ha un articolo attivo. Riattivate un articolo nell'elenco degli articoli standard."
 
-#: classes/class-ispag-ajax-handler.php:1012
+#: classes/class-ispag-ajax-handler.php:1069
 msgid "No service types defined (table achats_type_prestations is empty)."
 msgstr "Nessun tipo di prestazione definito (la tabella achats_type_prestations è vuota)."
 
-#: classes/class-ispag-ajax-handler.php:1127
+#: classes/class-ispag-ajax-handler.php:1086
+msgid "%s: select sub-family to continue"
+msgstr "%s: scegliete la sottofamiglia per continuare"
+
+#: classes/class-ispag-ajax-handler.php:1092
+msgid "%s (no sub-family)"
+msgstr "%s (senza sottofamiglia)"
+
+#: classes/class-ispag-ajax-handler.php:1177
 msgid "This article belongs to an order, not to an offer: it cannot be deleted because purchases, plans, deliveries and invoicing may rely on it. Only an administrator can delete it."
 msgstr "Questo articolo appartiene a un ordine e non a un'offerta: non può essere eliminato perché acquisti, disegni, consegne e fatturazione potrebbero dipenderne. Solo un amministratore può eliminarlo."
 
-#: classes/class-ispag-ajax-handler.php:1133
+#: classes/class-ispag-ajax-handler.php:1183
 msgid "This article belongs to an order, not to an offer. Deleting it may break purchases, plans, deliveries and invoicing that rely on it, and cannot be undone. Delete it anyway?"
 msgstr "Questo articolo appartiene a un ordine e non a un'offerta. Eliminarlo può compromettere gli acquisti, i disegni, le consegne e la fatturazione che ne dipendono, ed è irreversibile. Eliminarlo comunque?"
 
-#: classes/class-ispag-ajax-handler.php:1173
+#: classes/class-ispag-ajax-handler.php:1223
 msgid "Unauthorized or empty selection"
 msgstr "Selezione non autorizzata o vuota"
 
-#: classes/class-ispag-ajax-handler.php:1239
+#: classes/class-ispag-ajax-handler.php:1289
 msgid "%d article deleted"
 msgid_plural "%d articles deleted"
 msgstr[0] "%d articolo eliminato"
 msgstr[1] "%d articoli eliminati"
 
-#: classes/class-ispag-ajax-handler.php:1282
+#: classes/class-ispag-ajax-handler.php:1332
 msgid "%d selected article is concerned."
 msgid_plural "%d selected articles are concerned."
 msgstr[0] "%d articolo selezionato è interessato."
 msgstr[1] "%d articoli selezionati sono interessati."
 
-#: classes/class-ispag-ajax-handler.php:1366
+#: classes/class-ispag-ajax-handler.php:1416
 msgid "Bulk update applied successfully"
 msgstr "Aggiornamento di gruppo applicato con successo"
 
@@ -3464,11 +3476,11 @@ msgstr "Scadenza di restituzione"
 msgid "Would notify"
 msgstr "Notificherebbe"
 
-#: classes/class-ispag-price-list-check.php:398
+#: classes/class-ispag-price-list-check.php:399
 msgid "Access denied"
 msgstr "Accesso negato"
 
-#: classes/class-ispag-price-list-check.php:647
+#: classes/class-ispag-price-list-check.php:648
 msgid "No type is included in the price list yet."
 msgstr "Nessun tipo è ancora incluso nel listino prezzi."
 
@@ -3954,31 +3966,31 @@ msgstr "ID della trattativa mancante"
 msgid "Order generated"
 msgstr "Ordine generato"
 
-#: classes/class-ispag-reference-tables.php:347
+#: classes/class-ispag-reference-tables.php:359
 msgid "Custom tanks"
 msgstr "Serbatoi su misura"
 
-#: classes/class-ispag-reference-tables.php:348
+#: classes/class-ispag-reference-tables.php:360
 msgid "Domestic hot water"
 msgstr "Acqua calda sanitaria"
 
-#: classes/class-ispag-reference-tables.php:349
+#: classes/class-ispag-reference-tables.php:361
 msgid "Energy and cold storage"
 msgstr "Accumuli di energia e acqua fredda"
 
-#: classes/class-ispag-reference-tables.php:350
+#: classes/class-ispag-reference-tables.php:362
 msgid "Heat exchangers"
 msgstr "Scambiatori di calore"
 
-#: classes/class-ispag-reference-tables.php:351
+#: classes/class-ispag-reference-tables.php:363
 msgid "Services"
 msgstr "Servizi"
 
-#: classes/class-ispag-reference-tables.php:357
+#: classes/class-ispag-reference-tables.php:369
 msgid "Other"
 msgstr "Altro"
 
-#: classes/class-ispag-reference-tables.php:377
+#: classes/class-ispag-reference-tables.php:389
 msgid "Enamel"
 msgstr "Smalto"
 

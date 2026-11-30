@@ -398,6 +398,26 @@
     word-break: break-word;
 }
 
+/* Carte « Sous-familles » (premier temps) et bouton « Retour » (second temps) */
+.ispag-type-more {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #2271b1;
+}
+.ispag-type-back {
+    background: none;
+    border: 0;
+    padding: 0;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #2271b1;
+    cursor: pointer;
+}
+.ispag-type-back:hover { text-decoration: underline; }
+
 /* Container du formulaire qui apparaît après le choix */
 #new-article-form-container {
     transition: all 0.3s ease;

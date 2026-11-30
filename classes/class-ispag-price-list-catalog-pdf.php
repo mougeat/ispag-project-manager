@@ -100,6 +100,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             if (!empty($fixed['front'])) $pdf->import_fixed($fixed['front']);
             foreach ($data['groups'] as $gi => $g) {
                 foreach ($g['chapters'] as $ch) $pdf->chapter($gi . '-' . $ch['id'], $g, $ch);
+                $pdf->end_run();                  // données techniques en attente, et fin de l'enchaînement à la fin du matériau
             }
             if (!empty($fixed['back'])) $pdf->import_fixed($fixed['back']);
             $pdf->pad_booklet((int) ($photos['end'] ?? 0), (string) ($fixed['inside_back'] ?? ''));
@@ -111,6 +112,19 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     protected $pl_logo = null;
     protected $valid_date = '';
     protected $prev_continuous = false;   // le chapitre précédent était « à la suite »
+    protected $pending_tech = [];         // données techniques des chapitres « à la suite », imprimées après leurs tableaux de prix
+
+    /** Imprime les données techniques mises en attente (fin d'une suite de chapitres). */
+    protected function flush_tech() {
+        $list = $this->pending_tech;
+        $this->pending_tech = [];
+        foreach ($list as $t) $this->tech_pages($t[0], $t[1], $t[2]);
+    }
+
+    public function end_run() {
+        $this->flush_tech();
+        $this->prev_continuous = false;
+    }
 
     /** Liens du bloc de contact du sommaire : ['quote' => URL du QR code, 'configurator' => adresse affichée]. */
     public $links_info = [];
@@ -435,10 +449,11 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             }
             $this->SetX($this->lMargin);
             $this->SetTextColor(0);
-            $this->chapter_body($ch);
+            $this->chapter_body($ch, true);
             $this->prev_continuous = true;
             return;
         }
+        if (!$cont) $this->flush_tech();      // un chapitre normal ferme la suite : on imprime les données techniques en attente (page pleine : la suite continue sur la page suivante)
         $this->prev_continuous = $cont;
         // Un chapitre commence sur une page paire (recto-verso) : si la prochaine page est impaire, on insère une page de notes (sauf chapitre « à la suite »)
         if (!$cont && ($this->PageNo() + 1) % 2 === 1) $this->notes_page();
@@ -486,15 +501,17 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         if ($this->GetY() < $bottom) $this->SetY($bottom);
         $this->SetX($this->lMargin);
         $this->SetTextColor(0);
-        $this->chapter_body($ch);
+        $this->chapter_body($ch, $cont);
         if (isset($photo['tmp'])) @unlink($photo['tmp']);
     }
 
     /** Tableau de prix du chapitre, accessoires liés, puis données techniques. */
-    protected function chapter_body(array $ch) {
+    protected function chapter_body(array $ch, $defer_tech = false) {
         if ($ch['rows']) $this->article_table($ch['columns'], $ch['rows']);
         foreach ($ch['accessories'] ?? [] as $g) $this->accessory_pages($ch['name'], $g);
-        if (!empty($ch['tech'])) $this->tech_pages($ch['name'], $ch['tech'], (int) ($ch['sketch_id'] ?? 0));
+        if (!empty($ch['tech']) && $defer_tech) {
+            $this->pending_tech[] = [$ch['name'], $ch['tech'], (int) ($ch['sketch_id'] ?? 0)];   // chapitre « à la suite » : les tableaux de prix d'abord
+        } elseif (!empty($ch['tech'])) $this->tech_pages($ch['name'], $ch['tech'], (int) ($ch['sketch_id'] ?? 0));
     }
 
     /** Pages d'un groupe d'accessoires liés au chapitre : tableau de prix (colonne « Pour »), puis données techniques des accessoires. */

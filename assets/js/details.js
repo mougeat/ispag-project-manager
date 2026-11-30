@@ -1049,7 +1049,21 @@ document.addEventListener('click', function (event) {
 // =============================================
 // ÉCOUTEUR UNIQUE POUR TOUS LES .ispag-type-card (DÉLÉGATION)
 // =============================================
+// Premier temps : une carte « Sous-familles » ouvre le choix de la sous-famille (second temps) ; « Retour » revient aux types
+$(document).on('click', '.ispag-type-card[data-group]', function() {
+    const $sub = $('.ispag-type-sub[data-parent="' + $(this).attr('data-group') + '"]');
+    if (!$sub.length) return;
+    $('#ispag-product-modal-content .ispag-type-step1').hide();
+    $sub.show();
+    const m = document.getElementById('ispag-product-modal-content');
+    if (m) m.scrollTop = 0;
+});
+$(document).on('click', '.ispag-type-back', function() {
+    $('.ispag-type-sub').hide();
+    $('#ispag-product-modal-content .ispag-type-step1').show();
+});
 $(document).on('click', '.ispag-type-card', function() {
+    if ($(this).is('[data-group]')) return;
     const typeId = $(this).attr('data-id');
     const cardTitel = $(this).attr('data-card-titel');
     const selectorType = $(this).attr('data-selector-type');
@@ -1109,7 +1123,7 @@ $(document).on('click', '.ispag-type-card', function() {
         
 
         // On simplifie les sélecteurs (sans les ">" trop stricts)
-        const $elementsToFade = $('#ispag-product-modal-content .ispag-type-grid, #ispag-product-modal-content .ispag-modal-subtitle');
+        const $elementsToFade = $('#ispag-product-modal-content .ispag-type-grid:visible, #ispag-product-modal-content .ispag-modal-subtitle:visible, #ispag-product-modal-content .ispag-type-back:visible');
 
         // On définit la fonction qui injecte le HTML et configure la modale
         const updateModalContent = () => {
