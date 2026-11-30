@@ -169,7 +169,7 @@ class ISPAG_Standard_Articles_Pages {
             wp_send_json_error(['message' => __('Invalid data', 'creation-reservoir')]);
         }
         $n = $mode === 'unlink' ? ISPAG_Article_Links::unlink($ids, $targets) : ISPAG_Article_Links::link($ids, $targets);
-        wp_send_json_success(['changed' => $n]);
+        wp_send_json_success(['changed' => $n, 'requested' => count(array_filter($ids)) * count(array_filter($targets))]);
     }
 
     private static function guard($cap_check) {
@@ -209,7 +209,7 @@ class ISPAG_Standard_Articles_Pages {
             'bulk_count'  => __('%d article(s) selected', 'creation-reservoir'),
             'bulk_none'   => __('Tick at least one article first.', 'creation-reservoir'),
             'bulk_done'   => __('%1$d article(s) updated, %2$d failed.', 'creation-reservoir'),
-            'link_done'   => __('%d link(s) changed.', 'creation-reservoir'),
+            'link_done'   => __('%1$d link(s) changed out of %2$d requested (links that already existed are not counted).', 'creation-reservoir'),
             'link_pick'   => __('Search and pick at least one article to link to.', 'creation-reservoir'),
             'link_none'   => __('No article found.', 'creation-reservoir'),
             'confirm_unlink' => __('Remove this link?', 'creation-reservoir'),

@@ -48926,11 +48926,11 @@
   {
     "domain": "creation-reservoir",
     "msgctxt": "",
-    "msgid": "%d link(s) changed.",
+    "msgid": "%1$d link(s) changed out of %2$d requested (links that already existed are not counted).",
     "msgid_plural": "",
-    "fr": "%d lien(s) modifié(s).",
-    "de": "%d Verknüpfung(en) geändert.",
-    "it": "%d collegamento/i modificato/i."
+    "fr": "%1$d lien(s) modifié(s) sur %2$d demandé(s) (les liens déjà existants ne sont pas comptés).",
+    "de": "%1$d Verknüpfung(en) geändert von %2$d angefragten (bereits bestehende werden nicht mitgezählt).",
+    "it": "%1$d collegamento/i modificato/i su %2$d richiesto/i (quelli già esistenti non sono conteggiati)."
   },
   {
     "domain": "creation-reservoir",

@@ -4111,8 +4111,8 @@ msgid "%1$d article(s) updated, %2$d failed."
 msgstr "%1$d Artikel aktualisiert, %2$d fehlgeschlagen."
 
 #: classes/class-ispag-standard-articles-pages.php:212
-msgid "%d link(s) changed."
-msgstr "%d Verknüpfung(en) geändert."
+msgid "%1$d link(s) changed out of %2$d requested (links that already existed are not counted)."
+msgstr "%1$d Verknüpfung(en) geändert von %2$d angefragten (bereits bestehende werden nicht mitgezählt)."
 
 #: classes/class-ispag-standard-articles-pages.php:213
 msgid "Search and pick at least one article to link to."
@@ -5130,91 +5130,91 @@ msgstr "Die angekreuzten Artikel sind das Zubehör. Suchen Sie die Artikel, zu d
 msgid "Search an article (reference or title)…"
 msgstr "Artikel suchen (Referenz oder Titel)…"
 
-#: classes/templates/standard-articles-list.php:172
+#: classes/templates/standard-articles-list.php:173
 msgid "Link to these articles"
 msgstr "Mit diesen Artikeln verknüpfen"
 
-#: classes/templates/standard-articles-list.php:173
+#: classes/templates/standard-articles-list.php:174
 msgid "Remove these links"
 msgstr "Diese Verknüpfungen entfernen"
 
-#: classes/templates/standard-articles-list.php:178
+#: classes/templates/standard-articles-list.php:179
 msgid "Min. stock"
 msgstr "Min.-Bestand"
 
-#: classes/templates/standard-articles-list.php:178
+#: classes/templates/standard-articles-list.php:179
 msgid "Minimum free stock: below it, a purchase request is created automatically (0 = none)"
 msgstr "Minimaler freier Bestand: darunter wird automatisch eine Bestellanfrage erstellt (0 = keine)"
 
-#: classes/templates/standard-articles-list.php:179
+#: classes/templates/standard-articles-list.php:180
 msgid "Unchanged"
 msgstr "Unverändert"
 
-#: classes/templates/standard-articles-list.php:182
+#: classes/templates/standard-articles-list.php:183
 msgid "Apply to selected"
 msgstr "Auf Auswahl anwenden"
 
-#: classes/templates/standard-articles-list.php:184
+#: classes/templates/standard-articles-list.php:185
 msgid "Clear selection"
 msgstr "Auswahl aufheben"
 
-#: classes/templates/standard-articles-list.php:195
+#: classes/templates/standard-articles-list.php:196
 msgid "ISPAG Reference"
 msgstr "ISPAG-Referenz"
 
-#: classes/templates/standard-articles-list.php:197
+#: classes/templates/standard-articles-list.php:198
 msgid "Sales price"
 msgstr "Verkaufspreis"
 
-#: classes/templates/standard-articles-list.php:198
+#: classes/templates/standard-articles-list.php:199
 msgid "Weight"
 msgstr "Gewicht"
 
-#: classes/templates/standard-articles-list.php:199
+#: classes/templates/standard-articles-list.php:200
 msgid "Delivery Time"
 msgstr "Lieferzeit"
 
-#: classes/templates/standard-articles-list.php:200
+#: classes/templates/standard-articles-list.php:201
 msgid "Suppliers"
 msgstr "Lieferanten"
 
-#: classes/templates/standard-articles-list.php:202
+#: classes/templates/standard-articles-list.php:203
 msgid "Stock"
 msgstr "Bestand"
 
-#: classes/templates/standard-articles-list.php:204
+#: classes/templates/standard-articles-list.php:205
 msgid "Order qty"
 msgstr "Bestellmenge"
 
-#: classes/templates/standard-articles-list.php:204
+#: classes/templates/standard-articles-list.php:205
 msgid "Quantity ordered when the minimum is reached"
 msgstr "Bestellte Menge bei Erreichen des Minimums"
 
-#: classes/templates/standard-articles-list.php:210
+#: classes/templates/standard-articles-list.php:211
 msgid "No articles found."
 msgstr "Keine Artikel gefunden."
 
-#: classes/templates/standard-articles-list.php:215
+#: classes/templates/standard-articles-list.php:216
 msgid "Select %s"
 msgstr "%s auswählen"
 
-#: classes/templates/standard-articles-list.php:219
+#: classes/templates/standard-articles-list.php:220
 msgid "Disabled"
 msgstr "Deaktiviert"
 
-#: classes/templates/standard-articles-list.php:219
+#: classes/templates/standard-articles-list.php:220
 msgid "Not offered when creating an article"
 msgstr "Wird beim Erstellen eines Artikels nicht angeboten"
 
-#: classes/templates/standard-articles-list.php:222
+#: classes/templates/standard-articles-list.php:223
 msgid "days"
 msgstr "Tage"
 
-#: classes/templates/standard-articles-list.php:236
+#: classes/templates/standard-articles-list.php:237
 msgid "In stock %1$s, reserved %2$s, free %3$s"
 msgstr "Bestand %1$s, reserviert %2$s, frei %3$s"
 
-#: classes/templates/standard-articles-list.php:238
+#: classes/templates/standard-articles-list.php:239
 msgid "%s reserved"
 msgstr "%s reserviert"
 
