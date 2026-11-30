@@ -335,13 +335,15 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $pw = 12;                                                    // largeur réservée au numéro de page
         foreach ($data['groups'] as $gi => $g) {
             if ($this->GetY() + 24 > $this->PageBreakTrigger) { $this->AddPage(); $this->SetY(33); }
-            $this->SetFont('Arial', 'B', 13);
-            $this->SetTextColor(175, 178, 186);
-            $label = $this->cleanStr(mb_strtoupper($this->material_name($g['material']), 'UTF-8'));
-            $y = $this->GetY();
-            $this->Cell($this->GetStringWidth($label) + 1, 8, $label, 0, 0, 'L');
-            $this->dots($x0 + $this->GetStringWidth($label) + 3, $x0 + $w, $y + 6);
-            $this->SetY($y + 10);
+            if ($g['material'] !== 'family') {                // les familles n'ont pas de titre de matériau
+                $this->SetFont('Arial', 'B', 13);
+                $this->SetTextColor(175, 178, 186);
+                $label = $this->cleanStr(mb_strtoupper($this->material_name($g['material']), 'UTF-8'));
+                $y = $this->GetY();
+                $this->Cell($this->GetStringWidth($label) + 1, 8, $label, 0, 0, 'L');
+                $this->dots($x0 + $this->GetStringWidth($label) + 3, $x0 + $w, $y + 6);
+                $this->SetY($y + 10);
+            }
             foreach ($g['chapters'] as $ch) {
                 if ($this->GetY() + 8 > $this->PageBreakTrigger) { $this->AddPage(); $this->SetY(33); }
                 $sub = !empty($ch['parent']);                     // sous-famille : décalée et plus petite sous son type parent
@@ -462,16 +464,20 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->AddPage();
         $this->chapter_pages[$key] = $this->PageNo();
         if (isset($this->links[$key])) $this->SetLink($this->links[$key], 0, $this->PageNo());
-        $this->side_tab($this->material_name($group['material']));
-        // Pastille arrondie du matériau
-        $this->SetFillColor(...$this->accent);
-        $this->SetTextColor(255);
-        $this->SetFont('Arial', 'B', 8.5);
-        $label = $this->cleanStr(mb_strtoupper($this->material_name($group['material']), 'UTF-8'));
-        $pw = $this->GetStringWidth($label) + 9;
-        $this->rrect($this->lMargin, $this->GetY(), $pw, 6, 3, 'F');
-        $this->Cell($pw, 6, $label, 0, 1, 'C');
-        $this->Ln(2);
+        // Chapitre d'une famille : matériau propre au type (le type parent n'en a pas : ni onglet ni pastille)
+        $mat = $group['material'] === 'family' ? (string) ($ch['material'] ?? '') : $group['material'];
+        if ($group['material'] !== 'family' || $mat !== '') {
+            $this->side_tab($this->material_name($mat));
+            // Pastille arrondie du matériau
+            $this->SetFillColor(...$this->accent);
+            $this->SetTextColor(255);
+            $this->SetFont('Arial', 'B', 8.5);
+            $label = $this->cleanStr(mb_strtoupper($this->material_name($mat), 'UTF-8'));
+            $pw = $this->GetStringWidth($label) + 9;
+            $this->rrect($this->lMargin, $this->GetY(), $pw, 6, 3, 'F');
+            $this->Cell($pw, 6, $label, 0, 1, 'C');
+            $this->Ln(2);
+        }
 
         // Photo du type (médiathèque) dans un cadre arrondi avec ombre, à droite du titre et de la description
         $photo = $this->photo_file($ch['image_id'] ?? 0);
