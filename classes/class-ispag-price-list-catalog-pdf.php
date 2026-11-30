@@ -110,6 +110,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
 
     protected $pl_logo = null;
     protected $valid_date = '';
+    protected $prev_continuous = false;   // le chapitre précédent était « à la suite »
 
     /** Liens du bloc de contact du sommaire : ['quote' => URL du QR code, 'configurator' => adresse affichée]. */
     public $links_info = [];
@@ -417,8 +418,30 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     }
 
     protected function chapter($key, array $group, array $ch) {
-        // Un chapitre commence toujours sur une page paire (recto-verso) : si la prochaine page est impaire, on insère une page de notes
-        if (($this->PageNo() + 1) % 2 === 1) $this->notes_page();
+        $cont = !empty($ch['continuous']);
+        // Chapitre « à la suite » (petits chapitres : corps de chauffe, accessoires, divers) : il reste sur la page du chapitre précédent
+        // s'il est « à la suite » lui aussi et qu'il reste de la place (60 mm au moins) ; sinon nouvelle page, sans règle de la page paire
+        if ($cont && $this->prev_continuous && $this->PageNo() > 0 && $this->PageBreakTrigger - $this->GetY() >= 60) {
+            $this->Ln(6);
+            $this->chapter_pages[$key] = $this->PageNo();
+            if (isset($this->links[$key])) $this->SetLink($this->links[$key], $this->GetY(), $this->PageNo());
+            $this->SetX($this->lMargin);
+            $this->chapter_title($ch['name'], '', $this->usable_width());
+            if ($ch['description'] !== '') {
+                $this->SetFont('Arial', '', 9.5);
+                $this->SetTextColor(...self::MID);
+                $this->MultiCell(0, 4.8, $this->cleanStr($ch['description']), 0, 'L');
+                $this->Ln(2);
+            }
+            $this->SetX($this->lMargin);
+            $this->SetTextColor(0);
+            $this->chapter_body($ch);
+            $this->prev_continuous = true;
+            return;
+        }
+        $this->prev_continuous = $cont;
+        // Un chapitre commence sur une page paire (recto-verso) : si la prochaine page est impaire, on insère une page de notes (sauf chapitre « à la suite »)
+        if (!$cont && ($this->PageNo() + 1) % 2 === 1) $this->notes_page();
         $this->AddPage();
         $this->chapter_pages[$key] = $this->PageNo();
         if (isset($this->links[$key])) $this->SetLink($this->links[$key], 0, $this->PageNo());
@@ -463,10 +486,15 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         if ($this->GetY() < $bottom) $this->SetY($bottom);
         $this->SetX($this->lMargin);
         $this->SetTextColor(0);
+        $this->chapter_body($ch);
+        if (isset($photo['tmp'])) @unlink($photo['tmp']);
+    }
+
+    /** Tableau de prix du chapitre, accessoires liés, puis données techniques. */
+    protected function chapter_body(array $ch) {
         if ($ch['rows']) $this->article_table($ch['columns'], $ch['rows']);
         foreach ($ch['accessories'] ?? [] as $g) $this->accessory_pages($ch['name'], $g);
         if (!empty($ch['tech'])) $this->tech_pages($ch['name'], $ch['tech'], (int) ($ch['sketch_id'] ?? 0));
-        if (isset($photo['tmp'])) @unlink($photo['tmp']);
     }
 
     /** Pages d'un groupe d'accessoires liés au chapitre : tableau de prix (colonne « Pour »), puis données techniques des accessoires. */
