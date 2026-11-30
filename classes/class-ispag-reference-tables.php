@@ -74,6 +74,13 @@ class ISPAG_Reference_Tables {
         if ($wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'in_price_list'")) {
             update_option('ispag_ref_type_price_list_col', 1, true);
         }
+        // Case « Continue on the same page » : le chapitre n'est pas forcé sur une page paire et suit le chapitre précédent sur la même page (liste de prix)
+        if (!$wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'pl_continuous'")) {
+            $wpdb->query("ALTER TABLE `{$table}` ADD COLUMN `pl_continuous` TINYINT(1) NOT NULL DEFAULT 0");
+        }
+        if ($wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'pl_continuous'")) {
+            update_option('ispag_ref_type_pl_cont_col', 1, true);
+        }
         // Croquis du type (id médiathèque) pour la page « données techniques » de la liste de prix
         if (!$wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'sketch'")) {
             $wpdb->query("ALTER TABLE `{$table}` ADD COLUMN `sketch` BIGINT UNSIGNED NOT NULL DEFAULT 0");
@@ -201,6 +208,11 @@ class ISPAG_Reference_Tables {
     /** La colonne sketch existe-t-elle ? (créée par ensure_columns) */
     public static function has_type_sketch() {
         return (bool) get_option('ispag_ref_type_sketch_col');
+    }
+
+    /** La colonne pl_continuous existe-t-elle ? (créée par ensure_columns) */
+    public static function has_type_continuous() {
+        return (bool) get_option('ispag_ref_type_pl_cont_col');
     }
 
     /** La colonne in_price_list existe-t-elle ? (créée par ensure_columns) */
@@ -468,7 +480,7 @@ class ISPAG_Reference_Tables {
             'type_prestations' => [
                 'title' => 'Article types', 'table' => 'achats_type_prestations', 'pk' => 'Id', 'order' => 'sort',
                 'sortable' => true, 'duplicable' => true, 'name_column' => 'type', 'on_copy' => [self::class, 'copy_type_icon'],
-                'bulk' => ['in_price_list', 'user_selectable', 'stockManaged', 'material', 'family', 'parent_id', 'default_supplier_id'],
+                'bulk' => ['in_price_list', 'pl_continuous', 'user_selectable', 'stockManaged', 'material', 'family', 'parent_id', 'default_supplier_id'],
                 'description' => 'Families of articles (product, insulation, welding…). The « service » code is used by the program: change it with care.',
                 'columns' => [
                     'type'          => ['label' => 'Name', 'type' => 'text', 'required' => true, 'list' => true, 'help' => 'Base name, in English.'],
@@ -499,6 +511,8 @@ class ISPAG_Reference_Tables {
                     'user_selectable' => ['label' => 'Selectable by all users', 'type' => 'bool', 'list' => true, 'help' => 'When unchecked, only users who can manage orders can pick this type when adding an article.'],
                 ] + (self::has_type_price_list() ? [
                     'in_price_list' => ['label' => 'Include in price list', 'type' => 'bool', 'list' => true, 'no_copy' => true, 'help' => 'Marks this type as a chapter of the sales price list. Ignored when « Selectable by all users » is unchecked. A copy of a type starts unchecked.'],
+                ] : []) + (self::has_type_continuous() ? [
+                    'pl_continuous' => ['label' => 'Price list: continue on the same page', 'type' => 'bool', 'no_copy' => true, 'help' => 'For small chapters (heating elements, accessories, miscellaneous): the chapter follows the previous one on the same page when there is room, and is not pushed to an even page (no notes page inserted). A copy of a type starts unchecked.'],
                 ] : []) + [
                     'default_supplier_id' => ['label' => 'Default supplier', 'type' => 'supplier', 'list' => true, 'help' => 'Supplier given to the articles created automatically for this type (e.g. insulation, welding). Not used for tanks.'],
                 ],
