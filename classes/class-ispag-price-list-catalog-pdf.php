@@ -18,7 +18,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             'cover_1' => 'Données techniques', 'range' => '%s à %s litres', 'range_one' => '%s litres',
             'title' => 'Liste de prix', 'valid' => 'Prix valables dès le %s', 'excl' => 'Prix en %s, hors TVA', 'toc' => 'Sommaire', 'page' => 'Page',
             'article' => 'Article', 'short' => 'Réf.', 'price' => 'Prix [%s]', 'volume' => 'Volume [l]', 'erp' => 'ErP', 'exchanger' => 'Surface [m²]', 'pressure' => 'Pression [bar]',
-            'power' => 'Puissance [kW]', 'immersion' => 'Immersion [mm]', 'exchanger_note' => 'Surface d\'échange : serpentin haut / serpentin bas.',
+            'power' => 'Puissance [kW]', 'immersion' => 'Immersion [mm]', 'exchanger_note' => 'Surface d\'échange : serpentin haut / serpentin bas.', 'accessories' => 'Accessoires', 'for' => 'Pour',
             'material' => ['v4a' => 'Inox', 'enamel' => 'Émaillé', 's235jr' => 'Acier', '' => 'Autres'],
             'notes_title' => ['NOTES', 'TECHNIQUES'], 'notes_online' => 'CONFIGURATEUR EN LIGNE', 'notes_text' => 'Plans et fiches techniques sur',
             'tech_title' => 'Données techniques', 'tech_dim' => 'Dimensions', 'tech_conn' => 'Raccords',
@@ -35,7 +35,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             'cover_1' => 'Technische Daten', 'range' => '%s bis %s Liter', 'range_one' => '%s Liter',
             'title' => 'Preisliste', 'valid' => 'Preise gültig ab %s', 'excl' => 'Preise in %s, exkl. MwSt.', 'toc' => 'Inhalt', 'page' => 'Seite',
             'article' => 'Artikel', 'short' => 'Ref.', 'price' => 'Preis [%s]', 'volume' => 'Volumen [l]', 'erp' => 'ErP', 'exchanger' => 'Fläche [m²]', 'pressure' => 'Druck [bar]',
-            'power' => 'Leistung [kW]', 'immersion' => 'Eintauchtiefe [mm]', 'exchanger_note' => 'Wärmetauscherfläche: oberer / unterer Register.',
+            'power' => 'Leistung [kW]', 'immersion' => 'Eintauchtiefe [mm]', 'exchanger_note' => 'Wärmetauscherfläche: oberer / unterer Register.', 'accessories' => 'Zubehör', 'for' => 'Für',
             'material' => ['v4a' => 'Edelstahl', 'enamel' => 'Emailliert', 's235jr' => 'Stahl', '' => 'Andere'],
             'notes_title' => ['TECHNISCHE', 'NOTIZEN'], 'notes_online' => 'ONLINE-KONFIGURATOR', 'notes_text' => 'Pläne und technische Datenblätter auf',
             'tech_title' => 'Technische Daten', 'tech_dim' => 'Abmessungen', 'tech_conn' => 'Anschlüsse',
@@ -50,7 +50,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     ];
 
     /** Largeur (mm) des colonnes techniques ; la colonne « Article » prend le reste. */
-    const COL_W = ['volume' => 22, 'erp' => 14, 'exchanger' => 26, 'pressure' => 22, 'power' => 24, 'immersion' => 26];
+    const COL_W = ['volume' => 22, 'erp' => 14, 'exchanger' => 26, 'pressure' => 22, 'power' => 24, 'immersion' => 26, 'for' => 44];
     const PRICE_W = 26;
     const REF_W   = 26;   // colonne « Réf. » (série + volume) du tableau de prix
 
@@ -464,8 +464,31 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->SetX($this->lMargin);
         $this->SetTextColor(0);
         if ($ch['rows']) $this->article_table($ch['columns'], $ch['rows']);
+        foreach ($ch['accessories'] ?? [] as $g) $this->accessory_pages($ch['name'], $g);
         if (!empty($ch['tech'])) $this->tech_pages($ch['name'], $ch['tech'], (int) ($ch['sketch_id'] ?? 0));
         if (isset($photo['tmp'])) @unlink($photo['tmp']);
+    }
+
+    /** Pages d'un groupe d'accessoires liés au chapitre : tableau de prix (colonne « Pour »), puis données techniques des accessoires. */
+    protected function accessory_pages($chapter_name, array $g) {
+        if (!$g['rows']) return;
+        $this->AddPage();
+        $this->SetY(33);
+        $this->SetFont('Arial', 'B', 13);
+        $this->SetTextColor(...self::DARK);
+        $this->Cell(0, 8, $this->cleanStr(mb_strtoupper($this->t('accessories'), 'UTF-8')), 0, 1, 'L');
+        $this->SetDrawColor(...$this->accent);
+        $this->SetLineWidth(0.6);
+        $this->Line($this->lMargin, $this->GetY(), $this->lMargin + 30, $this->GetY());
+        $this->SetLineWidth(0.2);
+        $this->SetFont('Arial', '', 9.5);
+        $this->SetTextColor(...self::MID);
+        $this->Ln(2);
+        $this->Cell(0, 6, $this->cleanStr($chapter_name . ' - ' . $g['name']), 0, 1, 'L');
+        $this->Ln(3);
+        $this->SetTextColor(0);
+        $this->article_table($g['columns'], $g['rows']);
+        if (!empty($g['tech'])) $this->tech_pages($chapter_name . ' - ' . $g['name'], $g['tech']);
     }
 
     /**
@@ -723,7 +746,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $this->SetX($x0);
             if ($has_ref) $this->Cell($ref_w, 7.5, $this->cleanStr('  ' . $this->t('short')), 0, 0, 'L', true);
             $this->Cell($title_w, 7.5, $this->cleanStr('  ' . $this->t('article')), 0, 0, 'L', true);
-            foreach ($columns as $c) $this->Cell($widths[$c], 7.5, $this->cleanStr($this->t($c)), 0, 0, 'C', true);
+            foreach ($columns as $c) $this->Cell($widths[$c], 7.5, $this->cleanStr(($c === 'for' ? '  ' : '') . $this->t($c)), 0, 0, $c === 'for' ? 'L' : 'C', true);
             $this->Cell(self::PRICE_W, 7.5, $this->cleanStr(sprintf($this->t('price'), $this->currency)) . ' ', 0, 1, 'R', true);
             $this->SetDrawColor(...$this->accent);
             $this->SetLineWidth(0.4);
@@ -757,6 +780,11 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $this->SetFont('Arial', '', 8.5);
             foreach ($columns as $c) {
                 $v = (string) ($r['cells'][$c] ?? '');
+                if ($c === 'for') {                                  // colonne « Pour » (accessoires) : texte à gauche, réduit si trop long
+                    $this->Cell($widths[$c], $rh, '  ' . $this->fit($v !== '' ? $v : '-', $widths[$c] - 2, 8), $bd, 0, 'L');
+                    $this->SetFont('Arial', '', 8.5);
+                    continue;
+                }
                 if ($c === 'exchanger' && strpos($v, ' / ') !== false) $has_both = true;
                 $this->Cell($widths[$c], $rh, $this->cleanStr($v !== '' ? $v : '-'), $bd, 0, 'C');
             }
