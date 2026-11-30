@@ -369,6 +369,7 @@ class ISPAG_Price_List_Check {
                 $groups[$m]['chapters'][] = $chapter;
                 $nb_articles += count($rows);
                 foreach ($rows as $row) $nb_warnings += count($row['warnings']);
+                foreach ($chapter['accessories'] as $g) foreach ($g['rows'] as $row) $nb_warnings += count($row['warnings']);   // accessoires liés (ex. sans prix valable)
                 $nb_warnings += count($warn);
             }
         }
@@ -434,7 +435,7 @@ class ISPAG_Price_List_Check {
         echo '<h3 style="margin-bottom:2px">' . esc_html($ch['name']) . ' <span style="font-weight:normal;color:#646970">#' . (int) $ch['id'] . '</span></h3>';
         foreach ($ch['warnings'] as $w) echo '<p style="color:#b32d2e;margin:2px 0">⚠ ' . esc_html($w) . '</p>';
         if ($ch['description'] !== '') echo '<p style="max-width:900px;white-space:pre-line;margin:4px 0 8px">' . esc_html($ch['description']) . '</p>';
-        if (!$ch['rows']) return;
+        if (!$ch['rows']) { self::render_accessories($ch); return; }
         echo '<table class="widefat striped" style="max-width:1100px"><thead><tr><th>Ref</th><th>Title</th>';
         foreach ($ch['columns'] as $c) echo '<th>' . esc_html($labels[$c]) . '</th>';
         echo '<th style="text-align:right">Price</th><th>Valid from</th><th></th></tr></thead><tbody>';
@@ -446,6 +447,22 @@ class ISPAG_Price_List_Check {
             echo '<td style="color:#b32d2e">' . esc_html(implode(' · ', $r['warnings'])) . '</td></tr>';
         }
         echo '</tbody></table>';
+        self::render_accessories($ch);
+    }
+
+    /** Accessoires liés au chapitre (liens saisis sur la page Articles standard), tels qu'ils seront imprimés après le tableau de prix. */
+    private static function render_accessories(array $ch) {
+        foreach ($ch['accessories'] ?? [] as $g) {
+            echo '<h4 style="margin:14px 0 4px">Accessories — ' . esc_html($g['name']) . ' <span style="font-weight:normal;color:#646970">(' . count($g['rows']) . ')</span></h4>';
+            echo '<table class="widefat striped" style="max-width:1100px"><thead><tr><th>Ref</th><th>Title</th><th>For (printed)</th><th style="text-align:right">Price</th><th>Valid from</th><th></th></tr></thead><tbody>';
+            foreach ($g['rows'] as $r) {
+                echo '<tr><td>' . esc_html($r['ref']) . '</td><td>' . esc_html($r['title']) . '</td><td>' . esc_html((string) ($r['cells']['for'] ?? '')) . '</td>';
+                echo '<td style="text-align:right"><strong>' . esc_html($r['price'] !== null && (float) $r['price'] > 0 ? self::price($r['price']) : '—') . '</strong></td>';
+                echo '<td>' . esc_html((string) ($r['valid_from'] ?: '')) . '</td>';
+                echo '<td style="color:#b32d2e">' . esc_html(implode(' · ', $r['warnings'])) . '</td></tr>';
+            }
+            echo '</tbody></table>';
+        }
     }
 
     // ------------------------------------------------------------------ Export CSV
