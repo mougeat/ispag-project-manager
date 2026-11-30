@@ -44,13 +44,24 @@ class ISPAG_Type_Icons {
 
     /**
      * Nom de fichier de l'icône d'un type (objet ou tableau avec Id et prestation, et si possible icon), ou '' si aucune.
-     * Ordre : icône choisie sur le type (colonne icon), puis par Id de type, puis par code « prestation ».
+     * Ordre : icône choisie sur le type (colonne icon), sinon celle de son type parent, puis par Id de type, puis par code « prestation ».
      */
     public static function name($type) {
         $type = (array) $type;
         $icon = (string) ($type['icon'] ?? '');
-        if ($icon !== '' && preg_match('/^[a-z0-9\-]+$/', $icon) && is_readable(dirname(__DIR__) . '/assets/img/article-types/' . $icon . '.svg')) return $icon;
         $id   = (int) ($type['Id'] ?? 0);
+        if ($icon === '' && $id && class_exists('ISPAG_Reference_Tables') && ISPAG_Reference_Tables::has_type_parent()) {
+            // Sous-famille sans icône choisie : celle de son parent ; sans correspondance propre par Id, l'icône que le parent affiche
+            $tree   = ISPAG_Reference_Tables::type_tree();
+            $parent = (int) ($tree[$id]['parent'] ?? 0);
+            if ($parent) {
+                $icon = (string) $tree[$parent]['icon'];
+                if ($icon === '' && !isset(self::BY_TYPE_ID[$id])) {
+                    return self::name(['Id' => $parent, 'icon' => '', 'prestation' => $tree[$parent]['prestation']]);
+                }
+            }
+        }
+        if ($icon !== '' && preg_match('/^[a-z0-9\-]+$/', $icon) && is_readable(dirname(__DIR__) . '/assets/img/article-types/' . $icon . '.svg')) return $icon;
         if (isset(self::BY_TYPE_ID[$id])) return self::BY_TYPE_ID[$id];
         $svc = (string) ($type['prestation'] ?? '');
         return self::BY_SERVICE[$svc] ?? '';

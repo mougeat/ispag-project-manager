@@ -49,7 +49,7 @@ class ISPAG_Reference_Tables {
 
     /** Colonnes ajoutées aux types d'article : « fournisseur par défaut » et « choisissable par les utilisateurs sans droit de gestion ». */
     public static function ensure_columns() {
-        if (get_option('ispag_ref_default_supplier_col') && get_option('ispag_ref_user_selectable_col') && get_option('ispag_ref_type_i18n_col') && get_option('ispag_ref_type_material_col') && get_option('ispag_ref_type_icon_col') && get_option('ispag_ref_type_price_list_col') && get_option('ispag_ref_type_desc_i18n_col') && get_option('ispag_ref_type_sketch_col') && get_option('ispag_ref_type_family_col')) return;
+        if (get_option('ispag_ref_default_supplier_col') && get_option('ispag_ref_user_selectable_col') && get_option('ispag_ref_type_i18n_col') && get_option('ispag_ref_type_material_col') && get_option('ispag_ref_type_icon_col') && get_option('ispag_ref_type_price_list_col') && get_option('ispag_ref_type_desc_i18n_col') && get_option('ispag_ref_type_sketch_col') && get_option('ispag_ref_type_family_col') && get_option('ispag_ref_type_parent_col')) return;
         global $wpdb;
         $table = $wpdb->prefix . 'achats_type_prestations';
         if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $table)) !== $table) return;
@@ -87,6 +87,13 @@ class ISPAG_Reference_Tables {
         }
         if ($wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'family'")) {
             update_option('ispag_ref_type_family_col', 1, true);
+        }
+        // Type parent (sous-familles) : Id du type parent, 0 = type de premier niveau. Deux niveaux au maximum.
+        if (!$wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'parent_id'")) {
+            $wpdb->query("ALTER TABLE `{$table}` ADD COLUMN `parent_id` INT UNSIGNED NOT NULL DEFAULT 0");
+        }
+        if ($wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'parent_id'")) {
+            update_option('ispag_ref_type_parent_col', 1, true);
         }
         // Pastille « matériau » affichée sur l'icône du type dans la fenêtre de choix ('' = aucune, 'v4a', 'enamel', 's235jr')
         if (!$wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'material'")) {
@@ -218,6 +225,107 @@ class ISPAG_Reference_Tables {
     /** La colonne user_selectable existe-t-elle ? (créée par ensure_columns) */
     public static function has_user_selectable() {
         return (bool) get_option('ispag_ref_user_selectable_col');
+    }
+
+    // ------------------------------------------------------------------ Sous-familles (type parent)
+
+    /** La colonne parent_id existe-t-elle ? (créée par ensure_columns) */
+    public static function has_type_parent() {
+        return (bool) get_option('ispag_ref_type_parent_col');
+    }
+
+    private static $tree = null;
+    private static $order = null;
+
+    /**
+     * Arbre des types : Id => ['parent' => Id du parent valide ou 0, 'icon' => icône choisie, 'image' => id média, 'sketch' => id média, 'prestation' => code « prestation »].
+     * Un parent introuvable (type supprimé), lui-même ou lui-même sous-famille est ignoré : le type compte alors comme type de premier niveau.
+     * Mis en cache pour la requête ; self::reset_type_tree() après une modification.
+     */
+    public static function type_tree() {
+        if (self::$tree !== null) return self::$tree;
+        global $wpdb;
+        $table = $wpdb->prefix . 'achats_type_prestations';
+        $cols  = ['Id', 'image', 'prestation'];
+        foreach (['parent_id' => self::has_type_parent(), 'icon' => self::has_type_icon(), 'sketch' => self::has_type_sketch()] as $c => $ok) if ($ok) $cols[] = $c;
+        $raw = [];
+        foreach ((array) $wpdb->get_results('SELECT `' . implode('`, `', $cols) . '` FROM `' . $table . '`') as $r) {
+            $raw[(int) $r->Id] = ['parent' => (int) ($r->parent_id ?? 0), 'icon' => (string) ($r->icon ?? ''), 'image' => (int) ($r->image ?? 0), 'sketch' => (int) ($r->sketch ?? 0), 'prestation' => (string) ($r->prestation ?? '')];
+        }
+        $tree = $raw;
+        foreach ($raw as $id => $n) {
+            $p = $n['parent'];
+            if ($p === $id || !isset($raw[$p]) || $raw[$p]['parent'] !== 0) $tree[$id]['parent'] = 0;
+        }
+        return self::$tree = $tree;
+    }
+
+    /** Vide les caches de type_tree() et de l'ordre des types (après une modification, et pour les tests). */
+    public static function reset_type_tree() {
+        self::$tree  = null;
+        self::$order = null;
+    }
+
+    /** Id du parent d'un type (0 = type de premier niveau). */
+    public static function parent_of($type_id) {
+        return (int) (self::type_tree()[(int) $type_id]['parent'] ?? 0);
+    }
+
+    /** Ids des sous-familles d'un type, dans l'ordre d'affichage (sort puis Id). */
+    public static function children_of($type_id) {
+        $type_id = (int) $type_id;
+        $out = [];
+        foreach (self::type_order() as $id) if (self::parent_of($id) === $type_id && $id !== $type_id) $out[] = $id;
+        return $out;
+    }
+
+    /** Ids de tous les types dans l'ordre d'affichage (colonne sort puis Id). */
+    private static function type_order() {
+        if (self::$order === null) {
+            global $wpdb;
+            self::$order = array_map('intval', (array) $wpdb->get_col('SELECT Id FROM `' . $wpdb->prefix . 'achats_type_prestations` ORDER BY sort ASC, Id ASC'));
+        }
+        return self::$order;
+    }
+
+    /**
+     * Valeur d'un champ d'un type ('icon', 'image' ou 'sketch') : la sienne, sinon celle de son parent.
+     * Retourne '' / 0 si ni l'un ni l'autre n'en a.
+     */
+    public static function inherited($type_id, $field) {
+        $tree = self::type_tree();
+        $type_id = (int) $type_id;
+        if (!isset($tree[$type_id]) || !in_array($field, ['icon', 'image', 'sketch'], true)) return $field === 'icon' ? '' : 0;
+        $own = $tree[$type_id][$field];
+        if ($own !== '' && $own !== 0) return $own;
+        $p = $tree[$type_id]['parent'];
+        return $p ? $tree[$p][$field] : $own;
+    }
+
+    /** Choix du champ « Parent type » : aucun + types de premier niveau (nom de base). */
+    private static function parent_options() {
+        $opts = ['0' => '— None (top level) —'];
+        if (!self::has_type_parent()) return $opts;
+        global $wpdb;
+        foreach ((array) $wpdb->get_results('SELECT Id, type FROM `' . $wpdb->prefix . 'achats_type_prestations` WHERE parent_id = 0 ORDER BY sort ASC, Id ASC') as $r) {
+            $opts[(string) (int) $r->Id] = (string) $r->type;
+        }
+        return $opts;
+    }
+
+    /**
+     * Message d'erreur si le type $id ne peut pas avoir le parent $parent, '' sinon.
+     * Règles : pas lui-même ; le parent doit être de premier niveau ; un type qui a déjà des sous-familles ne peut pas devenir sous-famille.
+     */
+    public static function parent_error($id, $parent) {
+        $id = (int) $id; $parent = (int) $parent;
+        if ($parent === 0) return '';
+        if ($id && $parent === $id) return 'A type cannot be its own parent.';
+        global $wpdb;
+        $table = $wpdb->prefix . 'achats_type_prestations';
+        if ((int) $wpdb->get_var($wpdb->prepare("SELECT parent_id FROM `{$table}` WHERE Id = %d", $parent)) !== 0) return 'The parent must be a top-level type (sub-families have only one level).';
+        if ($id && (int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM `{$table}` WHERE parent_id = %d", $id)) > 0) return 'This type already has sub-families: it cannot become a sub-family itself.';
+        return '';
     }
 
     /** La colonne family existe-t-elle ? (créée par ensure_columns) */
@@ -354,12 +462,13 @@ class ISPAG_Reference_Tables {
     public static function core_tables() {
         $phase_cache = function () {
             if (class_exists('ISPAG_Project_Phase_Catalog')) ISPAG_Project_Phase_Catalog::clear_cache();
+            self::reset_type_tree();
         };
         return [
             'type_prestations' => [
                 'title' => 'Article types', 'table' => 'achats_type_prestations', 'pk' => 'Id', 'order' => 'sort',
                 'sortable' => true, 'duplicable' => true, 'name_column' => 'type', 'on_copy' => [self::class, 'copy_type_icon'],
-                'bulk' => ['in_price_list', 'user_selectable', 'stockManaged', 'material', 'family', 'default_supplier_id'],
+                'bulk' => ['in_price_list', 'user_selectable', 'stockManaged', 'material', 'family', 'parent_id', 'default_supplier_id'],
                 'description' => 'Families of articles (product, insulation, welding…). The « service » code is used by the program: change it with care.',
                 'columns' => [
                     'type'          => ['label' => 'Name', 'type' => 'text', 'required' => true, 'list' => true, 'help' => 'Base name, in English.'],
@@ -383,6 +492,8 @@ class ISPAG_Reference_Tables {
                     'material'      => ['label' => 'Material badge', 'type' => 'select', 'list' => true, 'default' => '', 'no_copy' => true, 'options' => ['' => '— None —', 'v4a' => 'V4A (stainless steel)', 'enamel' => 'Enamel', 's235jr' => 'S235JR (carbon steel)'], 'help' => 'Small badge shown on the icon of this type in the « Select article type » window.'],
                 ] : []) + (self::has_type_family() ? [
                     'family'        => ['label' => 'Family', 'type' => 'select', 'list' => true, 'default' => '', 'options' => ['' => self::family_other_label()] + self::families(), 'help' => 'First row of the type selector on the « Standard articles » list. Types left on « Other » are grouped together.'],
+                ] : []) + (self::has_type_parent() ? [
+                    'parent_id'     => ['label' => 'Parent type', 'type' => 'select', 'list' => true, 'hide_zero' => true, 'default' => '0', 'options' => self::parent_options(), 'help' => 'Makes this type a sub-family of the chosen type (one level only). A sub-family has the same fields as a type; an empty icon, image or sketch is taken from the parent. Articles can stay on the parent type or go on a sub-family.'],
                 ] : []) + [
                     'delivery_time' => ['label' => 'Delivery time', 'type' => 'text', 'help' => 'Default delivery time shown for this type.'],
                     'user_selectable' => ['label' => 'Selectable by all users', 'type' => 'bool', 'list' => true, 'help' => 'When unchecked, only users who can manage orders can pick this type when adding an article.'],
@@ -577,6 +688,7 @@ class ISPAG_Reference_Tables {
         global $wpdb;
         $order = !empty($t['order']) && isset($t['columns'][$t['order']]) ? "`{$t['order']}` ASC, " : '';
         $rows  = (array) $wpdb->get_results("SELECT * FROM `{$t['full']}` ORDER BY {$order}`{$t['pk']}` ASC");
+        if ($t['key'] === 'type_prestations' && self::has_type_parent()) $rows = self::tree_order($rows);
         $cols  = array_filter($t['columns'], function ($c) { return !empty($c['list']); });
         if (!$cols) $cols = array_slice($t['columns'], 0, 4, true);
 
@@ -602,7 +714,8 @@ class ISPAG_Reference_Tables {
                . ($sortable ? '<td class="ispag-ref-handle" title="Drag to reorder" aria-label="Drag to reorder">☰</td>' : '')
                . ($bulk ? '<td class="ispag-ref-sel-col"><input type="checkbox" class="ispag-ref-sel" name="ids[]" value="' . $id . '" form="ispag-ref-bulk" aria-label="Select row ' . $id . '"></td>' : '')
                . '<td>' . $id . '</td>';
-            foreach ($cols as $name => $c) echo '<td data-col="' . esc_attr($name) . '">' . self::cell($c, $r->$name ?? '', $r) . '</td>';
+            $is_child = $t['key'] === 'type_prestations' && self::has_type_parent() && self::parent_of($id) > 0;
+            foreach ($cols as $name => $c) echo '<td data-col="' . esc_attr($name) . '">' . ($is_child && $name === 'type' ? '<span class="ispag-ref-off">↳</span> ' : '') . self::cell($c, $r->$name ?? '', $r) . '</td>';
             $del = wp_nonce_url(admin_url('admin-post.php?action=ispag_ref_delete&tab=' . rawurlencode($t['key']) . '&id=' . $id), self::NONCE);
             $dup = $duplicate ? '<a href="' . esc_url(wp_nonce_url(admin_url('admin-post.php?action=ispag_ref_duplicate&tab=' . rawurlencode($t['key']) . '&id=' . $id), self::NONCE)) . '">Duplicate</a>' : '';
             echo '<td class="ispag-ref-actions"><a href="' . esc_url(self::url($t['key'], ['edit' => $id])) . '">Edit</a>' . $dup
@@ -612,6 +725,18 @@ class ISPAG_Reference_Tables {
     }
 
     // ------------------------------------------------------------------ Modification en masse
+
+    /** Lignes de types dans l'ordre d'affichage : chaque sous-famille juste après son parent (l'ordre « sort » est gardé à l'intérieur de chaque niveau). */
+    private static function tree_order(array $rows) {
+        $by_parent = [];
+        foreach ($rows as $r) $by_parent[self::parent_of((int) $r->Id)][] = $r;
+        $out = [];
+        foreach ((array) ($by_parent[0] ?? []) as $r) {
+            $out[] = $r;
+            foreach ((array) ($by_parent[(int) $r->Id] ?? []) as $child) $out[] = $child;
+        }
+        return $out;
+    }
 
     /** Colonnes modifiables en masse d'une table : celles listées dans 'bulk' qui existent et sont de type bool / select / supplier. */
     private static function bulk_columns(array $t) {
@@ -677,6 +802,13 @@ class ISPAG_Reference_Tables {
         }
         if (!$data) self::back($t['key'], ['err' => rawurlencode('Choose at least one change to apply.')]);
 
+        if ($t['key'] === 'type_prestations' && isset($data['parent_id'])) {
+            foreach ($ids as $id) {
+                $err = self::parent_error($id, (int) $data['parent_id']);
+                if ($err !== '') self::back($t['key'], ['err' => rawurlencode('Type #' . $id . ': ' . $err . ' Nothing was changed.')]);
+            }
+        }
+
         $changed = 0;
         foreach ($ids as $id) {
             $r = $wpdb->update($t['full'], $data, [$t['pk'] => $id], $fmt, ['%d']);
@@ -701,7 +833,7 @@ class ISPAG_Reference_Tables {
             case 'key':
                 return '<code class="ispag-ref-key">' . esc_html($value) . '</code>';
             case 'select':
-                if ((string) $value === '') return '<span class="ispag-ref-off">—</span>';
+                if ((string) $value === '' || ((string) $value === '0' && !empty($c['hide_zero']))) return '<span class="ispag-ref-off">—</span>';
                 $opts = (array) ($c['options'] ?? []);
                 return esc_html(isset($opts[$value]) ? $opts[$value] : $value);
             case 'i18n':
@@ -883,6 +1015,11 @@ class ISPAG_Reference_Tables {
             }
             $data[$name] = $res[0];
             $fmt[]       = $res[1];
+        }
+
+        if ($t['key'] === 'type_prestations' && isset($data['parent_id'])) {
+            $err = self::parent_error($id, (int) $data['parent_id']);
+            if ($err !== '') self::back($t['key'], [$id ? 'edit' : 'add' => $id ?: 1, 'err' => rawurlencode($err)]);
         }
 
         if ($id) {
