@@ -991,6 +991,14 @@ class ISPAG_Ajax_Handler
         $types = $wpdb->get_results("SELECT Id, type, " . ISPAG_Reference_Tables::type_i18n_select() . ", " . ISPAG_Reference_Tables::type_material_select() . ", " . ISPAG_Reference_Tables::type_icon_select() . ", prestation, color, image FROM $table_prestation{$only_selectable} ORDER BY sort ASC");
         self::$logger->log_db_change('ajax_handler', $table_prestation, 'SELECT_TYPES', ['count' => count($types)], $user_id);
 
+        // Un type dont tous les articles du catalogue sont désactivés n'est plus proposé (un type sans aucun article standard reste proposé)
+        $had_types = !empty($types);
+        $hidden    = ISPAG_Standard_Article_Service::type_ids_without_active_article();
+        if ($hidden && $types) {
+            $types = array_values(array_filter($types, function ($t) use ($hidden) { return !in_array((int) $t->Id, $hidden, true); }));
+            self::$logger->log_db_change('ajax_handler', $table_prestation, 'HIDE_TYPES_WITHOUT_ACTIVE_ARTICLE', ['hidden' => $hidden, 'count' => count($types)], $user_id);
+        }
+
         $user = wp_get_current_user();
         $roles = $user->roles;
         $isAdmin = in_array('administrator', $roles);
@@ -999,7 +1007,9 @@ class ISPAG_Ajax_Handler
 
         echo '<p class="ispag-modal-subtitle">' . __('Select article type to continue', 'creation-reservoir') . '</p>';
         if (empty($types)) {
-            echo '<p class="ispag-notice">' . esc_html__('No service types defined (table achats_type_prestations is empty).', 'creation-reservoir') . '</p>';
+            echo '<p class="ispag-notice">' . ($had_types
+                ? esc_html__('No article type has an active article. Reactivate an article in the standard articles list.', 'creation-reservoir')
+                : esc_html__('No service types defined (table achats_type_prestations is empty).', 'creation-reservoir')) . '</p>';
         }
         echo '<div class="ispag-type-grid">';
 
