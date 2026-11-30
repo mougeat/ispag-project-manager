@@ -493,7 +493,7 @@ class ISPAG_Reference_Tables {
                 ] : []) + (self::has_type_family() ? [
                     'family'        => ['label' => 'Family', 'type' => 'select', 'list' => true, 'default' => '', 'options' => ['' => self::family_other_label()] + self::families(), 'help' => 'First row of the type selector on the « Standard articles » list. Types left on « Other » are grouped together.'],
                 ] : []) + (self::has_type_parent() ? [
-                    'parent_id'     => ['label' => 'Parent type', 'type' => 'select', 'list' => true, 'hide_zero' => true, 'default' => '0', 'options' => self::parent_options(), 'help' => 'Makes this type a sub-family of the chosen type (one level only). A sub-family has the same fields as a type; an empty icon, image or sketch is taken from the parent. Articles can stay on the parent type or go on a sub-family.'],
+                    'parent_id'     => ['label' => 'Parent type', 'type' => 'select', 'list' => true, 'hide_zero' => true, 'assoc' => true, 'default' => '0', 'options' => self::parent_options(), 'help' => 'Makes this type a sub-family of the chosen type (one level only). A sub-family has the same fields as a type; an empty icon, image or sketch is taken from the parent. Articles can stay on the parent type or go on a sub-family.'],
                 ] : []) + [
                     'delivery_time' => ['label' => 'Delivery time', 'type' => 'text', 'help' => 'Default delivery time shown for this type.'],
                     'user_selectable' => ['label' => 'Selectable by all users', 'type' => 'bool', 'list' => true, 'help' => 'When unchecked, only users who can manage orders can pick this type when adding an article.'],
@@ -748,6 +748,19 @@ class ISPAG_Reference_Tables {
         return $out;
     }
 
+    /**
+     * Options d'une colonne « select » : valeur => libellé.
+     * Liste simple (clés 0, 1, 2…) : la valeur est le libellé. Avec 'assoc' => true, les clés sont toujours les valeurs
+     * (même numériques : Id de type parent), sinon la valeur choisie serait remplacée par le libellé.
+     */
+    private static function option_map(array $c) {
+        $out = [];
+        foreach ((array) ($c['options'] ?? []) as $k => $v) {
+            $out[(!empty($c['assoc']) || !is_int($k)) ? $k : (string) $v] = (string) $v;
+        }
+        return $out;
+    }
+
     /** Valeurs proposées pour une colonne en masse : valeur => libellé (sans l'entrée « inchangé »). */
     private static function bulk_options(array $c) {
         switch ($c['type']) {
@@ -756,9 +769,7 @@ class ISPAG_Reference_Tables {
             case 'supplier':
                 return ['0' => '— None —'] + array_map('strval', self::suppliers());
             default:
-                $out = [];
-                foreach ((array) ($c['options'] ?? []) as $k => $v) $out[is_int($k) ? (string) $v : (string) $k] = (string) $v;
-                return $out;
+                return self::option_map($c);
         }
     }
 
@@ -896,8 +907,7 @@ class ISPAG_Reference_Tables {
                     break;
                 case 'select':
                     echo '<select id="' . esc_attr($fid) . '" name="' . esc_attr($field) . '">';
-                    foreach ((array) $c['options'] as $ov => $ol) {
-                        $ov = is_int($ov) ? $ol : $ov;
+                    foreach (self::option_map($c) as $ov => $ol) {
                         printf('<option value="%s" %s>%s</option>', esc_attr($ov), selected((string) $value, (string) $ov, false), esc_html($ol));
                     }
                     echo '</select>';
@@ -979,7 +989,7 @@ class ISPAG_Reference_Tables {
             case 'textarea': return [sanitize_textarea_field(wp_unslash((string) $raw)), '%s'];
             case 'key':      return [preg_replace('/[^A-Za-z0-9_\-]/', '', wp_unslash((string) $raw)), '%s'];
             case 'select':
-                $opts = array_map('strval', array_map(function ($k, $v) { return is_int($k) ? $v : $k; }, array_keys((array) $c['options']), (array) $c['options']));
+                $opts = array_map('strval', array_keys(self::option_map($c)));
                 $v = (string) wp_unslash((string) $raw);
                 return [in_array($v, $opts, true) ? $v : (string) reset($opts), '%s'];
             case 'color':
