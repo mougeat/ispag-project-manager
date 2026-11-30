@@ -89,6 +89,23 @@ class ISPAG_Standard_Article_Service {
         return $rows;
     }
 
+    /**
+     * Ids des types dont TOUS les articles du catalogue sont désactivés (au moins un article, aucun actif).
+     * Un type sans aucun article standard n'est pas concerné : sur mesure, divers, prestations et nouveaux types restent proposables,
+     * le titre de l'article étant un champ libre (les articles standard ne sont que des suggestions).
+     * Colonne is_active absente : liste vide (rien n'est masqué).
+     */
+    public static function type_ids_without_active_article() {
+        self::ensure_active_column();
+        if (!get_option('ispag_std_active_col')) return [];
+        global $wpdb;
+        $ids = [];
+        foreach ((array) $wpdb->get_results('SELECT TypeArticle AS t, COUNT(*) AS total, SUM(is_active = 1) AS active FROM ' . self::t('achats_articles') . ' GROUP BY TypeArticle') as $r) {
+            if ((int) $r->total > 0 && (int) $r->active === 0) $ids[] = (int) $r->t;
+        }
+        return $ids;
+    }
+
     /** Clé de famille valide (clé de ISPAG_Reference_Tables::families() ou « other ») ; '' sinon. */
     public static function clean_family($family) {
         $family = sanitize_key((string) $family);

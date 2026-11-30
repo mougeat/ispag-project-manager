@@ -49138,5 +49138,14 @@
     "fr": "Sous-famille",
     "de": "Unterfamilie",
     "it": "Sottofamiglia"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "No article type has an active article. Reactivate an article in the standard articles list.",
+    "msgid_plural": "",
+    "fr": "Aucun type d'article n'a d'article actif. Réactivez un article dans la liste des articles standard.",
+    "de": "Kein Artikeltyp hat einen aktiven Artikel. Aktivieren Sie einen Artikel in der Liste der Standardartikel erneut.",
+    "it": "Nessun tipo di articolo ha un articolo attivo. Riattivate un articolo nell'elenco degli articoli standard."
   }
 ]
