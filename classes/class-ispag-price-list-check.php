@@ -208,13 +208,13 @@ class ISPAG_Price_List_Check {
 
     /** Libellé du groupe de matériau. */
     public static function material_label($m) {
-        $labels = ['v4a' => 'Stainless steel (V4A)', 'enamel' => 'Enamel', 's235jr' => 'Carbon steel (S235JR)'];
+        $labels = ['family' => 'Families (all materials)', 'v4a' => 'Stainless steel (V4A)', 'enamel' => 'Enamel', 's235jr' => 'Carbon steel (S235JR)'];
         return $labels[(string) $m] ?? 'Other materials';
     }
 
     /** Ordre des groupes : inox, émail, acier, autres. */
     public static function material_rank($m) {
-        $rank = ['v4a' => 1, 'enamel' => 2, 's235jr' => 3];
+        $rank = ['family' => 0, 'v4a' => 1, 'enamel' => 2, 's235jr' => 3];
         return $rank[(string) $m] ?? 9;
     }
 
@@ -359,6 +359,11 @@ class ISPAG_Price_List_Check {
             $sel = 'Id, type, description, sort, ' . $pa_col . $img_col . $sk_col . $ct_col . ISPAG_Reference_Tables::type_i18n_select() . ', ' . ISPAG_Reference_Tables::type_description_i18n_select() . ', ' . ISPAG_Reference_Tables::type_material_select();
             $types = [];
             foreach ((array) $wpdb->get_results("SELECT {$sel} FROM `{$t}` WHERE Id IN (" . implode(',', array_map('intval', $ids)) . ')') as $r) $types[(int) $r->Id] = $r;
+            $in_family = [];                              // types appartenant à une famille : parent ayant des sous-familles dans la liste, et ces sous-familles
+            foreach ($types as $tid => $tr) {
+                $par = (int) ($tr->parent_id ?? 0);
+                if ($par && isset($types[$par])) { $in_family[$tid] = true; $in_family[$par] = true; }
+            }
             foreach ($ids as $id) {                       // ordre « sort » déjà fixé par price_list_type_ids()
                 if (!isset($types[$id])) continue;
                 $r = $types[$id];
@@ -381,9 +386,10 @@ class ISPAG_Price_List_Check {
                     'columns' => $columns, 'rows' => $rows, 'tech' => self::tech($articles), 'warnings' => $warn, 'material' => $m, 'image_id' => (int) ($r->image ?? 0), 'sketch_id' => (int) ($r->sketch ?? 0), 'continuous' => !empty($r->pl_continuous), 'parent' => (int) ($r->parent_id ?? 0),
                     'accessories' => self::accessories_for($articles, $date, $lang),
                 ];
-                $groups[$m]['material'] = $m;
-                $groups[$m]['label'] = self::material_label($m);
-                $groups[$m]['chapters'][] = $chapter;
+                $gk = isset($in_family[$id]) ? 'family' : $m;           // une famille (type parent + sous-familles) sort de tous les matériaux
+                $groups[$gk]['material'] = $gk;
+                $groups[$gk]['label'] = self::material_label($gk);
+                $groups[$gk]['chapters'][] = $chapter;
                 $nb_articles += count($rows);
                 foreach ($rows as $row) $nb_warnings += count($row['warnings']);
                 foreach ($chapter['accessories'] as $g) foreach ($g['rows'] as $row) $nb_warnings += count($row['warnings']);   // accessoires liés (ex. sans prix valable)
