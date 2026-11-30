@@ -544,10 +544,9 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     }
 
     /** Tableau de prix avec la photo du type à sa gauche (chapitres « à la suite » : corps de chauffe, accessoires). Sans photo : tableau pleine largeur. */
-    protected function table_with_photo(array $ch) {
+    protected function table_with_photo(array $ch, $box = 34) {
         $photo = $this->photo_file($ch['image_id'] ?? 0);
         if (!$photo) { $this->article_table($ch['columns'], $ch['rows']); return; }
-        $box  = 34;
         $dims = $this->fit_image($photo['file'], $box, $box);
         $fw = $dims[0] + 5;
         $fh = $dims[1] + 5;
@@ -584,7 +583,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->Cell(0, 6, $this->cleanStr($chapter_name . ' - ' . $g['name']), 0, 1, 'L');
         $this->Ln(3);
         $this->SetTextColor(0);
-        $this->table_with_photo($g);                 // photo du type d'accessoire à gauche du tableau (pleine largeur sans photo)
+        $this->table_with_photo($g, 22);             // petite photo du type d'accessoire à gauche du tableau (pleine largeur sans photo)
         if (!empty($g['tech'])) $this->tech_pages($chapter_name . ' - ' . $g['name'], $g['tech']);
     }
 
