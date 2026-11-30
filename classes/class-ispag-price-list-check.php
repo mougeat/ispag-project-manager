@@ -326,6 +326,21 @@ class ISPAG_Price_List_Check {
         return $out;
     }
 
+    /** Place chaque sous-famille juste après son type parent quand celui-ci est dans la même liste (ordre « sort » conservé sinon). */
+    protected static function subfamilies_after_parent(array $chapters) {
+        $ids = [];
+        foreach ($chapters as $c) $ids[$c['id']] = true;
+        $kids = [];
+        foreach ($chapters as $c) if (!empty($c['parent']) && isset($ids[$c['parent']])) $kids[$c['parent']][] = $c;
+        $out = [];
+        foreach ($chapters as $c) {
+            if (!empty($c['parent']) && isset($ids[$c['parent']])) continue;
+            $out[] = $c;
+            foreach ($kids[$c['id']] ?? [] as $k) $out[] = $k;
+        }
+        return $out;
+    }
+
     /**
      * Données de la liste à une date et dans une langue.
      * @return array ['groups' => [['material','label','chapters'=>[…]]], 'ignored' => [noms des types cochés mais réservés aux gestionnaires], 'articles' => n, 'warnings' => n]
@@ -340,7 +355,8 @@ class ISPAG_Price_List_Check {
             $img_col = $wpdb->get_var("SHOW COLUMNS FROM `{$t}` LIKE 'image'") ? 'image, ' : '';
             $sk_col  = $wpdb->get_var("SHOW COLUMNS FROM `{$t}` LIKE 'sketch'") ? 'sketch, ' : '';
             $ct_col  = $wpdb->get_var("SHOW COLUMNS FROM `{$t}` LIKE 'pl_continuous'") ? 'pl_continuous, ' : '';
-            $sel = 'Id, type, description, sort, ' . $img_col . $sk_col . $ct_col . ISPAG_Reference_Tables::type_i18n_select() . ', ' . ISPAG_Reference_Tables::type_description_i18n_select() . ', ' . ISPAG_Reference_Tables::type_material_select();
+            $pa_col  = ISPAG_Reference_Tables::has_type_parent() ? 'parent_id, ' : '';
+            $sel = 'Id, type, description, sort, ' . $pa_col . $img_col . $sk_col . $ct_col . ISPAG_Reference_Tables::type_i18n_select() . ', ' . ISPAG_Reference_Tables::type_description_i18n_select() . ', ' . ISPAG_Reference_Tables::type_material_select();
             $types = [];
             foreach ((array) $wpdb->get_results("SELECT {$sel} FROM `{$t}` WHERE Id IN (" . implode(',', array_map('intval', $ids)) . ')') as $r) $types[(int) $r->Id] = $r;
             foreach ($ids as $id) {                       // ordre « sort » déjà fixé par price_list_type_ids()
@@ -362,7 +378,7 @@ class ISPAG_Price_List_Check {
                 $chapter = [
                     'id' => (int) $id, 'name' => ISPAG_Reference_Tables::localize($r->type, $r->type_i18n ?? null, $lang),
                     'description' => ISPAG_Reference_Tables::localize_description($r->description, $r->description_i18n ?? null, $lang),
-                    'columns' => $columns, 'rows' => $rows, 'tech' => self::tech($articles), 'warnings' => $warn, 'material' => $m, 'image_id' => (int) ($r->image ?? 0), 'sketch_id' => (int) ($r->sketch ?? 0), 'continuous' => !empty($r->pl_continuous),
+                    'columns' => $columns, 'rows' => $rows, 'tech' => self::tech($articles), 'warnings' => $warn, 'material' => $m, 'image_id' => (int) ($r->image ?? 0), 'sketch_id' => (int) ($r->sketch ?? 0), 'continuous' => !empty($r->pl_continuous), 'parent' => (int) ($r->parent_id ?? 0),
                     'accessories' => self::accessories_for($articles, $date, $lang),
                 ];
                 $groups[$m]['material'] = $m;
@@ -374,6 +390,7 @@ class ISPAG_Price_List_Check {
                 $nb_warnings += count($warn);
             }
         }
+        foreach ($groups as $m => $g) $groups[$m]['chapters'] = self::subfamilies_after_parent($g['chapters']);
         uasort($groups, function ($x, $y) { return self::material_rank($x['material']) <=> self::material_rank($y['material']); });
 
         $ignored = [];
