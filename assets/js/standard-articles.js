@@ -83,7 +83,7 @@
     if (linkToggle && bulkBar) {
         var linkPanel = document.getElementById('ispag-std-link-panel'), linkQ = document.getElementById('ispag-std-link-q');
         var linkRes = document.getElementById('ispag-std-link-results'), linkPicked = document.getElementById('ispag-std-link-picked');
-        var picked = {}, linkTimer = null;
+        var picked = {}, linkTimer = null, linkItems = [];
         var bulkMsgLink = function (text, isError) {
             // Message dans le panneau (visible même si la barre est hors écran) et dans la barre
             [document.getElementById('ispag-std-link-msg'), bulkBar.querySelector('.ispag-std-bulk-msg')].forEach(function (m) { if (!m) return; m.textContent = text; m.classList.toggle('is-error', !!isError); });
@@ -95,22 +95,28 @@
                 var x = document.createElement('button'); x.type = 'button'; x.textContent = '\u00d7'; x.dataset.id = id; chip.appendChild(x); linkPicked.appendChild(chip);
             });
         };
+        // Résultats de la dernière recherche, sans les articles déjà choisis (ils sont dans la liste du bas : on libère la place)
+        var renderResults = function () {
+            linkRes.innerHTML = '';
+            linkItems.forEach(function (it) {
+                if (picked[it.Id]) return;
+                var li = document.createElement('li'); li.dataset.id = it.Id; li.dataset.label = (it.ref ? it.ref + ' \u2014 ' : '') + it.title; li.textContent = li.dataset.label; linkRes.appendChild(li);
+            });
+        };
         linkToggle.addEventListener('click', function () { linkPanel.hidden = !linkPanel.hidden; if (!linkPanel.hidden) linkQ.focus(); });
         linkQ.addEventListener('input', function () {
             clearTimeout(linkTimer);
             linkTimer = setTimeout(function () {
-                if (linkQ.value.trim().length < 2) { linkRes.innerHTML = ''; return; }
+                if (linkQ.value.trim().length < 2) { linkItems = []; linkRes.innerHTML = ''; return; }
                 post('link_search', { q: linkQ.value.trim() }).then(function (d) {
-                    linkRes.innerHTML = '';
-                    if (!d.items.length) { var li = document.createElement('li'); li.className = 'is-empty'; li.textContent = ispagStd.link_none; linkRes.appendChild(li); return; }
-                    d.items.forEach(function (it) {
-                        var li = document.createElement('li'); li.dataset.id = it.Id; li.dataset.label = (it.ref ? it.ref + ' \u2014 ' : '') + it.title; li.textContent = li.dataset.label; linkRes.appendChild(li);
-                    });
+                    linkItems = d.items;
+                    if (!linkItems.length) { linkRes.innerHTML = ''; var li = document.createElement('li'); li.className = 'is-empty'; li.textContent = ispagStd.link_none; linkRes.appendChild(li); return; }
+                    renderResults();
                 }).catch(function (err) { bulkMsgLink(err.message, true); });
             }, 250);
         });
-        linkRes.addEventListener('click', function (e) { var li = e.target.closest('li[data-id]'); if (!li) return; picked[li.dataset.id] = li.dataset.label; renderPicked(); });
-        linkPicked.addEventListener('click', function (e) { var b = e.target.closest('button[data-id]'); if (!b) return; delete picked[b.dataset.id]; renderPicked(); });
+        linkRes.addEventListener('click', function (e) { var li = e.target.closest('li[data-id]'); if (!li) return; picked[li.dataset.id] = li.dataset.label; renderPicked(); renderResults(); });
+        linkPicked.addEventListener('click', function (e) { var b = e.target.closest('button[data-id]'); if (!b) return; delete picked[b.dataset.id]; renderPicked(); renderResults(); });
         linkPanel.addEventListener('click', function (e) {
             var btn = e.target.closest('[data-link-mode]'); if (!btn) return;
             var ids = Array.prototype.map.call(document.querySelectorAll('.ispag-std-sel:checked'), function (c) { return c.value; });
