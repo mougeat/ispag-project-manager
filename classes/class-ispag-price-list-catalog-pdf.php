@@ -470,7 +470,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             }
             $this->SetX($this->lMargin);
             $this->SetTextColor(0);
-            $this->chapter_body($ch, true);
+            $this->chapter_body($ch, true, true);
             $this->prev_continuous = true;
             return;
         }
@@ -498,7 +498,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         }
 
         // Photo du type (médiathèque) dans un cadre arrondi avec ombre, à droite du titre et de la description
-        $photo = $this->photo_file($ch['image_id'] ?? 0);
+        $photo = $cont ? null : $this->photo_file($ch['image_id'] ?? 0);   // chapitre « à la suite » : la photo est à gauche du tableau
         $top   = $this->GetY();
         $text_w = 0;                       // 0 = jusqu'à la marge droite
         $bottom = $top;
@@ -527,17 +527,43 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         if ($this->GetY() < $bottom) $this->SetY($bottom);
         $this->SetX($this->lMargin);
         $this->SetTextColor(0);
-        $this->chapter_body($ch, $cont);
+        $this->chapter_body($ch, $cont, $cont);
         if (isset($photo['tmp'])) @unlink($photo['tmp']);
     }
 
     /** Tableau de prix du chapitre, accessoires liés, puis données techniques. */
-    protected function chapter_body(array $ch, $defer_tech = false) {
-        if ($ch['rows']) $this->article_table($ch['columns'], $ch['rows']);
+    protected function chapter_body(array $ch, $defer_tech = false, $side_photo = false) {
+        if ($ch['rows']) {
+            if ($side_photo) $this->table_with_photo($ch);
+            else $this->article_table($ch['columns'], $ch['rows']);
+        }
         foreach ($ch['accessories'] ?? [] as $g) $this->accessory_pages($ch['name'], $g);
         if (!empty($ch['tech']) && $defer_tech) {
             $this->pending_tech[] = [$ch['name'], $ch['tech'], (int) ($ch['sketch_id'] ?? 0)];   // chapitre « à la suite » : les tableaux de prix d'abord
         } elseif (!empty($ch['tech'])) $this->tech_pages($ch['name'], $ch['tech'], (int) ($ch['sketch_id'] ?? 0));
+    }
+
+    /** Tableau de prix avec la photo du type à sa gauche (chapitres « à la suite » : corps de chauffe, accessoires). Sans photo : tableau pleine largeur. */
+    protected function table_with_photo(array $ch) {
+        $photo = $this->photo_file($ch['image_id'] ?? 0);
+        if (!$photo) { $this->article_table($ch['columns'], $ch['rows']); return; }
+        $box  = 34;
+        $dims = $this->fit_image($photo['file'], $box, $box);
+        $fw = $dims[0] + 5;
+        $fh = $dims[1] + 5;
+        $top  = $this->GetY();
+        $page = $this->PageNo();
+        try {
+            $this->photo_frame($this->lMargin + 1.2, $top, $fw, $fh);
+            $this->Image($photo['file'], $this->lMargin + 3.7, $top + 2.5, $dims[0], $dims[1], $photo['type']);
+        } catch (Exception $e) {
+            if (isset($photo['tmp'])) @unlink($photo['tmp']);
+            $this->article_table($ch['columns'], $ch['rows']);
+            return;
+        }
+        $this->article_table($ch['columns'], $ch['rows'], $fw + 6);
+        if ($this->PageNo() === $page && $this->GetY() < $top + $fh + 4) $this->SetY($top + $fh + 4);   // l'image est plus haute que le tableau
+        if (isset($photo['tmp'])) @unlink($photo['tmp']);
     }
 
     /** Pages d'un groupe d'accessoires liés au chapitre : tableau de prix (colonne « Pour »), puis données techniques des accessoires. */
@@ -558,7 +584,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->Cell(0, 6, $this->cleanStr($chapter_name . ' - ' . $g['name']), 0, 1, 'L');
         $this->Ln(3);
         $this->SetTextColor(0);
-        $this->article_table($g['columns'], $g['rows']);
+        $this->table_with_photo($g);                 // photo du type d'accessoire à gauche du tableau (pleine largeur sans photo)
         if (!empty($g['tech'])) $this->tech_pages($chapter_name . ' - ' . $g['name'], $g['tech']);
     }
 
@@ -798,17 +824,18 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         return $txt . '...';
     }
 
-    protected function article_table(array $columns, array $rows) {
+    protected function article_table(array $columns, array $rows, $indent = 0) {
+        $tw = $this->usable_width() - $indent;                       // largeur du tableau (réduite quand l'image est à sa gauche)
         $widths = [];
         foreach ($columns as $c) $widths[$c] = self::COL_W[$c];
         $has_ref = false;
         foreach ($rows as $r) if (($r['short'] ?? '') !== '') { $has_ref = true; break; }
         $ref_w   = $has_ref ? self::REF_W : 0;
-        $title_w = $this->usable_width() - array_sum($widths) - self::PRICE_W - $ref_w;
-        $x0 = $this->lMargin;
+        $title_w = $tw - array_sum($widths) - self::PRICE_W - $ref_w;
+        $x0 = $this->lMargin + $indent;
         $rh = 6.6;
 
-        $head = function () use ($columns, $widths, $title_w, $x0, $has_ref, $ref_w) {
+        $head = function () use ($columns, $widths, $title_w, $x0, $has_ref, $ref_w, $tw) {
             // En-tête clair (le cadre arrondi reste propre aux angles), filet rouge dessous
             $this->SetFillColor(...self::HEAD);
             $this->SetTextColor(...self::DARK);
@@ -821,7 +848,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $this->Cell(self::PRICE_W, 7.5, $this->cleanStr(sprintf($this->t('price'), $this->currency)) . ' ', 0, 1, 'R', true);
             $this->SetDrawColor(...$this->accent);
             $this->SetLineWidth(0.4);
-            $this->Line($x0, $this->GetY(), $x0 + $this->usable_width(), $this->GetY());
+            $this->Line($x0, $this->GetY(), $x0 + $tw, $this->GetY());
             $this->SetLineWidth(0.2);
             $this->SetDrawColor(...self::LINE);
         };
@@ -832,7 +859,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $n = count($rows);
         foreach ($rows as $k => $r) {
             if ($this->GetY() + $rh > $this->PageBreakTrigger) {
-                $this->table_frame($x0, $seg, $this->usable_width(), $this->GetY());
+                $this->table_frame($x0, $seg, $tw, $this->GetY());
                 $this->AddPage();
                 $this->SetY(33);
                 $seg = $this->GetY();
@@ -863,7 +890,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $this->SetFont('Arial', 'B', 9);
             $this->Cell(self::PRICE_W, $rh, $ok ? $this->cleanStr(ISPAG_Price_List_Check::price_ch($r['price'])) . ' ' : '-', $bd, 1, 'R');
         }
-        $this->table_frame($x0, $seg, $this->usable_width(), $this->GetY());
+        $this->table_frame($x0, $seg, $tw, $this->GetY());
         $this->Ln(1.5);
         $this->SetTextColor(...self::MID);
         $this->SetFont('Arial', '', 8);
