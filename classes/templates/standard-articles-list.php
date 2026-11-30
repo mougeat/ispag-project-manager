@@ -5,10 +5,11 @@
  */
 defined('ABSPATH') || exit;
 
-$base_url = remove_query_arg(['pg', 'type', 'family', 'q', 'supplier', 'no_purchase', 'outdated', 'status', 'low']);
+$base_url = remove_query_arg(['pg', 'type', 'own', 'family', 'q', 'supplier', 'no_purchase', 'outdated', 'status', 'low']);
 $link = function (array $extra) use ($base_url, $filters) {
     $args = array_filter([
         'type'        => $filters['type'],
+        'own'         => !empty($filters['own']) ? 1 : 0,
         'family'      => $filters['family'],
         'q'           => $filters['search'],
         'supplier'    => $filters['supplier'],
@@ -26,17 +27,34 @@ foreach (ISPAG_Reference_Tables::families() + ['other' => ISPAG_Reference_Tables
     $groups[$fk] = ['label' => $flabel, 'types' => [], 'count' => 0];
 }
 $type_by_id = [];
+$rolled     = [];   // articles d'un type de premier niveau, sous-familles comprises : [Id => nombre]
+$subs_of    = [];   // sous-familles d'un type de premier niveau : [Id du parent => [types]]
 foreach ($types as $t) {
+    $type_by_id[(int) $t->Id] = $t;
+    $root = (int) ($t->parent ?? 0);
+    $rolled[$root ?: (int) $t->Id] = ($rolled[$root ?: (int) $t->Id] ?? 0) + (int) ($type_counts[(int) $t->Id] ?? 0);
+    if ($root) $subs_of[$root][] = $t;
+}
+$top_types = array_values(array_filter($types, function ($t) { return empty($t->parent); }));
+foreach ($top_types as $t) {
     $fk = $t->family !== '' ? $t->family : 'other';
     $groups[$fk]['types'][]  = $t;
-    $groups[$fk]['count']   += $type_counts[(int) $t->Id] ?? 0;
-    $type_by_id[(int) $t->Id] = $t;
+    $groups[$fk]['count']   += $rolled[(int) $t->Id] ?? 0;
 }
 $groups      = array_filter($groups, function ($g) { return !empty($g['types']); });
 $total_count = array_sum($type_counts);
 // Une seule famille (familles pas encore attribuées dans « Reference tables ») : on affiche directement tous les types
 $show_families = count($groups) > 1;
-$types_row     = $show_families ? ($groups[$filters['family']]['types'] ?? []) : $types;
+$types_row     = $show_families ? ($groups[$filters['family']]['types'] ?? []) : $top_types;
+// Type parent concerné par la sélection (le type choisi s'il a des sous-familles, ou le parent de la sous-famille choisie)
+$sel_root = 0;
+if ($filters['type']) {
+    $sel = $type_by_id[(int) $filters['type']] ?? null;
+    $sel_root = $sel ? ((int) ($sel->parent ?? 0) ?: (int) $sel->Id) : 0;
+}
+$sub_row = $sel_root ? ($subs_of[$sel_root] ?? []) : [];
+/** Nom d'un type dans une liste déroulante : « ↳ » devant une sous-famille. */
+$type_label = function ($t) { return (!empty($t->parent) ? '↳ ' : '') . $t->type; };
 
 /** Pastille de matériau (V4A, émail…) : distingue les types portant le même nom. */
 $mat_badge = function ($t) {
@@ -67,7 +85,7 @@ $mat_badge = function ($t) {
             <select name="type" required>
                 <option value=""><?php esc_html_e('Type', 'creation-reservoir'); ?></option>
                 <?php foreach ($types as $t): ?>
-                    <option value="<?php echo (int) $t->Id; ?>" <?php selected($filters['type'], (int) $t->Id); ?>><?php echo esc_html($t->type); ?></option>
+                    <option value="<?php echo (int) $t->Id; ?>" <?php selected($filters['type'], (int) $t->Id); ?>><?php echo esc_html($type_label($t)); ?></option>
                 <?php endforeach; ?>
             </select>
             <button type="submit" class="ispag-btn ispag-btn-primary"><?php esc_html_e('Create', 'creation-reservoir'); ?></button>
@@ -78,11 +96,11 @@ $mat_badge = function ($t) {
     <!-- Sélection : famille (ligne 1) puis type (ligne 2). Un seul type à la fois ; une famille seule affiche tous ses types. -->
     <?php if ($show_families): ?>
         <nav class="ispag-std-families" aria-label="<?php esc_attr_e('Article families', 'creation-reservoir'); ?>">
-            <a class="ispag-std-family <?php echo $filters['family'] === '' ? 'is-active' : ''; ?>" href="<?php echo $link(['family' => '', 'type' => 0]); ?>"<?php echo $filters['family'] === '' ? ' aria-current="true"' : ''; ?>>
+            <a class="ispag-std-family <?php echo $filters['family'] === '' ? 'is-active' : ''; ?>" href="<?php echo $link(['family' => '', 'type' => 0, 'own' => 0]); ?>"<?php echo $filters['family'] === '' ? ' aria-current="true"' : ''; ?>>
                 <?php esc_html_e('All Types', 'creation-reservoir'); ?> <span class="ispag-std-count"><?php echo (int) $total_count; ?></span>
             </a>
             <?php foreach ($groups as $fk => $g): ?>
-                <a class="ispag-std-family <?php echo $filters['family'] === $fk ? 'is-active' : ''; ?>" href="<?php echo $link(['family' => $fk, 'type' => 0]); ?>"<?php echo $filters['family'] === $fk ? ' aria-current="true"' : ''; ?>>
+                <a class="ispag-std-family <?php echo $filters['family'] === $fk ? 'is-active' : ''; ?>" href="<?php echo $link(['family' => $fk, 'type' => 0, 'own' => 0]); ?>"<?php echo $filters['family'] === $fk ? ' aria-current="true"' : ''; ?>>
                     <?php echo esc_html($g['label']); ?> <span class="ispag-std-count"><?php echo (int) $g['count']; ?></span>
                 </a>
             <?php endforeach; ?>
@@ -90,11 +108,36 @@ $mat_badge = function ($t) {
     <?php endif; ?>
     <?php if ($types_row): ?>
         <div class="ispag-std-chips ispag-std-chips--types">
-            <a class="ispag-std-chip <?php echo $filters['type'] ? '' : 'is-active'; ?>" href="<?php echo $link(['family' => $show_families ? $filters['family'] : '', 'type' => 0]); ?>">
+            <a class="ispag-std-chip <?php echo $filters['type'] ? '' : 'is-active'; ?>" href="<?php echo $link(['family' => $show_families ? $filters['family'] : '', 'type' => 0, 'own' => 0]); ?>">
                 <?php echo $show_families ? esc_html__('All', 'creation-reservoir') : esc_html__('All Types', 'creation-reservoir'); ?>
             </a>
-            <?php foreach ($types_row as $t): $n = (int) ($type_counts[(int) $t->Id] ?? 0); ?>
-                <a class="ispag-std-chip <?php echo (int) $filters['type'] === (int) $t->Id ? 'is-active' : ''; ?> <?php echo $n ? '' : 'is-empty'; ?>" href="<?php echo $link(['family' => '', 'type' => (int) $t->Id]); ?>"
+            <?php foreach ($types_row as $t): $n = (int) ($rolled[(int) $t->Id] ?? 0); ?>
+                <a class="ispag-std-chip <?php echo $sel_root === (int) $t->Id || (int) $filters['type'] === (int) $t->Id ? 'is-active' : ''; ?> <?php echo $n ? '' : 'is-empty'; ?>" href="<?php echo $link(['family' => '', 'type' => (int) $t->Id, 'own' => 0]); ?>"
+                   <?php echo preg_match('/^#[0-9a-fA-F]{3,8}$/', (string) $t->color) ? 'style="--chip:' . esc_attr($t->color) . ';"' : ''; ?>>
+                    <span class="ispag-std-dot" aria-hidden="true"></span><?php echo esc_html($t->type); ?><?php echo $mat_badge($t); ?> <span class="ispag-std-count"><?php echo $n; ?></span>
+                </a>
+            <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
+
+    <?php if ($sub_row):
+        $root_t  = $type_by_id[$sel_root];
+        $own_n   = (int) ($type_counts[$sel_root] ?? 0);
+        $all_on  = (int) $filters['type'] === $sel_root && empty($filters['own']);
+        $own_on  = (int) $filters['type'] === $sel_root && !empty($filters['own']);
+    ?>
+        <!-- Sous-familles du type choisi : tous les articles, ceux posés directement sur le type, puis chaque sous-famille -->
+        <div class="ispag-std-chips ispag-std-chips--sub" role="group" aria-label="<?php echo esc_attr(sprintf(__('Sub-families of %s', 'creation-reservoir'), $root_t->type)); ?>">
+            <a class="ispag-std-chip <?php echo $all_on ? 'is-active' : ''; ?>" href="<?php echo $link(['family' => '', 'type' => $sel_root, 'own' => 0]); ?>">
+                <?php esc_html_e('All', 'creation-reservoir'); ?> <span class="ispag-std-count"><?php echo (int) ($rolled[$sel_root] ?? 0); ?></span>
+            </a>
+            <?php if ($own_n || $own_on): ?>
+                <a class="ispag-std-chip <?php echo $own_on ? 'is-active' : ''; ?> <?php echo $own_n ? '' : 'is-empty'; ?>" href="<?php echo $link(['family' => '', 'type' => $sel_root, 'own' => 1]); ?>">
+                    <?php esc_html_e('No sub-family', 'creation-reservoir'); ?> <span class="ispag-std-count"><?php echo $own_n; ?></span>
+                </a>
+            <?php endif; ?>
+            <?php foreach ($sub_row as $t): $n = (int) ($type_counts[(int) $t->Id] ?? 0); ?>
+                <a class="ispag-std-chip <?php echo (int) $filters['type'] === (int) $t->Id ? 'is-active' : ''; ?> <?php echo $n ? '' : 'is-empty'; ?>" href="<?php echo $link(['family' => '', 'type' => (int) $t->Id, 'own' => 0]); ?>"
                    <?php echo preg_match('/^#[0-9a-fA-F]{3,8}$/', (string) $t->color) ? 'style="--chip:' . esc_attr($t->color) . ';"' : ''; ?>>
                     <span class="ispag-std-dot" aria-hidden="true"></span><?php echo esc_html($t->type); ?><?php echo $mat_badge($t); ?> <span class="ispag-std-count"><?php echo $n; ?></span>
                 </a>
@@ -105,6 +148,7 @@ $mat_badge = function ($t) {
     <!-- Recherche + filtres -->
     <form method="get" class="ispag-toolbar ispag-std-toolbar">
         <?php if ($filters['type']): ?><input type="hidden" name="type" value="<?php echo (int) $filters['type']; ?>"><?php endif; ?>
+        <?php if (!empty($filters['own'])): ?><input type="hidden" name="own" value="1"><?php endif; ?>
         <?php if (!$filters['type'] && $filters['family'] !== ''): ?><input type="hidden" name="family" value="<?php echo esc_attr($filters['family']); ?>"><?php endif; ?>
         <input type="search" name="q" value="<?php echo esc_attr($filters['search']); ?>" placeholder="<?php esc_attr_e('Search by title or reference...', 'creation-reservoir'); ?>" class="ispag-search-field">
         <span class="ispag-kanban-filter-wrapper">
@@ -158,7 +202,7 @@ $mat_badge = function ($t) {
                     <select data-bulk="type">
                         <option value="__keep"><?php esc_html_e('— Leave unchanged —', 'creation-reservoir'); ?></option>
                         <?php foreach ($types as $t): ?>
-                            <option value="<?php echo (int) $t->Id; ?>"><?php echo esc_html($t->type); ?></option>
+                            <option value="<?php echo (int) $t->Id; ?>"><?php echo esc_html($type_label($t)); ?></option>
                         <?php endforeach; ?>
                     </select>
                 </label>
