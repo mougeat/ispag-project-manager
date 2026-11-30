@@ -478,7 +478,7 @@ class ISPAG_Reference_Tables {
         };
         return [
             'type_prestations' => [
-                'title' => 'Article types', 'table' => 'achats_type_prestations', 'pk' => 'Id', 'order' => 'sort',
+                'title' => 'Article types', 'table' => 'achats_type_prestations', 'pk' => 'Id', 'order' => 'sort', 'hide_id' => true,
                 'sortable' => true, 'duplicable' => true, 'name_column' => 'type', 'on_copy' => [self::class, 'copy_type_icon'],
                 'bulk' => ['in_price_list', 'pl_continuous', 'user_selectable', 'stockManaged', 'material', 'family', 'parent_id', 'default_supplier_id'],
                 'description' => 'Families of articles (product, insulation, welding…). The « service » code is used by the program: change it with care.',
@@ -497,13 +497,13 @@ class ISPAG_Reference_Tables {
                     'color'         => ['label' => 'Color', 'type' => 'color', 'list' => true],
                     'image'         => ['label' => 'Image (price list)', 'type' => 'media', 'list' => true, 'help' => 'Chosen from the media library. Used only for the price list PDF (photo of the chapter); it is not shown elsewhere in the application, which keeps the plugin icon.'],
                 ] + (self::has_type_sketch() ? [
-                    'sketch'        => ['label' => 'Sketch (price list)', 'type' => 'media', 'list' => true, 'no_copy' => true, 'help' => 'Dimension sketch of the tank, from the media library. Printed at the top of the technical data page of this type in the price list PDF.'],
+                    'sketch'        => ['label' => 'Sketch (price list)', 'type' => 'media', 'no_copy' => true, 'help' => 'Dimension sketch of the tank, from the media library. Printed at the top of the technical data page of this type in the price list PDF.'],
                 ] : []) + (self::has_type_icon() ? [
                     'icon'          => ['label' => 'Plugin icon', 'type' => 'select', 'default' => '', 'options' => self::icon_options(), 'help' => 'Icon supplied with the plugin, shown for this type in the application. Automatic: by type Id, then by service code.'],
                 ] : []) + (self::has_type_material() ? [
                     'material'      => ['label' => 'Material badge', 'type' => 'select', 'list' => true, 'default' => '', 'no_copy' => true, 'options' => ['' => '— None —', 'v4a' => 'V4A (stainless steel)', 'enamel' => 'Enamel', 's235jr' => 'S235JR (carbon steel)'], 'help' => 'Small badge shown on the icon of this type in the « Select article type » window.'],
                 ] : []) + (self::has_type_family() ? [
-                    'family'        => ['label' => 'Family', 'type' => 'select', 'list' => true, 'default' => '', 'options' => ['' => self::family_other_label()] + self::families(), 'help' => 'First row of the type selector on the « Standard articles » list. Types left on « Other » are grouped together.'],
+                    'family'        => ['label' => 'Family', 'type' => 'select', 'default' => '', 'options' => ['' => self::family_other_label()] + self::families(), 'help' => 'First row of the type selector on the « Standard articles » list. Types left on « Other » are grouped together.'],
                 ] : []) + (self::has_type_parent() ? [
                     'parent_id'     => ['label' => 'Parent type', 'type' => 'select', 'list' => true, 'hide_zero' => true, 'assoc' => true, 'default' => '0', 'options' => self::parent_options(), 'help' => 'Makes this type a sub-family of the chosen type (one level only). A sub-family has the same fields as a type; an empty icon, image or sketch is taken from the parent. Articles can stay on the parent type or go on a sub-family.'],
                 ] : []) + [
@@ -512,9 +512,9 @@ class ISPAG_Reference_Tables {
                 ] + (self::has_type_price_list() ? [
                     'in_price_list' => ['label' => 'Include in price list', 'type' => 'bool', 'list' => true, 'no_copy' => true, 'help' => 'Marks this type as a chapter of the sales price list. Ignored when « Selectable by all users » is unchecked. A copy of a type starts unchecked.'],
                 ] : []) + (self::has_type_continuous() ? [
-                    'pl_continuous' => ['label' => 'Price list: continue on the same page', 'type' => 'bool', 'no_copy' => true, 'help' => 'For small chapters (heating elements, accessories, miscellaneous): the chapter follows the previous one on the same page when there is room, and is not pushed to an even page (no notes page inserted). A copy of a type starts unchecked.'],
+                    'pl_continuous' => ['label' => 'Price list: continue on the same page', 'list_label' => 'Same page (price list)', 'type' => 'bool', 'list' => true, 'no_copy' => true, 'help' => 'For small chapters (heating elements, accessories, miscellaneous): the chapter follows the previous one on the same page when there is room, and is not pushed to an even page (no notes page inserted). A copy of a type starts unchecked.'],
                 ] : []) + [
-                    'default_supplier_id' => ['label' => 'Default supplier', 'type' => 'supplier', 'list' => true, 'help' => 'Supplier given to the articles created automatically for this type (e.g. insulation, welding). Not used for tanks.'],
+                    'default_supplier_id' => ['label' => 'Default supplier', 'type' => 'supplier', 'help' => 'Supplier given to the articles created automatically for this type (e.g. insulation, welding). Not used for tanks.'],
                 ],
                 'usage' => [
                     ['table' => 'achats_articles', 'column' => 'TypeArticle', 'value' => 'pk'],
@@ -708,6 +708,7 @@ class ISPAG_Reference_Tables {
 
         $sortable  = self::is_sortable($t);
         $duplicate = !empty($t['duplicable']);
+        $hide_id   = !empty($t['hide_id']);   // colonne ID masquée dans le tableau (elle reste dans le formulaire de modification)
         $bulk      = self::bulk_columns($t);
         if ($bulk) self::render_bulk_bar($t, $bulk);
         if ($sortable) {
@@ -717,17 +718,17 @@ class ISPAG_Reference_Tables {
            . ($sortable ? ' data-sortable="1" data-tab="' . esc_attr($t['key']) . '" data-order-col="' . esc_attr($t['order']) . '"' : '') . '><thead><tr>'
            . ($sortable ? '<th style="width:24px;"></th>' : '')
            . ($bulk ? '<th class="ispag-ref-sel-col"><input type="checkbox" class="ispag-ref-sel-all" aria-label="Select all"></th>' : '')
-           . '<th style="width:50px;">ID</th>';
-        foreach ($cols as $c) echo '<th>' . esc_html($c['label']) . '</th>';
+           . ($hide_id ? '' : '<th style="width:50px;">ID</th>');
+        foreach ($cols as $c) echo '<th>' . esc_html($c['list_label'] ?? $c['label']) . '</th>';
         echo '<th style="width:' . ($duplicate ? 200 : 140) . 'px;">Actions</th></tr></thead><tbody>';
-        if (!$rows) echo '<tr><td colspan="' . (count($cols) + 2 + ($sortable ? 1 : 0) + ($bulk ? 1 : 0)) . '">Nothing yet.</td></tr>';
+        if (!$rows) echo '<tr><td colspan="' . (count($cols) + ($hide_id ? 1 : 2) + ($sortable ? 1 : 0) + ($bulk ? 1 : 0)) . '">Nothing yet.</td></tr>';
 
         foreach ($rows as $r) {
             $id = (int) $r->{$t['pk']};
             echo '<tr data-id="' . $id . '"' . ($id === $editing ? ' style="background:#fff8e5;"' : '') . '>'
                . ($sortable ? '<td class="ispag-ref-handle" title="Drag to reorder" aria-label="Drag to reorder">☰</td>' : '')
                . ($bulk ? '<td class="ispag-ref-sel-col"><input type="checkbox" class="ispag-ref-sel" name="ids[]" value="' . $id . '" form="ispag-ref-bulk" aria-label="Select row ' . $id . '"></td>' : '')
-               . '<td>' . $id . '</td>';
+               . ($hide_id ? '' : '<td>' . $id . '</td>');
             $is_child = $t['key'] === 'type_prestations' && self::has_type_parent() && self::parent_of($id) > 0;
             foreach ($cols as $name => $c) echo '<td data-col="' . esc_attr($name) . '">' . ($is_child && $name === 'type' ? '<span class="ispag-ref-off">↳</span> ' : '') . self::cell($c, $r->$name ?? '', $r) . '</td>';
             $del = wp_nonce_url(admin_url('admin-post.php?action=ispag_ref_delete&tab=' . rawurlencode($t['key']) . '&id=' . $id), self::NONCE);
