@@ -344,19 +344,21 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $this->SetY($y + 10);
             foreach ($g['chapters'] as $ch) {
                 if ($this->GetY() + 8 > $this->PageBreakTrigger) { $this->AddPage(); $this->SetY(33); }
-                $this->SetFont('Arial', 'B', 10.5);
-                $this->SetTextColor(0);
+                $sub = !empty($ch['parent']);                     // sous-famille : décalée et plus petite sous son type parent
+                $ind = $sub ? 7 : 0;
+                $this->SetFont('Arial', 'B', $sub ? 9.5 : 10.5);
+                $this->SetTextColor($sub ? 90 : 0);
                 $key = $gi . '-' . $ch['id'];
                 $this->links[$key] = $this->AddLink();           // lien interne vers la page du chapitre (fixé dans chapter())
                 $name = $this->cleanStr($ch['name']);
                 $nw   = $this->GetStringWidth($name);
                 $y    = $this->GetY();
-                $this->SetX($x0);
+                $this->SetX($x0 + $ind);
                 $this->Cell($nw + 1, 7, $name, 0, 0, 'L', false, $this->links[$key]);
-                $this->dots($x0 + $nw + 3, $x0 + $w - $pw - 1, $y + 5.2);
+                $this->dots($x0 + $ind + $nw + 3, $x0 + $w - $pw - 1, $y + 5.2);
                 $this->SetXY($x0 + $w - $pw, $y);
                 $this->Cell($pw, 7, isset($pages[$key]) ? (string) $pages[$key] : '', 0, 1, 'R', false, $this->links[$key]);
-                $this->SetY($y + 8);
+                $this->SetY($y + ($sub ? 7 : 8));
             }
             $this->Ln(4);
         }
