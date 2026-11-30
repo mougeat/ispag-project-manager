@@ -1005,24 +1005,39 @@ class ISPAG_Ajax_Handler
 
         self::$logger->log_user_action('ajax_handler', 'user_roles_checked', ['is_admin' => $isAdmin], $user_id);
 
-        echo '<p class="ispag-modal-subtitle">' . __('Select article type to continue', 'creation-reservoir') . '</p>';
-        if (empty($types)) {
-            echo '<p class="ispag-notice">' . ($had_types
-                ? esc_html__('No article type has an active article. Reactivate an article in the standard articles list.', 'creation-reservoir')
-                : esc_html__('No service types defined (table achats_type_prestations is empty).', 'creation-reservoir')) . '</p>';
+        // En deux temps : les types de premier niveau (une carte « Sous-familles » pour un type qui en a), puis les sous-familles du type choisi.
+        $by_id = [];
+        foreach ($types as $t) $by_id[(int) $t->Id] = $t;
+        $subs = [];   // [Id du parent => [sous-familles proposées]]
+        $top  = [];   // Id des cartes du premier temps, dans l'ordre de la liste
+        foreach ($types as $t) {
+            $parent = ISPAG_Reference_Tables::parent_of((int) $t->Id);
+            if ($parent) $subs[$parent][] = $t;
+            $root = $parent ?: (int) $t->Id;
+            if (!in_array($root, $top, true)) $top[] = $root;
         }
-        echo '<div class="ispag-type-grid">';
+        // Parent absent de la liste (non sélectionnable par tous, ou tous ses articles désactivés) : on récupère ses données pour sa carte
+        $missing = array_values(array_diff(array_keys($subs), array_keys($by_id)));
+        $group_rows = [];
+        if ($missing) {
+            $ids = implode(',', array_map('intval', $missing));
+            foreach ((array) $wpdb->get_results("SELECT Id, type, " . ISPAG_Reference_Tables::type_i18n_select() . ", " . ISPAG_Reference_Tables::type_material_select() . ", " . ISPAG_Reference_Tables::type_icon_select() . ", prestation, color, image FROM $table_prestation WHERE Id IN ($ids)") as $r) {
+                $group_rows[(int) $r->Id] = $r;
+            }
+        }
+        $counts = $subs ? ISPAG_Standard_Article_Service::type_counts() : [];
 
-        foreach ($types as $type)
-        {
+        $card = function ($type, $group = false) use ($isAdmin, $user_id) {
             // Image choisie dans la médiathèque, sinon icône fournie avec le plugin (voir ISPAG_Type_Icons)
             $image_url = ISPAG_Type_Icons::image_url($type);
             // Nom dans la langue du visiteur (traductions saisies dans Reference tables → Article types)
             $type_label = ISPAG_Reference_Tables::localize($type->type, $type->type_i18n);
 
-            self::$logger->log_user_action('ajax_handler', 'type_card_rendered', ['type_id' => $type->Id, 'type' => $type->type, 'has_image' => !empty($image_url)], $user_id);
+            self::$logger->log_user_action('ajax_handler', 'type_card_rendered', ['type_id' => $type->Id, 'type' => $type->type, 'has_image' => !empty($image_url), 'group' => $group], $user_id);
 
-            echo '<div class="ispag-type-card" data-id="' . esc_attr($type->Id) . '" data-card-titel="' . esc_attr($type_label) . '" data-selector-type="product_type" data-is-admin="' . $isAdmin . '">';
+            // Carte « Sous-familles » : pas de data-id (le clic ouvre le second temps au lieu de créer un article)
+            $id_attrs = $group ? ' data-group="' . esc_attr($type->Id) . '"' : ' data-id="' . esc_attr($type->Id) . '"';
+            echo '<div class="ispag-type-card"' . $id_attrs . ' data-card-titel="' . esc_attr($type_label) . '" data-selector-type="product_type" data-is-admin="' . $isAdmin . '">';
             // position:relative en ligne : la pastille matériau s'y ancre, sans dépendre de la feuille de style (mise en cache par le navigateur)
             $bg = ' style="position:relative;' . (preg_match('/^#[0-9a-fA-F]{3,8}$/', (string) $type->color) ? 'background:' . esc_attr($type->color) . ';' : '') . '"';
             echo '  <div class="ispag-type-image-wrapper"' . $bg . '>';
@@ -1035,18 +1050,53 @@ class ISPAG_Ajax_Handler
                 $icons = ['Product' => 'products', 'Isol' => 'shield', 'Welding' => 'hammer', 'div' => 'archive'];
                 echo '    <span class="dashicons dashicons-' . esc_attr($icons[$type->prestation] ?? 'archive') . '"></span>';
             }
-            // Pastille matériau (V4A, émail…) choisie dans Reference tables → Article types
-            $badge = ISPAG_Reference_Tables::material_badge($type->material);
+            // Pastille matériau (V4A, émail…) choisie dans Reference tables → Article types ; la carte d'un groupe n'en porte pas
+            $badge = $group ? null : ISPAG_Reference_Tables::material_badge($type->material);
             if ($badge) {
                 // Style en ligne : s'affiche même si la feuille de style du navigateur est périmée
                 echo '    <span class="ispag-type-badge ispag-type-badge--' . esc_attr($badge['class']) . '" style="position:absolute;right:6px;bottom:6px;padding:2px 9px;border:1.5px solid #fff;border-radius:999px;background:' . esc_attr($badge['bg']) . ';color:#fff;font-size:12px;font-weight:700;line-height:1.4;letter-spacing:.02em;box-shadow:0 1px 3px rgba(0,0,0,.25);pointer-events:none;">' . esc_html($badge['label']) . '</span>';
             }
             echo '  </div>';
             echo '  <span class="ispag-type-label">' . esc_html($type_label) . '</span>';
+            if ($group) echo '  <span class="ispag-type-more">' . esc_html__('Sub-families', 'creation-reservoir') . ' &rsaquo;</span>';
+            echo '</div>';
+        };
+
+        echo '<p class="ispag-modal-subtitle ispag-type-step1">' . __('Select article type to continue', 'creation-reservoir') . '</p>';
+        if (empty($types)) {
+            echo '<p class="ispag-notice">' . ($had_types
+                ? esc_html__('No article type has an active article. Reactivate an article in the standard articles list.', 'creation-reservoir')
+                : esc_html__('No service types defined (table achats_type_prestations is empty).', 'creation-reservoir')) . '</p>';
+        }
+        echo '<div class="ispag-type-grid ispag-type-step1">';
+        foreach ($top as $id) {
+            $row = $by_id[$id] ?? $group_rows[$id] ?? null;
+            if (!$row) continue;
+            $card($row, !empty($subs[$id]));
+        }
+        echo '</div>';
+
+        // Second temps : un bloc caché par type qui a des sous-familles
+        foreach ($subs as $parent_id => $children) {
+            $parent = $by_id[$parent_id] ?? $group_rows[$parent_id] ?? null;
+            if (!$parent) continue;
+            $parent_label = ISPAG_Reference_Tables::localize($parent->type, $parent->type_i18n);
+            echo '<div class="ispag-type-sub" data-parent="' . esc_attr($parent_id) . '" style="display:none;">';
+            echo '<button type="button" class="ispag-type-back">&lsaquo; ' . esc_html__('Back', 'creation-reservoir') . '</button>';
+            echo '<p class="ispag-modal-subtitle">' . esc_html(sprintf(__('%s: select sub-family to continue', 'creation-reservoir'), $parent_label)) . '</p>';
+            echo '<div class="ispag-type-grid">';
+            foreach ($children as $child) $card($child);
+            // Articles posés directement sur le type parent : proposé seulement s'il en a (et que le type n'est pas masqué)
+            if (isset($by_id[$parent_id]) && !empty($counts[$parent_id])) {
+                $own = clone $by_id[$parent_id];
+                $own->type      = sprintf(__('%s (no sub-family)', 'creation-reservoir'), $parent_label);
+                $own->type_i18n = '';
+                $card($own);
+            }
+            echo '</div>';
             echo '</div>';
         }
 
-        echo '</div>';
         echo '<div id="new-article-form-container" style="margin-top:20px;"></div>';
 
         self::$logger->log_user_action('ajax_handler', 'new_article_modal_rendered', [], $user_id);
