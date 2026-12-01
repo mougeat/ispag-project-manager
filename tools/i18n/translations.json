@@ -49930,5 +49930,32 @@
     "fr": "Aucun article trouvé dans ce groupe, rien n'a été renommé.",
     "de": "In dieser Gruppe wurde kein Artikel gefunden, es wurde nichts umbenannt.",
     "it": "Nessun articolo trovato in questo gruppo, nulla è stato rinominato."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Internal exchangers",
+    "msgid_plural": "",
+    "fr": "Échangeurs internes",
+    "de": "Interne Wärmetauscher",
+    "it": "Scambiatori interni"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Lower exchanger",
+    "msgid_plural": "",
+    "fr": "Échangeur bas",
+    "de": "Unterer Wärmetauscher",
+    "it": "Scambiatore inferiore"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Max. pressure",
+    "msgid_plural": "",
+    "fr": "Pression max.",
+    "de": "Max. Druck",
+    "it": "Pressione max."
   }
 ]
