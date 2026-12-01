@@ -515,7 +515,7 @@ class ISPAG_Reference_Tables {
                 ] : []) + (self::has_type_material() ? [
                     'material'      => ['label' => 'Material badge', 'type' => 'select', 'list' => true, 'default' => '', 'no_copy' => true, 'options' => ['' => '— None —', 'v4a' => 'V4A (stainless steel)', 'enamel' => 'Enamel', 's235jr' => 'S235JR (carbon steel)'], 'help' => 'Small badge shown on the icon of this type in the « Select article type » window.'],
                 ] : []) + (self::has_type_family() ? [
-                    'family'        => ['label' => 'Family', 'type' => 'select', 'default' => '', 'options' => ['' => self::family_other_label()] + self::families(), 'help' => 'First row of the type selector on the « Standard articles » list. Types left on « Other » are grouped together.'],
+                    'family'        => ['label' => 'Family', 'type' => 'select', 'list' => true, 'default' => '', 'options' => ['' => self::family_other_label()] + self::families(), 'help' => 'First row of the type selector on the « Standard articles » list. Types left on « Other » are grouped together.'],
                 ] : []) + (self::has_type_parent() ? [
                     'parent_id'     => ['label' => 'Parent type', 'type' => 'select', 'list' => true, 'hide_zero' => true, 'assoc' => true, 'default' => '0', 'options' => self::parent_options(), 'help' => 'Makes this type a sub-family of the chosen type (one level only). A sub-family has the same fields as a type; an empty icon, image or sketch is taken from the parent. Articles can stay on the parent type or go on a sub-family.'],
                 ] : []) + [
