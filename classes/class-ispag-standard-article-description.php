@@ -169,34 +169,29 @@ class ISPAG_Standard_Article_Description {
     private static function fitting_line($key, $size, $qty, $height) {
         $size = $size !== '' && class_exists('ISPAG_Price_List_Check') ? ISPAG_Price_List_Check::inch($size) : $size;   // 1"½ -> 1½"
         $suffix = '';
-        $noun = self::noun($key, $qty ?: 1, $suffix);
-        if ($noun === null) {
-            // Fonction non prévue : libellé connu, sinon laissé tel quel (en anglais, lisible), jamais deviné
+        $defs = class_exists('ISPAG_Reference_Tables') ? ISPAG_Reference_Tables::connection_functions() : [];
+        if (isset($defs[$key])) {
+            // Liste « Connection functions » (Reference tables) : accessoire = simple mention ; piquage = quantité, nom (pluriel si > 1), Ø, suite
+            $def = $defs[$key];
+            if ($def['kind'] === 'accessory') return '* ' . $def['name'];
+            $noun = ($qty && $qty > 1 && $def['plural'] !== '') ? $def['plural'] : $def['name'];
+            $suffix = $def['suffix'];
+        } else {
+            // Fonction hors liste : libellé connu, saisie libre telle quelle, sinon clé lisible ; jamais deviné
             $labels = self::connection_labels();
-            $noun = $labels[$key] ?? ucfirst(str_replace('_', ' ', $key));
+            $noun = $labels[$key] ?? (preg_match('/^[a-z0-9_]+$/', $key) ? ucfirst(str_replace('_', ' ', $key)) : $key);
         }
         $line = '* ' . ($qty ? $qty . ' ' : '') . $noun . ($size !== '' ? ' ' . $size : '') . ($suffix !== '' ? ' ' . $suffix : '');
         if ($height !== '') $line .= ' (' . __('Height', 'creation-reservoir') . ' ' . $height . ' mm)';
         return $line;
     }
 
-    /** Nom (singulier / pluriel selon la quantité) des fonctions courantes ; null si la fonction n'a pas de forme au pluriel. */
-    private static function noun($key, $n, &$suffix) {
-        switch ($key) {
-            case 'sensor':              return _n('Sensor', 'Sensors', $n, 'creation-reservoir');
-            case 'heating_and_service': $suffix = __('for heating element and connection', 'creation-reservoir'); return _n('Sleeve', 'Sleeves', $n, 'creation-reservoir');
-            case 'drain':               return _n('Drain', 'Drains', $n, 'creation-reservoir');
-            case 'anode':               return _n('Anode', 'Anodes', $n, 'creation-reservoir');
-            case 'recirculation':       return _n('Recirculation connection', 'Recirculation connections', $n, 'creation-reservoir');
-            case 'service':             return _n('Service connection', 'Service connections', $n, 'creation-reservoir');
-            case 'electric_heater':     return _n('Electric heater', 'Electric heaters', $n, 'creation-reservoir');
-        }
-        return null;
-    }
-
-    /** Fonctions de piquage proposées dans le formulaire de la fiche : clé => libellé traduit. */
+    /** Fonctions proposées dans le formulaire de la fiche : clé => ['label' => nom traduit, 'kind' => port|accessory] (liste Reference tables → Connection functions). */
     public static function function_options() {
-        return self::connection_labels();
+        $out = [];
+        foreach (class_exists('ISPAG_Reference_Tables') ? ISPAG_Reference_Tables::connection_functions() : [] as $k => $d) $out[$k] = ['label' => $d['name'], 'kind' => $d['kind']];
+        if (!$out) foreach (self::connection_labels() as $k => $label) $out[$k] = ['label' => $label, 'kind' => 'port'];
+        return $out;
     }
 
     private static function connection_labels() {

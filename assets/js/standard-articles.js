@@ -268,16 +268,27 @@
         function parse() {
             try { var o = JSON.parse(ta.value || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : null; } catch (e) { return null; }
         }
+        function kindOf(tr) {
+            var sel = tr.querySelector('[data-k="function"]');
+            var o = sel.options[sel.selectedIndex];
+            return o ? o.getAttribute('data-kind') || 'port' : 'port';
+        }
+        function refreshRow(tr) {                      // « Autre » : champ libre ; accessoire : ni diamètre, ni quantité, ni hauteur
+            var sel = tr.querySelector('[data-k="function"]');
+            tr.querySelector('[data-k="custom"]').hidden = sel.value !== '__other';
+            tr.classList.toggle('is-accessory', kindOf(tr) === 'accessory');
+        }
         function addRow(p) {
             var tr = tpl.content.firstElementChild.cloneNode(true);
             var sel = tr.querySelector('[data-k="function"]');
-            if (p.function && !sel.querySelector('option[value="' + p.function.replace(/"/g, '') + '"]')) {   // fonction hors liste : conservée telle quelle
-                var o = document.createElement('option'); o.value = p.function; o.textContent = p.function; sel.appendChild(o);
-            }
-            sel.value = p.function || '';
+            var fn = p.function || '';
+            var known = fn !== '' && !!sel.querySelector('option[value="' + fn.replace(/["\\]/g, '') + '"]');
+            if (fn && !known) { sel.value = '__other'; tr.querySelector('[data-k="custom"]').value = fn; }   // désignation saisie à la main
+            else sel.value = fn;
             tr.querySelector('[data-k="size"]').value = p.size || '';
             tr.querySelector('[data-k="qty"]').value = p.qty || '';
             tr.querySelector('[data-k="height_mm"]').value = p.height_mm || '';
+            refreshRow(tr);
             body.appendChild(tr);
         }
         function render() {
@@ -291,21 +302,28 @@
             var ports = [];
             body.querySelectorAll('tr').forEach(function (tr) {
                 var fn = tr.querySelector('[data-k="function"]').value;
+                if (fn === '__other') fn = tr.querySelector('[data-k="custom"]').value.trim();
                 if (!fn) return;
                 var p = { function: fn };
-                var size = tr.querySelector('[data-k="size"]').value.trim();
-                var qty = parseInt(tr.querySelector('[data-k="qty"]').value, 10);
-                var h = parseFloat(tr.querySelector('[data-k="height_mm"]').value);
-                if (size) p.size = size;
-                if (qty > 0) p.qty = qty;
-                if (!isNaN(h)) p.height_mm = h;
+                if (kindOf(tr) !== 'accessory') {
+                    var size = tr.querySelector('[data-k="size"]').value.trim();
+                    var qty = parseInt(tr.querySelector('[data-k="qty"]').value, 10);
+                    var h = parseFloat(tr.querySelector('[data-k="height_mm"]').value);
+                    if (size) p.size = size;
+                    if (qty > 0) p.qty = qty;
+                    if (!isNaN(h)) p.height_mm = h;
+                }
                 ports.push(p);
             });
             if (ports.length) o.ports = ports; else delete o.ports;
             ta.value = JSON.stringify(o, null, 2);
             ta.dispatchEvent(new Event('change', { bubbles: true }));   // enregistrement par le gestionnaire commun
         }
-        ed.addEventListener('change', sync);
+        ed.addEventListener('change', function (e) {
+            var tr = e.target.closest('tr');
+            if (tr) refreshRow(tr);
+            sync();
+        });
         ed.addEventListener('click', function (e) {
             if (e.target.closest('.ispag-std-port-add')) { addRow({}); return; }
             var del = e.target.closest('.ispag-std-port-del');

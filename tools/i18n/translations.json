@@ -49723,5 +49723,131 @@
     "fr": "— Choisir —",
     "de": "— Wählen —",
     "it": "— Scegli —"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Connection functions",
+    "msgid_plural": "",
+    "fr": "Fonctions des piquages",
+    "de": "Anschlussfunktionen",
+    "it": "Funzioni dei raccordi"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "List offered in the « Connections (ports) » form of the technical configuration of a standard article, and used to write its description. One list for all articles. A function can also be typed by hand when editing an article. Plural and suffix are optional (e.g. Sleeve / Sleeves / for heating element and connection).",
+    "msgid_plural": "",
+    "fr": "Liste proposée dans le formulaire « Piquages (ports) » de la configuration technique d'un article standard, et utilisée pour écrire sa description. Une seule liste pour tous les articles. Une fonction peut aussi être saisie à la main lors de l'édition d'un article. Le pluriel et le suffixe sont facultatifs (ex. Manchon / Manchons / pour corps de chauffe et raccordement).",
+    "de": "Liste, die im Formular „Anschlüsse (Ports)“ der technischen Konfiguration eines Standardartikels angeboten und zum Schreiben seiner Beschreibung verwendet wird. Eine Liste für alle Artikel. Eine Funktion kann beim Bearbeiten eines Artikels auch von Hand eingegeben werden. Plural und Zusatztext sind optional (z. B. Muffe / Muffen / für Heizeinsatz und Anschluss).",
+    "it": "Elenco proposto nel modulo «Raccordi (ports)» della configurazione tecnica di un articolo standard e usato per scriverne la descrizione. Un solo elenco per tutti gli articoli. Una funzione può anche essere digitata a mano durante la modifica di un articolo. Plurale e suffisso sono facoltativi (es. Manicotto / Manicotti / per corpo riscaldante e raccordo)."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Technical identifier saved in the article. Do not change it once articles use it.",
+    "msgid_plural": "",
+    "fr": "Identifiant technique enregistré dans l'article. Ne le changez plus une fois que des articles l'utilisent.",
+    "de": "Technische Kennung, die im Artikel gespeichert wird. Nach der Verwendung in Artikeln nicht mehr ändern.",
+    "it": "Identificativo tecnico salvato nell'articolo. Non modificarlo dopo che è stato usato da articoli."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Kind",
+    "msgid_plural": "",
+    "fr": "Genre",
+    "de": "Art",
+    "it": "Tipo"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Connection (size, quantity, height)",
+    "msgid_plural": "",
+    "fr": "Piquage (diamètre, quantité, hauteur)",
+    "de": "Anschluss (Grösse, Menge, Höhe)",
+    "it": "Raccordo (diametro, quantità, altezza)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Accessory (simple mention)",
+    "msgid_plural": "",
+    "fr": "Accessoire (simple mention)",
+    "de": "Zubehör (einfache Erwähnung)",
+    "it": "Accessorio (semplice menzione)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Singular, in English.",
+    "msgid_plural": "",
+    "fr": "Singulier, en anglais.",
+    "de": "Singular, auf Englisch.",
+    "it": "Singolare, in inglese."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Plural",
+    "msgid_plural": "",
+    "fr": "Pluriel",
+    "de": "Plural",
+    "it": "Plurale"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Plural (translations)",
+    "msgid_plural": "",
+    "fr": "Pluriel (traductions)",
+    "de": "Plural (Übersetzungen)",
+    "it": "Plurale (traduzioni)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Used when the quantity is above 1. Leave empty to keep the singular.",
+    "msgid_plural": "",
+    "fr": "Utilisé quand la quantité dépasse 1. Laisser vide pour garder le singulier.",
+    "de": "Wird verwendet, wenn die Menge über 1 liegt. Leer lassen, um den Singular beizubehalten.",
+    "it": "Usato quando la quantità è superiore a 1. Lasciare vuoto per mantenere il singolare."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Text after the size",
+    "msgid_plural": "",
+    "fr": "Texte après le diamètre",
+    "de": "Text nach der Grösse",
+    "it": "Testo dopo il diametro"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Text after the size (translations)",
+    "msgid_plural": "",
+    "fr": "Texte après le diamètre (traductions)",
+    "de": "Text nach der Grösse (Übersetzungen)",
+    "it": "Testo dopo il diametro (traduzioni)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Optional, e.g. « for heating element and connection ».",
+    "msgid_plural": "",
+    "fr": "Facultatif, p. ex. « pour corps de chauffe et raccordement ».",
+    "de": "Optional, z. B. „für Heizeinsatz und Anschluss“.",
+    "it": "Facoltativo, ad es. «per corpo riscaldante e raccordo»."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Other (type a name)…",
+    "msgid_plural": "",
+    "fr": "Autre (saisir un nom)…",
+    "de": "Andere (Namen eingeben)…",
+    "it": "Altro (digita un nome)…"
   }
 ]

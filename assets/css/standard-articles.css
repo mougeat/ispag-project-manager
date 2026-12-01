@@ -151,3 +151,4 @@
 .ispag-std-ports th { font-size:.75rem; text-align:left; font-weight:600; padding:0 .5rem .2rem 0; }
 .ispag-std-ports td { padding:.15rem .5rem .15rem 0; }
 .ispag-std-port-del { border:0; background:none; color:#b91c1c; font-size:1.1rem; cursor:pointer; }
+.ispag-std-ports tr.is-accessory [data-k=size], .ispag-std-ports tr.is-accessory [data-k=qty], .ispag-std-ports tr.is-accessory [data-k=height_mm] { visibility:hidden; }

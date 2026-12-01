@@ -136,8 +136,10 @@ $conception = trim((string) $article->conception);
                         <tr>
                             <td><select data-k="function">
                                 <option value=""><?php esc_html_e('— Choose —', 'creation-reservoir'); ?></option>
-                                <?php foreach ($fn_options as $k => $lbl): ?><option value="<?php echo esc_attr($k); ?>"><?php echo esc_html($lbl); ?></option><?php endforeach; ?>
-                            </select></td>
+                                <?php foreach ($fn_options as $k => $o): ?><option value="<?php echo esc_attr($k); ?>" data-kind="<?php echo esc_attr($o['kind']); ?>"><?php echo esc_html($o['label']); ?></option><?php endforeach; ?>
+                                <option value="__other" data-kind="port"><?php esc_html_e('Other (type a name)…', 'creation-reservoir'); ?></option>
+                            </select>
+                            <input type="text" data-k="custom" hidden placeholder="<?php esc_attr_e('Name', 'creation-reservoir'); ?>" size="18"></td>
                             <td><input type="text" data-k="size" placeholder="1½&quot;" size="6"></td>
                             <td><input type="number" data-k="qty" min="1" step="1" style="width:4.5rem"></td>
                             <td><input type="number" data-k="height_mm" min="0" step="1" style="width:6rem"></td>
