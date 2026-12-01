@@ -118,9 +118,34 @@ $conception = trim((string) $article->conception);
         <?php if ($can_edit): ?>
             <details class="ispag-card" <?php echo ($conception !== '' && $conception !== '{}') ? '' : 'open'; ?>>
                 <summary><?php esc_html_e('Technical configuration', 'creation-reservoir'); ?></summary>
-                <p class="ispag-std-hint"><?php esc_html_e('JSON read by the description and the price list. Connections go in "ports": one entry per connection with function, size, qty and height_mm (quantity and height are optional; nothing is deduced).', 'creation-reservoir'); ?><br>
-                    <code>"ports": [{"function": "sensor", "size": "½\"", "qty": 1, "height_mm": 840}, {"function": "heating_and_service", "size": "1½\"", "qty": 2}]</code></p>
-                <textarea class="ispag-std-field ispag-std-json" rows="16" spellcheck="false" data-scope="sales" data-id="<?php echo $id; ?>" data-field="conception"><?php echo esc_textarea($conception === '' ? '{}' : $conception); ?></textarea>
+                <p class="ispag-std-hint"><?php esc_html_e('JSON read by the description and the price list. Connections go in "ports": one entry per connection with function, size, qty and height_mm (quantity and height are optional; nothing is deduced).', 'creation-reservoir'); ?></p>
+                <?php
+                $pretty = $conception === '' ? '{}' : $conception;
+                $dec = json_decode($pretty, true);
+                if (is_array($dec)) $pretty = wp_json_encode($dec, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRESERVE_ZERO_FRACTION);
+                $fn_options = ISPAG_Standard_Article_Description::function_options();
+                ?>
+                <div class="ispag-std-ports">
+                    <strong><?php esc_html_e('Connections (ports)', 'creation-reservoir'); ?></strong>
+                    <table>
+                        <thead><tr><th><?php esc_html_e('Function', 'creation-reservoir'); ?></th><th><?php esc_html_e('Size', 'creation-reservoir'); ?></th><th><?php esc_html_e('Qty', 'creation-reservoir'); ?></th><th><?php esc_html_e('Height (mm)', 'creation-reservoir'); ?></th><th></th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                    <button type="button" class="ispag-btn ispag-std-port-add"><?php esc_html_e('Add a connection', 'creation-reservoir'); ?></button>
+                    <template>
+                        <tr>
+                            <td><select data-k="function">
+                                <option value=""><?php esc_html_e('— Choose —', 'creation-reservoir'); ?></option>
+                                <?php foreach ($fn_options as $k => $lbl): ?><option value="<?php echo esc_attr($k); ?>"><?php echo esc_html($lbl); ?></option><?php endforeach; ?>
+                            </select></td>
+                            <td><input type="text" data-k="size" placeholder="1½&quot;" size="6"></td>
+                            <td><input type="number" data-k="qty" min="1" step="1" style="width:4.5rem"></td>
+                            <td><input type="number" data-k="height_mm" min="0" step="1" style="width:6rem"></td>
+                            <td><button type="button" class="ispag-std-port-del" title="<?php esc_attr_e('Remove', 'creation-reservoir'); ?>">×</button></td>
+                        </tr>
+                    </template>
+                </div>
+                <textarea class="ispag-std-field ispag-std-json" rows="20" spellcheck="false" data-scope="sales" data-id="<?php echo $id; ?>" data-field="conception"><?php echo esc_textarea($pretty); ?></textarea>
                 <span class="ispag-std-msg" aria-live="polite"></span>
             </details>
         <?php elseif ($conception !== '' && $conception !== '{}' && $conception !== '[]'): ?>

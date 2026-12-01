@@ -4044,75 +4044,75 @@ msgid_plural "Electric heaters"
 msgstr[0] "Corps de chauffe électrique"
 msgstr[1] "Corps de chauffe électriques"
 
-#: classes/class-ispag-standard-article-description.php:199
+#: classes/class-ispag-standard-article-description.php:204
 msgid "Cold water inlet / hot water outlet"
 msgstr "Entrée eau froide / sortie ECS"
 
-#: classes/class-ispag-standard-article-description.php:200
+#: classes/class-ispag-standard-article-description.php:205
 msgid "Recirculation"
 msgstr "Recirculation"
 
-#: classes/class-ispag-standard-article-description.php:201
+#: classes/class-ispag-standard-article-description.php:206
 msgid "Drain"
 msgstr "Vidange"
 
-#: classes/class-ispag-standard-article-description.php:202
+#: classes/class-ispag-standard-article-description.php:207
 msgid "Service connection"
 msgstr "Service"
 
-#: classes/class-ispag-standard-article-description.php:203
+#: classes/class-ispag-standard-article-description.php:208
 msgid "Anode"
 msgstr "Anode"
 
-#: classes/class-ispag-standard-article-description.php:204
+#: classes/class-ispag-standard-article-description.php:209
 msgid "Sensor"
 msgstr "Sonde"
 
-#: classes/class-ispag-standard-article-description.php:205
+#: classes/class-ispag-standard-article-description.php:210
 msgid "Electric heater"
 msgstr "Résistance électrique"
 
-#: classes/class-ispag-standard-article-description.php:206
+#: classes/class-ispag-standard-article-description.php:211
 msgid "Heat pump exchanger"
 msgstr "Échangeur PAC"
 
-#: classes/class-ispag-standard-article-description.php:207
+#: classes/class-ispag-standard-article-description.php:212
 msgid "Heat pump and solar exchangers"
 msgstr "Échangeurs PAC et solaire"
 
-#: classes/class-ispag-standard-article-description.php:208
+#: classes/class-ispag-standard-article-description.php:213
 msgid "Primary exchanger"
 msgstr "Échangeur primaire"
 
-#: classes/class-ispag-standard-article-description.php:209
+#: classes/class-ispag-standard-article-description.php:214
 msgid "Upper exchanger"
 msgstr "Échangeur haut"
 
-#: classes/class-ispag-standard-article-description.php:210
+#: classes/class-ispag-standard-article-description.php:215
 msgid "Lower exchanger (solar)"
 msgstr "Échangeur bas (solaire)"
 
-#: classes/class-ispag-standard-article-description.php:211
+#: classes/class-ispag-standard-article-description.php:216
 msgid "Exchangers"
 msgstr "Échangeurs"
 
-#: classes/class-ispag-standard-article-description.php:212
+#: classes/class-ispag-standard-article-description.php:217
 msgid "Heating and service"
 msgstr "Chauffage et service"
 
-#: classes/class-ispag-standard-article-description.php:213
+#: classes/class-ispag-standard-article-description.php:218
 msgid "System flow / return"
 msgstr "Départ / retour installation"
 
-#: classes/class-ispag-standard-article-description.php:214
+#: classes/class-ispag-standard-article-description.php:219
 msgid "Vent / safety"
 msgstr "Purge / sécurité"
 
-#: classes/class-ispag-standard-article-description.php:215
+#: classes/class-ispag-standard-article-description.php:220
 msgid "Control instruments"
 msgstr "Instruments de contrôle"
 
-#: classes/class-ispag-standard-article-description.php:216
+#: classes/class-ispag-standard-article-description.php:221
 msgid "Service / electric heater"
 msgstr "Service / corps de chauffe électrique"
 
@@ -5030,83 +5030,75 @@ msgstr "Configuration technique"
 msgid "JSON read by the description and the price list. Connections go in \"ports\": one entry per connection with function, size, qty and height_mm (quantity and height are optional; nothing is deduced)."
 msgstr "JSON lu par la description et la liste de prix. Les piquages vont dans « ports » : une entrée par piquage avec function, size, qty et height_mm (quantité et hauteur facultatives ; rien n'est déduit)."
 
+#: classes/templates/standard-article-sheet.php:129
+msgid "Connections (ports)"
+msgstr "Piquages (ports)"
+
+#: classes/templates/standard-article-sheet.php:131
+msgid "Height (mm)"
+msgstr "Hauteur (mm)"
+
+#: classes/templates/standard-article-sheet.php:134
+msgid "Add a connection"
+msgstr "Ajouter un piquage"
+
 #: classes/templates/standard-article-sheet.php:138
+msgid "— Choose —"
+msgstr "— Choisir —"
+
+#: classes/templates/standard-article-sheet.php:163
 msgid "Suppliers and purchase prices"
 msgstr "Fournisseurs et prix d'achat"
 
-#: classes/templates/standard-article-sheet.php:140
+#: classes/templates/standard-article-sheet.php:165
 msgid "%1$d purchase price is older than %2$d months: please check it."
 msgid_plural "%1$d purchase prices are older than %2$d months: please check them."
 msgstr[0] "%1$d prix d'achat date de plus de %2$d mois : veuillez le vérifier."
 msgstr[1] "%1$d prix d'achat datent de plus de %2$d mois : veuillez les vérifier."
 
-#: classes/templates/standard-article-sheet.php:143
+#: classes/templates/standard-article-sheet.php:168
 msgid "No supplier yet for this article."
 msgstr "Aucun fournisseur pour cet article pour l'instant."
 
-#: classes/templates/standard-article-sheet.php:157
+#: classes/templates/standard-article-sheet.php:182
 msgid "no date"
 msgstr "sans date"
 
-#: classes/templates/standard-article-sheet.php:157
+#: classes/templates/standard-article-sheet.php:182
 msgid "since %s"
 msgstr "depuis le %s"
 
-#: classes/templates/standard-article-sheet.php:164
+#: classes/templates/standard-article-sheet.php:189
 msgid "Supplier reference"
 msgstr "Référence fournisseur"
 
-#: classes/templates/standard-article-sheet.php:169
+#: classes/templates/standard-article-sheet.php:194
 msgid "Supplier description"
 msgstr "Description fournisseur"
 
-#: classes/templates/standard-article-sheet.php:187
+#: classes/templates/standard-article-sheet.php:212
 msgid "Add a supplier"
 msgstr "Ajouter un fournisseur"
 
-#: classes/templates/standard-article-sheet.php:196
+#: classes/templates/standard-article-sheet.php:221
 msgid "Purchase price"
 msgstr "Prix d'achat"
 
-#: classes/templates/standard-article-sheet.php:201
+#: classes/templates/standard-article-sheet.php:226
 msgid "Add"
 msgstr "Ajouter"
 
-#: classes/templates/standard-article-sheet.php:215
+#: classes/templates/standard-article-sheet.php:240
 msgid "Stock by depot"
 msgstr "Stock par dépôt"
 
-#: classes/templates/standard-article-sheet.php:217
+#: classes/templates/standard-article-sheet.php:242
 msgid "Depot"
 msgstr "Dépôt"
 
-#: classes/templates/standard-article-sheet.php:223
+#: classes/templates/standard-article-sheet.php:248
 msgid "Disabled depot #%d"
 msgstr "Dépôt désactivé n°%d"
-
-#: classes/templates/standard-article-sheet.php:227
-msgid "In stock"
-msgstr "En stock"
-
-#: classes/templates/standard-article-sheet.php:228
-msgid "Reserved for projects"
-msgstr "Réservé pour des projets"
-
-#: classes/templates/standard-article-sheet.php:229
-msgid "Free stock"
-msgstr "Stock libre"
-
-#: classes/templates/standard-article-sheet.php:235
-msgid "Reservations by project"
-msgstr "Réservations par projet"
-
-#: classes/templates/standard-article-sheet.php:237
-msgid "Reserved on"
-msgstr "Réservé le"
-
-#: classes/templates/standard-article-sheet.php:240
-msgid "Unknown project"
-msgstr "Projet inconnu"
 
 #: classes/templates/standard-article-sheet.php:25
 msgid "used on %d project line"
@@ -5115,116 +5107,140 @@ msgstr[0] "utilisé sur %d ligne de projet"
 msgstr[1] "utilisé sur %d lignes de projet"
 
 #: classes/templates/standard-article-sheet.php:252
+msgid "In stock"
+msgstr "En stock"
+
+#: classes/templates/standard-article-sheet.php:253
+msgid "Reserved for projects"
+msgstr "Réservé pour des projets"
+
+#: classes/templates/standard-article-sheet.php:254
+msgid "Free stock"
+msgstr "Stock libre"
+
+#: classes/templates/standard-article-sheet.php:260
+msgid "Reservations by project"
+msgstr "Réservations par projet"
+
+#: classes/templates/standard-article-sheet.php:262
+msgid "Reserved on"
+msgstr "Réservé le"
+
+#: classes/templates/standard-article-sheet.php:265
+msgid "Unknown project"
+msgstr "Projet inconnu"
+
+#: classes/templates/standard-article-sheet.php:277
 msgid "Release"
 msgstr "Libérer"
 
-#: classes/templates/standard-article-sheet.php:259
+#: classes/templates/standard-article-sheet.php:284
 msgid "Release this reservation?"
 msgstr "Libérer cette réservation ?"
 
-#: classes/templates/standard-article-sheet.php:261
+#: classes/templates/standard-article-sheet.php:286
 msgid "The %1$s reserved are no longer held for %2$s: they go back to the free stock."
 msgstr "Les %1$s réservés ne sont plus retenus pour %2$s : ils retournent dans le stock libre."
 
-#: classes/templates/standard-article-sheet.php:262
+#: classes/templates/standard-article-sheet.php:287
 msgid "If the purchase request of this project was already generated, this quantity is NOT in it (the stock was covering it): it will not be ordered unless you add it yourself. Check the project before releasing."
 msgstr "Si la demande d'achat de ce projet a déjà été générée, cette quantité n'y figure PAS (le stock la couvrait) : elle ne sera pas commandée tant que vous ne l'ajoutez pas vous-même. Vérifiez le projet avant de libérer."
 
-#: classes/templates/standard-article-sheet.php:263
+#: classes/templates/standard-article-sheet.php:288
 msgid "No stock movement is created: the physical stock does not change, only the free stock goes up."
 msgstr "Aucun mouvement de stock n'est créé : le stock physique ne change pas, seul le stock libre augmente."
 
-#: classes/templates/standard-article-sheet.php:264
+#: classes/templates/standard-article-sheet.php:289
 msgid "This cannot be undone from this page."
 msgstr "Cela ne peut pas être annulé depuis cette page."
 
-#: classes/templates/standard-article-sheet.php:266
+#: classes/templates/standard-article-sheet.php:291
 msgid "I understand and I have checked the project."
 msgstr "J'ai compris et j'ai vérifié le projet."
 
-#: classes/templates/standard-article-sheet.php:268
+#: classes/templates/standard-article-sheet.php:293
 msgid "Release the stock"
 msgstr "Libérer le stock"
 
-#: classes/templates/standard-article-sheet.php:283
+#: classes/templates/standard-article-sheet.php:308
 msgid "Projects waiting for this stock"
 msgstr "Projets en attente de ce stock"
 
-#: classes/templates/standard-article-sheet.php:284
+#: classes/templates/standard-article-sheet.php:309
 msgid "%s in free stock. These order lines (quotations are not listed) have no reservation: reserving holds the stock for the line. If the line is in a purchase request that has not been sent yet, the reserved quantity is removed from that request; otherwise only the missing quantity will be ordered."
 msgstr "%s en stock libre. Ces lignes de commande (les devis ne sont pas listés) n'ont pas de réservation : réserver retient le stock pour la ligne. Si la ligne est dans une demande d'achat pas encore envoyée, la quantité réservée en est retirée ; sinon seule la quantité manquante sera commandée."
 
-#: classes/templates/standard-article-sheet.php:286
+#: classes/templates/standard-article-sheet.php:311
 msgid "Quantity needed"
 msgstr "Quantité nécessaire"
 
-#: classes/templates/standard-article-sheet.php:295
+#: classes/templates/standard-article-sheet.php:320
 msgid "In a purchase request not yet sent:"
 msgstr "Dans une demande d'achat pas encore envoyée :"
 
-#: classes/templates/standard-article-sheet.php:297
+#: classes/templates/standard-article-sheet.php:322
 msgid "the reserved quantity will be removed from it."
 msgstr "la quantité réservée en sera retirée."
 
-#: classes/templates/standard-article-sheet.php:302
+#: classes/templates/standard-article-sheet.php:327
 msgid "Reserve %s"
 msgstr "Réserver %s"
 
-#: classes/templates/standard-article-sheet.php:311
+#: classes/templates/standard-article-sheet.php:336
 msgid "Automatic reordering"
 msgstr "Réapprovisionnement automatique"
 
-#: classes/templates/standard-article-sheet.php:312
+#: classes/templates/standard-article-sheet.php:337
 msgid "When the free stock (in stock minus reserved) reaches the minimum, a purchase request is created automatically (not sent). A minimum of 0 disables it."
 msgstr "Quand le stock libre (en stock moins réservé) atteint le minimum, une demande d'achat est créée automatiquement (non envoyée). Un minimum de 0 la désactive."
 
-#: classes/templates/standard-article-sheet.php:315
+#: classes/templates/standard-article-sheet.php:340
 msgid "Minimum stock"
 msgstr "Stock minimum"
 
-#: classes/templates/standard-article-sheet.php:316
+#: classes/templates/standard-article-sheet.php:341
 msgid "Order quantity"
 msgstr "Quantité à commander"
 
-#: classes/templates/standard-article-sheet.php:320
+#: classes/templates/standard-article-sheet.php:345
 msgid "Cheapest of the catalogue"
 msgstr "Le moins cher du catalogue"
 
-#: classes/templates/standard-article-sheet.php:328
+#: classes/templates/standard-article-sheet.php:353
 msgid "Minimum stock %1$s · order quantity %2$s"
 msgstr "Stock minimum %1$s · quantité à commander %2$s"
 
-#: classes/templates/standard-article-sheet.php:337
+#: classes/templates/standard-article-sheet.php:362
 msgid "Linked articles (price list accessories)"
 msgstr "Articles liés (accessoires de la liste de prix)"
 
-#: classes/templates/standard-article-sheet.php:339
+#: classes/templates/standard-article-sheet.php:364
 msgid "No linked article. To link accessories, tick them in the list of standard articles and use « Accessory links… »."
 msgstr "Aucun article lié. Pour lier des accessoires, cochez-les dans la liste des articles standard et utilisez « Liens d'accessoires… »."
 
-#: classes/templates/standard-article-sheet.php:342
+#: classes/templates/standard-article-sheet.php:367
 msgid "This article is an accessory of:"
 msgstr "Cet article est un accessoire de :"
 
-#: classes/templates/standard-article-sheet.php:346
+#: classes/templates/standard-article-sheet.php:371
 msgid "Remove this link"
 msgstr "Supprimer ce lien"
 
-#: classes/templates/standard-article-sheet.php:351
+#: classes/templates/standard-article-sheet.php:376
 msgid "Accessories linked to this article:"
 msgstr "Accessoires liés à cet article :"
-
-#: classes/templates/standard-article-sheet.php:367
-msgid "Add documents"
-msgstr "Ajouter des documents"
-
-#: classes/templates/standard-article-sheet.php:370
-msgid "No documents yet."
-msgstr "Aucun document pour l'instant."
 
 #: classes/templates/standard-article-sheet.php:39
 msgid "Sales"
 msgstr "Ventes"
+
+#: classes/templates/standard-article-sheet.php:392
+msgid "Add documents"
+msgstr "Ajouter des documents"
+
+#: classes/templates/standard-article-sheet.php:395
+msgid "No documents yet."
+msgstr "Aucun document pour l'instant."
 
 #: classes/templates/standard-article-sheet.php:47
 msgid "Purchasing"

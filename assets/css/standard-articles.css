@@ -146,3 +146,8 @@
 
 .ispag-std-json { width:100%; font-family:monospace; font-size:.8rem; background:#f6f7f8; }
 .ispag-std-hint { font-size:.8rem; color:#6b7280; margin:.25rem 0 .5rem; }
+.ispag-std-ports { margin:.5rem 0 .75rem; }
+.ispag-std-ports table { border-collapse:collapse; margin:.35rem 0; }
+.ispag-std-ports th { font-size:.75rem; text-align:left; font-weight:600; padding:0 .5rem .2rem 0; }
+.ispag-std-ports td { padding:.15rem .5rem .15rem 0; }
+.ispag-std-port-del { border:0; background:none; color:#b91c1c; font-size:1.1rem; cursor:pointer; }

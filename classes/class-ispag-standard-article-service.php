@@ -317,7 +317,10 @@ class ISPAG_Standard_Article_Service {
             case 'int':      $value = (int) $raw; $format = '%d'; break;
             case 'float':    $value = (float) str_replace(',', '.', (string) $raw); $format = '%f'; break;
             case 'textarea': $value = sanitize_textarea_field(wp_unslash($raw)); $format = '%s'; break;
-            case 'json':     $value = trim((string) wp_unslash($raw)); if ($value === '') $value = '{}'; $format = '%s'; break;
+            case 'json':     $value = trim((string) wp_unslash($raw)); if ($value === '') $value = '{}'; $format = '%s';
+                             $dec = json_decode($value, true);
+                             if (is_array($dec)) $value = wp_json_encode($dec, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRESERVE_ZERO_FRACTION);   // mis en forme : une clé par ligne
+                             break;
             default:         $value = sanitize_text_field(wp_unslash($raw)); $format = '%s';
         }
         if ($field === 'TitreArticle' && $value === '') {
