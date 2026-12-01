@@ -93,6 +93,25 @@ class ISPAG_Standard_Article_Description {
             $out[] = '- ' . __('Max. service', 'creation-reservoir') . $sep . implode(' / ', $service);
         }
 
+        // Échangeurs internes (serpentins) : surface et volume de chaque échangeur, pression max. ; seules les valeurs présentes sont reprises
+        $exchangers = [];
+        foreach ([
+            [__('Upper exchanger', 'creation-reservoir'), $c['exchanger_upper_m2'] ?? null, $c['exchanger_upper_volume_l'] ?? null],
+            [__('Lower exchanger', 'creation-reservoir'), $c['exchanger_lower_m2'] ?? null, $c['exchanger_lower_volume_l'] ?? null],
+        ] as $ex) {
+            $m2 = self::num($ex[1]);
+            $vol = self::num($ex[2]);
+            if ($m2 === '' && $vol === '') continue;
+            $line = '* ' . $ex[0] . $sep . ($m2 !== '' ? $m2 . ' m²' : '');
+            if ($vol !== '') $line .= $m2 !== '' ? ' (' . __('volume', 'creation-reservoir') . ' ' . $vol . ' L)' : __('volume', 'creation-reservoir') . ' ' . $vol . ' L';
+            $exchangers[] = $line;
+        }
+        if ($exchangers && ($v = self::num($c['exchanger_max_pressure_bar'] ?? null)) !== '') $exchangers[] = '* ' . __('Max. pressure', 'creation-reservoir') . $sep . $v . ' bar';
+        if ($exchangers) {
+            $out[] = __('Internal exchangers', 'creation-reservoir') . $sep;
+            $out = array_merge($out, $exchangers);
+        }
+
         $fittings = [];
         $ports = self::ports($c);
         foreach ((array) ($c['connections'] ?? []) as $key => $size) {
