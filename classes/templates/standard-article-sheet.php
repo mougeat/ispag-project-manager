@@ -222,6 +222,29 @@ $conception = trim((string) $article->conception);
                 </tfoot>
             </table>
         </div>
+        <?php if (!empty($reservations)): ?>
+        <div class="ispag-card">
+            <h5><?php esc_html_e('Reservations by project', 'creation-reservoir'); ?></h5>
+            <table class="ispag-project-table ispag-std-stock-table">
+                <thead><tr><th><?php esc_html_e('Project', 'creation-reservoir'); ?></th><th class="num"><?php esc_html_e('Quantity', 'creation-reservoir'); ?></th><th><?php esc_html_e('Reserved on', 'creation-reservoir'); ?></th></tr></thead>
+                <tbody>
+                <?php foreach ($reservations as $res): ?>
+                    <tr>
+                        <td>
+                            <?php if ($res['deal_id'] > 0): ?>
+                                <a href="<?php echo esc_url(trailingslashit(get_site_url()) . 'project-detail/' . (int) $res['deal_id'] . '/'); ?>"><?php echo esc_html($res['project'] !== '' ? $res['project'] : '#' . (int) $res['deal_id']); ?></a>
+                            <?php else: ?>
+                                <em><?php esc_html_e('Unknown project', 'creation-reservoir'); ?></em>
+                            <?php endif; ?>
+                        </td>
+                        <td class="num"><?php echo esc_html($fmt($res['qty'])); ?></td>
+                        <td><?php echo esc_html($res['date'] !== '' ? date_i18n(get_option('date_format'), strtotime($res['date'])) : ''); ?></td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+        <?php endif; ?>
         <div class="ispag-card">
             <h5><?php esc_html_e('Automatic reordering', 'creation-reservoir'); ?></h5>
             <p class="description"><?php esc_html_e('When the free stock (in stock minus reserved) reaches the minimum, a purchase request is created automatically (not sent). A minimum of 0 disables it.', 'creation-reservoir'); ?></p>

@@ -49192,5 +49192,32 @@
     "fr": "Aperçu avec des données d'exemple — les vraies valeurs sont renseignées à l'envoi de l'e-mail.",
     "de": "Vorschau mit Beispieldaten — die echten Werte werden beim Versand eingesetzt.",
     "it": "Anteprima con dati di esempio — i valori reali vengono inseriti all'invio dell'e-mail."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Reservations by project",
+    "msgid_plural": "",
+    "fr": "Réservations par projet",
+    "de": "Reservierungen pro Projekt",
+    "it": "Prenotazioni per progetto"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Reserved on",
+    "msgid_plural": "",
+    "fr": "Réservé le",
+    "de": "Reserviert am",
+    "it": "Riservato il"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Unknown project",
+    "msgid_plural": "",
+    "fr": "Projet inconnu",
+    "de": "Unbekanntes Projekt",
+    "it": "Progetto sconosciuto"
   }
 ]

@@ -3476,11 +3476,11 @@ msgstr "Rücksendefrist"
 msgid "Would notify"
 msgstr "Würde benachrichtigen"
 
-#: classes/class-ispag-price-list-check.php:399
+#: classes/class-ispag-price-list-check.php:424
 msgid "Access denied"
 msgstr "Zugriff verweigert"
 
-#: classes/class-ispag-price-list-check.php:648
+#: classes/class-ispag-price-list-check.php:673
 msgid "No type is included in the price list yet."
 msgstr "Es ist noch kein Typ in der Preisliste enthalten."
 
@@ -3966,31 +3966,31 @@ msgstr "Deal-ID fehlt"
 msgid "Order generated"
 msgstr "Bestellung erstellt"
 
-#: classes/class-ispag-reference-tables.php:359
+#: classes/class-ispag-reference-tables.php:371
 msgid "Custom tanks"
 msgstr "Maßgefertigte Behälter"
 
-#: classes/class-ispag-reference-tables.php:360
+#: classes/class-ispag-reference-tables.php:372
 msgid "Domestic hot water"
 msgstr "Warmwasser (sanitär)"
 
-#: classes/class-ispag-reference-tables.php:361
+#: classes/class-ispag-reference-tables.php:373
 msgid "Energy and cold storage"
 msgstr "Energie- und Kaltwasserspeicher"
 
-#: classes/class-ispag-reference-tables.php:362
+#: classes/class-ispag-reference-tables.php:374
 msgid "Heat exchangers"
 msgstr "Wärmetauscher"
 
-#: classes/class-ispag-reference-tables.php:363
+#: classes/class-ispag-reference-tables.php:375
 msgid "Services"
 msgstr "Dienstleistungen"
 
-#: classes/class-ispag-reference-tables.php:369
+#: classes/class-ispag-reference-tables.php:381
 msgid "Other"
 msgstr "Andere"
 
-#: classes/class-ispag-reference-tables.php:389
+#: classes/class-ispag-reference-tables.php:401
 msgid "Enamel"
 msgstr "Emaille"
 
@@ -4146,47 +4146,47 @@ msgstr "Diese Verknüpfung entfernen?"
 msgid "You do not have permission to view this page."
 msgstr "Sie haben keine Berechtigung, diese Seite anzuzeigen."
 
-#: classes/class-ispag-standard-articles-pages.php:342
+#: classes/class-ispag-standard-articles-pages.php:344
 msgid "Failed to create article"
 msgstr "Artikel konnte nicht erstellt werden"
 
-#: classes/class-ispag-standard-articles-pages.php:381
+#: classes/class-ispag-standard-articles-pages.php:383
 msgid "This article is used in projects and cannot be deleted."
 msgstr "Dieser Artikel wird in Projekten verwendet und kann nicht gelöscht werden."
 
-#: classes/class-ispag-standard-articles-pages.php:385
+#: classes/class-ispag-standard-articles-pages.php:387
 msgid "Failed to delete article"
 msgstr "Artikel konnte nicht gelöscht werden"
 
-#: classes/class-ispag-standard-articles-pages.php:407
+#: classes/class-ispag-standard-articles-pages.php:409
 msgid "This supplier is already linked to this article."
 msgstr "Dieser Lieferant ist bereits mit diesem Artikel verknüpft."
 
-#: classes/class-ispag-standard-articles-pages.php:460
+#: classes/class-ispag-standard-articles-pages.php:462
 msgid "From"
 msgstr "Von"
 
-#: classes/class-ispag-standard-articles-pages.php:460
+#: classes/class-ispag-standard-articles-pages.php:462
 msgid "Price"
 msgstr "Preis"
 
-#: classes/class-ispag-standard-articles-pages.php:460
+#: classes/class-ispag-standard-articles-pages.php:462
 msgid "To"
 msgstr "Bis"
 
-#: classes/class-ispag-standard-articles-pages.php:463
+#: classes/class-ispag-standard-articles-pages.php:465
 msgid "Currency"
 msgstr "Währung"
 
-#: classes/class-ispag-standard-articles-pages.php:465
+#: classes/class-ispag-standard-articles-pages.php:467
 msgid "By"
 msgstr "Durch"
 
-#: classes/class-ispag-standard-articles-pages.php:472
+#: classes/class-ispag-standard-articles-pages.php:474
 msgid "No history"
 msgstr "Kein Verlauf"
 
-#: classes/class-ispag-standard-articles-pages.php:477
+#: classes/class-ispag-standard-articles-pages.php:479
 msgid "current"
 msgstr "aktuell"
 
@@ -4984,29 +4984,21 @@ msgstr "Für Projekte reserviert"
 msgid "Free stock"
 msgstr "Freier Bestand"
 
-#: classes/templates/standard-article-sheet.php:226
+#: classes/templates/standard-article-sheet.php:227
+msgid "Reservations by project"
+msgstr "Reservierungen pro Projekt"
+
+#: classes/templates/standard-article-sheet.php:229
+msgid "Reserved on"
+msgstr "Reserviert am"
+
+#: classes/templates/standard-article-sheet.php:237
+msgid "Unknown project"
+msgstr "Unbekanntes Projekt"
+
+#: classes/templates/standard-article-sheet.php:249
 msgid "Automatic reordering"
 msgstr "Automatische Nachbestellung"
-
-#: classes/templates/standard-article-sheet.php:227
-msgid "When the free stock (in stock minus reserved) reaches the minimum, a purchase request is created automatically (not sent). A minimum of 0 disables it."
-msgstr "Erreicht der freie Bestand (Lagerbestand minus reserviert) das Minimum, wird automatisch eine Bestellanfrage erstellt (nicht gesendet). Ein Minimum von 0 deaktiviert dies."
-
-#: classes/templates/standard-article-sheet.php:230
-msgid "Minimum stock"
-msgstr "Mindestbestand"
-
-#: classes/templates/standard-article-sheet.php:231
-msgid "Order quantity"
-msgstr "Bestellmenge"
-
-#: classes/templates/standard-article-sheet.php:235
-msgid "Cheapest of the catalogue"
-msgstr "Günstigster aus dem Katalog"
-
-#: classes/templates/standard-article-sheet.php:243
-msgid "Minimum stock %1$s · order quantity %2$s"
-msgstr "Mindestbestand %1$s · Bestellmenge %2$s"
 
 #: classes/templates/standard-article-sheet.php:25
 msgid "used on %d project line"
@@ -5014,31 +5006,51 @@ msgid_plural "used on %d project lines"
 msgstr[0] "auf %d Projektzeile verwendet"
 msgstr[1] "auf %d Projektzeilen verwendet"
 
-#: classes/templates/standard-article-sheet.php:252
+#: classes/templates/standard-article-sheet.php:250
+msgid "When the free stock (in stock minus reserved) reaches the minimum, a purchase request is created automatically (not sent). A minimum of 0 disables it."
+msgstr "Erreicht der freie Bestand (Lagerbestand minus reserviert) das Minimum, wird automatisch eine Bestellanfrage erstellt (nicht gesendet). Ein Minimum von 0 deaktiviert dies."
+
+#: classes/templates/standard-article-sheet.php:253
+msgid "Minimum stock"
+msgstr "Mindestbestand"
+
+#: classes/templates/standard-article-sheet.php:254
+msgid "Order quantity"
+msgstr "Bestellmenge"
+
+#: classes/templates/standard-article-sheet.php:258
+msgid "Cheapest of the catalogue"
+msgstr "Günstigster aus dem Katalog"
+
+#: classes/templates/standard-article-sheet.php:266
+msgid "Minimum stock %1$s · order quantity %2$s"
+msgstr "Mindestbestand %1$s · Bestellmenge %2$s"
+
+#: classes/templates/standard-article-sheet.php:275
 msgid "Linked articles (price list accessories)"
 msgstr "Verknüpfte Artikel (Zubehör der Preisliste)"
 
-#: classes/templates/standard-article-sheet.php:254
+#: classes/templates/standard-article-sheet.php:277
 msgid "No linked article. To link accessories, tick them in the list of standard articles and use « Accessory links… »."
 msgstr "Kein verknüpfter Artikel. Um Zubehör zu verknüpfen, kreuzen Sie es in der Liste der Standardartikel an und nutzen Sie « Zubehör-Verknüpfungen… »."
 
-#: classes/templates/standard-article-sheet.php:257
+#: classes/templates/standard-article-sheet.php:280
 msgid "This article is an accessory of:"
 msgstr "Dieser Artikel ist Zubehör von:"
 
-#: classes/templates/standard-article-sheet.php:261
+#: classes/templates/standard-article-sheet.php:284
 msgid "Remove this link"
 msgstr "Diese Verknüpfung entfernen"
 
-#: classes/templates/standard-article-sheet.php:266
+#: classes/templates/standard-article-sheet.php:289
 msgid "Accessories linked to this article:"
 msgstr "Mit diesem Artikel verknüpftes Zubehör:"
 
-#: classes/templates/standard-article-sheet.php:282
+#: classes/templates/standard-article-sheet.php:305
 msgid "Add documents"
 msgstr "Dokumente hinzufügen"
 
-#: classes/templates/standard-article-sheet.php:285
+#: classes/templates/standard-article-sheet.php:308
 msgid "No documents yet."
 msgstr "Noch keine Dokumente."
 
