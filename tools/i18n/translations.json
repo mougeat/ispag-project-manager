@@ -49219,5 +49219,158 @@
     "fr": "Projet inconnu",
     "de": "Unbekanntes Projekt",
     "it": "Progetto sconosciuto"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Release",
+    "msgid_plural": "",
+    "fr": "Libérer",
+    "de": "Freigeben",
+    "it": "Libera"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Release this reservation?",
+    "msgid_plural": "",
+    "fr": "Libérer cette réservation ?",
+    "de": "Diese Reservierung freigeben?",
+    "it": "Liberare questa prenotazione?"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "The %1$s reserved are no longer held for %2$s: they go back to the free stock.",
+    "msgid_plural": "",
+    "fr": "Les %1$s réservés ne sont plus retenus pour %2$s : ils retournent dans le stock libre.",
+    "de": "Die %1$s reservierten Stück sind nicht mehr für %2$s vorgesehen: sie gehen zurück in den freien Bestand.",
+    "it": "I %1$s prenotati non sono più riservati per %2$s: tornano nella scorta libera."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "If the purchase request of this project was already generated, this quantity is NOT in it (the stock was covering it): it will not be ordered unless you add it yourself. Check the project before releasing.",
+    "msgid_plural": "",
+    "fr": "Si la demande d'achat de ce projet a déjà été générée, cette quantité n'y figure PAS (le stock la couvrait) : elle ne sera pas commandée tant que vous ne l'ajoutez pas vous-même. Vérifiez le projet avant de libérer.",
+    "de": "Wurde die Einkaufsanfrage dieses Projekts bereits erstellt, ist diese Menge NICHT darin enthalten (der Bestand deckte sie ab): sie wird nur bestellt, wenn Sie sie selbst hinzufügen. Prüfen Sie das Projekt vor der Freigabe.",
+    "it": "Se la richiesta d'acquisto di questo progetto è già stata generata, questa quantità NON vi compare (la copriva la scorta): non verrà ordinata se non la aggiungete voi stessi. Controllate il progetto prima di liberare."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "No stock movement is created: the physical stock does not change, only the free stock goes up.",
+    "msgid_plural": "",
+    "fr": "Aucun mouvement de stock n'est créé : le stock physique ne change pas, seul le stock libre augmente.",
+    "de": "Es wird keine Lagerbewegung erstellt: der physische Bestand ändert sich nicht, nur der freie Bestand steigt.",
+    "it": "Non viene creato alcun movimento di magazzino: la scorta fisica non cambia, aumenta solo la scorta libera."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "This cannot be undone from this page.",
+    "msgid_plural": "",
+    "fr": "Cela ne peut pas être annulé depuis cette page.",
+    "de": "Dies kann auf dieser Seite nicht rückgängig gemacht werden.",
+    "it": "Questa operazione non può essere annullata da questa pagina."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "I understand and I have checked the project.",
+    "msgid_plural": "",
+    "fr": "J'ai compris et j'ai vérifié le projet.",
+    "de": "Ich habe verstanden und das Projekt geprüft.",
+    "it": "Ho capito e ho controllato il progetto."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Release the stock",
+    "msgid_plural": "",
+    "fr": "Libérer le stock",
+    "de": "Bestand freigeben",
+    "it": "Libera la scorta"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Projects waiting for this stock",
+    "msgid_plural": "",
+    "fr": "Projets en attente de ce stock",
+    "de": "Projekte, die auf diesen Bestand warten",
+    "it": "Progetti in attesa di questa scorta"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "%s in free stock. These project lines have no reservation and no purchase request yet: reserving holds the stock for the line, and only the missing quantity will be ordered.",
+    "msgid_plural": "",
+    "fr": "%s en stock libre. Ces lignes de projet n'ont ni réservation ni demande d'achat : réserver retient le stock pour la ligne, et seule la quantité manquante sera commandée.",
+    "de": "%s im freien Bestand. Diese Projektzeilen haben weder eine Reservierung noch eine Einkaufsanfrage: Reservieren hält den Bestand für die Zeile zurück, nur die fehlende Menge wird bestellt.",
+    "it": "%s in scorta libera. Queste righe di progetto non hanno né prenotazione né richiesta d'acquisto: prenotare riserva la scorta per la riga e verrà ordinata solo la quantità mancante."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Quantity needed",
+    "msgid_plural": "",
+    "fr": "Quantité nécessaire",
+    "de": "Benötigte Menge",
+    "it": "Quantità necessaria"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Reserve %s",
+    "msgid_plural": "",
+    "fr": "Réserver %s",
+    "de": "%s reservieren",
+    "it": "Prenota %s"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Tick the box to confirm that you have checked the project.",
+    "msgid_plural": "",
+    "fr": "Cochez la case pour confirmer que vous avez vérifié le projet.",
+    "de": "Aktivieren Sie das Kästchen, um zu bestätigen, dass Sie das Projekt geprüft haben.",
+    "it": "Spuntate la casella per confermare di aver controllato il progetto."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Update the ISPAG Stock plugin first.",
+    "msgid_plural": "",
+    "fr": "Mettez d'abord à jour le plugin ISPAG Stock.",
+    "de": "Aktualisieren Sie zuerst das Plugin ISPAG Stock.",
+    "it": "Aggiornate prima il plugin ISPAG Stock."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "This reservation no longer exists. Reload the page.",
+    "msgid_plural": "",
+    "fr": "Cette réservation n'existe plus. Rechargez la page.",
+    "de": "Diese Reservierung existiert nicht mehr. Laden Sie die Seite neu.",
+    "it": "Questa prenotazione non esiste più. Ricaricate la pagina."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "This project line is no longer waiting for stock. Reload the page.",
+    "msgid_plural": "",
+    "fr": "Cette ligne de projet n'attend plus de stock. Rechargez la page.",
+    "de": "Diese Projektzeile wartet nicht mehr auf Bestand. Laden Sie die Seite neu.",
+    "it": "Questa riga di progetto non attende più la scorta. Ricaricate la pagina."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "No free stock to reserve.",
+    "msgid_plural": "",
+    "fr": "Aucun stock libre à réserver.",
+    "de": "Kein freier Bestand zum Reservieren.",
+    "it": "Nessuna scorta libera da prenotare."
   }
 ]

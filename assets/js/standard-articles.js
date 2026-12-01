@@ -166,6 +166,49 @@
         });
     }
 
+    // Onglet Stock : libérer une réservation (confirmation avec avertissements) / réserver pour un projet en attente
+    function reloadOnStockTab() { location.hash = 'stock'; location.reload(); }
+    document.addEventListener('click', function (e) {
+        var open = e.target.closest('.ispag-std-release-open');
+        if (open) {
+            var panel = open.closest('tr').nextElementSibling;
+            if (panel) panel.hidden = !panel.hidden;
+            return;
+        }
+        var panel2 = e.target.closest('.ispag-std-release-panel');
+        if (panel2) {
+            if (e.target.closest('.ispag-std-release-cancel')) {
+                panel2.hidden = true;
+                panel2.querySelector('.ispag-std-release-ok').checked = false;
+                panel2.querySelector('.ispag-std-release-confirm').disabled = true;
+            } else if (e.target.closest('.ispag-std-release-confirm')) {
+                var btn = e.target.closest('.ispag-std-release-confirm');
+                var msg = panel2.querySelector('.ispag-std-msg');
+                btn.disabled = true;
+                post('release_reservation', {
+                    id: panel2.closest('table').dataset.id, line_id: panel2.dataset.line,
+                    confirm: panel2.querySelector('.ispag-std-release-ok').checked ? 1 : 0
+                }).then(reloadOnStockTab).catch(function (err) {
+                    btn.disabled = false; msg.textContent = err.message; msg.classList.add('is-error');
+                });
+            }
+            return;
+        }
+        var res = e.target.closest('.ispag-std-reserve');
+        if (res) {
+            var tr = res.closest('tr'), m = tr.querySelector('.ispag-std-msg');
+            res.disabled = true;
+            post('reserve_line', { id: tr.closest('table').dataset.id, line_id: tr.dataset.line })
+                .then(reloadOnStockTab).catch(function (err) {
+                    res.disabled = false; m.textContent = err.message; m.classList.add('is-error');
+                });
+        }
+    });
+    document.addEventListener('change', function (e) {
+        var cb = e.target.closest('.ispag-std-release-ok');
+        if (cb) cb.closest('.ispag-std-release-panel').querySelector('.ispag-std-release-confirm').disabled = !cb.checked;
+    });
+
     // Nouvel article
     var toggle = document.getElementById('ispag-std-new-toggle');
     var newForm = document.getElementById('ispag-std-new-form');

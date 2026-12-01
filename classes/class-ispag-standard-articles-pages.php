@@ -46,6 +46,8 @@ class ISPAG_Standard_Articles_Pages {
             'bulk'                 => 'ajax_bulk',
             'link_search'          => 'ajax_link_search',
             'link'                 => 'ajax_link',
+            'release_reservation'  => 'ajax_release_reservation',
+            'reserve_line'         => 'ajax_reserve_line',
         ] as $action => $method) {
             add_action('wp_ajax_ispag_std_' . $action, [self::class, $method]);
         }
@@ -90,6 +92,73 @@ class ISPAG_Standard_Articles_Pages {
         $ids = [];
         foreach (self::stock_data() as $id => $s) if ($s['min'] > 0 && $s['free'] <= $s['min'] + 0.004) $ids[] = (int) $id;
         return $ids;
+    }
+
+    /**
+     * Lignes de projet du catalogue qui attendent ce stock : aucune réservation et demande d'achat pas encore générée
+     * (une ligne dont la demande d'achat existe déjà n'est pas proposée : elle serait commandée ET réservée).
+     * @return array[] ['line_id', 'deal_id', 'project', 'qty', 'quotation']
+     */
+    public static function lines_needing_stock($article_id, $limit = 20): array {
+        global $wpdb;
+        if (!class_exists('ISPAG_Stock_Rules')) return [];
+        $p = $wpdb->prefix;
+        $rows = $wpdb->get_results($wpdb->prepare(
+            "SELECT d.Id, d.hubspot_deal_id, d.Qty,
+                    (SELECT l.isQotation FROM {$p}achats_liste_commande l WHERE l.hubspot_deal_id = d.hubspot_deal_id LIMIT 1) AS isQotation
+               FROM {$p}achats_details_commande d
+              WHERE d.IdArticleStandard = %d AND d.archive = 0 AND d.Qty > 0
+                AND (d.DemandeAchatOk IS NULL OR d.DemandeAchatOk <> 1)
+              ORDER BY d.Id ASC LIMIT 200",
+            (int) $article_id
+        ));
+        $out = [];
+        foreach ((array) $rows as $r) {
+            if (ISPAG_Stock_Rules::reserved_for_line((int) $r->Id) > 0.004) continue;
+            $out[] = [
+                'line_id'   => (int) $r->Id,
+                'deal_id'   => (int) $r->hubspot_deal_id,
+                'project'   => ISPAG_Stock_Movements::project_label((int) $r->hubspot_deal_id),
+                'qty'       => (float) $r->Qty,
+                'quotation' => (int) $r->isQotation === 1,
+            ];
+            if (count($out) >= $limit) break;
+        }
+        return $out;
+    }
+
+    /** Libère la réservation d'une ligne de projet (le stock redevient libre). Exige la case de confirmation cochée. */
+    public static function ajax_release_reservation() {
+        self::guard('can_manage_stock');
+        $id   = absint($_POST['id'] ?? 0);
+        $line = absint($_POST['line_id'] ?? 0);
+        if (!$id || !$line || !ISPAG_Standard_Article_Service::get($id)) wp_send_json_error(['message' => __('Invalid data', 'creation-reservoir')]);
+        if (empty($_POST['confirm'])) wp_send_json_error(['message' => __('Tick the box to confirm that you have checked the project.', 'creation-reservoir')]);
+        if (!method_exists('ISPAG_Stock_Rules', 'reservations_for_article')) wp_send_json_error(['message' => __('Update the ISPAG Stock plugin first.', 'creation-reservoir')]);
+        $found = false;
+        foreach (ISPAG_Stock_Rules::reservations_for_article($id) as $r) {
+            if ((int) $r['line_id'] === $line) { $found = true; break; }
+        }
+        if (!$found) wp_send_json_error(['message' => __('This reservation no longer exists. Reload the page.', 'creation-reservoir')]);
+        ISPAG_Stock_Rules::release_line($line);
+        error_log(sprintf('[ISPAG] Reservation released: article #%d, project line #%d, user #%d', $id, $line, get_current_user_id()));
+        wp_send_json_success(['free' => self::stock_data([$id])[$id]['free'] ?? 0]);
+    }
+
+    /** Réserve du stock libre pour une ligne de projet proposée par lines_needing_stock(). */
+    public static function ajax_reserve_line() {
+        self::guard('can_manage_stock');
+        $id   = absint($_POST['id'] ?? 0);
+        $line = absint($_POST['line_id'] ?? 0);
+        if (!$id || !$line || !ISPAG_Standard_Article_Service::get($id)) wp_send_json_error(['message' => __('Invalid data', 'creation-reservoir')]);
+        $target = null;
+        foreach (self::lines_needing_stock($id, 200) as $l) {
+            if ($l['line_id'] === $line) { $target = $l; break; }
+        }
+        if (!$target) wp_send_json_error(['message' => __('This project line is no longer waiting for stock. Reload the page.', 'creation-reservoir')]);
+        $taken = (float) ISPAG_Stock_Rules::reserve_line(0, $id, $target['qty'], $line, $target['deal_id']);
+        if ($taken <= 0.004) wp_send_json_error(['message' => __('No free stock to reserve.', 'creation-reservoir')]);
+        wp_send_json_success(['reserved' => $taken]);
     }
 
     public static function ajax_save_threshold() {
@@ -303,6 +372,8 @@ class ISPAG_Standard_Articles_Pages {
         $can_stock   = self::can_manage_stock();
         // Projets qui retiennent du stock de cet article (méthode absente tant que ISPAG Stock n'est pas à jour)
         $reservations = ($show_stock && method_exists('ISPAG_Stock_Rules', 'reservations_for_article')) ? ISPAG_Stock_Rules::reservations_for_article($id) : [];
+        // Besoins ailleurs : seulement s'il y a du stock libre à proposer
+        $waiting = ($show_stock && $stock !== null && $stock['free'] > 0.004) ? self::lines_needing_stock($id) : [];
 
         ob_start();
         include __DIR__ . '/templates/standard-article-sheet.php';
