@@ -49417,5 +49417,23 @@
       "Prenotato. La richiesta d'acquisto n. %s è ora vuota: eliminatela voi stessi.",
       "Prenotato. Le richieste d'acquisto n. %s sono ora vuote: eliminatele voi stessi."
     ]
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Free stock: %s",
+    "msgid_plural": "",
+    "fr": "Stock libre : %s",
+    "de": "Freier Bestand: %s",
+    "it": "Scorta libera: %s"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Free stock is available for this article. Open its Stock tab to link it to the project line instead of ordering it.",
+    "msgid_plural": "",
+    "fr": "Du stock libre est disponible pour cet article. Ouvrez son onglet Stock pour le lier à la ligne de projet au lieu de le commander.",
+    "de": "Für diesen Artikel ist freier Bestand verfügbar. Öffnen Sie den Reiter Bestand, um ihn der Projektzeile zuzuordnen, statt ihn zu bestellen.",
+    "it": "È disponibile scorta libera per questo articolo. Aprite la scheda Scorta per collegarla alla riga di progetto invece di ordinarla."
   }
 ]
