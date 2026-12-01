@@ -55,12 +55,11 @@ class ISPAG_Standard_Article_Description {
         $sep = ' : ';
         $out = [];
 
+        // Format compact, sans puces : une ligne par thème, valeurs séparées par « ; » (une seule sorte de séparateur).
         $first = trim($type_name . ' ' . $volume . ' L');
         $effective = self::num($c['effective_volume_l'] ?? null);
         if ($effective !== '') $first .= ' (' . __('effective capacity', 'creation-reservoir') . ' ' . $effective . ' L)';
-        $out[] = $first;
-
-        $out[] = '- ' . __('Material', 'creation-reservoir') . $sep . self::material($material);
+        $out[] = $first . ', ' . self::material($material);
 
         $dims = [];
         $diameter = self::num($c['diameter_mm'] ?? null);
@@ -68,21 +67,29 @@ class ISPAG_Standard_Article_Description {
         $parts = [];
         if ($diameter !== '') $parts[] = __('Uninsulated diameter', 'creation-reservoir') . ' ' . $diameter . ' mm';
         if ($outer !== '')    $parts[] = __('Insulated diameter', 'creation-reservoir') . ' ' . $outer . ' mm';
-        if ($parts) $dims[] = '* ' . implode(' / ', $parts);
-        if (($v = self::num($c['height_mm'] ?? null)) !== '')      $dims[] = '* ' . __('Height', 'creation-reservoir') . ' ' . $v . ' mm';
-        if (($v = self::num($c['tilt_height_mm'] ?? null)) !== '') $dims[] = '* ' . __('Tipping height', 'creation-reservoir') . ' ' . $v . ' mm';
-        if ($dims) {
-            $out[] = __('Dimensions', 'creation-reservoir') . $sep;
-            $out = array_merge($out, $dims);
-        }
-
-        if (($v = self::num($c['weight_kg'] ?? null)) !== '') $out[] = '- ' . __('Empty weight', 'creation-reservoir') . $sep . $v . ' kg';
+        if ($parts) $dims[] = implode(' / ', $parts);
+        if (($v = self::num($c['height_mm'] ?? null)) !== '')      $dims[] = __('Height', 'creation-reservoir') . ' ' . $v . ' mm';
+        if (($v = self::num($c['tilt_height_mm'] ?? null)) !== '') $dims[] = __('Tipping height', 'creation-reservoir') . ' ' . $v . ' mm';
+        if (($v = self::num($c['weight_kg'] ?? null)) !== '')      $dims[] = __('Empty weight', 'creation-reservoir') . ' ' . $v . ' kg';
+        if ($dims) $out[] = __('Dimensions', 'creation-reservoir') . $sep . implode(' ; ', $dims);
 
         $insulation = self::insulation((string) ($c['insulation_type'] ?? ''), self::num($c['insulation_thickness_mm'] ?? null));
         if ($insulation !== '') {
             $erp = trim((string) ($c['erp_class'] ?? ''));
-            $out[] = '- ' . __('Insulation', 'creation-reservoir') . $sep . $insulation . ($erp !== '' ? ' (ErP ' . $erp . ')' : '');
+            $out[] = __('Insulation', 'creation-reservoir') . $sep . $insulation . ($erp !== '' ? ' (ErP ' . $erp . ')' : '');
         }
+
+        // Échangeurs internes (serpentins) : surface de chaque échangeur et pression max. ; le volume interne n'est pas repris
+        $exchangers = [];
+        foreach ([
+            [__('Upper exchanger', 'creation-reservoir'), $c['exchanger_upper_m2'] ?? null],
+            [__('Lower exchanger', 'creation-reservoir'), $c['exchanger_lower_m2'] ?? null],
+        ] as $ex) {
+            $m2 = self::num($ex[1]);
+            if ($m2 !== '') $exchangers[] = $ex[0] . ' ' . $m2 . ' m²';
+        }
+        if ($exchangers && ($v = self::num($c['exchanger_max_pressure_bar'] ?? null)) !== '') $exchangers[] = __('Max. pressure', 'creation-reservoir') . ' ' . $v . ' bar';
+        if ($exchangers) $out[] = __('Internal exchangers', 'creation-reservoir') . $sep . implode(' ; ', $exchangers);
 
         $bar  = self::num($c['max_pressure_bar'] ?? null);
         $temp = self::num($c['max_temp_c'] ?? null);
@@ -90,26 +97,7 @@ class ISPAG_Standard_Article_Description {
             $service = [];
             if ($bar !== '')  $service[] = $bar . ' bar';
             if ($temp !== '') $service[] = $temp . ' °C';
-            $out[] = '- ' . __('Max. service', 'creation-reservoir') . $sep . implode(' / ', $service);
-        }
-
-        // Échangeurs internes (serpentins) : surface et volume de chaque échangeur, pression max. ; seules les valeurs présentes sont reprises
-        $exchangers = [];
-        foreach ([
-            [__('Upper exchanger', 'creation-reservoir'), $c['exchanger_upper_m2'] ?? null, $c['exchanger_upper_volume_l'] ?? null],
-            [__('Lower exchanger', 'creation-reservoir'), $c['exchanger_lower_m2'] ?? null, $c['exchanger_lower_volume_l'] ?? null],
-        ] as $ex) {
-            $m2 = self::num($ex[1]);
-            $vol = self::num($ex[2]);
-            if ($m2 === '' && $vol === '') continue;
-            $line = '* ' . $ex[0] . $sep . ($m2 !== '' ? $m2 . ' m²' : '');
-            if ($vol !== '') $line .= $m2 !== '' ? ' (' . __('volume', 'creation-reservoir') . ' ' . $vol . ' L)' : __('volume', 'creation-reservoir') . ' ' . $vol . ' L';
-            $exchangers[] = $line;
-        }
-        if ($exchangers && ($v = self::num($c['exchanger_max_pressure_bar'] ?? null)) !== '') $exchangers[] = '* ' . __('Max. pressure', 'creation-reservoir') . $sep . $v . ' bar';
-        if ($exchangers) {
-            $out[] = __('Internal exchangers', 'creation-reservoir') . $sep;
-            $out = array_merge($out, $exchangers);
+            $out[] = __('Max. service', 'creation-reservoir') . $sep . implode(' / ', $service);
         }
 
         $fittings = [];
@@ -123,11 +111,8 @@ class ISPAG_Standard_Article_Description {
             foreach ($list as $p) $fittings[] = self::fitting_line((string) $key, $p['size'], $p['qty'], $p['height']);
         }
         $flange = trim((string) ($c['inspection_flange'] ?? ''));
-        if ($flange !== '') $fittings[] = '* ' . __('Inspection flange', 'creation-reservoir') . ' Ø ' . $flange . ' mm';
-        if ($fittings) {
-            $out[] = __('Fittings', 'creation-reservoir') . $sep;
-            $out = array_merge($out, $fittings);
-        }
+        if ($flange !== '') $fittings[] = __('Inspection flange', 'creation-reservoir') . ' Ø ' . $flange . ' mm';
+        if ($fittings) $out[] = __('Fittings', 'creation-reservoir') . $sep . implode(' ; ', $fittings);
 
         return implode("\n", $out);
     }
@@ -184,7 +169,7 @@ class ISPAG_Standard_Article_Description {
         return $out;
     }
 
-    /** Ligne de raccord : « * 2 Manchons 1½" pour corps de chauffe et raccordement – hauteur 840 mm ». Quantité absente : nom au singulier, sans nombre. */
+    /** Élément de raccord : « 2 Manchons 1½" pour corps de chauffe et raccordement – hauteur 840 mm ». Quantité absente : nom au singulier, sans nombre. */
     private static function fitting_line($key, $size, $qty, $height) {
         $size = $size !== '' && class_exists('ISPAG_Price_List_Check') ? ISPAG_Price_List_Check::inch($size) : $size;   // 1"½ -> 1½"
         $suffix = '';
@@ -192,7 +177,7 @@ class ISPAG_Standard_Article_Description {
         if (isset($defs[$key])) {
             // Liste « Connection functions » (Reference tables) : accessoire = simple mention ; piquage = quantité, nom (pluriel si > 1), Ø, suite
             $def = $defs[$key];
-            if ($def['kind'] === 'accessory') return '* ' . $def['name'];
+            if ($def['kind'] === 'accessory') return $def['name'];
             $noun = ($qty && $qty > 1 && $def['plural'] !== '') ? $def['plural'] : $def['name'];
             $suffix = $def['suffix'];
         } else {
@@ -200,7 +185,7 @@ class ISPAG_Standard_Article_Description {
             $labels = self::connection_labels();
             $noun = $labels[$key] ?? (preg_match('/^[a-z0-9_]+$/', $key) ? ucfirst(str_replace('_', ' ', $key)) : $key);
         }
-        $line = '* ' . ($qty ? $qty . ' ' : '') . $noun . ($size !== '' ? ' ' . $size : '') . ($suffix !== '' ? ' ' . $suffix : '');
+        $line = ($qty ? $qty . ' ' : '') . $noun . ($size !== '' ? ' ' . $size : '') . ($suffix !== '' ? ' ' . $suffix : '');
         if ($height !== '') $line .= ' (' . __('Height', 'creation-reservoir') . ' ' . $height . ' mm)';
         return $line;
     }
