@@ -49304,11 +49304,11 @@
   {
     "domain": "creation-reservoir",
     "msgctxt": "",
-    "msgid": "%s in free stock. These order lines (quotations are not listed) have no reservation and no purchase request yet: reserving holds the stock for the line, and only the missing quantity will be ordered.",
+    "msgid": "%s in free stock. These order lines (quotations are not listed) have no reservation: reserving holds the stock for the line. If the line is in a purchase request that has not been sent yet, the reserved quantity is removed from that request; otherwise only the missing quantity will be ordered.",
     "msgid_plural": "",
-    "fr": "%s en stock libre. Ces lignes de commande (les devis ne sont pas listés) n'ont ni réservation ni demande d'achat : réserver retient le stock pour la ligne, et seule la quantité manquante sera commandée.",
-    "de": "%s im freien Bestand. Diese Bestellzeilen (Angebote werden nicht aufgeführt) haben weder eine Reservierung noch eine Einkaufsanfrage: Reservieren hält den Bestand für die Zeile zurück, nur die fehlende Menge wird bestellt.",
-    "it": "%s in scorta libera. Queste righe d'ordine (i preventivi non sono elencati) non hanno né prenotazione né richiesta d'acquisto: prenotare riserva la scorta per la riga e verrà ordinata solo la quantità mancante."
+    "fr": "%s en stock libre. Ces lignes de commande (les devis ne sont pas listés) n'ont pas de réservation : réserver retient le stock pour la ligne. Si la ligne est dans une demande d'achat pas encore envoyée, la quantité réservée en est retirée ; sinon seule la quantité manquante sera commandée.",
+    "de": "%s im freien Bestand. Diese Bestellzeilen (Angebote werden nicht aufgeführt) haben keine Reservierung: Reservieren hält den Bestand für die Zeile zurück. Liegt die Zeile in einer noch nicht gesendeten Einkaufsanfrage, wird die reservierte Menge daraus entfernt; andernfalls wird nur die fehlende Menge bestellt.",
+    "it": "%s in scorta libera. Queste righe d'ordine (i preventivi non sono elencati) non hanno prenotazione: prenotare riserva la scorta per la riga. Se la riga è in una richiesta d'acquisto non ancora inviata, la quantità prenotata ne viene tolta; altrimenti verrà ordinata solo la quantità mancante."
   },
   {
     "domain": "creation-reservoir",
@@ -49372,5 +49372,50 @@
     "fr": "Aucun stock libre à réserver.",
     "de": "Kein freier Bestand zum Reservieren.",
     "it": "Nessuna scorta libera da prenotare."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "In a purchase request not yet sent:",
+    "msgid_plural": "",
+    "fr": "Dans une demande d'achat pas encore envoyée :",
+    "de": "In einer noch nicht gesendeten Einkaufsanfrage:",
+    "it": "In una richiesta d'acquisto non ancora inviata:"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "the reserved quantity will be removed from it.",
+    "msgid_plural": "",
+    "fr": "la quantité réservée en sera retirée.",
+    "de": "die reservierte Menge wird daraus entfernt.",
+    "it": "la quantità prenotata ne verrà tolta."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "The purchase request could not be updated, the reservation was cancelled.",
+    "msgid_plural": "",
+    "fr": "La demande d'achat n'a pas pu être modifiée, la réservation a été annulée.",
+    "de": "Die Einkaufsanfrage konnte nicht geändert werden, die Reservierung wurde rückgängig gemacht.",
+    "it": "Non è stato possibile modificare la richiesta d'acquisto, la prenotazione è stata annullata."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Reserved. Purchase request #%s is now empty: delete it yourself.",
+    "msgid_plural": "Reserved. Purchase requests #%s are now empty: delete them yourself.",
+    "fr": [
+      "Réservé. La demande d'achat n°%s est maintenant vide : supprimez-la vous-même.",
+      "Réservé. Les demandes d'achat n°%s sont maintenant vides : supprimez-les vous-même."
+    ],
+    "de": [
+      "Reserviert. Die Einkaufsanfrage Nr. %s ist jetzt leer: löschen Sie sie selbst.",
+      "Reserviert. Die Einkaufsanfragen Nr. %s sind jetzt leer: löschen Sie sie selbst."
+    ],
+    "it": [
+      "Prenotato. La richiesta d'acquisto n. %s è ora vuota: eliminatela voi stessi.",
+      "Prenotato. Le richieste d'acquisto n. %s sono ora vuote: eliminatele voi stessi."
+    ]
   }
 ]

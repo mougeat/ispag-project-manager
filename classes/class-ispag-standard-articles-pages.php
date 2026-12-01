@@ -95,31 +95,56 @@ class ISPAG_Standard_Articles_Pages {
     }
 
     /**
-     * Lignes de COMMANDES (pas les devis / offres) du catalogue qui attendent ce stock : aucune réservation et demande d'achat
-     * pas encore générée (une ligne dont la demande d'achat existe déjà n'est pas proposée : elle serait commandée ET réservée).
-     * @return array[] ['line_id', 'deal_id', 'project', 'qty']
+     * Lignes de COMMANDES (pas les devis / offres) du catalogue qui attendent ce stock : aucune réservation, et
+     *  - soit la demande d'achat n'est pas encore générée (rien à retirer) ;
+     *  - soit elle l'est mais n'est PAS envoyée (statut « Purchase request », rien reçu) : la ligne d'achat sera alors retirée ou réduite.
+     * Une ligne dont une demande d'achat est déjà envoyée, ou en partie reçue, n'est jamais proposée.
+     * @return array[] ['line_id', 'deal_id', 'project', 'qty', 'purchase' => [['id', 'order_id', 'qty'], …]]  (purchase vide = pas encore de demande d'achat)
      */
     public static function lines_needing_stock($article_id, $limit = 20): array {
         global $wpdb;
         if (!class_exists('ISPAG_Stock_Rules')) return [];
         $p = $wpdb->prefix;
+        $unsent = (int) $wpdb->get_var("SELECT Id FROM {$p}achats_etat_commandes_fournisseur WHERE ClassCss = 'non_envoyee' LIMIT 1");
         $rows = $wpdb->get_results($wpdb->prepare(
-            "SELECT d.Id, d.hubspot_deal_id, d.Qty
+            "SELECT d.Id, d.hubspot_deal_id, d.Qty, d.DemandeAchatOk
                FROM {$p}achats_details_commande d
               WHERE d.IdArticleStandard = %d AND d.archive = 0 AND d.Qty > 0
-                AND (d.DemandeAchatOk IS NULL OR d.DemandeAchatOk <> 1)
                 AND NOT EXISTS (SELECT 1 FROM {$p}achats_liste_commande l WHERE l.hubspot_deal_id = d.hubspot_deal_id AND l.isQotation = 1)
-              ORDER BY d.Id ASC LIMIT 200",
+              ORDER BY d.Id ASC LIMIT 300",
             (int) $article_id
         ));
         $out = [];
         foreach ((array) $rows as $r) {
             if (ISPAG_Stock_Rules::reserved_for_line((int) $r->Id) > 0.004) continue;
+            $qty = (float) $r->Qty;
+            $purchase = [];
+            if ((int) $r->DemandeAchatOk === 1) {
+                // Demande d'achat déjà générée : proposée seulement si toutes ses lignes pour ce produit sont dans une demande non envoyée et rien n'est reçu
+                $lines = $wpdb->get_results($wpdb->prepare(
+                    "SELECT c.Id, c.IdCommande, c.Qty, c.Recu, h.EtatCommande
+                       FROM {$p}achats_articles_cmd_fournisseurs c
+                       LEFT JOIN {$p}achats_commande_liste_fournisseurs h ON h.Id = c.IdCommande
+                      WHERE c.IdCommandeClient = %d AND c.IdArticleStandard = %d AND (c.archive IS NULL OR c.archive = 0)
+                      ORDER BY c.Id ASC",
+                    (int) $r->Id, (int) $article_id
+                ));
+                if (!$lines || !$unsent) continue;
+                $ok = true; $need = 0.0;
+                foreach ($lines as $l) {
+                    if ((int) $l->EtatCommande !== $unsent || (int) $l->Recu > 0) { $ok = false; break; }
+                    $purchase[] = ['id' => (int) $l->Id, 'order_id' => (int) $l->IdCommande, 'qty' => (float) $l->Qty];
+                    $need += (float) $l->Qty;
+                }
+                if (!$ok || $need <= 0) continue;
+                $qty = $need;
+            }
             $out[] = [
-                'line_id'   => (int) $r->Id,
-                'deal_id'   => (int) $r->hubspot_deal_id,
-                'project'   => ISPAG_Stock_Movements::project_label((int) $r->hubspot_deal_id),
-                'qty'       => (float) $r->Qty,
+                'line_id'  => (int) $r->Id,
+                'deal_id'  => (int) $r->hubspot_deal_id,
+                'project'  => ISPAG_Stock_Movements::project_label((int) $r->hubspot_deal_id),
+                'qty'      => $qty,
+                'purchase' => $purchase,
             ];
             if (count($out) >= $limit) break;
         }
@@ -144,20 +169,60 @@ class ISPAG_Standard_Articles_Pages {
         wp_send_json_success(['free' => self::stock_data([$id])[$id]['free'] ?? 0]);
     }
 
-    /** Réserve du stock libre pour une ligne de projet proposée par lines_needing_stock(). */
+    /**
+     * Réserve du stock libre pour une ligne de projet proposée par lines_needing_stock().
+     * Si la ligne a une demande d'achat non envoyée, la quantité réservée est retirée de cette demande (ligne supprimée ou réduite).
+     * Une demande d'achat qui se retrouve sans ligne est laissée en place (signalée dans la réponse).
+     */
     public static function ajax_reserve_line() {
+        global $wpdb;
         self::guard('can_manage_stock');
         $id   = absint($_POST['id'] ?? 0);
         $line = absint($_POST['line_id'] ?? 0);
         if (!$id || !$line || !ISPAG_Standard_Article_Service::get($id)) wp_send_json_error(['message' => __('Invalid data', 'creation-reservoir')]);
         $target = null;
-        foreach (self::lines_needing_stock($id, 200) as $l) {
+        foreach (self::lines_needing_stock($id, 300) as $l) {
             if ($l['line_id'] === $line) { $target = $l; break; }
         }
         if (!$target) wp_send_json_error(['message' => __('This project line is no longer waiting for stock. Reload the page.', 'creation-reservoir')]);
         $taken = (float) ISPAG_Stock_Rules::reserve_line(0, $id, $target['qty'], $line, $target['deal_id']);
         if ($taken <= 0.004) wp_send_json_error(['message' => __('No free stock to reserve.', 'creation-reservoir')]);
-        wp_send_json_success(['reserved' => $taken]);
+
+        // Demande d'achat non envoyée : on en retire la quantité réservée
+        $empty = [];
+        if (!empty($target['purchase'])) {
+            $table = $wpdb->prefix . 'achats_articles_cmd_fournisseurs';
+            $left  = $taken;
+            $touched = [];
+            $failed = false;
+            foreach ($target['purchase'] as $pl) {
+                if ($left <= 0.004) break;
+                $touched[$pl['order_id']] = true;
+                if ($left >= $pl['qty'] - 0.004) {
+                    $ok = $wpdb->delete($table, ['Id' => $pl['id']], ['%d']);
+                    $left -= $pl['qty'];
+                } else {
+                    $ok = $wpdb->update($table, ['Qty' => (int) round($pl['qty'] - $left)], ['Id' => $pl['id']], ['%d'], ['%d']);
+                    $left = 0;
+                }
+                if ($ok === false) { $failed = true; break; }
+            }
+            if ($failed) {
+                error_log('[ISPAG] Reserve for project line #' . $line . ': purchase line update failed: ' . $wpdb->last_error);
+                ISPAG_Stock_Rules::release_line($line);   // on revient à l'état de départ de la réservation
+                wp_send_json_error(['message' => __('The purchase request could not be updated, the reservation was cancelled.', 'creation-reservoir')]);
+            }
+            foreach (array_keys($touched) as $oid) {
+                $n = (int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM {$table} WHERE IdCommande = %d AND (archive IS NULL OR archive = 0)", $oid));
+                if ($n === 0) $empty[] = (int) $oid;
+            }
+            error_log(sprintf('[ISPAG] Stock reserved from purchase request: article #%d, project line #%d, qty %s, user #%d', $id, $line, $taken, get_current_user_id()));
+        }
+        $data = ['reserved' => $taken];
+        if ($empty) {
+            $data['message'] = sprintf(_n('Reserved. Purchase request #%s is now empty: delete it yourself.', 'Reserved. Purchase requests #%s are now empty: delete them yourself.', count($empty), 'creation-reservoir'), implode(', #', $empty));
+        }
+        wp_send_json_success($data);
     }
 
     public static function ajax_save_threshold() {
