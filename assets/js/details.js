@@ -1,4 +1,16 @@
 window.ispagT = window.ispagT || function (s) { return s; }; // traductions des textes JS (voir includes/js-strings.php)
+
+/**
+ * Sommes-nous sur la page d'une commande fournisseur (achat) et non d'un projet ?
+ * L'URL « ?poid=123 » ne suffit plus : la page est servie en URL propre (/purchase/123/, /de/purchase/123/, …) sans « poid= ».
+ * On se fie donc d'abord au bouton caché de la page achat (data-poid), puis à l'URL (query ou chemin).
+ */
+function ispagIsPurchasePage() {
+    const btn = document.getElementById('ispag-add-article');
+    if (btn && btn.dataset && btn.dataset.poid) return true;
+    if (window.location.href.indexOf('poid=') !== -1) return true;
+    return /\/(purchase|einkaufsdetail|dettaglio-acquisto)\/\d+/i.test(window.location.pathname);
+}
 // =============================================
 // 1. INITIALISATION DES VARIABLES GLOBALES
 // =============================================
@@ -1097,7 +1109,7 @@ $(document).on('click', '.ispag-type-card', function() {
     const addArticleBtn = document.getElementById('ispag-add-article');
     const dealId = addArticleBtn ? addArticleBtn.dataset.dealId : '';
     const poid = addArticleBtn ? addArticleBtn.dataset.poid : '';
-    const source = window.location.href.includes("poid=") ? "purchase" : "project";
+    const source = ispagIsPurchasePage() ? "purchase" : "project";
     
 
     fetch(ajaxurl, {
@@ -2030,7 +2042,7 @@ jQuery(document).on('ispag:attachment-uploaded', function (e, data) {
         article_id: articleId,
         is_secondary: $row.hasClass('ispag-article-secondary') ? 1 : 0,
         is_archived: $row.hasClass('ispag-archived') ? 'true' : 'false',
-        is_purchase: window.location.href.includes('poid=') ? 'true' : 'false'
+        is_purchase: ispagIsPurchasePage() ? 'true' : 'false'
     }).done(function (rowHtml) {
         if (typeof rowHtml === 'string' && rowHtml.trim() !== '') {
             const $new = jQuery(rowHtml);
@@ -2127,7 +2139,7 @@ document.addEventListener('change', function (e) {
     'use strict';
     var dragged = null;   // { id, title, fromRaw, fromLabel, hasSub }
 
-    function onPurchasePage() { return window.location.href.indexOf('poid=') !== -1; }
+    function onPurchasePage() { return ispagIsPurchasePage(); }
     function groupRaw($wrap) { return String($wrap.attr('data-group') || ''); }
     function groupLabel($wrap) { return $.trim($wrap.find('.ispag-article-group-header h3').first().text()); }
     /** Curseur d'attente sur toute la page + liste estompée et non cliquable pendant l'enregistrement et le rechargement. */
