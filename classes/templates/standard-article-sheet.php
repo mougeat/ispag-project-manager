@@ -273,7 +273,7 @@ $conception = trim((string) $article->conception);
         <?php if (!empty($waiting)): ?>
         <div class="ispag-card" id="ispag-std-waiting">
             <h5><?php esc_html_e('Projects waiting for this stock', 'creation-reservoir'); ?></h5>
-            <p class="description"><?php echo esc_html(sprintf(__('%s in free stock. These order lines (quotations are not listed) have no reservation and no purchase request yet: reserving holds the stock for the line, and only the missing quantity will be ordered.', 'creation-reservoir'), $fmt($stock['free']))); ?></p>
+            <p class="description"><?php echo esc_html(sprintf(__('%s in free stock. These order lines (quotations are not listed) have no reservation: reserving holds the stock for the line. If the line is in a purchase request that has not been sent yet, the reserved quantity is removed from that request; otherwise only the missing quantity will be ordered.', 'creation-reservoir'), $fmt($stock['free']))); ?></p>
             <table class="ispag-project-table ispag-std-stock-table ispag-std-wait-table" data-id="<?php echo (int) $id; ?>">
                 <thead><tr><th><?php esc_html_e('Project', 'creation-reservoir'); ?></th><th class="num"><?php esc_html_e('Quantity needed', 'creation-reservoir'); ?></th><?php if (!empty($can_stock)): ?><th></th><?php endif; ?></tr></thead>
                 <tbody>
@@ -282,6 +282,12 @@ $conception = trim((string) $article->conception);
                     <tr data-line="<?php echo (int) $w['line_id']; ?>">
                         <td>
                             <?php if ($w['deal_id'] > 0): ?><a href="<?php echo esc_url(trailingslashit(get_site_url()) . 'project-detail/' . (int) $w['deal_id'] . '/'); ?>"><?php echo esc_html($w_name); ?></a><?php else: ?><em><?php echo esc_html($w_name); ?></em><?php endif; ?>
+                            <?php if (!empty($w['purchase'])):
+                                $oids = array_values(array_unique(array_map(function ($pl) { return (int) $pl['order_id']; }, $w['purchase']))); ?>
+                                <small class="ispag-std-sub"><?php esc_html_e('In a purchase request not yet sent:', 'creation-reservoir'); ?>
+                                    <?php foreach ($oids as $i => $oid): ?><?php echo $i ? ', ' : ' '; ?><a href="<?php echo esc_url(trailingslashit(get_site_url()) . 'purchase/' . $oid . '/'); ?>">#<?php echo (int) $oid; ?></a><?php endforeach; ?>
+                                    — <?php esc_html_e('the reserved quantity will be removed from it.', 'creation-reservoir'); ?></small>
+                            <?php endif; ?>
                         </td>
                         <td class="num"><?php echo esc_html($fmt($w['qty'])); ?></td>
                         <?php if (!empty($can_stock)): ?>

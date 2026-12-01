@@ -4074,143 +4074,153 @@ msgstr "Poids à vide"
 msgid "Max. service"
 msgstr "Service max."
 
-#: classes/class-ispag-standard-articles-pages.php:134
+#: classes/class-ispag-standard-articles-pages.php:159
 msgid "Invalid data"
 msgstr "Données invalides"
 
-#: classes/class-ispag-standard-articles-pages.php:135
+#: classes/class-ispag-standard-articles-pages.php:160
 msgid "Tick the box to confirm that you have checked the project."
 msgstr "Cochez la case pour confirmer que vous avez vérifié le projet."
 
-#: classes/class-ispag-standard-articles-pages.php:136
+#: classes/class-ispag-standard-articles-pages.php:161
 msgid "Update the ISPAG Stock plugin first."
 msgstr "Mettez d'abord à jour le plugin ISPAG Stock."
 
-#: classes/class-ispag-standard-articles-pages.php:141
+#: classes/class-ispag-standard-articles-pages.php:166
 msgid "This reservation no longer exists. Reload the page."
 msgstr "Cette réservation n'existe plus. Rechargez la page."
 
-#: classes/class-ispag-standard-articles-pages.php:157
+#: classes/class-ispag-standard-articles-pages.php:187
 msgid "This project line is no longer waiting for stock. Reload the page."
 msgstr "Cette ligne de projet n'attend plus de stock. Rechargez la page."
 
-#: classes/class-ispag-standard-articles-pages.php:159
+#: classes/class-ispag-standard-articles-pages.php:189
 msgid "No free stock to reserve."
 msgstr "Aucun stock libre à réserver."
 
-#: classes/class-ispag-standard-articles-pages.php:184
+#: classes/class-ispag-standard-articles-pages.php:213
+msgid "The purchase request could not be updated, the reservation was cancelled."
+msgstr "La demande d'achat n'a pas pu être modifiée, la réservation a été annulée."
+
+#: classes/class-ispag-standard-articles-pages.php:223
+msgid "Reserved. Purchase request #%s is now empty: delete it yourself."
+msgid_plural "Reserved. Purchase requests #%s are now empty: delete them yourself."
+msgstr[0] "Réservé. La demande d'achat n°%s est maintenant vide : supprimez-la vous-même."
+msgstr[1] "Réservé. Les demandes d'achat n°%s sont maintenant vides : supprimez-les vous-même."
+
+#: classes/class-ispag-standard-articles-pages.php:249
 msgid "Tick at least one article first."
 msgstr "Cochez d'abord au moins un article."
 
-#: classes/class-ispag-standard-articles-pages.php:198
+#: classes/class-ispag-standard-articles-pages.php:263
 msgid "Choose at least one change to apply."
 msgstr "Choisissez au moins une modification à appliquer."
 
-#: classes/class-ispag-standard-articles-pages.php:245
+#: classes/class-ispag-standard-articles-pages.php:310
 msgid "Security check failed. Please reload the page."
 msgstr "Échec du contrôle de sécurité. Veuillez recharger la page."
 
-#: classes/class-ispag-standard-articles-pages.php:266
+#: classes/class-ispag-standard-articles-pages.php:331
 msgid "Choose the article image"
 msgstr "Choisir l'image de l'article"
 
-#: classes/class-ispag-standard-articles-pages.php:267
+#: classes/class-ispag-standard-articles-pages.php:332
 msgid "Choose documents"
 msgstr "Choisir des documents"
 
-#: classes/class-ispag-standard-articles-pages.php:269
+#: classes/class-ispag-standard-articles-pages.php:334
 msgid "Remove this document from the article? The file stays in the media library."
 msgstr "Retirer ce document de l'article ? Le fichier reste dans la médiathèque."
 
-#: classes/class-ispag-standard-articles-pages.php:272
+#: classes/class-ispag-standard-articles-pages.php:337
 msgid "Saved"
 msgstr "Enregistré"
 
-#: classes/class-ispag-standard-articles-pages.php:273
+#: classes/class-ispag-standard-articles-pages.php:338
 msgid "An error occurred. Please try again."
 msgstr "Une erreur s'est produite. Veuillez réessayer."
 
-#: classes/class-ispag-standard-articles-pages.php:274
+#: classes/class-ispag-standard-articles-pages.php:339
 msgid "Delete this article? This cannot be undone."
 msgstr "Supprimer cet article ? Cette action est irréversible."
 
-#: classes/class-ispag-standard-articles-pages.php:275
+#: classes/class-ispag-standard-articles-pages.php:340
 msgid "Remove this supplier from the article?"
 msgstr "Retirer ce fournisseur de l'article ?"
 
-#: classes/class-ispag-standard-articles-pages.php:276
+#: classes/class-ispag-standard-articles-pages.php:341
 msgid "Free stock at or below the minimum"
 msgstr "Stock libre au minimum ou en dessous"
 
-#: classes/class-ispag-standard-articles-pages.php:277
+#: classes/class-ispag-standard-articles-pages.php:342
 msgid "%d article(s) selected"
 msgstr "%d article(s) sélectionné(s)"
 
-#: classes/class-ispag-standard-articles-pages.php:279
+#: classes/class-ispag-standard-articles-pages.php:344
 msgid "%1$d article(s) updated, %2$d failed."
 msgstr "%1$d article(s) modifié(s), %2$d en échec."
 
-#: classes/class-ispag-standard-articles-pages.php:280
+#: classes/class-ispag-standard-articles-pages.php:345
 msgid "%1$d link(s) changed out of %2$d requested (links that already existed are not counted)."
 msgstr "%1$d lien(s) modifié(s) sur %2$d demandé(s) (les liens déjà existants ne sont pas comptés)."
 
-#: classes/class-ispag-standard-articles-pages.php:281
+#: classes/class-ispag-standard-articles-pages.php:346
 msgid "Search and pick at least one article to link to."
 msgstr "Recherchez et choisissez au moins un article à lier."
 
-#: classes/class-ispag-standard-articles-pages.php:282
+#: classes/class-ispag-standard-articles-pages.php:347
 msgid "No article found."
 msgstr "Aucun article trouvé."
 
-#: classes/class-ispag-standard-articles-pages.php:283
+#: classes/class-ispag-standard-articles-pages.php:348
 msgid "Remove this link?"
 msgstr "Supprimer ce lien ?"
 
-#: classes/class-ispag-standard-articles-pages.php:291
+#: classes/class-ispag-standard-articles-pages.php:356
 msgid "You do not have permission to view this page."
 msgstr "Vous n'avez pas la permission de voir cette page."
 
-#: classes/class-ispag-standard-articles-pages.php:414
+#: classes/class-ispag-standard-articles-pages.php:479
 msgid "Failed to create article"
 msgstr "Échec de la création de l'article"
 
-#: classes/class-ispag-standard-articles-pages.php:453
+#: classes/class-ispag-standard-articles-pages.php:518
 msgid "This article is used in projects and cannot be deleted."
 msgstr "Cet article est utilisé dans des projets et ne peut pas être supprimé."
 
-#: classes/class-ispag-standard-articles-pages.php:457
+#: classes/class-ispag-standard-articles-pages.php:522
 msgid "Failed to delete article"
 msgstr "Échec de la suppression de l'article"
 
-#: classes/class-ispag-standard-articles-pages.php:479
+#: classes/class-ispag-standard-articles-pages.php:544
 msgid "This supplier is already linked to this article."
 msgstr "Ce fournisseur est déjà lié à cet article."
 
-#: classes/class-ispag-standard-articles-pages.php:532
+#: classes/class-ispag-standard-articles-pages.php:597
 msgid "From"
 msgstr "De"
 
-#: classes/class-ispag-standard-articles-pages.php:532
+#: classes/class-ispag-standard-articles-pages.php:597
 msgid "Price"
 msgstr "Prix"
 
-#: classes/class-ispag-standard-articles-pages.php:532
+#: classes/class-ispag-standard-articles-pages.php:597
 msgid "To"
 msgstr "À"
 
-#: classes/class-ispag-standard-articles-pages.php:535
+#: classes/class-ispag-standard-articles-pages.php:600
 msgid "Currency"
 msgstr "Devise"
 
-#: classes/class-ispag-standard-articles-pages.php:537
+#: classes/class-ispag-standard-articles-pages.php:602
 msgid "By"
 msgstr "Par"
 
-#: classes/class-ispag-standard-articles-pages.php:544
+#: classes/class-ispag-standard-articles-pages.php:609
 msgid "No history"
 msgstr "Aucun historique"
 
-#: classes/class-ispag-standard-articles-pages.php:549
+#: classes/class-ispag-standard-articles-pages.php:614
 msgid "current"
 msgstr "actuel"
 
@@ -5059,66 +5069,74 @@ msgid "Projects waiting for this stock"
 msgstr "Projets en attente de ce stock"
 
 #: classes/templates/standard-article-sheet.php:276
-msgid "%s in free stock. These order lines (quotations are not listed) have no reservation and no purchase request yet: reserving holds the stock for the line, and only the missing quantity will be ordered."
-msgstr "%s en stock libre. Ces lignes de commande (les devis ne sont pas listés) n'ont ni réservation ni demande d'achat : réserver retient le stock pour la ligne, et seule la quantité manquante sera commandée."
+msgid "%s in free stock. These order lines (quotations are not listed) have no reservation: reserving holds the stock for the line. If the line is in a purchase request that has not been sent yet, the reserved quantity is removed from that request; otherwise only the missing quantity will be ordered."
+msgstr "%s en stock libre. Ces lignes de commande (les devis ne sont pas listés) n'ont pas de réservation : réserver retient le stock pour la ligne. Si la ligne est dans une demande d'achat pas encore envoyée, la quantité réservée en est retirée ; sinon seule la quantité manquante sera commandée."
 
 #: classes/templates/standard-article-sheet.php:278
 msgid "Quantity needed"
 msgstr "Quantité nécessaire"
 
-#: classes/templates/standard-article-sheet.php:288
+#: classes/templates/standard-article-sheet.php:287
+msgid "In a purchase request not yet sent:"
+msgstr "Dans une demande d'achat pas encore envoyée :"
+
+#: classes/templates/standard-article-sheet.php:289
+msgid "the reserved quantity will be removed from it."
+msgstr "la quantité réservée en sera retirée."
+
+#: classes/templates/standard-article-sheet.php:294
 msgid "Reserve %s"
 msgstr "Réserver %s"
 
-#: classes/templates/standard-article-sheet.php:297
+#: classes/templates/standard-article-sheet.php:303
 msgid "Automatic reordering"
 msgstr "Réapprovisionnement automatique"
 
-#: classes/templates/standard-article-sheet.php:298
+#: classes/templates/standard-article-sheet.php:304
 msgid "When the free stock (in stock minus reserved) reaches the minimum, a purchase request is created automatically (not sent). A minimum of 0 disables it."
 msgstr "Quand le stock libre (en stock moins réservé) atteint le minimum, une demande d'achat est créée automatiquement (non envoyée). Un minimum de 0 la désactive."
 
-#: classes/templates/standard-article-sheet.php:301
+#: classes/templates/standard-article-sheet.php:307
 msgid "Minimum stock"
 msgstr "Stock minimum"
 
-#: classes/templates/standard-article-sheet.php:302
+#: classes/templates/standard-article-sheet.php:308
 msgid "Order quantity"
 msgstr "Quantité à commander"
 
-#: classes/templates/standard-article-sheet.php:306
+#: classes/templates/standard-article-sheet.php:312
 msgid "Cheapest of the catalogue"
 msgstr "Le moins cher du catalogue"
 
-#: classes/templates/standard-article-sheet.php:314
+#: classes/templates/standard-article-sheet.php:320
 msgid "Minimum stock %1$s · order quantity %2$s"
 msgstr "Stock minimum %1$s · quantité à commander %2$s"
 
-#: classes/templates/standard-article-sheet.php:323
+#: classes/templates/standard-article-sheet.php:329
 msgid "Linked articles (price list accessories)"
 msgstr "Articles liés (accessoires de la liste de prix)"
 
-#: classes/templates/standard-article-sheet.php:325
+#: classes/templates/standard-article-sheet.php:331
 msgid "No linked article. To link accessories, tick them in the list of standard articles and use « Accessory links… »."
 msgstr "Aucun article lié. Pour lier des accessoires, cochez-les dans la liste des articles standard et utilisez « Liens d'accessoires… »."
 
-#: classes/templates/standard-article-sheet.php:328
+#: classes/templates/standard-article-sheet.php:334
 msgid "This article is an accessory of:"
 msgstr "Cet article est un accessoire de :"
 
-#: classes/templates/standard-article-sheet.php:332
+#: classes/templates/standard-article-sheet.php:338
 msgid "Remove this link"
 msgstr "Supprimer ce lien"
 
-#: classes/templates/standard-article-sheet.php:337
+#: classes/templates/standard-article-sheet.php:343
 msgid "Accessories linked to this article:"
 msgstr "Accessoires liés à cet article :"
 
-#: classes/templates/standard-article-sheet.php:353
+#: classes/templates/standard-article-sheet.php:359
 msgid "Add documents"
 msgstr "Ajouter des documents"
 
-#: classes/templates/standard-article-sheet.php:356
+#: classes/templates/standard-article-sheet.php:362
 msgid "No documents yet."
 msgstr "Aucun document pour l'instant."
 

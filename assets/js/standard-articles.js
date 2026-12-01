@@ -199,7 +199,10 @@
             var tr = res.closest('tr'), m = tr.querySelector('.ispag-std-msg');
             res.disabled = true;
             post('reserve_line', { id: tr.closest('table').dataset.id, line_id: tr.dataset.line })
-                .then(reloadOnStockTab).catch(function (err) {
+                .then(function (d) {
+                    if (d.message) { m.textContent = d.message; m.classList.remove('is-error'); setTimeout(reloadOnStockTab, 7000); }
+                    else reloadOnStockTab();
+                }).catch(function (err) {
                     res.disabled = false; m.textContent = err.message; m.classList.add('is-error');
                 });
         }
