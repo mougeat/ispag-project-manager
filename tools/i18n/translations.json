@@ -49957,5 +49957,23 @@
     "fr": "Pression max.",
     "de": "Max. Druck",
     "it": "Pressione max."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Export PDF (screen, light)",
+    "msgid_plural": "",
+    "fr": "Export PDF (écran, léger)",
+    "de": "PDF-Export (Bildschirm, leicht)",
+    "it": "Esporta PDF (schermo, leggero)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Export PDF (print, HD)",
+    "msgid_plural": "",
+    "fr": "Export PDF (imprimeur, HD)",
+    "de": "PDF-Export (Druck, HD)",
+    "it": "Esporta PDF (stampa, HD)"
   }
 ]

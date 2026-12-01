@@ -71,9 +71,10 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
      *                     « front » après le sommaire, « back » après le dernier chapitre, « inside_back » = 3e de couverture (juste avant la page de fin).
      *                     Les 2e et 3e de couverture n'ont ni en-tête ni pied de page. Sans la bibliothèque FPDI utilisable, la liste se génère sans pages fixes.
      * @param array $photos photos de la médiathèque : ['cover' => id, 'end' => id] (les mêmes pour FR et DE) ; absentes : couverture et page de fin sans photo
+     * @param int $dpi 0 = images d'origine ; sinon résolution visée (ex. 170 écran, 350 imprimeur)
      * @param int $logo_id logo de la médiathèque pour cette langue ; 0 ou illisible = logo du site (comportement de ISPAG_PDF_Generator)
      */
-    public static function generate(array $data, $date, $lang, array $fixed = [], $logo_id = 0, array $photos = [], array $links = []) {
+    public static function generate(array $data, $date, $lang, array $fixed = [], $logo_id = 0, array $photos = [], array $links = [], $dpi = 0) {
         $lang  = isset(self::STRINGS[$lang]) ? $lang : 'fr';
         $fixed = array_filter([
             'inside_front' => (string) ($fixed['inside_front'] ?? ''), 'front' => (string) ($fixed['front'] ?? ''),
@@ -91,6 +92,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $pdf   = null;
         for ($pass = 0; $pass < 2; $pass++) {
             $pdf = new $class('P', 'sales');
+            $pdf->image_dpi = max(0, (int) $dpi);
             $pdf->setup($lang, $date);
             $pdf->use_logo($logo_id);
             $pdf->links_info = $links;
@@ -127,13 +129,17 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->prev_continuous = false;
     }
 
+    /** Résolution visée des images (dpi) : 0 = images d'origine ; 350 = version imprimeur (HD) ; ≈170 = version écran, légère. */
+    public $image_dpi = 0;
+    protected static $photo_cache = [];
+
     /** Liens du bloc de contact du sommaire : ['quote' => URL du QR code, 'configurator' => adresse affichée]. */
     public $links_info = [];
 
     /** Logo propre à la liste (choisi par langue dans la médiathèque). Sans logo valide, le logo du site reste utilisé. */
     protected function use_logo($attachment_id) {
         $this->pl_logo = null;
-        $img = $this->photo_file($attachment_id);
+        $img = $this->photo_file($attachment_id, 40);
         if (!$img) return;
         if (isset($img['tmp'])) {
             $tmp = $img['tmp'];
@@ -240,7 +246,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     protected function cover($date, $photo_id = 0) {
         $this->next_plain = true;
         $this->AddPage();
-        $img = $this->photo_file($photo_id);
+        $img = $this->photo_file($photo_id, 210);
         if ($img) {
             try { $this->image_cover($img, 0, 0, 210, 297); } catch (\Throwable $e) { /* photo illisible : page sans photo */ }
             if (isset($img['tmp'])) @unlink($img['tmp']);
@@ -283,7 +289,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     protected function end_page($photo_id = 0) {
         $this->next_plain = true;
         $this->AddPage();
-        $img = $this->photo_file($photo_id);
+        $img = $this->photo_file($photo_id, 210);
         if ($img) {
             // Photo entière (proportions conservées, pas de rognage), centrée dans la zone du haut (210 × 190 mm)
             try {
@@ -500,7 +506,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         }
 
         // Photo du type (médiathèque) dans un cadre arrondi avec ombre, à droite du titre et de la description
-        $photo = $cont ? null : $this->photo_file($ch['image_id'] ?? 0);   // chapitre « à la suite » : la photo est à gauche du tableau
+        $photo = $cont ? null : $this->photo_file($ch['image_id'] ?? 0, 53);   // chapitre « à la suite » : la photo est à gauche du tableau
         $top   = $this->GetY();
         $text_w = 0;                       // 0 = jusqu'à la marge droite
         $bottom = $top;
@@ -551,7 +557,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
 
     /** Tableau de prix avec la photo du type à sa gauche (chapitres « à la suite » : corps de chauffe, accessoires). Sans photo : tableau pleine largeur. */
     protected function table_with_photo(array $ch, $box = 34) {
-        $photo = $this->photo_file($ch['image_id'] ?? 0);
+        $photo = $this->photo_file($ch['image_id'] ?? 0, 39);
         if (!$photo) { $this->article_table($ch['columns'], $ch['rows']); return; }
         $dims = $this->fit_image($photo['file'], $box, $box);
         $fw = $dims[0] + 5;
@@ -584,7 +590,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $this->SetY(33);
         }
         // Photo du type d'accessoire en haut à droite, à la hauteur du titre : le tableau garde toute sa largeur
-        $photo = $this->photo_file($g['image_id'] ?? 0);
+        $photo = $this->photo_file($g['image_id'] ?? 0, 31);
         $top = $this->GetY();
         $ph_bottom = $top;
         if ($photo) {
@@ -629,13 +635,27 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
      * Fichier image utilisable par FPDF (JPEG / PNG / GIF) pour une pièce jointe de la médiathèque ; WebP converti en PNG temporaire (extension GD).
      * @return array|null ['file' => chemin, 'tmp' => chemin à supprimer (si converti)]
      */
-    protected function photo_file($attachment_id) {
+    /**
+     * Image de la médiathèque prête pour FPDF. $mm = largeur d'affichage (mm) : avec $image_dpi, une image plus grande que nécessaire est
+     * réduite et recompressée en JPEG (fond blanc) ; la copie est gardée pour tout le PDF, FPDF ne l'intègre donc qu'une fois.
+     */
+    protected function photo_file($attachment_id, $mm = 0) {
         $attachment_id = (int) $attachment_id;
         if ($attachment_id <= 0 || !function_exists('get_attached_file')) return null;
         $file = get_attached_file($attachment_id);
         if (!$file || !is_readable($file)) return null;
         $info = @getimagesize($file);
         if (!$info) return null;
+        if ($this->image_dpi > 0 && $mm > 0) {
+            $px = (int) ceil($mm / 25.4 * $this->image_dpi);
+            $key = $attachment_id . '|' . $px;
+            if (isset(self::$photo_cache[$key])) return self::$photo_cache[$key];
+            if (max($info[0], $info[1]) > $px * 1.15) {
+                $small = $this->downscale($file, $info, $px);
+                if ($small && @filesize($small) < @filesize($file)) return self::$photo_cache[$key] = ['file' => $small, 'type' => 'jpg'];   // sinon l'original est déjà plus léger
+                if ($small) @unlink($small);
+            }
+        }
         $types = [IMAGETYPE_JPEG => 'jpg', IMAGETYPE_PNG => 'png', IMAGETYPE_GIF => 'gif'];
         if (isset($types[$info[2]])) return ['file' => $file, 'type' => $types[$info[2]]];
         if ($info[2] === IMAGETYPE_WEBP && function_exists('imagecreatefromwebp') && function_exists('imagepng')) {
@@ -648,6 +668,28 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             }
         }
         return null;
+    }
+
+    /** Copie réduite (plus grand côté = $px) en JPEG qualité 85, transparence aplatie sur blanc ; null si GD ne sait pas lire l'image. */
+    protected function downscale($file, array $info, $px) {
+        $loaders = [IMAGETYPE_JPEG => 'imagecreatefromjpeg', IMAGETYPE_PNG => 'imagecreatefrompng', IMAGETYPE_GIF => 'imagecreatefromgif', IMAGETYPE_WEBP => 'imagecreatefromwebp'];
+        $fn = $loaders[$info[2]] ?? '';
+        if ($fn === '' || !function_exists($fn) || !function_exists('imagejpeg') || !function_exists('imagecreatetruecolor')) return null;
+        $src = @$fn($file);
+        if (!$src) return null;
+        $ratio = $px / max($info[0], $info[1]);
+        $w = max(1, (int) round($info[0] * $ratio));
+        $h = max(1, (int) round($info[1] * $ratio));
+        $dst = imagecreatetruecolor($w, $h);
+        imagefill($dst, 0, 0, imagecolorallocate($dst, 255, 255, 255));
+        imagecopyresampled($dst, $src, 0, 0, 0, 0, $w, $h, $info[0], $info[1]);
+        imagedestroy($src);
+        $tmp = tempnam(sys_get_temp_dir(), 'ispagpl');
+        $ok = $tmp && @imagejpeg($dst, $tmp, 85);
+        imagedestroy($dst);
+        if (!$ok) return null;
+        register_shutdown_function(function () use ($tmp) { @unlink($tmp); });
+        return $tmp;
     }
 
     // ------------------------------------------------------------------ Habillage
@@ -962,7 +1004,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
 
     /** Croquis du type en haut à droite de la page technique ; le tableau commence sous le croquis. Image illisible : ignorée. */
     protected function sketch($attachment_id) {
-        $img = $this->photo_file($attachment_id);
+        $img = $this->photo_file($attachment_id, 120);     // croquis au trait : définition plus élevée que les photos
         if (!$img) return;
         try {
             $dims = $this->fit_image($img['file'], 80, 62);
