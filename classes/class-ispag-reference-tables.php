@@ -43,6 +43,7 @@ class ISPAG_Reference_Tables {
         add_action('wp_ajax_ispag_ref_reorder', [self::class, 'handle_reorder']);
         add_action('admin_enqueue_scripts', [self::class, 'enqueue']);
         add_action('init', [self::class, 'ensure_columns']);
+        add_action('init', [self::class, 'ensure_families']);
         add_filter('ispag_default_supplier_for_type', [self::class, 'default_supplier_for_type'], 10, 2);
         add_filter('ispag_first_supplier_for_article', [self::class, 'first_supplier_for_article'], 10, 2);
     }
@@ -362,18 +363,73 @@ class ISPAG_Reference_Tables {
         return self::has_type_family() ? ($alias !== '' ? $alias . '.' : '') . 'family AS family' : "'' AS family";
     }
 
+    /** Familles d'origine (clé => nom de base, en anglais) : reprises dans la table « Article families » à sa création, et utilisées tant qu'elle n'existe pas. */
+    public static function default_families() {
+        return [
+            'tank'       => 'Custom tanks',
+            'dhw'        => 'Domestic hot water',
+            'energy'     => 'Energy and cold storage',
+            'exchangers' => 'Heat exchangers',
+            'services'   => 'Services',
+        ];
+    }
+
+    /** Mémoire de families() pour la durée de la requête (vidée quand la table des familles change). */
+    private static $families_cache = null;
+
+    public static function reset_families() {
+        self::$families_cache = null;
+    }
+
     /**
-     * Familles proposées pour regrouper les types d'article (clé => libellé traduit), dans l'ordre d'affichage.
-     * La clé vide (« Autres ») regroupe les types sans famille ; elle n'est pas dans cette liste.
+     * Crée la table « Article families » (Reference tables) et y reprend les 5 familles d'origine, une seule fois.
+     * La colonne family des types est élargie (40 caractères) pour les clés des familles ajoutées.
+     */
+    public static function ensure_families() {
+        if (get_option('ispag_ref_families_table')) return;
+        global $wpdb;
+        $table = $wpdb->prefix . 'achats_families';
+        $wpdb->query("CREATE TABLE IF NOT EXISTS `{$table}` (
+            `Id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+            `slug` VARCHAR(40) NOT NULL,
+            `name` VARCHAR(100) NOT NULL,
+            `name_i18n` LONGTEXT NULL,
+            `sort` INT NOT NULL DEFAULT 0,
+            PRIMARY KEY (`Id`),
+            UNIQUE KEY `slug` (`slug`)
+        ) " . $wpdb->get_charset_collate());
+        if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $table)) !== $table) return;
+        if (!(int) $wpdb->get_var("SELECT COUNT(*) FROM `{$table}`")) {
+            $i = 0;
+            foreach (self::default_families() as $slug => $name) {
+                $wpdb->insert($table, ['slug' => $slug, 'name' => $name, 'sort' => ++$i], ['%s', '%s', '%d']);
+            }
+        }
+        $types = $wpdb->prefix . 'achats_type_prestations';
+        if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $types)) === $types && $wpdb->get_var("SHOW COLUMNS FROM `{$types}` LIKE 'family'")) {
+            $wpdb->query("ALTER TABLE `{$types}` MODIFY `family` VARCHAR(40) NOT NULL DEFAULT ''");
+        }
+        update_option('ispag_ref_families_table', 1, true);
+        self::reset_families();
+    }
+
+    /**
+     * Familles proposées pour regrouper les types d'article (clé => libellé dans la langue du visiteur), dans l'ordre d'affichage.
+     * Elles se modifient dans Reference tables → Article families. La clé « other » est réservée : elle regroupe les types sans famille.
      */
     public static function families() {
-        return [
-            'tank'       => __('Custom tanks', 'creation-reservoir'),
-            'dhw'        => __('Domestic hot water', 'creation-reservoir'),
-            'energy'     => __('Energy and cold storage', 'creation-reservoir'),
-            'exchangers' => __('Heat exchangers', 'creation-reservoir'),
-            'services'   => __('Services', 'creation-reservoir'),
-        ];
+        if (self::$families_cache !== null) return self::$families_cache;
+        global $wpdb;
+        $out = [];
+        if (get_option('ispag_ref_families_table')) {
+            foreach ((array) $wpdb->get_results("SELECT slug, name, name_i18n FROM `{$wpdb->prefix}achats_families` ORDER BY sort ASC, Id ASC") as $r) {
+                if ($r->slug === '' || $r->slug === 'other') continue;
+                $out[(string) $r->slug] = self::localize($r->name, $r->name_i18n ?? null);
+            }
+        } else {
+            foreach (self::default_families() as $slug => $name) $out[$slug] = self::localize($name);
+        }
+        return self::$families_cache = $out;
     }
 
     /** Libellé de la famille « sans famille ». */
@@ -515,7 +571,7 @@ class ISPAG_Reference_Tables {
                 ] : []) + (self::has_type_material() ? [
                     'material'      => ['label' => 'Material badge', 'type' => 'select', 'list' => true, 'default' => '', 'no_copy' => true, 'options' => ['' => '— None —', 'v4a' => 'V4A (stainless steel)', 'enamel' => 'Enamel', 's235jr' => 'S235JR (carbon steel)'], 'help' => 'Small badge shown on the icon of this type in the « Select article type » window.'],
                 ] : []) + (self::has_type_family() ? [
-                    'family'        => ['label' => 'Family', 'type' => 'select', 'list' => true, 'default' => '', 'options' => ['' => self::family_other_label()] + self::families(), 'help' => 'First row of the type selector on the « Standard articles » list. Types left on « Other » are grouped together.'],
+                    'family'        => ['label' => 'Family', 'type' => 'select', 'list' => true, 'assoc' => true, 'default' => '', 'options' => ['' => self::family_other_label()] + self::families(), 'help' => 'First selector of the « Standard articles » list. Types left on « Other » are grouped together. The families are edited in Reference tables → Article families.'],
                 ] : []) + (self::has_type_parent() ? [
                     'parent_id'     => ['label' => 'Parent type', 'type' => 'select', 'list' => true, 'hide_zero' => true, 'assoc' => true, 'default' => '0', 'options' => self::parent_options(), 'help' => 'Makes this type a sub-family of the chosen type (one level only). A sub-family has the same fields as a type; an empty icon, image or sketch is taken from the parent. Articles can stay on the parent type or go on a sub-family.'],
                 ] : []) + [
@@ -535,6 +591,18 @@ class ISPAG_Reference_Tables {
                     ['table' => 'achats_details_commande', 'column' => 'Type', 'value' => 'pk'],
                 ],
                 'on_change' => $phase_cache,
+            ],
+            'families' => [
+                'title' => 'Article families', 'table' => 'achats_families', 'pk' => 'Id', 'order' => 'sort', 'hide_id' => true, 'sortable' => true,
+                'description' => 'Groups of article types, shown in the « Family » selector of the Standard articles list. Drag a row to change the order. Types left without a family are grouped under « Other », which cannot be edited.',
+                'columns' => [
+                    'sort'      => ['label' => 'Order', 'type' => 'int', 'list' => true],
+                    'name'      => ['label' => 'Name', 'type' => 'text', 'required' => true, 'list' => true, 'help' => 'Base name, in English.'],
+                    'name_i18n' => ['label' => 'Name (translations)', 'type' => 'i18n', 'list' => true, 'help' => 'Name shown on the site in the visitor\'s language. If a language is left empty, the base name is used.'],
+                    'slug'      => ['label' => 'Key', 'type' => 'key', 'maxlen' => 40, 'required' => true, 'unique' => true, 'list' => true, 'help' => 'Technical identifier saved on the article types. Do not change it once types use it (they would fall back to « Other »). « other » is reserved.'],
+                ],
+                'usage' => [['table' => 'achats_type_prestations', 'column' => 'family', 'value' => 'slug']],
+                'on_change' => [self::class, 'reset_families'],
             ],
             'slug_phase' => [
                 'title' => 'Project phases', 'table' => 'achats_slug_phase', 'pk' => 'Id', 'order' => 'Ordre',
@@ -971,7 +1039,7 @@ class ISPAG_Reference_Tables {
                     echo '<code>' . esc_html($value ?: '—') . '</code>';
                     break;
                 case 'key':
-                    printf('<input type="text" id="%s" name="%s" value="%s" class="regular-text ispag-ref-key" pattern="[A-Za-z0-9_\-]+" required>', esc_attr($fid), esc_attr($field), esc_attr($value));
+                    printf('<input type="text" id="%s" name="%s" value="%s" class="regular-text ispag-ref-key" pattern="[A-Za-z0-9_\-]+"%s required>', esc_attr($fid), esc_attr($field), esc_attr($value), !empty($c['maxlen']) ? ' maxlength="' . (int) $c['maxlen'] . '"' : '');
                     break;
                 default:
                     printf('<input type="text" id="%s" name="%s" value="%s" class="regular-text" %s>', esc_attr($fid), esc_attr($field), esc_attr($value), !empty($c['required']) ? 'required' : '');
@@ -1016,7 +1084,7 @@ class ISPAG_Reference_Tables {
             case 'media':    return [(int) $raw, '%d'];
             case 'decimal':  return [(float) str_replace(',', '.', (string) $raw), '%f'];
             case 'textarea': return [sanitize_textarea_field(wp_unslash((string) $raw)), '%s'];
-            case 'key':      return [preg_replace('/[^A-Za-z0-9_\-]/', '', wp_unslash((string) $raw)), '%s'];
+            case 'key':      return [substr(preg_replace('/[^A-Za-z0-9_\-]/', '', wp_unslash((string) $raw)), 0, !empty($c['maxlen']) ? (int) $c['maxlen'] : 255), '%s'];
             case 'select':
                 $opts = array_map('strval', array_keys(self::option_map($c)));
                 $v = (string) wp_unslash((string) $raw);
