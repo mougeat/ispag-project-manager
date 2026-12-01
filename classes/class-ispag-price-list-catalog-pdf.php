@@ -539,7 +539,11 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             if ($side_photo) $this->table_with_photo($ch);
             else $this->article_table($ch['columns'], $ch['rows']);
         }
-        foreach ($ch['accessories'] ?? [] as $g) $this->accessory_pages($ch['name'], $g);
+        $flow = false;                                     // les familles d'accessoires s'enchaînent sur la même page tant qu'il y a de la place et pas de données techniques entre deux
+        foreach ($ch['accessories'] ?? [] as $g) {
+            if (!$g['rows']) continue;
+            $flow = !$this->accessory_pages($ch['name'], $g, $flow);
+        }
         if (!empty($ch['tech']) && $defer_tech) {
             $this->pending_tech[] = [$ch['name'], $ch['tech'], (int) ($ch['sketch_id'] ?? 0)];   // chapitre « à la suite » : les tableaux de prix d'abord
         } elseif (!empty($ch['tech'])) $this->tech_pages($ch['name'], $ch['tech'], (int) ($ch['sketch_id'] ?? 0));
@@ -568,10 +572,17 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     }
 
     /** Pages d'un groupe d'accessoires liés au chapitre : tableau de prix (colonne « Pour »), puis données techniques des accessoires. */
-    protected function accessory_pages($chapter_name, array $g) {
-        if (!$g['rows']) return;
-        $this->AddPage();
-        $this->SetY(33);
+    /** Retourne true si la famille a imprimé des pages de données techniques (la suivante repart alors sur une nouvelle page). */
+    protected function accessory_pages($chapter_name, array $g, $continue = false) {
+        if (!$g['rows']) return false;
+        $need = 36 + 6.6 * (count($g['rows']) + 1);          // titre + photo + tableau complet
+        $flow = $continue && $this->PageBreakTrigger - $this->GetY() >= $need;
+        if ($flow) {
+            $this->Ln(8);
+        } else {
+            $this->AddPage();
+            $this->SetY(33);
+        }
         // Photo du type d'accessoire en haut à droite, à la hauteur du titre : le tableau garde toute sa largeur
         $photo = $this->photo_file($g['image_id'] ?? 0);
         $top = $this->GetY();
@@ -590,22 +601,28 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             }
             if (isset($photo['tmp'])) @unlink($photo['tmp']);
         }
-        $this->SetFont('Arial', 'B', 13);
-        $this->SetTextColor(...self::DARK);
-        $this->Cell(0, 8, $this->cleanStr(mb_strtoupper($this->t('accessories'), 'UTF-8')), 0, 1, 'L');
-        $this->SetDrawColor(...$this->accent);
-        $this->SetLineWidth(0.6);
-        $this->Line($this->lMargin, $this->GetY(), $this->lMargin + 30, $this->GetY());
-        $this->SetLineWidth(0.2);
+        if (!$flow) {                                         // titre « ACCESSOIRES » une seule fois par page
+            $this->SetFont('Arial', 'B', 13);
+            $this->SetTextColor(...self::DARK);
+            $this->Cell(0, 8, $this->cleanStr(mb_strtoupper($this->t('accessories'), 'UTF-8')), 0, 1, 'L');
+            $this->SetDrawColor(...$this->accent);
+            $this->SetLineWidth(0.6);
+            $this->Line($this->lMargin, $this->GetY(), $this->lMargin + 30, $this->GetY());
+            $this->SetLineWidth(0.2);
+            $this->Ln(2);
+        }
         $this->SetFont('Arial', '', 9.5);
         $this->SetTextColor(...self::MID);
-        $this->Ln(2);
         $this->Cell(0, 6, $this->cleanStr($chapter_name . ' - ' . $g['name']), 0, 1, 'L');
         $this->Ln(3);
         if ($this->GetY() < $ph_bottom) $this->SetY($ph_bottom);
         $this->SetTextColor(0);
         $this->article_table($g['columns'], $g['rows']);
-        if (!empty($g['tech'])) $this->tech_pages($chapter_name . ' - ' . $g['name'], $g['tech']);
+        if (!empty($g['tech'])) {
+            $this->tech_pages($chapter_name . ' - ' . $g['name'], $g['tech']);
+            return true;
+        }
+        return false;
     }
 
     /**
