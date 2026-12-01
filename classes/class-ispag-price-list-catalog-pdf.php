@@ -687,9 +687,9 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $len = max(40, $this->GetStringWidth($label) + 16);
         $y = 36;
         $this->SetFillColor(...self::TAB);
-        $this->rrect(-6, $y, 15, $len, 3.5, 'F');
+        $this->rrect(-7.5, $y, 18, $len, 3.5, 'F');      // 10,5 mm visibles : le texte reste hors de la marge non imprimable (≈ 4 mm) de la plupart des imprimantes
         $this->SetTextColor(255);
-        $tx = 5.6;
+        $tx = 7.4;
         $ty = $y + $len - ($len - $this->GetStringWidth($label)) / 2;
         $a = deg2rad(90);
         $cx = $tx * $this->k;
