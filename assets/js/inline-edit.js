@@ -124,13 +124,24 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 
+// Retour visuel bref sur un champ édité : vert = modification enregistrée, rouge = refusée / échec
+function ispagFlashSaveResult(el, ok) {
+    clearTimeout(el._ispagFlashTimer);
+    el.style.transition = 'color .3s';
+    el.style.color = ok ? '#27ae60' : '#e74c3c';
+    el._ispagFlashTimer = setTimeout(function () { el.style.color = ''; }, 1500);
+}
+
 document.addEventListener('blur', function(e) {
-    if (!e.target.classList.contains('ispag-editable-title')) return;
+    if (!e.target.classList || !e.target.classList.contains('ispag-editable-title')) return;
 
     const titleElement = e.target;
+    const dealId = titleElement.getAttribute('data-deal-id');
+    // Seuls les en-têtes de groupe (data-deal-id) passent ici : le titre du projet a son propre gestionnaire (handleEditableTitleBlur)
+    if (!dealId) return;
+
     const oldGroup = titleElement.getAttribute('data-value');
     const newGroup = titleElement.innerText.trim();
-    const dealId = titleElement.getAttribute('data-deal-id');
 
     // Ne rien faire si la valeur n'a pas changé
     if (oldGroup === newGroup) return;
@@ -152,14 +163,16 @@ document.addEventListener('blur', function(e) {
         if (data.success) {
             // Mettre à jour l'attribut data-value pour la prochaine modif
             titleElement.setAttribute('data-value', newGroup);
-// console.log('Update successful : ' + data.data.updated_rows + ' ligne(s) modifiée(s).');
+            ispagFlashSaveResult(titleElement, true);
         } else {
-            ispagAlert(ispagT('Error during update: ') + (data.data.message || 'Unknown error'));
+            ispagFlashSaveResult(titleElement, false);
             titleElement.innerText = oldGroup; // Revenir à l'ancienne valeur en cas d'erreur
+            ispagAlert(ispagT('Error during update: ') + ((data.data && data.data.message) || 'Unknown error'));
         }
     })
     .catch(error => {
         console.error('Error AJAX:', error);
         titleElement.innerText = oldGroup;
+        ispagFlashSaveResult(titleElement, false);
     });
 }, true);

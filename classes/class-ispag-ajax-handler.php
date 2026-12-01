@@ -133,6 +133,11 @@ class ISPAG_Ajax_Handler
             wp_send_json_error(array('message' => 'Error while updating the database.'));
         }
 
+        // 0 ligne modifiée = aucun article du groupe d'origine n'a été trouvé : ce n'est pas un succès
+        if ((int) $updated === 0) {
+            wp_send_json_error(array('message' => __('No article was found in this group, nothing was renamed.', 'creation-reservoir')));
+        }
+
         wp_send_json_success(array('updated_rows' => $updated));
     }
 

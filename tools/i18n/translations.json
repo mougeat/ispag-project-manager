@@ -49921,5 +49921,14 @@
     "fr": "Chargement…",
     "de": "Wird hochgeladen…",
     "it": "Caricamento…"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "No article was found in this group, nothing was renamed.",
+    "msgid_plural": "",
+    "fr": "Aucun article trouvé dans ce groupe, rien n'a été renommé.",
+    "de": "In dieser Gruppe wurde kein Artikel gefunden, es wurde nichts umbenannt.",
+    "it": "Nessun articolo trovato in questo gruppo, nulla è stato rinominato."
   }
 ]
