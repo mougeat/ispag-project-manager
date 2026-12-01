@@ -49435,5 +49435,266 @@
     "fr": "Du stock libre est disponible pour cet article. Ouvrez son onglet Stock pour le lier à la ligne de projet au lieu de le commander.",
     "de": "Für diesen Artikel ist freier Bestand verfügbar. Öffnen Sie den Reiter Bestand, um ihn der Projektzeile zuzuordnen, statt ihn zu bestellen.",
     "it": "È disponibile scorta libera per questo articolo. Aprite la scheda Scorta per collegarla alla riga di progetto invece di ordinarla."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Invalid JSON: %s",
+    "msgid_plural": "",
+    "fr": "JSON invalide : %s",
+    "de": "Ungültiges JSON: %s",
+    "it": "JSON non valido: %s"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "The configuration must be a JSON object ({ ... }).",
+    "msgid_plural": "",
+    "fr": "La configuration doit être un objet JSON ({ ... }).",
+    "de": "Die Konfiguration muss ein JSON-Objekt sein ({ ... }).",
+    "it": "La configurazione deve essere un oggetto JSON ({ ... })."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "JSON read by the description and the price list. Connections go in \"ports\": one entry per connection with function, size, qty and height_mm (quantity and height are optional; nothing is deduced).",
+    "msgid_plural": "",
+    "fr": "JSON lu par la description et la liste de prix. Les piquages vont dans « ports » : une entrée par piquage avec function, size, qty et height_mm (quantité et hauteur facultatives ; rien n'est déduit).",
+    "de": "JSON, das von der Beschreibung und der Preisliste gelesen wird. Die Anschlüsse stehen unter „ports“: ein Eintrag pro Anschluss mit function, size, qty und height_mm (Menge und Höhe optional; nichts wird abgeleitet).",
+    "it": "JSON letto dalla descrizione e dal listino. I raccordi vanno in «ports»: una voce per raccordo con function, size, qty e height_mm (quantità e altezza facoltative; nulla viene dedotto)."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "for heating element and connection",
+    "msgid_plural": "",
+    "fr": "pour corps de chauffe et raccordement",
+    "de": "für Heizeinsatz und Anschluss",
+    "it": "per corpo riscaldante e raccordo"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Sensor",
+    "msgid_plural": "Sensors",
+    "fr": [
+      "Sonde",
+      "Sondes"
+    ],
+    "de": [
+      "Fühler",
+      "Fühler"
+    ],
+    "it": [
+      "Sonda",
+      "Sonde"
+    ]
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Sleeve",
+    "msgid_plural": "Sleeves",
+    "fr": [
+      "Manchon",
+      "Manchons"
+    ],
+    "de": [
+      "Muffe",
+      "Muffen"
+    ],
+    "it": [
+      "Manicotto",
+      "Manicotti"
+    ]
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Drain",
+    "msgid_plural": "Drains",
+    "fr": [
+      "Vidange",
+      "Vidanges"
+    ],
+    "de": [
+      "Entleerung",
+      "Entleerungen"
+    ],
+    "it": [
+      "Scarico",
+      "Scarichi"
+    ]
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Anode",
+    "msgid_plural": "Anodes",
+    "fr": [
+      "Anode",
+      "Anodes"
+    ],
+    "de": [
+      "Anode",
+      "Anoden"
+    ],
+    "it": [
+      "Anodo",
+      "Anodi"
+    ]
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Recirculation connection",
+    "msgid_plural": "Recirculation connections",
+    "fr": [
+      "Raccord de circulation",
+      "Raccords de circulation"
+    ],
+    "de": [
+      "Zirkulationsanschluss",
+      "Zirkulationsanschlüsse"
+    ],
+    "it": [
+      "Raccordo di ricircolo",
+      "Raccordi di ricircolo"
+    ]
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Service connection",
+    "msgid_plural": "Service connections",
+    "fr": [
+      "Raccord de service",
+      "Raccords de service"
+    ],
+    "de": [
+      "Serviceanschluss",
+      "Serviceanschlüsse"
+    ],
+    "it": [
+      "Raccordo di servizio",
+      "Raccordi di servizio"
+    ]
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Electric heater",
+    "msgid_plural": "Electric heaters",
+    "fr": [
+      "Corps de chauffe électrique",
+      "Corps de chauffe électriques"
+    ],
+    "de": [
+      "Elektro-Heizeinsatz",
+      "Elektro-Heizeinsätze"
+    ],
+    "it": [
+      "Resistenza elettrica",
+      "Resistenze elettriche"
+    ]
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Heat pump exchanger",
+    "msgid_plural": "",
+    "fr": "Échangeur PAC",
+    "de": "Wärmetauscher WP",
+    "it": "Scambiatore pompa di calore"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Heat pump and solar exchangers",
+    "msgid_plural": "",
+    "fr": "Échangeurs PAC et solaire",
+    "de": "Wärmetauscher WP und Solar",
+    "it": "Scambiatori pompa di calore e solare"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Primary exchanger",
+    "msgid_plural": "",
+    "fr": "Échangeur primaire",
+    "de": "Primärwärmetauscher",
+    "it": "Scambiatore primario"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Upper exchanger",
+    "msgid_plural": "",
+    "fr": "Échangeur haut",
+    "de": "Oberer Wärmetauscher",
+    "it": "Scambiatore superiore"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Lower exchanger (solar)",
+    "msgid_plural": "",
+    "fr": "Échangeur bas (solaire)",
+    "de": "Unterer Wärmetauscher (Solar)",
+    "it": "Scambiatore inferiore (solare)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Exchangers",
+    "msgid_plural": "",
+    "fr": "Échangeurs",
+    "de": "Wärmetauscher",
+    "it": "Scambiatori"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Heating and service",
+    "msgid_plural": "",
+    "fr": "Chauffage et service",
+    "de": "Heizung und Service",
+    "it": "Riscaldamento e servizio"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "System flow / return",
+    "msgid_plural": "",
+    "fr": "Départ / retour installation",
+    "de": "Vor- / Rücklauf Anlage",
+    "it": "Mandata / ritorno impianto"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Vent / safety",
+    "msgid_plural": "",
+    "fr": "Purge / sécurité",
+    "de": "Entlüftung / Sicherheit",
+    "it": "Sfiato / sicurezza"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Control instruments",
+    "msgid_plural": "",
+    "fr": "Instruments de contrôle",
+    "de": "Kontrollinstrumente",
+    "it": "Strumenti di controllo"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Service / electric heater",
+    "msgid_plural": "",
+    "fr": "Service / corps de chauffe électrique",
+    "de": "Service / Elektro-Heizeinsatz",
+    "it": "Servizio / resistenza elettrica"
   }
 ]

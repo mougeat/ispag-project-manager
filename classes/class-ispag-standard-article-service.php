@@ -302,6 +302,7 @@ class ISPAG_Standard_Article_Service {
             'image'             => 'int',
             'is_active'         => 'int',
             'price_percent'     => 'float',
+            'conception'        => 'json',     // configuration technique (JSON), validée par l'appelant
         ];
     }
 
@@ -316,6 +317,7 @@ class ISPAG_Standard_Article_Service {
             case 'int':      $value = (int) $raw; $format = '%d'; break;
             case 'float':    $value = (float) str_replace(',', '.', (string) $raw); $format = '%f'; break;
             case 'textarea': $value = sanitize_textarea_field(wp_unslash($raw)); $format = '%s'; break;
+            case 'json':     $value = trim((string) wp_unslash($raw)); if ($value === '') $value = '{}'; $format = '%s'; break;
             default:         $value = sanitize_text_field(wp_unslash($raw)); $format = '%s';
         }
         if ($field === 'TitreArticle' && $value === '') {
