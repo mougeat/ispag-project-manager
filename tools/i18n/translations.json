@@ -49174,5 +49174,50 @@
     "fr": "%s (sans sous-famille)",
     "de": "%s (ohne Unterfamilie)",
     "it": "%s (senza sottofamiglia)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Fields replaced when the email is sent — click to insert at the cursor, or drag a field into the text:",
+    "msgid_plural": "",
+    "fr": "Champs remplacés à l'envoi de l'e-mail — cliquez pour insérer au curseur, ou glissez un champ dans le texte :",
+    "de": "Beim Versand der E-Mail ersetzte Felder — zum Einfügen an der Cursorposition anklicken oder ein Feld in den Text ziehen:",
+    "it": "Campi sostituiti all'invio dell'e-mail — fate clic per inserire al cursore, oppure trascinate un campo nel testo:"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Preview with sample data — the real values are filled in when the email is sent.",
+    "msgid_plural": "",
+    "fr": "Aperçu avec des données d'exemple — les vraies valeurs sont renseignées à l'envoi de l'e-mail.",
+    "de": "Vorschau mit Beispieldaten — die echten Werte werden beim Versand eingesetzt.",
+    "it": "Anteprima con dati di esempio — i valori reali vengono inseriti all'invio dell'e-mail."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Reservations by project",
+    "msgid_plural": "",
+    "fr": "Réservations par projet",
+    "de": "Reservierungen pro Projekt",
+    "it": "Prenotazioni per progetto"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Reserved on",
+    "msgid_plural": "",
+    "fr": "Réservé le",
+    "de": "Reserviert am",
+    "it": "Riservato il"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Unknown project",
+    "msgid_plural": "",
+    "fr": "Projet inconnu",
+    "de": "Unbekanntes Projekt",
+    "it": "Progetto sconosciuto"
   }
 ]

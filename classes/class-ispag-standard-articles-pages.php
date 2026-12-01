@@ -301,6 +301,8 @@ class ISPAG_Standard_Articles_Pages {
         $stock       = $show_stock ? (self::stock_data([$id])[$id] ?? null) : null;
         $locations   = $show_stock ? ISPAG_Stock_Locations::all(true) : [];
         $can_stock   = self::can_manage_stock();
+        // Projets qui retiennent du stock de cet article (méthode absente tant que ISPAG Stock n'est pas à jour)
+        $reservations = ($show_stock && method_exists('ISPAG_Stock_Rules', 'reservations_for_article')) ? ISPAG_Stock_Rules::reservations_for_article($id) : [];
 
         ob_start();
         include __DIR__ . '/templates/standard-article-sheet.php';
