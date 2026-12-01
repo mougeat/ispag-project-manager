@@ -488,6 +488,18 @@ class ISPAG_Standard_Articles_Pages {
         if (!$id || !array_key_exists($column, ISPAG_Standard_Article_Service::sales_fields()) || !ISPAG_Standard_Article_Service::get($id)) {
             wp_send_json_error(['message' => __('Invalid data', 'creation-reservoir')]);
         }
+        if ($column === 'conception') {
+            $raw = trim((string) wp_unslash($_POST['value'] ?? ''));
+            if ($raw !== '') {
+                $decoded = json_decode($raw, true);
+                if (json_last_error() !== JSON_ERROR_NONE) {
+                    wp_send_json_error(['message' => sprintf(__('Invalid JSON: %s', 'creation-reservoir'), json_last_error_msg())]);
+                }
+                if (!is_array($decoded) || ($decoded && array_keys($decoded) === range(0, count($decoded) - 1))) {
+                    wp_send_json_error(['message' => __('The configuration must be a JSON object ({ ... }).', 'creation-reservoir')]);
+                }
+            }
+        }
         $value = ISPAG_Standard_Article_Service::update_sales_field($id, $column, $_POST['value'] ?? '');
         if ($value === null) {
             wp_send_json_error(['message' => __('Failed to update article', 'creation-reservoir')]);

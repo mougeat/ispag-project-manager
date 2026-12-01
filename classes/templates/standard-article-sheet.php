@@ -115,7 +115,15 @@ $conception = trim((string) $article->conception);
             <div class="ispag-std-history-box" hidden></div>
         </div>
 
-        <?php if ($conception !== '' && $conception !== '{}' && $conception !== '[]'): ?>
+        <?php if ($can_edit): ?>
+            <details class="ispag-card" <?php echo ($conception !== '' && $conception !== '{}') ? '' : 'open'; ?>>
+                <summary><?php esc_html_e('Technical configuration', 'creation-reservoir'); ?></summary>
+                <p class="ispag-std-hint"><?php esc_html_e('JSON read by the description and the price list. Connections go in "ports": one entry per connection with function, size, qty and height_mm (quantity and height are optional; nothing is deduced).', 'creation-reservoir'); ?><br>
+                    <code>"ports": [{"function": "sensor", "size": "½\"", "qty": 1, "height_mm": 840}, {"function": "heating_and_service", "size": "1½\"", "qty": 2}]</code></p>
+                <textarea class="ispag-std-field ispag-std-json" rows="16" spellcheck="false" data-scope="sales" data-id="<?php echo $id; ?>" data-field="conception"><?php echo esc_textarea($conception === '' ? '{}' : $conception); ?></textarea>
+                <span class="ispag-std-msg" aria-live="polite"></span>
+            </details>
+        <?php elseif ($conception !== '' && $conception !== '{}' && $conception !== '[]'): ?>
             <details class="ispag-card">
                 <summary><?php esc_html_e('Technical configuration', 'creation-reservoir'); ?></summary>
                 <pre class="ispag-std-pre"><?php echo esc_html($conception); ?></pre>

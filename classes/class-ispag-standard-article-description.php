@@ -94,13 +94,14 @@ class ISPAG_Standard_Article_Description {
         }
 
         $fittings = [];
-        $labels = self::connection_labels();
+        $ports = self::ports($c);
         foreach ((array) ($c['connections'] ?? []) as $key => $size) {
             $size = trim((string) $size);
-            if ($size === '') continue;
-            // Clé inconnue : libellé laissé tel quel (en anglais, lisible), jamais deviné
-            $label = $labels[$key] ?? ucfirst(str_replace('_', ' ', (string) $key));
-            $fittings[] = '* ' . $label . ' ' . $size;
+            if ($size === '' || isset($ports[$key])) continue;   // un piquage détaillé (« ports ») remplace la ligne simple de même fonction
+            $fittings[] = self::fitting_line((string) $key, $size, null, '');
+        }
+        foreach ($ports as $key => $list) {
+            foreach ($list as $p) $fittings[] = self::fitting_line((string) $key, $p['size'], $p['qty'], $p['height']);
         }
         $flange = trim((string) ($c['inspection_flange'] ?? ''));
         if ($flange !== '') $fittings[] = '* ' . __('Inspection flange', 'creation-reservoir') . ' Ø ' . $flange . ' mm';
@@ -147,6 +148,52 @@ class ISPAG_Standard_Article_Description {
         return implode(' + ', $parts);
     }
 
+    /**
+     * Piquages détaillés du JSON : « ports » = liste de {function, size, qty, height_mm}. Seules les valeurs saisies sont reprises
+     * (quantité et hauteur facultatives, jamais déduites). Retourne [fonction => [['size','qty','height'], …]] dans l'ordre de saisie.
+     */
+    private static function ports(array $c) {
+        $out = [];
+        if (!is_array($c['ports'] ?? null)) return $out;
+        foreach ($c['ports'] as $p) {
+            if (!is_array($p)) continue;
+            $fn = trim((string) ($p['function'] ?? ''));
+            if ($fn === '') continue;
+            $qty = isset($p['qty']) && is_numeric($p['qty']) && (int) $p['qty'] > 0 ? (int) $p['qty'] : null;
+            $out[$fn][] = ['size' => trim((string) ($p['size'] ?? '')), 'qty' => $qty, 'height' => self::num($p['height_mm'] ?? null)];
+        }
+        return $out;
+    }
+
+    /** Ligne de raccord : « * 2 Manchons 1½" pour corps de chauffe et raccordement – hauteur 840 mm ». Quantité absente : nom au singulier, sans nombre. */
+    private static function fitting_line($key, $size, $qty, $height) {
+        $size = $size !== '' && class_exists('ISPAG_Price_List_Check') ? ISPAG_Price_List_Check::inch($size) : $size;   // 1"½ -> 1½"
+        $suffix = '';
+        $noun = self::noun($key, $qty ?: 1, $suffix);
+        if ($noun === null) {
+            // Fonction non prévue : libellé connu, sinon laissé tel quel (en anglais, lisible), jamais deviné
+            $labels = self::connection_labels();
+            $noun = $labels[$key] ?? ucfirst(str_replace('_', ' ', $key));
+        }
+        $line = '* ' . ($qty ? $qty . ' ' : '') . $noun . ($size !== '' ? ' ' . $size : '') . ($suffix !== '' ? ' ' . $suffix : '');
+        if ($height !== '') $line .= ' (' . __('Height', 'creation-reservoir') . ' ' . $height . ' mm)';
+        return $line;
+    }
+
+    /** Nom (singulier / pluriel selon la quantité) des fonctions courantes ; null si la fonction n'a pas de forme au pluriel. */
+    private static function noun($key, $n, &$suffix) {
+        switch ($key) {
+            case 'sensor':              return _n('Sensor', 'Sensors', $n, 'creation-reservoir');
+            case 'heating_and_service': $suffix = __('for heating element and connection', 'creation-reservoir'); return _n('Sleeve', 'Sleeves', $n, 'creation-reservoir');
+            case 'drain':               return _n('Drain', 'Drains', $n, 'creation-reservoir');
+            case 'anode':               return _n('Anode', 'Anodes', $n, 'creation-reservoir');
+            case 'recirculation':       return _n('Recirculation connection', 'Recirculation connections', $n, 'creation-reservoir');
+            case 'service':             return _n('Service connection', 'Service connections', $n, 'creation-reservoir');
+            case 'electric_heater':     return _n('Electric heater', 'Electric heaters', $n, 'creation-reservoir');
+        }
+        return null;
+    }
+
     private static function connection_labels() {
         return [
             'cold_water_in_u_hot_out' => __('Cold water inlet / hot water outlet', 'creation-reservoir'),
@@ -156,6 +203,17 @@ class ISPAG_Standard_Article_Description {
             'anode'                   => __('Anode', 'creation-reservoir'),
             'sensor'                  => __('Sensor', 'creation-reservoir'),
             'electric_heater'         => __('Electric heater', 'creation-reservoir'),
+            'hp_exchanger'            => __('Heat pump exchanger', 'creation-reservoir'),
+            'hp_and_solar_exchangers' => __('Heat pump and solar exchangers', 'creation-reservoir'),
+            'primary_exchanger'       => __('Primary exchanger', 'creation-reservoir'),
+            'upper_exchanger'         => __('Upper exchanger', 'creation-reservoir'),
+            'lower_solar_exchanger'   => __('Lower exchanger (solar)', 'creation-reservoir'),
+            'exchangers'              => __('Exchangers', 'creation-reservoir'),
+            'heating_and_service'     => __('Heating and service', 'creation-reservoir'),
+            'system_in_out'           => __('System flow / return', 'creation-reservoir'),
+            'vent_safety'             => __('Vent / safety', 'creation-reservoir'),
+            'control_instruments'     => __('Control instruments', 'creation-reservoir'),
+            'service_electric_heater' => __('Service / electric heater', 'creation-reservoir'),
         ];
     }
 }
