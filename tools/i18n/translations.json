@@ -49849,5 +49849,77 @@
     "fr": "Autre (saisir un nom)…",
     "de": "Andere (Namen eingeben)…",
     "it": "Altro (digita un nome)…"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Which type of document is it?",
+    "msgid_plural": "",
+    "fr": "De quel type de document s'agit-il ?",
+    "de": "Um welche Art von Dokument handelt es sich?",
+    "it": "Di che tipo di documento si tratta?"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "The selected type applies to all these files.",
+    "msgid_plural": "",
+    "fr": "Le type choisi s'applique à tous ces fichiers.",
+    "de": "Der gewählte Typ gilt für alle diese Dateien.",
+    "it": "Il tipo selezionato si applica a tutti questi file."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Drop files here, or click to browse",
+    "msgid_plural": "",
+    "fr": "Déposez des fichiers ici, ou cliquez pour parcourir",
+    "de": "Dateien hier ablegen oder zum Durchsuchen klicken",
+    "it": "Rilascia i file qui, oppure clicca per sfogliare"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Drop files here to add them",
+    "msgid_plural": "",
+    "fr": "Déposez les fichiers ici pour les ajouter",
+    "de": "Dateien hier ablegen, um sie hinzuzufügen",
+    "it": "Rilascia i file qui per aggiungerli"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Folders cannot be uploaded: drop the files themselves.",
+    "msgid_plural": "",
+    "fr": "Les dossiers ne peuvent pas être chargés : déposez les fichiers eux-mêmes.",
+    "de": "Ordner können nicht hochgeladen werden: legen Sie die Dateien selbst ab.",
+    "it": "Le cartelle non possono essere caricate: rilascia direttamente i file."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "No file received. If you dropped an email from Outlook, save it to your desktop first, then drop the saved file here.",
+    "msgid_plural": "",
+    "fr": "Aucun fichier reçu. Si vous avez glissé un e-mail depuis Outlook, enregistrez-le d'abord sur votre bureau, puis déposez ici le fichier enregistré.",
+    "de": "Keine Datei empfangen. Wenn Sie eine E-Mail aus Outlook gezogen haben, speichern Sie sie zuerst auf Ihrem Desktop und legen Sie dann die gespeicherte Datei hier ab.",
+    "it": "Nessun file ricevuto. Se hai trascinato un'e-mail da Outlook, salvala prima sul desktop, poi rilascia qui il file salvato."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Unable to open the upload window.",
+    "msgid_plural": "",
+    "fr": "Impossible d'ouvrir la fenêtre de chargement.",
+    "de": "Das Upload-Fenster konnte nicht geöffnet werden.",
+    "it": "Impossibile aprire la finestra di caricamento."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Uploading…",
+    "msgid_plural": "",
+    "fr": "Chargement…",
+    "de": "Wird hochgeladen…",
+    "it": "Caricamento…"
   }
 ]
