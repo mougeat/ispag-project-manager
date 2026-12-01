@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: ispag-project-manager\n"
+"Project-Id-Version: wt\n"
 "Report-Msgid-Bugs-To: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -3484,7 +3484,15 @@ msgstr "Würde benachrichtigen"
 msgid "Access denied"
 msgstr "Zugriff verweigert"
 
-#: classes/class-ispag-price-list-check.php:673
+#: classes/class-ispag-price-list-check.php:438
+msgid "Export PDF (screen, light)"
+msgstr "PDF-Export (Bildschirm, leicht)"
+
+#: classes/class-ispag-price-list-check.php:439
+msgid "Export PDF (print, HD)"
+msgstr "PDF-Export (Druck, HD)"
+
+#: classes/class-ispag-price-list-check.php:674
 msgid "No type is included in the price list yet."
 msgstr "Es ist noch kein Typ in der Preisliste enthalten."
 
@@ -3990,133 +3998,129 @@ msgstr "⚠️ Einsatz morgen, Tank nicht geliefert: %s"
 msgid "⚠️ Intervention in %1$d days, tank not delivered: %2$s"
 msgstr "⚠️ Einsatz in %1$d Tagen, Tank nicht geliefert: %2$s"
 
-#: classes/class-ispag-standard-article-description.php:100
-msgid "Lower exchanger"
-msgstr "Unterer Wärmetauscher"
-
-#: classes/class-ispag-standard-article-description.php:106
-msgid "volume"
-msgstr "Volumen"
-
-#: classes/class-ispag-standard-article-description.php:109
-msgid "Max. pressure"
-msgstr "Max. Druck"
-
-#: classes/class-ispag-standard-article-description.php:111
-msgid "Internal exchangers"
-msgstr "Interne Wärmetauscher"
-
-#: classes/class-ispag-standard-article-description.php:126
-msgid "Inspection flange"
-msgstr "Inspektionsflansch"
-
-#: classes/class-ispag-standard-article-description.php:143
-msgid "Stainless steel"
-msgstr "Edelstahl"
-
-#: classes/class-ispag-standard-article-description.php:155
-msgid "Rigid polyurethane PU"
-msgstr "Hart-Polyurethan PU"
-
-#: classes/class-ispag-standard-article-description.php:218
-msgid "Cold water inlet / hot water outlet"
-msgstr "Kaltwassereintritt / Warmwasseraustritt"
-
-#: classes/class-ispag-standard-article-description.php:219
-msgid "Recirculation"
-msgstr "Zirkulation"
-
-#: classes/class-ispag-standard-article-description.php:220
-msgid "Drain"
-msgstr "Entleerung"
-
-#: classes/class-ispag-standard-article-description.php:221
-msgid "Service connection"
-msgstr "Service"
-
-#: classes/class-ispag-standard-article-description.php:222
-msgid "Anode"
-msgstr "Anode"
-
-#: classes/class-ispag-standard-article-description.php:223
-msgid "Sensor"
-msgstr "Fühler"
-
-#: classes/class-ispag-standard-article-description.php:224
-msgid "Electric heater"
-msgstr "Elektroheizstab"
-
-#: classes/class-ispag-standard-article-description.php:225
-msgid "Heat pump exchanger"
-msgstr "Wärmetauscher WP"
-
-#: classes/class-ispag-standard-article-description.php:226
-msgid "Heat pump and solar exchangers"
-msgstr "Wärmetauscher WP und Solar"
-
-#: classes/class-ispag-standard-article-description.php:227
-msgid "Primary exchanger"
-msgstr "Primärwärmetauscher"
-
-#: classes/class-ispag-standard-article-description.php:229
-msgid "Lower exchanger (solar)"
-msgstr "Unterer Wärmetauscher (Solar)"
-
-#: classes/class-ispag-standard-article-description.php:230
-msgid "Exchangers"
-msgstr "Wärmetauscher"
-
-#: classes/class-ispag-standard-article-description.php:231
-msgid "Heating and service"
-msgstr "Heizung und Service"
-
-#: classes/class-ispag-standard-article-description.php:232
-msgid "System flow / return"
-msgstr "Vor- / Rücklauf Anlage"
-
-#: classes/class-ispag-standard-article-description.php:233
-msgid "Vent / safety"
-msgstr "Entlüftung / Sicherheit"
-
-#: classes/class-ispag-standard-article-description.php:234
-msgid "Control instruments"
-msgstr "Kontrollinstrumente"
-
-#: classes/class-ispag-standard-article-description.php:235
-msgid "Service / electric heater"
-msgstr "Service / Elektro-Heizeinsatz"
-
-#: classes/class-ispag-standard-article-description.php:60
-msgid "effective capacity"
-msgstr "effektives Fassungsvermögen"
-
-#: classes/class-ispag-standard-article-description.php:69
-msgid "Uninsulated diameter"
-msgstr "Durchmesser ohne Isolation"
-
-#: classes/class-ispag-standard-article-description.php:70
-msgid "Insulated diameter"
-msgstr "Durchmesser mit Isolation"
-
-#: classes/class-ispag-standard-article-description.php:73
-msgid "Tipping height"
-msgstr "Kipphöhe"
-
-#: classes/class-ispag-standard-article-description.php:75
-msgid "Dimensions"
-msgstr "Abmessungen"
-
-#: classes/class-ispag-standard-article-description.php:79
-msgid "Empty weight"
-msgstr "Leergewicht"
-
-#: classes/class-ispag-standard-article-description.php:93
+#: classes/class-ispag-standard-article-description.php:104
 msgid "Max. service"
 msgstr "Max. Betrieb"
 
-#: classes/class-ispag-standard-article-description.php:99
+#: classes/class-ispag-standard-article-description.php:118
+msgid "Inspection flange"
+msgstr "Inspektionsflansch"
+
+#: classes/class-ispag-standard-article-description.php:132
+msgid "Stainless steel"
+msgstr "Edelstahl"
+
+#: classes/class-ispag-standard-article-description.php:144
+msgid "Rigid polyurethane PU"
+msgstr "Hart-Polyurethan PU"
+
+#: classes/class-ispag-standard-article-description.php:207
+msgid "Cold water inlet / hot water outlet"
+msgstr "Kaltwassereintritt / Warmwasseraustritt"
+
+#: classes/class-ispag-standard-article-description.php:208
+msgid "Recirculation"
+msgstr "Zirkulation"
+
+#: classes/class-ispag-standard-article-description.php:209
+msgid "Drain"
+msgstr "Entleerung"
+
+#: classes/class-ispag-standard-article-description.php:210
+msgid "Service connection"
+msgstr "Service"
+
+#: classes/class-ispag-standard-article-description.php:211
+msgid "Anode"
+msgstr "Anode"
+
+#: classes/class-ispag-standard-article-description.php:212
+msgid "Sensor"
+msgstr "Fühler"
+
+#: classes/class-ispag-standard-article-description.php:213
+msgid "Electric heater"
+msgstr "Elektroheizstab"
+
+#: classes/class-ispag-standard-article-description.php:214
+msgid "Heat pump exchanger"
+msgstr "Wärmetauscher WP"
+
+#: classes/class-ispag-standard-article-description.php:215
+msgid "Heat pump and solar exchangers"
+msgstr "Wärmetauscher WP und Solar"
+
+#: classes/class-ispag-standard-article-description.php:216
+msgid "Primary exchanger"
+msgstr "Primärwärmetauscher"
+
+#: classes/class-ispag-standard-article-description.php:218
+msgid "Lower exchanger (solar)"
+msgstr "Unterer Wärmetauscher (Solar)"
+
+#: classes/class-ispag-standard-article-description.php:219
+msgid "Exchangers"
+msgstr "Wärmetauscher"
+
+#: classes/class-ispag-standard-article-description.php:220
+msgid "Heating and service"
+msgstr "Heizung und Service"
+
+#: classes/class-ispag-standard-article-description.php:221
+msgid "System flow / return"
+msgstr "Vor- / Rücklauf Anlage"
+
+#: classes/class-ispag-standard-article-description.php:222
+msgid "Vent / safety"
+msgstr "Entlüftung / Sicherheit"
+
+#: classes/class-ispag-standard-article-description.php:223
+msgid "Control instruments"
+msgstr "Kontrollinstrumente"
+
+#: classes/class-ispag-standard-article-description.php:224
+msgid "Service / electric heater"
+msgstr "Service / Elektro-Heizeinsatz"
+
+#: classes/class-ispag-standard-article-description.php:61
+msgid "effective capacity"
+msgstr "effektives Fassungsvermögen"
+
+#: classes/class-ispag-standard-article-description.php:72
+msgid "Uninsulated diameter"
+msgstr "Durchmesser ohne Isolation"
+
+#: classes/class-ispag-standard-article-description.php:73
+msgid "Insulated diameter"
+msgstr "Durchmesser mit Isolation"
+
+#: classes/class-ispag-standard-article-description.php:76
+msgid "Tipping height"
+msgstr "Kipphöhe"
+
+#: classes/class-ispag-standard-article-description.php:77
+msgid "Empty weight"
+msgstr "Leergewicht"
+
+#: classes/class-ispag-standard-article-description.php:78
+msgid "Dimensions"
+msgstr "Abmessungen"
+
+#: classes/class-ispag-standard-article-description.php:89
 msgid "Upper exchanger"
 msgstr "Oberer Wärmetauscher"
+
+#: classes/class-ispag-standard-article-description.php:90
+msgid "Lower exchanger"
+msgstr "Unterer Wärmetauscher"
+
+#: classes/class-ispag-standard-article-description.php:95
+msgid "Max. pressure"
+msgstr "Max. Druck"
+
+#: classes/class-ispag-standard-article-description.php:96
+msgid "Internal exchangers"
+msgstr "Interne Wärmetauscher"
 
 #: classes/class-ispag-standard-articles-pages.php:159
 msgid "Invalid data"
