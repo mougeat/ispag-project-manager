@@ -223,22 +223,71 @@ $conception = trim((string) $article->conception);
             </table>
         </div>
         <?php if (!empty($reservations)): ?>
-        <div class="ispag-card">
+        <div class="ispag-card" id="ispag-std-reservations">
             <h5><?php esc_html_e('Reservations by project', 'creation-reservoir'); ?></h5>
-            <table class="ispag-project-table ispag-std-stock-table">
-                <thead><tr><th><?php esc_html_e('Project', 'creation-reservoir'); ?></th><th class="num"><?php esc_html_e('Quantity', 'creation-reservoir'); ?></th><th><?php esc_html_e('Reserved on', 'creation-reservoir'); ?></th></tr></thead>
+            <table class="ispag-project-table ispag-std-stock-table ispag-std-res-table" data-id="<?php echo (int) $id; ?>">
+                <thead><tr><th><?php esc_html_e('Project', 'creation-reservoir'); ?></th><th class="num"><?php esc_html_e('Quantity', 'creation-reservoir'); ?></th><th><?php esc_html_e('Reserved on', 'creation-reservoir'); ?></th><?php if (!empty($can_stock)): ?><th></th><?php endif; ?></tr></thead>
                 <tbody>
-                <?php foreach ($reservations as $res): ?>
+                <?php foreach ($reservations as $res):
+                    $res_name = $res['deal_id'] > 0 ? ($res['project'] !== '' ? $res['project'] : '#' . (int) $res['deal_id']) : __('Unknown project', 'creation-reservoir'); ?>
                     <tr>
                         <td>
                             <?php if ($res['deal_id'] > 0): ?>
-                                <a href="<?php echo esc_url(trailingslashit(get_site_url()) . 'project-detail/' . (int) $res['deal_id'] . '/'); ?>"><?php echo esc_html($res['project'] !== '' ? $res['project'] : '#' . (int) $res['deal_id']); ?></a>
+                                <a href="<?php echo esc_url(trailingslashit(get_site_url()) . 'project-detail/' . (int) $res['deal_id'] . '/'); ?>"><?php echo esc_html($res_name); ?></a>
                             <?php else: ?>
-                                <em><?php esc_html_e('Unknown project', 'creation-reservoir'); ?></em>
+                                <em><?php echo esc_html($res_name); ?></em>
                             <?php endif; ?>
                         </td>
                         <td class="num"><?php echo esc_html($fmt($res['qty'])); ?></td>
                         <td><?php echo esc_html($res['date'] !== '' ? date_i18n(get_option('date_format'), strtotime($res['date'])) : ''); ?></td>
+                        <?php if (!empty($can_stock)): ?>
+                        <td><button type="button" class="ispag-std-link is-danger ispag-std-release-open"><?php esc_html_e('Release', 'creation-reservoir'); ?></button></td>
+                        <?php endif; ?>
+                    </tr>
+                    <?php if (!empty($can_stock)): ?>
+                    <tr class="ispag-std-release-panel" hidden data-line="<?php echo (int) $res['line_id']; ?>">
+                        <td colspan="4">
+                            <div class="ispag-std-alert is-danger">
+                                <strong><?php esc_html_e('Release this reservation?', 'creation-reservoir'); ?></strong>
+                                <ul>
+                                    <li><?php echo esc_html(sprintf(__('The %1$s reserved are no longer held for %2$s: they go back to the free stock.', 'creation-reservoir'), $fmt($res['qty']), $res_name)); ?></li>
+                                    <li><strong><?php esc_html_e('If the purchase request of this project was already generated, this quantity is NOT in it (the stock was covering it): it will not be ordered unless you add it yourself. Check the project before releasing.', 'creation-reservoir'); ?></strong></li>
+                                    <li><?php esc_html_e('No stock movement is created: the physical stock does not change, only the free stock goes up.', 'creation-reservoir'); ?></li>
+                                    <li><?php esc_html_e('This cannot be undone from this page.', 'creation-reservoir'); ?></li>
+                                </ul>
+                                <label><input type="checkbox" class="ispag-std-release-ok"> <?php esc_html_e('I understand and I have checked the project.', 'creation-reservoir'); ?></label>
+                                <div class="ispag-std-release-actions">
+                                    <button type="button" class="ispag-btn ispag-btn-red-outlined ispag-std-release-confirm" disabled><?php esc_html_e('Release the stock', 'creation-reservoir'); ?></button>
+                                    <button type="button" class="ispag-btn ispag-btn-secondary-outlined ispag-std-release-cancel"><?php esc_html_e('Cancel', 'creation-reservoir'); ?></button>
+                                    <span class="ispag-std-msg"></span>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <?php endif; ?>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+        <?php endif; ?>
+        <?php if (!empty($waiting)): ?>
+        <div class="ispag-card" id="ispag-std-waiting">
+            <h5><?php esc_html_e('Projects waiting for this stock', 'creation-reservoir'); ?></h5>
+            <p class="description"><?php echo esc_html(sprintf(__('%s in free stock. These project lines have no reservation and no purchase request yet: reserving holds the stock for the line, and only the missing quantity will be ordered.', 'creation-reservoir'), $fmt($stock['free']))); ?></p>
+            <table class="ispag-project-table ispag-std-stock-table ispag-std-wait-table" data-id="<?php echo (int) $id; ?>">
+                <thead><tr><th><?php esc_html_e('Project', 'creation-reservoir'); ?></th><th class="num"><?php esc_html_e('Quantity needed', 'creation-reservoir'); ?></th><?php if (!empty($can_stock)): ?><th></th><?php endif; ?></tr></thead>
+                <tbody>
+                <?php foreach ($waiting as $w):
+                    $w_name = $w['deal_id'] > 0 ? ($w['project'] !== '' ? $w['project'] : '#' . (int) $w['deal_id']) : __('Unknown project', 'creation-reservoir'); ?>
+                    <tr data-line="<?php echo (int) $w['line_id']; ?>">
+                        <td>
+                            <?php if ($w['deal_id'] > 0): ?><a href="<?php echo esc_url(trailingslashit(get_site_url()) . 'project-detail/' . (int) $w['deal_id'] . '/'); ?>"><?php echo esc_html($w_name); ?></a><?php else: ?><em><?php echo esc_html($w_name); ?></em><?php endif; ?>
+                            <?php if ($w['quotation']): ?><span class="ispag-std-badge"><?php esc_html_e('Quotation', 'creation-reservoir'); ?></span><?php endif; ?>
+                        </td>
+                        <td class="num"><?php echo esc_html($fmt($w['qty'])); ?></td>
+                        <?php if (!empty($can_stock)): ?>
+                        <td><button type="button" class="ispag-btn ispag-btn-primary ispag-std-reserve"><?php echo esc_html(sprintf(__('Reserve %s', 'creation-reservoir'), $fmt(min($w['qty'], $stock['free'])))); ?></button> <span class="ispag-std-msg"></span></td>
+                        <?php endif; ?>
                     </tr>
                 <?php endforeach; ?>
                 </tbody>

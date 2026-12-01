@@ -136,3 +136,10 @@
 .ispag-std-link-msg { margin:0 0 8px; font-size:13px; font-weight:600; color:#1a7f37; min-height:0; }
 .ispag-std-link-msg.is-error { color:#b32d2e; }
 .ispag-std-link-msg:empty { display:none; }
+
+/* Onglet Stock : libération d'une réservation et projets en attente */
+.ispag-std-release-panel[hidden] { display: none; }
+.ispag-std-alert.is-danger { background:#fdecea; border-color:#f1aeb5; color:#58151c; margin:.4rem 0; }
+.ispag-std-alert.is-danger ul { margin:.4rem 0 .6rem 1.2rem; list-style:disc; }
+.ispag-std-release-actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:.6rem; }
+.ispag-std-wait-table { max-width: 640px; }
