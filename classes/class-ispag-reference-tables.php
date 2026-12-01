@@ -44,6 +44,7 @@ class ISPAG_Reference_Tables {
         add_action('admin_enqueue_scripts', [self::class, 'enqueue']);
         add_action('init', [self::class, 'ensure_columns']);
         add_action('init', [self::class, 'ensure_families']);
+        add_action('init', [self::class, 'ensure_connection_functions']);
         add_filter('ispag_default_supplier_for_type', [self::class, 'default_supplier_for_type'], 10, 2);
         add_filter('ispag_first_supplier_for_article', [self::class, 'first_supplier_for_article'], 10, 2);
     }
@@ -375,6 +376,109 @@ class ISPAG_Reference_Tables {
     }
 
     /** Mémoire de families() pour la durée de la requête (vidée quand la table des familles change). */
+    // ---------------------------------------------------------------- Fonctions des piquages / accessoires (configuration technique des articles standard)
+
+    private static $fn_cache = null;
+
+    public static function reset_connection_functions() {
+        self::$fn_cache = null;
+    }
+
+    /**
+     * Lignes d'origine de la liste « Connection functions » : [clé, genre, nom, traductions, pluriel, traductions du pluriel, suffixe, traductions du suffixe].
+     * Genre : port = piquage (diamètre, quantité, hauteur) ; accessory = simple mention dans la description.
+     * Traductions DE / IT / accessoires ajoutées par Claude : à relire.
+     */
+    public static function default_connection_functions() {
+        return [
+            ['inlet', 'port', 'Inlet', ['fr' => 'Entrée', 'de' => 'Eingang', 'it' => 'Ingresso'], 'Inlets', ['fr' => 'Entrées', 'de' => 'Eingänge', 'it' => 'Ingressi']],
+            ['outlet', 'port', 'Outlet', ['fr' => 'Sortie', 'de' => 'Ausgang', 'it' => 'Uscita'], 'Outlets', ['fr' => 'Sorties', 'de' => 'Ausgänge', 'it' => 'Uscite']],
+            ['sensor', 'port', 'Sensor', ['fr' => 'Sonde', 'de' => 'Fühler', 'it' => 'Sonda'], 'Sensors', ['fr' => 'Sondes', 'de' => 'Fühler', 'it' => 'Sonde']],
+            ['heating_and_service', 'port', 'Sleeve', ['fr' => 'Manchon', 'de' => 'Muffe', 'it' => 'Manicotto'], 'Sleeves', ['fr' => 'Manchons', 'de' => 'Muffen', 'it' => 'Manicotti'],
+                'for heating element and connection', ['fr' => 'pour corps de chauffe et raccordement', 'de' => 'für Heizeinsatz und Anschluss', 'it' => 'per corpo riscaldante e raccordo']],
+            ['drain', 'port', 'Drain', ['fr' => 'Vidange', 'de' => 'Entleerung', 'it' => 'Scarico'], 'Drains', ['fr' => 'Vidanges', 'de' => 'Entleerungen', 'it' => 'Scarichi']],
+            ['anode', 'port', 'Anode', ['fr' => 'Anode', 'de' => 'Anode', 'it' => 'Anodo'], 'Anodes', ['fr' => 'Anodes', 'de' => 'Anoden', 'it' => 'Anodi']],
+            ['recirculation', 'port', 'Recirculation connection', ['fr' => 'Raccord de circulation', 'de' => 'Zirkulationsanschluss', 'it' => 'Raccordo di ricircolo'],
+                'Recirculation connections', ['fr' => 'Raccords de circulation', 'de' => 'Zirkulationsanschlüsse', 'it' => 'Raccordi di ricircolo']],
+            ['service', 'port', 'Service connection', ['fr' => 'Raccord de service', 'de' => 'Serviceanschluss', 'it' => 'Raccordo di servizio'],
+                'Service connections', ['fr' => 'Raccords de service', 'de' => 'Serviceanschlüsse', 'it' => 'Raccordi di servizio']],
+            ['electric_heater', 'port', 'Electric heater', ['fr' => 'Corps de chauffe électrique', 'de' => 'Elektro-Heizeinsatz', 'it' => 'Resistenza elettrica'],
+                'Electric heaters', ['fr' => 'Corps de chauffe électriques', 'de' => 'Elektro-Heizeinsätze', 'it' => 'Resistenze elettriche']],
+            ['bent_tube', 'accessory', 'Bent tube', ['fr' => 'Tube coudé', 'de' => 'Gebogenes Rohr', 'it' => 'Tubo curvo']],
+            ['deflector_plate', 'accessory', 'Deflector plate', ['fr' => 'Tôle de déflexion', 'de' => 'Prallblech', 'it' => 'Lamiera deflettrice']],
+            ['cold_water_in_u_hot_out', 'port', 'Cold water inlet / hot water outlet', ['fr' => 'Entrée eau froide / sortie ECS', 'de' => 'Kaltwassereintritt / Warmwasseraustritt', 'it' => 'Ingresso acqua fredda / uscita ACS']],
+            ['hp_exchanger', 'port', 'Heat pump exchanger', ['fr' => 'Échangeur PAC', 'de' => 'Wärmetauscher WP', 'it' => 'Scambiatore pompa di calore']],
+            ['hp_and_solar_exchangers', 'port', 'Heat pump and solar exchangers', ['fr' => 'Échangeurs PAC et solaire', 'de' => 'Wärmetauscher WP und Solar', 'it' => 'Scambiatori pompa di calore e solare']],
+            ['primary_exchanger', 'port', 'Primary exchanger', ['fr' => 'Échangeur primaire', 'de' => 'Primärwärmetauscher', 'it' => 'Scambiatore primario']],
+            ['upper_exchanger', 'port', 'Upper exchanger', ['fr' => 'Échangeur haut', 'de' => 'Oberer Wärmetauscher', 'it' => 'Scambiatore superiore']],
+            ['lower_solar_exchanger', 'port', 'Lower exchanger (solar)', ['fr' => 'Échangeur bas (solaire)', 'de' => 'Unterer Wärmetauscher (Solar)', 'it' => 'Scambiatore inferiore (solare)']],
+            ['exchangers', 'port', 'Exchangers', ['fr' => 'Échangeurs', 'de' => 'Wärmetauscher', 'it' => 'Scambiatori']],
+            ['system_in_out', 'port', 'System flow / return', ['fr' => 'Départ / retour installation', 'de' => 'Vor- / Rücklauf Anlage', 'it' => 'Mandata / ritorno impianto']],
+            ['vent_safety', 'port', 'Vent / safety', ['fr' => 'Purge / sécurité', 'de' => 'Entlüftung / Sicherheit', 'it' => 'Sfiato / sicurezza']],
+            ['control_instruments', 'port', 'Control instruments', ['fr' => 'Instruments de contrôle', 'de' => 'Kontrollinstrumente', 'it' => 'Strumenti di controllo']],
+            ['service_electric_heater', 'port', 'Service / electric heater', ['fr' => 'Service / corps de chauffe électrique', 'de' => 'Service / Elektro-Heizeinsatz', 'it' => 'Servizio / resistenza elettrica']],
+        ];
+    }
+
+    /** Crée la table « Connection functions » (Reference tables) et la remplit avec les fonctions d'origine, une seule fois. */
+    public static function ensure_connection_functions() {
+        if (get_option('ispag_ref_conn_functions_table')) return;
+        global $wpdb;
+        $table = $wpdb->prefix . 'achats_connection_functions';
+        $wpdb->query("CREATE TABLE IF NOT EXISTS `{$table}` (
+            `Id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+            `slug` VARCHAR(60) NOT NULL,
+            `kind` VARCHAR(12) NOT NULL DEFAULT 'port',
+            `name` VARCHAR(150) NOT NULL,
+            `name_i18n` LONGTEXT NULL,
+            `plural` VARCHAR(150) NOT NULL DEFAULT '',
+            `plural_i18n` LONGTEXT NULL,
+            `suffix` VARCHAR(200) NOT NULL DEFAULT '',
+            `suffix_i18n` LONGTEXT NULL,
+            `sort` INT NOT NULL DEFAULT 0,
+            PRIMARY KEY (`Id`),
+            UNIQUE KEY `slug` (`slug`)
+        ) " . $wpdb->get_charset_collate());
+        if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $table)) !== $table) return;
+        if (!(int) $wpdb->get_var("SELECT COUNT(*) FROM `{$table}`")) {
+            $i = 0;
+            foreach (self::default_connection_functions() as $r) {
+                $wpdb->insert($table, [
+                    'slug' => $r[0], 'kind' => $r[1], 'name' => $r[2], 'name_i18n' => wp_json_encode($r[3], JSON_UNESCAPED_UNICODE),
+                    'plural' => $r[4] ?? '', 'plural_i18n' => isset($r[5]) ? wp_json_encode($r[5], JSON_UNESCAPED_UNICODE) : null,
+                    'suffix' => $r[6] ?? '', 'suffix_i18n' => isset($r[7]) ? wp_json_encode($r[7], JSON_UNESCAPED_UNICODE) : null,
+                    'sort' => ++$i,
+                ]);
+            }
+        }
+        update_option('ispag_ref_conn_functions_table', 1, true);
+        self::reset_connection_functions();
+    }
+
+    /**
+     * Fonctions de piquage / accessoires dans la langue demandée (langue active par défaut), dans l'ordre de la liste :
+     * [clé => ['kind' => 'port'|'accessory', 'name' => …, 'plural' => …, 'suffix' => …]]. [] si la table n'existe pas encore.
+     */
+    public static function connection_functions($lang = '') {
+        if (!get_option('ispag_ref_conn_functions_table')) return [];
+        $lang = $lang !== '' ? strtolower($lang) : self::current_lang();
+        if (self::$fn_cache === null) {
+            global $wpdb;
+            self::$fn_cache = (array) $wpdb->get_results("SELECT slug, kind, name, name_i18n, plural, plural_i18n, suffix, suffix_i18n FROM `{$wpdb->prefix}achats_connection_functions` ORDER BY sort ASC, Id ASC");
+        }
+        $out = [];
+        foreach (self::$fn_cache as $r) {
+            if ($r->slug === '') continue;
+            $out[(string) $r->slug] = [
+                'kind'   => $r->kind === 'accessory' ? 'accessory' : 'port',
+                'name'   => self::localize($r->name, $r->name_i18n ?? null, $lang),
+                'plural' => (string) $r->plural !== '' ? self::localize($r->plural, $r->plural_i18n ?? null, $lang) : '',
+                'suffix' => (string) $r->suffix !== '' ? self::localize($r->suffix, $r->suffix_i18n ?? null, $lang) : '',
+            ];
+        }
+        return $out;
+    }
+
     private static $families_cache = null;
 
     public static function reset_families() {
@@ -603,6 +707,22 @@ class ISPAG_Reference_Tables {
                 ],
                 'usage' => [['table' => 'achats_type_prestations', 'column' => 'family', 'value' => 'slug']],
                 'on_change' => [self::class, 'reset_families'],
+            ],
+            'connection_functions' => [
+                'title' => 'Connection functions', 'table' => 'achats_connection_functions', 'pk' => 'Id', 'order' => 'sort', 'hide_id' => true, 'sortable' => true,
+                'description' => 'List offered in the « Connections (ports) » form of the technical configuration of a standard article, and used to write its description. One list for all articles. A function can also be typed by hand when editing an article. Plural and suffix are optional (e.g. Sleeve / Sleeves / for heating element and connection).',
+                'columns' => [
+                    'sort'        => ['label' => 'Order', 'type' => 'int', 'list' => true],
+                    'slug'        => ['label' => 'Key', 'type' => 'key', 'maxlen' => 60, 'required' => true, 'unique' => true, 'list' => true, 'help' => 'Technical identifier saved in the article. Do not change it once articles use it.'],
+                    'kind'        => ['label' => 'Kind', 'type' => 'select', 'list' => true, 'default' => 'port', 'options' => ['port' => 'Connection (size, quantity, height)', 'accessory' => 'Accessory (simple mention)']],
+                    'name'        => ['label' => 'Name', 'type' => 'text', 'required' => true, 'list' => true, 'help' => 'Singular, in English.'],
+                    'name_i18n'   => ['label' => 'Name (translations)', 'type' => 'i18n', 'list' => true],
+                    'plural'      => ['label' => 'Plural', 'type' => 'text', 'help' => 'Used when the quantity is above 1. Leave empty to keep the singular.'],
+                    'plural_i18n' => ['label' => 'Plural (translations)', 'type' => 'i18n'],
+                    'suffix'      => ['label' => 'Text after the size', 'type' => 'text', 'help' => 'Optional, e.g. « for heating element and connection ».'],
+                    'suffix_i18n' => ['label' => 'Text after the size (translations)', 'type' => 'i18n'],
+                ],
+                'on_change' => [self::class, 'reset_connection_functions'],
             ],
             'slug_phase' => [
                 'title' => 'Project phases', 'table' => 'achats_slug_phase', 'pk' => 'Id', 'order' => 'Ordre',
