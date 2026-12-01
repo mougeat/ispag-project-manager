@@ -49696,5 +49696,32 @@
     "fr": "Service / corps de chauffe électrique",
     "de": "Service / Elektro-Heizeinsatz",
     "it": "Servizio / resistenza elettrica"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Connections (ports)",
+    "msgid_plural": "",
+    "fr": "Piquages (ports)",
+    "de": "Anschlüsse (Ports)",
+    "it": "Raccordi (ports)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Add a connection",
+    "msgid_plural": "",
+    "fr": "Ajouter un piquage",
+    "de": "Anschluss hinzufügen",
+    "it": "Aggiungi un raccordo"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "— Choose —",
+    "msgid_plural": "",
+    "fr": "— Choisir —",
+    "de": "— Wählen —",
+    "it": "— Scegli —"
   }
 ]

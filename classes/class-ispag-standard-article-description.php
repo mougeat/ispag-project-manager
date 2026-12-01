@@ -194,6 +194,11 @@ class ISPAG_Standard_Article_Description {
         return null;
     }
 
+    /** Fonctions de piquage proposées dans le formulaire de la fiche : clé => libellé traduit. */
+    public static function function_options() {
+        return self::connection_labels();
+    }
+
     private static function connection_labels() {
         return [
             'cold_water_in_u_hot_out' => __('Cold water inlet / hot water outlet', 'creation-reservoir'),

@@ -258,6 +258,63 @@
             .catch(function (err) { f.classList.add('is-error'); say(f, err.message, true); });
     });
 
+    // Formulaire des piquages : complète la clé « ports » du JSON de la configuration technique
+    (function () {
+        var ed = document.querySelector('.ispag-std-ports');
+        var ta = document.querySelector('.ispag-std-json');
+        if (!ed || !ta) return;
+        var body = ed.querySelector('tbody');
+        var tpl = ed.querySelector('template');
+        function parse() {
+            try { var o = JSON.parse(ta.value || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : null; } catch (e) { return null; }
+        }
+        function addRow(p) {
+            var tr = tpl.content.firstElementChild.cloneNode(true);
+            var sel = tr.querySelector('[data-k="function"]');
+            if (p.function && !sel.querySelector('option[value="' + p.function.replace(/"/g, '') + '"]')) {   // fonction hors liste : conservée telle quelle
+                var o = document.createElement('option'); o.value = p.function; o.textContent = p.function; sel.appendChild(o);
+            }
+            sel.value = p.function || '';
+            tr.querySelector('[data-k="size"]').value = p.size || '';
+            tr.querySelector('[data-k="qty"]').value = p.qty || '';
+            tr.querySelector('[data-k="height_mm"]').value = p.height_mm || '';
+            body.appendChild(tr);
+        }
+        function render() {
+            body.innerHTML = '';
+            var o = parse();
+            ((o && Array.isArray(o.ports)) ? o.ports : []).forEach(function (p) { if (p && typeof p === 'object') addRow(p); });
+        }
+        function sync() {
+            var o = parse();
+            if (!o) { say(ta, ispagStd.error, true); return; }
+            var ports = [];
+            body.querySelectorAll('tr').forEach(function (tr) {
+                var fn = tr.querySelector('[data-k="function"]').value;
+                if (!fn) return;
+                var p = { function: fn };
+                var size = tr.querySelector('[data-k="size"]').value.trim();
+                var qty = parseInt(tr.querySelector('[data-k="qty"]').value, 10);
+                var h = parseFloat(tr.querySelector('[data-k="height_mm"]').value);
+                if (size) p.size = size;
+                if (qty > 0) p.qty = qty;
+                if (!isNaN(h)) p.height_mm = h;
+                ports.push(p);
+            });
+            if (ports.length) o.ports = ports; else delete o.ports;
+            ta.value = JSON.stringify(o, null, 2);
+            ta.dispatchEvent(new Event('change', { bubbles: true }));   // enregistrement par le gestionnaire commun
+        }
+        ed.addEventListener('change', sync);
+        ed.addEventListener('click', function (e) {
+            if (e.target.closest('.ispag-std-port-add')) { addRow({}); return; }
+            var del = e.target.closest('.ispag-std-port-del');
+            if (del) { del.closest('tr').remove(); sync(); }
+        });
+        ta.addEventListener('change', function (e) { if (e.isTrusted) render(); });   // saisie directe dans le JSON : le formulaire suit
+        render();
+    })();
+
     // Changement de prix (vente / achat) : recharge la fiche pour afficher le nouveau prix et l'historique
     document.addEventListener('submit', function (e) {
         var form = e.target.closest('.ispag-std-price-form');
