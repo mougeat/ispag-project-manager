@@ -273,7 +273,7 @@ $conception = trim((string) $article->conception);
         <?php if (!empty($waiting)): ?>
         <div class="ispag-card" id="ispag-std-waiting">
             <h5><?php esc_html_e('Projects waiting for this stock', 'creation-reservoir'); ?></h5>
-            <p class="description"><?php echo esc_html(sprintf(__('%s in free stock. These project lines have no reservation and no purchase request yet: reserving holds the stock for the line, and only the missing quantity will be ordered.', 'creation-reservoir'), $fmt($stock['free']))); ?></p>
+            <p class="description"><?php echo esc_html(sprintf(__('%s in free stock. These order lines (quotations are not listed) have no reservation and no purchase request yet: reserving holds the stock for the line, and only the missing quantity will be ordered.', 'creation-reservoir'), $fmt($stock['free']))); ?></p>
             <table class="ispag-project-table ispag-std-stock-table ispag-std-wait-table" data-id="<?php echo (int) $id; ?>">
                 <thead><tr><th><?php esc_html_e('Project', 'creation-reservoir'); ?></th><th class="num"><?php esc_html_e('Quantity needed', 'creation-reservoir'); ?></th><?php if (!empty($can_stock)): ?><th></th><?php endif; ?></tr></thead>
                 <tbody>
@@ -282,7 +282,6 @@ $conception = trim((string) $article->conception);
                     <tr data-line="<?php echo (int) $w['line_id']; ?>">
                         <td>
                             <?php if ($w['deal_id'] > 0): ?><a href="<?php echo esc_url(trailingslashit(get_site_url()) . 'project-detail/' . (int) $w['deal_id'] . '/'); ?>"><?php echo esc_html($w_name); ?></a><?php else: ?><em><?php echo esc_html($w_name); ?></em><?php endif; ?>
-                            <?php if ($w['quotation']): ?><span class="ispag-std-badge"><?php esc_html_e('Quotation', 'creation-reservoir'); ?></span><?php endif; ?>
                         </td>
                         <td class="num"><?php echo esc_html($fmt($w['qty'])); ?></td>
                         <?php if (!empty($can_stock)): ?>
