@@ -61,6 +61,10 @@ class ISPAG_Standard_Article_Description {
         if ($effective !== '') $first .= ' (' . __('effective capacity', 'creation-reservoir') . ' ' . $effective . ' L)';
         $out[] = $first . ', ' . self::material($material);
 
+        // Type = série du JSON (ex. WP2X) ; jamais la marque (« brand »), et le mot TML est retiré s'il se trouve dans la série
+        $series = trim(preg_replace('/\bTML\b/i', '', (string) ($c['series'] ?? '')));
+        if ($series !== '') $out[] = __('Type', 'creation-reservoir') . $sep . $series;
+
         $dims = [];
         $diameter = self::num($c['diameter_mm'] ?? null);
         $outer    = self::num($c['ext_diameter_mm'] ?? null);
