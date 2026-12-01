@@ -95,20 +95,20 @@ class ISPAG_Standard_Articles_Pages {
     }
 
     /**
-     * Lignes de projet du catalogue qui attendent ce stock : aucune réservation et demande d'achat pas encore générée
-     * (une ligne dont la demande d'achat existe déjà n'est pas proposée : elle serait commandée ET réservée).
-     * @return array[] ['line_id', 'deal_id', 'project', 'qty', 'quotation']
+     * Lignes de COMMANDES (pas les devis / offres) du catalogue qui attendent ce stock : aucune réservation et demande d'achat
+     * pas encore générée (une ligne dont la demande d'achat existe déjà n'est pas proposée : elle serait commandée ET réservée).
+     * @return array[] ['line_id', 'deal_id', 'project', 'qty']
      */
     public static function lines_needing_stock($article_id, $limit = 20): array {
         global $wpdb;
         if (!class_exists('ISPAG_Stock_Rules')) return [];
         $p = $wpdb->prefix;
         $rows = $wpdb->get_results($wpdb->prepare(
-            "SELECT d.Id, d.hubspot_deal_id, d.Qty,
-                    (SELECT l.isQotation FROM {$p}achats_liste_commande l WHERE l.hubspot_deal_id = d.hubspot_deal_id LIMIT 1) AS isQotation
+            "SELECT d.Id, d.hubspot_deal_id, d.Qty
                FROM {$p}achats_details_commande d
               WHERE d.IdArticleStandard = %d AND d.archive = 0 AND d.Qty > 0
                 AND (d.DemandeAchatOk IS NULL OR d.DemandeAchatOk <> 1)
+                AND NOT EXISTS (SELECT 1 FROM {$p}achats_liste_commande l WHERE l.hubspot_deal_id = d.hubspot_deal_id AND l.isQotation = 1)
               ORDER BY d.Id ASC LIMIT 200",
             (int) $article_id
         ));
@@ -120,7 +120,6 @@ class ISPAG_Standard_Articles_Pages {
                 'deal_id'   => (int) $r->hubspot_deal_id,
                 'project'   => ISPAG_Stock_Movements::project_label((int) $r->hubspot_deal_id),
                 'qty'       => (float) $r->Qty,
-                'quotation' => (int) $r->isQotation === 1,
             ];
             if (count($out) >= $limit) break;
         }

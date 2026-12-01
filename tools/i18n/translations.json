@@ -49304,11 +49304,11 @@
   {
     "domain": "creation-reservoir",
     "msgctxt": "",
-    "msgid": "%s in free stock. These project lines have no reservation and no purchase request yet: reserving holds the stock for the line, and only the missing quantity will be ordered.",
+    "msgid": "%s in free stock. These order lines (quotations are not listed) have no reservation and no purchase request yet: reserving holds the stock for the line, and only the missing quantity will be ordered.",
     "msgid_plural": "",
-    "fr": "%s en stock libre. Ces lignes de projet n'ont ni réservation ni demande d'achat : réserver retient le stock pour la ligne, et seule la quantité manquante sera commandée.",
-    "de": "%s im freien Bestand. Diese Projektzeilen haben weder eine Reservierung noch eine Einkaufsanfrage: Reservieren hält den Bestand für die Zeile zurück, nur die fehlende Menge wird bestellt.",
-    "it": "%s in scorta libera. Queste righe di progetto non hanno né prenotazione né richiesta d'acquisto: prenotare riserva la scorta per la riga e verrà ordinata solo la quantità mancante."
+    "fr": "%s en stock libre. Ces lignes de commande (les devis ne sont pas listés) n'ont ni réservation ni demande d'achat : réserver retient le stock pour la ligne, et seule la quantité manquante sera commandée.",
+    "de": "%s im freien Bestand. Diese Bestellzeilen (Angebote werden nicht aufgeführt) haben weder eine Reservierung noch eine Einkaufsanfrage: Reservieren hält den Bestand für die Zeile zurück, nur die fehlende Menge wird bestellt.",
+    "it": "%s in scorta libera. Queste righe d'ordine (i preventivi non sono elencati) non hanno né prenotazione né richiesta d'acquisto: prenotare riserva la scorta per la riga e verrà ordinata solo la quantità mancante."
   },
   {
     "domain": "creation-reservoir",
