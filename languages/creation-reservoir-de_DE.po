@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: wt\n"
+"Project-Id-Version: ispag-project-manager\n"
 "Report-Msgid-Bugs-To: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -205,75 +205,79 @@ msgstr "Technische Einschränkungen und Materialien (Datei tank_data.json des Ta
 msgid "The article could not be moved."
 msgstr "Der Artikel konnte nicht verschoben werden."
 
-#: classes/class-ispag-ajax-handler.php:1061
+#: classes/class-ispag-ajax-handler.php:1066
 msgid "Sub-families"
 msgstr "Unterfamilien"
 
-#: classes/class-ispag-ajax-handler.php:1065
+#: classes/class-ispag-ajax-handler.php:1070
 msgid "Select article type to continue"
 msgstr "Wählen Sie den Artikeltyp, um fortzufahren"
 
-#: classes/class-ispag-ajax-handler.php:1068
+#: classes/class-ispag-ajax-handler.php:1073
 msgid "No article type has an active article. Reactivate an article in the standard articles list."
 msgstr "Kein Artikeltyp hat einen aktiven Artikel. Aktivieren Sie einen Artikel in der Liste der Standardartikel erneut."
 
-#: classes/class-ispag-ajax-handler.php:1069
+#: classes/class-ispag-ajax-handler.php:1074
 msgid "No service types defined (table achats_type_prestations is empty)."
 msgstr "Keine Leistungsart definiert (die Tabelle achats_type_prestations ist leer)."
 
-#: classes/class-ispag-ajax-handler.php:1086
+#: classes/class-ispag-ajax-handler.php:1091
 msgid "%s: select sub-family to continue"
 msgstr "%s: Wählen Sie die Unterfamilie, um fortzufahren"
 
-#: classes/class-ispag-ajax-handler.php:1092
+#: classes/class-ispag-ajax-handler.php:1097
 msgid "%s (no sub-family)"
 msgstr "%s (ohne Unterfamilie)"
 
-#: classes/class-ispag-ajax-handler.php:1177
+#: classes/class-ispag-ajax-handler.php:1182
 msgid "This article belongs to an order, not to an offer: it cannot be deleted because purchases, plans, deliveries and invoicing may rely on it. Only an administrator can delete it."
 msgstr "Dieser Artikel gehört zu einem Auftrag und nicht zu einem Angebot: Er kann nicht gelöscht werden, da Einkäufe, Pläne, Lieferungen und die Fakturierung davon abhängen können. Nur ein Administrator kann ihn löschen."
 
-#: classes/class-ispag-ajax-handler.php:1183
+#: classes/class-ispag-ajax-handler.php:1188
 msgid "This article belongs to an order, not to an offer. Deleting it may break purchases, plans, deliveries and invoicing that rely on it, and cannot be undone. Delete it anyway?"
 msgstr "Dieser Artikel gehört zu einem Auftrag und nicht zu einem Angebot. Das Löschen kann Einkäufe, Pläne, Lieferungen und die Fakturierung stören, die davon abhängen, und ist nicht rückgängig zu machen. Trotzdem löschen?"
 
-#: classes/class-ispag-ajax-handler.php:1223
+#: classes/class-ispag-ajax-handler.php:1228
 msgid "Unauthorized or empty selection"
 msgstr "Auswahl nicht zulässig oder leer"
 
-#: classes/class-ispag-ajax-handler.php:1289
+#: classes/class-ispag-ajax-handler.php:1294
 msgid "%d article deleted"
 msgid_plural "%d articles deleted"
 msgstr[0] "%d Artikel gelöscht"
 msgstr[1] "%d Artikel gelöscht"
 
-#: classes/class-ispag-ajax-handler.php:1332
+#: classes/class-ispag-ajax-handler.php:1337
 msgid "%d selected article is concerned."
 msgid_plural "%d selected articles are concerned."
 msgstr[0] "%d ausgewählter Artikel ist betroffen."
 msgstr[1] "%d ausgewählte Artikel sind betroffen."
 
-#: classes/class-ispag-ajax-handler.php:1416
+#: classes/class-ispag-ajax-handler.php:138
+msgid "No article was found in this group, nothing was renamed."
+msgstr "In dieser Gruppe wurde kein Artikel gefunden, es wurde nichts umbenannt."
+
+#: classes/class-ispag-ajax-handler.php:1421
 msgid "Bulk update applied successfully"
 msgstr "Sammelaktualisierung erfolgreich angewendet"
 
-#: classes/class-ispag-ajax-handler.php:186
+#: classes/class-ispag-ajax-handler.php:191
 msgid "Unknown source"
 msgstr "Unbekannte Quelle"
 
-#: classes/class-ispag-ajax-handler.php:194
+#: classes/class-ispag-ajax-handler.php:199
 msgid "Field not allowed"
 msgstr "Feld nicht zulässig"
 
-#: classes/class-ispag-ajax-handler.php:264
+#: classes/class-ispag-ajax-handler.php:269
 msgid "Updated"
 msgstr "Aktualisiert"
 
-#: classes/class-ispag-ajax-handler.php:420
+#: classes/class-ispag-ajax-handler.php:425
 msgid "Ctrl + Enter to save"
 msgstr "Strg + Eingabe zum Speichern"
 
-#: classes/class-ispag-ajax-handler.php:528
+#: classes/class-ispag-ajax-handler.php:533
 msgid "Missing parameters."
 msgstr "Fehlende Parameter."
 
@@ -281,7 +285,7 @@ msgstr "Fehlende Parameter."
 msgid "Article not found"
 msgstr "Artikel nicht gefunden"
 
-#: classes/class-ispag-ajax-handler.php:659
+#: classes/class-ispag-ajax-handler.php:664
 msgid "The delivery date cannot be before the factory departure date."
 msgstr "Das Lieferdatum darf nicht vor dem Abgangsdatum ab Werk liegen."
 
