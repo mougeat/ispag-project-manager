@@ -50065,5 +50065,32 @@
     "fr": "Ce groupe n'existe pas dans cet achat ni dans son projet.",
     "de": "Diese Gruppe existiert weder in diesem Einkauf noch in seinem Projekt.",
     "it": "Questo gruppo non esiste in questo acquisto né nel suo progetto."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Also add to the project",
+    "msgid_plural": "",
+    "fr": "Ajouter aussi au projet",
+    "de": "Auch zum Projekt hinzufügen",
+    "it": "Aggiungi anche al progetto"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "This order is not linked to a project.",
+    "msgid_plural": "",
+    "fr": "Cette commande n'est pas liée à un projet.",
+    "de": "Diese Bestellung ist nicht mit einem Projekt verknüpft.",
+    "it": "Questo ordine non è collegato a un progetto."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "The project is now an order: articles can no longer be added.",
+    "msgid_plural": "",
+    "fr": "Le projet est désormais une commande : il n'est plus possible d'ajouter des articles.",
+    "de": "Das Projekt ist jetzt ein Auftrag: Artikel können nicht mehr hinzugefügt werden.",
+    "it": "Il progetto è ora un ordine: non è più possibile aggiungere articoli."
   }
 ]
