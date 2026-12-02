@@ -652,6 +652,8 @@ class ISPAG_Ajax_Handler
         // Le prix de vente n'est montré qu'avec le droit manage_order (comme le champ prix du formulaire)
         $show_price = current_user_can('manage_order');
         $prices     = $show_price ? $repo->get_current_sales_prices(array_column($titles, 'id')) : [];
+        // Monnaie du site (réglage wpcb_currency, comme les totaux de la page projet) : jamais écrite en dur
+        $currency   = trim((string) get_option('wpcb_currency'));
 
         ob_start();
         ?>
@@ -666,7 +668,7 @@ class ISPAG_Ajax_Handler
                     <div class="ispag-picker-cards">
                         <?php foreach ($titles as $t):
                             $price = $prices[(int) $t['id']] ?? 0;
-                            $price_txt = $price > 0 ? number_format($price, 2, '.', "'") . ' CHF' : '-';
+                            $price_txt = $price > 0 ? number_format($price, 2, '.', "'") . ($currency !== '' ? ' ' . $currency : '') : '-';
                             ?>
                             <button type="button" class="ispag-picker-card" data-id="<?= esc_attr($t['id']) ?>" data-title="<?= esc_attr($t['title']) ?>" data-search="<?= esc_attr(strtolower(remove_accents($t['title']))) ?>">
                                 <span class="ispag-picker-card-title"><?= esc_html($t['title']) ?></span>
