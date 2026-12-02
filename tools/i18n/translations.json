@@ -50092,5 +50092,32 @@
     "fr": "Le projet est désormais une commande : il n'est plus possible d'ajouter des articles.",
     "de": "Das Projekt ist jetzt ein Auftrag: Artikel können nicht mehr hinzugefügt werden.",
     "it": "Il progetto è ora un ordine: non è più possibile aggiungere articoli."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "You are offline",
+    "msgid_plural": "",
+    "fr": "Vous êtes hors connexion",
+    "de": "Sie sind offline",
+    "it": "Sei offline"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "This page is not available without a connection. Reconnect and try again.",
+    "msgid_plural": "",
+    "fr": "Cette page n'est pas disponible sans connexion. Reconnectez-vous et réessayez.",
+    "de": "Diese Seite ist ohne Verbindung nicht verfügbar. Stellen Sie die Verbindung wieder her und versuchen Sie es erneut.",
+    "it": "Questa pagina non è disponibile senza connessione. Riconnettiti e riprova."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Try again",
+    "msgid_plural": "",
+    "fr": "Réessayer",
+    "de": "Erneut versuchen",
+    "it": "Riprova"
   }
 ]
