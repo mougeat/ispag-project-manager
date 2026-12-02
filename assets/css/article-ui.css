@@ -79,6 +79,8 @@
 #ispag-modal-product #ispag-product-modal-content { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
 #ispag-modal-product .ispag-modal-body-scroll { flex: 1 1 auto; min-height: 0; max-height: none; }
 #ispag-modal-product .ispag-modal-footer { flex: 0 0 auto; }
+/* Pied vide (sélection du type d'article) : pas de bandeau blanc */
+#ispag-modal-product .ispag-modal-footer:empty { display: none !important; }
 
 /* Réservoir : conception et dimensions à gauche, image plus haute à droite (elle suit le défilement du formulaire) */
 #ispag-modal-product .ispag-art-top--tank .ispag-art-side { position: sticky; top: 0; align-self: start; }
