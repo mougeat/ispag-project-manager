@@ -1078,8 +1078,68 @@ $(document).on('click', '.ispag-type-back', function() {
     $('.ispag-type-sub').hide();
     $('#ispag-product-modal-content .ispag-type-step1').show();
 });
+// =============================================
+// Étape « Article standard / Configuration manuelle » (projets et offres, hors réservoirs sur mesure)
+// =============================================
+function openStandardPicker($card, typeId, typeLabel, source) {
+    const $container = $('#new-article-form-container');
+    // En cas de doute (pas de conteneur, erreur, étape sans objet) : le parcours habituel continue, la création n'est jamais bloquée
+    const fallback = () => { $card.removeClass('is-loading').data('skipPicker', true).trigger('click'); };
+    if (!$container.length) { fallback(); return; }
+
+    $card.addClass('is-loading');
+    fetch(ajaxurl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ action: 'ispag_standard_picker', type_id: typeId, type_label: typeLabel || '', source: source })
+    })
+    .then(res => res.json())
+    .then(res => {
+        if (!res || !res.success || !res.data || !res.data.count || !res.data.html) { fallback(); return; }
+        $card.removeClass('is-loading');
+        const $hidden = $('#ispag-product-modal-content .ispag-type-grid:visible, #ispag-product-modal-content .ispag-modal-subtitle:visible, #ispag-product-modal-content .ispag-type-back:visible');
+        $hidden.hide();
+        $container.data('pickerHidden', $hidden).data('pickerCard', $card).html(res.data.html);
+        const m = document.getElementById('ispag-product-modal-content');
+        if (m) m.scrollTop = 0;
+        $container.find('.ispag-picker-search').trigger('focus');
+    })
+    .catch(() => fallback());
+}
+$(document).on('click', '.ispag-picker-card, .ispag-picker-manual', function() {
+    const $card = $('#new-article-form-container').data('pickerCard');
+    if (!$card || !$card.length) return;
+    $card.data('skipPicker', true);
+    if ($(this).is('.ispag-picker-card')) {
+        $card.data('prefillArticle', { id: $(this).attr('data-id'), title: $(this).attr('data-title') });
+    }
+    $card.trigger('click');
+});
+$(document).on('click', '.ispag-picker-back', function() {
+    const $c = $('#new-article-form-container');
+    const $hidden = $c.data('pickerHidden');
+    $c.empty().removeData('pickerHidden').removeData('pickerCard');
+    if ($hidden && $hidden.length) $hidden.show();
+    $('.ispag-type-card').removeClass('selected');
+});
+$(document).on('input', '.ispag-picker-search', function() {
+    const norm = v => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    const q = norm($(this).val());
+    const $cards = $(this).closest('.ispag-picker-frame').find('.ispag-picker-card');
+    let shown = 0;
+    $cards.each(function() {
+        const ok = !q || norm($(this).attr('data-search')).indexOf(q) !== -1;
+        this.hidden = !ok;
+        if (ok) shown++;
+    });
+    $(this).closest('.ispag-picker-frame').find('.ispag-picker-empty').prop('hidden', shown > 0);
+});
 $(document).on('click', '.ispag-type-card', function() {
     if ($(this).is('[data-group]')) return;
+    const $typeCard = $(this);
+    const skipPicker = $typeCard.data('skipPicker');
+    const prefillArticle = $typeCard.data('prefillArticle');
+    $typeCard.removeData('skipPicker').removeData('prefillArticle');
     const typeId = $(this).attr('data-id');
     const cardTitel = $(this).attr('data-card-titel');
     const selectorType = $(this).attr('data-selector-type');
@@ -1115,6 +1175,12 @@ $(document).on('click', '.ispag-type-card', function() {
     const poid = addArticleBtn ? addArticleBtn.dataset.poid : '';
     const source = ispagIsPurchasePage() ? "purchase" : "project";
     
+    // Projet / offre, type standard : d'abord le choix « article standard » ou « configuration manuelle »
+    if (action === 'ispag_load_article_create_modal' && source === 'project' && !skipPicker) {
+        openStandardPicker($typeCard, typeId, cardTitel, source);
+        return;
+    }
+
 
     fetch(ajaxurl, {
         method: 'POST',
@@ -1286,6 +1352,15 @@ $(document).on('click', '.ispag-type-card', function() {
 
             attachEditModalEvents();
             bindStandardTitleListener();
+
+            // Article choisi sur une carte : le champ titre le reçoit, l'écouteur ci-dessus remplit description, prix et fournisseur
+            if (prefillArticle && prefillArticle.title) {
+                const titleField = document.getElementById('article-title');
+                if (titleField) {
+                    titleField.value = prefillArticle.title;
+                    titleField.dispatchEvent(new Event('change', { bubbles: true }));
+                }
+            }
         };
 
         // Si les éléments à masquer existent, on fait l'animation puis on met à jour

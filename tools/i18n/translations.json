@@ -49975,5 +49975,68 @@
     "fr": "Export PDF (imprimeur, HD)",
     "de": "PDF-Export (Druck, HD)",
     "it": "Esporta PDF (stampa, HD)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Manual configuration",
+    "msgid_plural": "",
+    "fr": "Configuration manuelle",
+    "de": "Manuelle Konfiguration",
+    "it": "Configurazione manuale"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Configure manually",
+    "msgid_plural": "",
+    "fr": "Configurer manuellement",
+    "de": "Manuell konfigurieren",
+    "it": "Configura manualmente"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Title, description, price and supplier are filled in from the catalogue.",
+    "msgid_plural": "",
+    "fr": "Titre, description, prix et fournisseur sont repris du catalogue.",
+    "de": "Titel, Beschreibung, Preis und Lieferant werden aus dem Katalog übernommen.",
+    "it": "Titolo, descrizione, prezzo e fornitore vengono ripresi dal catalogo."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Fill in the article yourself: title, description, price and supplier.",
+    "msgid_plural": "",
+    "fr": "Saisissez vous-même l'article : titre, description, prix et fournisseur.",
+    "de": "Erfassen Sie den Artikel selbst: Titel, Beschreibung, Preis und Lieferant.",
+    "it": "Inserisci tu stesso l'articolo: titolo, descrizione, prezzo e fornitore."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Search a standard article…",
+    "msgid_plural": "",
+    "fr": "Rechercher un article standard…",
+    "de": "Standardartikel suchen…",
+    "it": "Cerca un articolo standard…"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "No standard article matches your search.",
+    "msgid_plural": "",
+    "fr": "Aucun article standard ne correspond à votre recherche.",
+    "de": "Kein Standardartikel entspricht Ihrer Suche.",
+    "it": "Nessun articolo standard corrisponde alla ricerca."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "%s: choose how to add the article",
+    "msgid_plural": "",
+    "fr": "%s : choisissez comment ajouter l'article",
+    "de": "%s: Wählen Sie, wie der Artikel hinzugefügt wird",
+    "it": "%s: scegli come aggiungere l'articolo"
   }
 ]

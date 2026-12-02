@@ -827,6 +827,29 @@ class ISPAG_Article_Repository {
         return $this->wpdb->get_var($this->wpdb->prepare($sql, $article_id));
     }
 
+    /**
+     * Prix de vente en vigueur aujourd'hui (historique daté) de plusieurs articles standard.
+     * @param int[] $ids
+     * @return array<int,float>  [id article => prix] ; un article sans prix valable est absent
+     */
+    public function get_current_sales_prices(array $ids) {
+        $ids = array_values(array_unique(array_filter(array_map('intval', $ids))));
+        if (!$ids) return [];
+        $today = current_time('Y-m-d');
+        $in = implode(',', array_fill(0, count($ids), '%d'));
+        $rows = $this->wpdb->get_results($this->wpdb->prepare(
+            "SELECT article_id, sales_price FROM {$this->table_price_history}
+             WHERE article_id IN ($in) AND valid_from <= %s AND (valid_to IS NULL OR valid_to >= %s)
+             ORDER BY valid_from ASC",
+            array_merge($ids, [$today, $today])
+        ));
+        $out = [];
+        foreach ((array) $rows as $r) {
+            $out[(int) $r->article_id] = (float) $r->sales_price;   // la ligne la plus récente écrase les précédentes
+        }
+        return $out;
+    }
+
     public function get_standard_titles_by_type($type, $keep_id = 0) {
         ISPAG_Standard_Article_Service::ensure_active_column();
         $table_standard = $this->wpdb->prefix . 'achats_articles';
