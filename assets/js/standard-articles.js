@@ -124,7 +124,10 @@
             if (!Object.keys(picked).length) { bulkMsgLink(ispagStd.link_pick, true); return; }
             btn.disabled = true; bulkMsgLink('\u2026', false);
             post('link', { ids: ids, targets: Object.keys(picked), mode: btn.dataset.linkMode }).then(function (d) {
-                btn.disabled = false; bulkMsgLink(ispagStd.link_done.replace('%1$d', d.changed).replace('%2$d', d.requested), false);
+                btn.disabled = false;
+                // Vider la sélection des articles cibles (chips), la recherche et ses résultats : prêt pour un nouveau lien
+                picked = {}; linkItems = []; linkQ.value = ''; linkRes.innerHTML = ''; renderPicked();
+                bulkMsgLink(ispagStd.link_done.replace('%1$d', d.changed).replace('%2$d', d.requested), false);
             }).catch(function (err) { btn.disabled = false; bulkMsgLink(err.message, true); });
         });
     }
