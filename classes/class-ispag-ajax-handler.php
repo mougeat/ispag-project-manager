@@ -635,8 +635,9 @@ class ISPAG_Ajax_Handler
         $label   = sanitize_text_field(wp_unslash($_POST['type_label'] ?? ''));
         $source  = sanitize_text_field($_POST['source'] ?? 'project');
 
-        // Type 1 = réservoirs sur mesure (configurateur) : jamais d'étape intermédiaire
-        if (!$type_id || $type_id === 1 || $source !== 'project' || !ISPAG_Reference_Tables::type_selectable($type_id))
+        // Types avec leur propre page de configuration : jamais d'étape intermédiaire (voir modal-display-article-form.php)
+        //  1 = réservoirs sur mesure (configurateur) ; 5 = échangeurs à plaques (puissance, températures)
+        if (!$type_id || in_array($type_id, [1, 5], true) || $source !== 'project' || !ISPAG_Reference_Tables::type_selectable($type_id))
         {
             wp_send_json_success(['count' => 0]);
         }

@@ -50038,5 +50038,14 @@
     "fr": "%s : choisissez comment ajouter l'article",
     "de": "%s: Wählen Sie, wie der Artikel hinzugefügt wird",
     "it": "%s: scegli come aggiungere l'articolo"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "This changes the group of the article in the project too (its sub-articles follow).",
+    "msgid_plural": "",
+    "fr": "Cela change aussi le groupe de l'article dans le projet (ses sous-articles suivent).",
+    "de": "Dadurch ändert sich auch die Gruppe des Artikels im Projekt (seine Unterartikel folgen).",
+    "it": "Questo cambia anche il gruppo dell'articolo nel progetto (i suoi sotto-articoli lo seguono)."
   }
 ]
