@@ -26,6 +26,7 @@ class ISPAG_Ajax_Handler
         add_action('wp_ajax_ispag_reload_article_row', [self::class, 'reload_article_row']);
         add_action('wp_ajax_ispag_open_new_article_modal', [self::class, 'open_new_article_modal']);
         add_action('wp_ajax_ispag_load_article_create_modal', [self::class, 'load_article_create_modal']);
+        add_action('wp_ajax_ispag_standard_picker', [self::class, 'standard_picker']);
         add_action('wp_ajax_ispag_delete_article', [self::class, 'delete_article']);
         add_action('wp_ajax_ispag_bulk_update_articles', [self::class, 'bulk_update_articles']);
         add_action('wp_ajax_ispag_bulk_delete_articles', [self::class, 'bulk_delete_articles']);
@@ -616,6 +617,76 @@ class ISPAG_Ajax_Handler
             'body'    => $body_html,
             'buttons' => $buttons_html
         ]);
+    }
+
+    /**
+     * Étape intermédiaire après le choix d'un type d'article (projet / offre) : un cadre « Article standard »
+     * (cartes nom + prix) et un cadre « Configuration manuelle ». Renvoie count = 0 quand l'étape ne s'applique pas
+     * (réservoirs sur mesure, page des achats, type sans article standard actif) : le parcours habituel continue alors.
+     */
+    public static function standard_picker()
+    {
+        if (!current_user_can('manage_order') && !current_user_can('generate_tank'))
+        {
+            wp_send_json_error(['message' => 'Access denied.'], 403);
+        }
+
+        $type_id = intval($_POST['type_id'] ?? 0);
+        $label   = sanitize_text_field(wp_unslash($_POST['type_label'] ?? ''));
+        $source  = sanitize_text_field($_POST['source'] ?? 'project');
+
+        // Type 1 = réservoirs sur mesure (configurateur) : jamais d'étape intermédiaire
+        if (!$type_id || $type_id === 1 || $source !== 'project' || !ISPAG_Reference_Tables::type_selectable($type_id))
+        {
+            wp_send_json_success(['count' => 0]);
+        }
+
+        $repo   = new ISPAG_Article_Repository();
+        $std    = $repo->get_standard_titles_by_type($type_id);
+        $titles = $std['titles'] ?? [];
+        if (!$titles)
+        {
+            wp_send_json_success(['count' => 0]);
+        }
+
+        // Le prix de vente n'est montré qu'avec le droit manage_order (comme le champ prix du formulaire)
+        $show_price = current_user_can('manage_order');
+        $prices     = $show_price ? $repo->get_current_sales_prices(array_column($titles, 'id')) : [];
+        // Monnaie du site (réglage wpcb_currency, comme les totaux de la page projet) : jamais écrite en dur
+        $currency   = trim((string) get_option('wpcb_currency'));
+
+        ob_start();
+        ?>
+        <div class="ispag-picker">
+            <button type="button" class="ispag-picker-back">&lsaquo; <?= esc_html__('Back', 'creation-reservoir') ?></button>
+            <p class="ispag-picker-title"><?= esc_html(sprintf(__('%s: choose how to add the article', 'creation-reservoir'), $label)) ?></p>
+            <div class="ispag-picker-frames">
+                <section class="ispag-picker-frame ispag-picker-frame--standard">
+                    <h3><?= esc_html__('Standard article', 'creation-reservoir') ?></h3>
+                    <p class="ispag-picker-hint"><?= esc_html__('Title, description, price and supplier are filled in from the catalogue.', 'creation-reservoir') ?></p>
+                    <input type="search" class="ispag-picker-search" autocomplete="off" placeholder="<?= esc_attr__('Search a standard article…', 'creation-reservoir') ?>">
+                    <div class="ispag-picker-cards">
+                        <?php foreach ($titles as $t):
+                            $price = $prices[(int) $t['id']] ?? 0;
+                            $price_txt = $price > 0 ? number_format($price, 2, '.', "'") . ($currency !== '' ? ' ' . $currency : '') : '-';
+                            ?>
+                            <button type="button" class="ispag-picker-card" data-id="<?= esc_attr($t['id']) ?>" data-title="<?= esc_attr($t['title']) ?>" data-search="<?= esc_attr(strtolower(remove_accents($t['title']))) ?>">
+                                <span class="ispag-picker-card-title"><?= esc_html($t['title']) ?></span>
+                                <?php if ($show_price): ?><span class="ispag-picker-card-price"><?= esc_html($price_txt) ?></span><?php endif; ?>
+                            </button>
+                        <?php endforeach; ?>
+                    </div>
+                    <p class="ispag-picker-empty" hidden><?= esc_html__('No standard article matches your search.', 'creation-reservoir') ?></p>
+                </section>
+                <section class="ispag-picker-frame ispag-picker-frame--manual">
+                    <h3><?= esc_html__('Manual configuration', 'creation-reservoir') ?></h3>
+                    <p class="ispag-picker-hint"><?= esc_html__('Fill in the article yourself: title, description, price and supplier.', 'creation-reservoir') ?></p>
+                    <button type="button" class="ispag-picker-manual ispag-btn ispag-btn-secondary-outlined"><?= esc_html__('Configure manually', 'creation-reservoir') ?></button>
+                </section>
+            </div>
+        </div>
+        <?php
+        wp_send_json_success(['count' => count($titles), 'html' => ob_get_clean()]);
     }
 
     public static function get_standard_article_info()

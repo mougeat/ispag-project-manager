@@ -153,3 +153,23 @@
     #ispag-modal-product .ispag-av-top { grid-template-columns: 1fr; }
     #ispag-modal-product .ispag-av-top .ispag-av-image { order: -1; }
 }
+
+
+/* Étape « Article standard / Configuration manuelle » (fenêtre « Ajouter un article »). Feuille chargée directement : voir backlog types d'article */
+.ispag-picker-back { background: none; border: 0; padding: 0; margin: 0 0 8px; color: #2271b1; font-weight: 600; cursor: pointer; }
+.ispag-picker-back:hover { text-decoration: underline; }
+.ispag-picker-title { margin: 0 0 14px; color: #64748b; font-size: 15px; }
+.ispag-picker-frames { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.ispag-picker-frame { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 18px; box-sizing: border-box; }
+.ispag-picker-frame h3 { margin: 0 0 4px; font-size: 16px; color: #0f172a; }
+.ispag-picker-hint { margin: 0 0 12px; font-size: 13px; color: #64748b; }
+.ispag-picker-search { width: 100%; box-sizing: border-box; margin: 0 0 12px; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; }
+.ispag-picker-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; max-height: 380px; overflow-y: auto; padding: 2px; }
+.ispag-picker-card { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; text-align: left; min-height: 74px; padding: 10px 12px; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; cursor: pointer; font: inherit; color: #0f172a; }
+.ispag-picker-card:hover, .ispag-picker-card:focus-visible { border-color: #2271b1; box-shadow: 0 0 0 2px rgba(34, 113, 177, .15); outline: none; }
+.ispag-picker-card[hidden] { display: none; }
+.ispag-picker-card-title { font-size: 13px; line-height: 1.3; font-weight: 600; }
+.ispag-picker-card-price { font-size: 13px; font-weight: 700; color: #b91c1c; }
+.ispag-picker-empty { margin: 8px 0 0; font-size: 13px; color: #64748b; }
+.ispag-picker-manual { width: 100%; }
+@media (max-width: 800px) { .ispag-picker-frames { grid-template-columns: 1fr; } }

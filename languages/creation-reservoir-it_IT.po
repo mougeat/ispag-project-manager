@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: wt\n"
+"Project-Id-Version: ispag-project-manager\n"
 "Report-Msgid-Bugs-To: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -201,99 +201,127 @@ msgstr "Dimensioni standard per volume (file default_value.json del configurator
 msgid "Technical restrictions and materials (file tank_data.json of the tank configurator, with its heading)"
 msgstr "Restrizioni tecniche e materiali (file tank_data.json del configuratore di serbatoi, con il suo titolo)"
 
-#: classes/class-ispag-ajax-handler.php:100
+#: classes/class-ispag-ajax-handler.php:101
 msgid "The article could not be moved."
 msgstr "Impossibile spostare l'articolo."
 
-#: classes/class-ispag-ajax-handler.php:1066
+#: classes/class-ispag-ajax-handler.php:1135
 msgid "Sub-families"
 msgstr "Sottofamiglie"
 
-#: classes/class-ispag-ajax-handler.php:1070
+#: classes/class-ispag-ajax-handler.php:1139
 msgid "Select article type to continue"
 msgstr "Selezionate il tipo di articolo per continuare"
 
-#: classes/class-ispag-ajax-handler.php:1073
+#: classes/class-ispag-ajax-handler.php:1142
 msgid "No article type has an active article. Reactivate an article in the standard articles list."
 msgstr "Nessun tipo di articolo ha un articolo attivo. Riattivate un articolo nell'elenco degli articoli standard."
 
-#: classes/class-ispag-ajax-handler.php:1074
+#: classes/class-ispag-ajax-handler.php:1143
 msgid "No service types defined (table achats_type_prestations is empty)."
 msgstr "Nessun tipo di prestazione definito (la tabella achats_type_prestations è vuota)."
 
-#: classes/class-ispag-ajax-handler.php:1091
+#: classes/class-ispag-ajax-handler.php:1160
 msgid "%s: select sub-family to continue"
 msgstr "%s: scegliete la sottofamiglia per continuare"
 
-#: classes/class-ispag-ajax-handler.php:1097
+#: classes/class-ispag-ajax-handler.php:1166
 msgid "%s (no sub-family)"
 msgstr "%s (senza sottofamiglia)"
 
-#: classes/class-ispag-ajax-handler.php:1182
+#: classes/class-ispag-ajax-handler.php:1251
 msgid "This article belongs to an order, not to an offer: it cannot be deleted because purchases, plans, deliveries and invoicing may rely on it. Only an administrator can delete it."
 msgstr "Questo articolo appartiene a un ordine e non a un'offerta: non può essere eliminato perché acquisti, disegni, consegne e fatturazione potrebbero dipenderne. Solo un amministratore può eliminarlo."
 
-#: classes/class-ispag-ajax-handler.php:1188
+#: classes/class-ispag-ajax-handler.php:1257
 msgid "This article belongs to an order, not to an offer. Deleting it may break purchases, plans, deliveries and invoicing that rely on it, and cannot be undone. Delete it anyway?"
 msgstr "Questo articolo appartiene a un ordine e non a un'offerta. Eliminarlo può compromettere gli acquisti, i disegni, le consegne e la fatturazione che ne dipendono, ed è irreversibile. Eliminarlo comunque?"
 
-#: classes/class-ispag-ajax-handler.php:1228
+#: classes/class-ispag-ajax-handler.php:1297
 msgid "Unauthorized or empty selection"
 msgstr "Selezione non autorizzata o vuota"
 
-#: classes/class-ispag-ajax-handler.php:1294
+#: classes/class-ispag-ajax-handler.php:1363
 msgid "%d article deleted"
 msgid_plural "%d articles deleted"
 msgstr[0] "%d articolo eliminato"
 msgstr[1] "%d articoli eliminati"
 
-#: classes/class-ispag-ajax-handler.php:1337
+#: classes/class-ispag-ajax-handler.php:139
+msgid "No article was found in this group, nothing was renamed."
+msgstr "Nessun articolo trovato in questo gruppo, nulla è stato rinominato."
+
+#: classes/class-ispag-ajax-handler.php:1406
 msgid "%d selected article is concerned."
 msgid_plural "%d selected articles are concerned."
 msgstr[0] "%d articolo selezionato è interessato."
 msgstr[1] "%d articoli selezionati sono interessati."
 
-#: classes/class-ispag-ajax-handler.php:138
-msgid "No article was found in this group, nothing was renamed."
-msgstr "Nessun articolo trovato in questo gruppo, nulla è stato rinominato."
-
-#: classes/class-ispag-ajax-handler.php:1421
+#: classes/class-ispag-ajax-handler.php:1490
 msgid "Bulk update applied successfully"
 msgstr "Aggiornamento di gruppo applicato con successo"
 
-#: classes/class-ispag-ajax-handler.php:191
+#: classes/class-ispag-ajax-handler.php:192
 msgid "Unknown source"
 msgstr "Fonte sconosciuta"
 
-#: classes/class-ispag-ajax-handler.php:199
+#: classes/class-ispag-ajax-handler.php:200
 msgid "Field not allowed"
 msgstr "Campo non consentito"
 
-#: classes/class-ispag-ajax-handler.php:269
+#: classes/class-ispag-ajax-handler.php:270
 msgid "Updated"
 msgstr "Aggiornato"
 
-#: classes/class-ispag-ajax-handler.php:425
+#: classes/class-ispag-ajax-handler.php:426
 msgid "Ctrl + Enter to save"
 msgstr "Ctrl + Invio per salvare"
 
-#: classes/class-ispag-ajax-handler.php:533
+#: classes/class-ispag-ajax-handler.php:534
 msgid "Missing parameters."
 msgstr "Parametri mancanti."
 
-#: classes/class-ispag-ajax-handler.php:64
+#: classes/class-ispag-ajax-handler.php:65
 msgid "Article not found"
 msgstr "Articolo non trovato"
 
-#: classes/class-ispag-ajax-handler.php:664
-msgid "The delivery date cannot be before the factory departure date."
-msgstr "La data di consegna non può essere precedente alla data di partenza dalla fabbrica."
+#: classes/class-ispag-ajax-handler.php:660
+msgid "%s: choose how to add the article"
+msgstr "%s: scegli come aggiungere l'articolo"
 
-#: classes/class-ispag-ajax-handler.php:68
+#: classes/class-ispag-ajax-handler.php:664
+msgid "Title, description, price and supplier are filled in from the catalogue."
+msgstr "Titolo, descrizione, prezzo e fornitore vengono ripresi dal catalogo."
+
+#: classes/class-ispag-ajax-handler.php:665
+msgid "Search a standard article…"
+msgstr "Cerca un articolo standard…"
+
+#: classes/class-ispag-ajax-handler.php:677
+msgid "No standard article matches your search."
+msgstr "Nessun articolo standard corrisponde alla ricerca."
+
+#: classes/class-ispag-ajax-handler.php:680
+msgid "Manual configuration"
+msgstr "Configurazione manuale"
+
+#: classes/class-ispag-ajax-handler.php:681
+msgid "Fill in the article yourself: title, description, price and supplier."
+msgstr "Inserisci tu stesso l'articolo: titolo, descrizione, prezzo e fornitore."
+
+#: classes/class-ispag-ajax-handler.php:682
+msgid "Configure manually"
+msgstr "Configura manualmente"
+
+#: classes/class-ispag-ajax-handler.php:69
 msgid "Only main articles can be moved to another group."
 msgstr "Solo gli articoli principali possono essere spostati in un altro gruppo."
 
-#: classes/class-ispag-ajax-handler.php:82
+#: classes/class-ispag-ajax-handler.php:733
+msgid "The delivery date cannot be before the factory departure date."
+msgstr "La data di consegna non può essere precedente alla data di partenza dalla fabbrica."
+
+#: classes/class-ispag-ajax-handler.php:83
 msgid "This group does not exist in this project."
 msgstr "Questo gruppo non esiste in questo progetto."
 
@@ -321,11 +349,11 @@ msgstr "Non siete autorizzati a visualizzare questa riga"
 msgid "No deal ID defined"
 msgstr "Nessun ID trattativa definito"
 
-#: classes/class-ispag-article-repository.php:1153
+#: classes/class-ispag-article-repository.php:1176
 msgid "Article archived"
 msgstr "Articolo archiviato"
 
-#: classes/class-ispag-article-repository.php:1154
+#: classes/class-ispag-article-repository.php:1177
 msgid "Article unarchived"
 msgstr "Articolo ripristinato dall'archivio"
 
