@@ -31,6 +31,8 @@ let modalConfirmation = document.getElementById("confirmationModal");
 function closeIspagModal() {
     // console.log("🚪 [UTIL] Fermeture de la modal.");
     $('#ispag-modal-body').html('');
+    // Les boutons de la dernière édition (« Saving… », « Enregistrer ») ne doivent pas survivre à la fermeture
+    $('#ispag-modal-product .ispag-modal-footer').empty();
     $('body').removeClass('modal-open');
     if (modal) modal.style.display = "none";
     if (modalConfirmation) modalConfirmation.style.display = "none";
@@ -1040,6 +1042,8 @@ document.addEventListener('click', function (event) {
     .then(html => {
         document.getElementById("ispag-modal-body").innerHTML = html;
         document.getElementById("ispag-modal-header-content").innerHTML = '';
+        // Sélection du type : pas de bouton de formulaire (ceux d'une édition précédente sont retirés)
+        $('#ispag-modal-product .ispag-modal-footer').empty();
 
         $('#ispag-product-modal-content h2')
             .text(cardTitel)
