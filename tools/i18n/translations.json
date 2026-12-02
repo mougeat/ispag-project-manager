@@ -50047,5 +50047,23 @@
     "fr": "Cela change aussi le groupe de l'article dans le projet (ses sous-articles suivent).",
     "de": "Dadurch ändert sich auch die Gruppe des Artikels im Projekt (seine Unterartikel folgen).",
     "it": "Questo cambia anche il gruppo dell'articolo nel progetto (i suoi sotto-articoli lo seguono)."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "This line is not linked to a project article: only this purchase is affected.",
+    "msgid_plural": "",
+    "fr": "Cette ligne n'est pas liée à un article du projet : seul cet achat est concerné.",
+    "de": "Diese Zeile ist nicht mit einem Projektartikel verknüpft: Nur dieser Einkauf ist betroffen.",
+    "it": "Questa riga non è collegata a un articolo del progetto: solo questo acquisto è interessato."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "This group does not exist in this purchase or its project.",
+    "msgid_plural": "",
+    "fr": "Ce groupe n'existe pas dans cet achat ni dans son projet.",
+    "de": "Diese Gruppe existiert weder in diesem Einkauf noch in seinem Projekt.",
+    "it": "Questo gruppo non esiste in questo acquisto né nel suo progetto."
   }
 ]
