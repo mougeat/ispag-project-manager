@@ -1,0 +1,37 @@
+# Backlog ISPAG
+
+## Rôle « Représentant ISPAG » (Suisse allemande)
+
+**Idée (3 décembre 2026)** : donner à un représentant externe en Suisse allemande un accès à la plateforme, avec des droits différents de « Vente ISPAG ». Il vend les réservoirs contre une commission. Rien n'est construit ni vérifié dans le code.
+
+Voir aussi (documents du projet) : `backlog-commissions-commerciaux.md` (primes et marge fiable), `backlog-prix-revendeur.md` (coefficient revendeur 1,6), `backlog-coefficients-vente.md`.
+
+### Décisions prises
+- Nouveau rôle utilisateur distinct de « Vente ISPAG ». Nom à choisir : Cyril a hésité entre « revendeur » et « représentant ». **Remarque de Claude : éviter « revendeur »**, car le CRM utilise déjà « offre revendeur » (coefficient 1,6) pour des clients qui achètent pour revendre. « Représentant ISPAG » évite la confusion.
+- ISPAG fixe le prix. Le représentant ne calcule jamais rien lui-même.
+- Il saisit la demande du client, ISPAG chiffre.
+- Sur la page projet, il voit uniquement : prix de vente brut, rabais client, prix net. Rien d'autre.
+- La commission n'est pas affichée au représentant sur la page projet.
+
+### Décisions reportées
+- Mode de calcul de la commission (pourcentage fixe du prix de vente, ou dépendant de la marge). Pas de calcul pour l'instant. À noter : si elle dépend de la marge, il pourrait la déduire en la voyant.
+- Prérequis connu côté marge : la marge par projet n'est pas fiable aujourd'hui (coûts d'achat incomplets, devises non converties). Une commission indexée sur la marge dépend de ce chantier.
+
+### Périmètre d'accès (précisé le 3 décembre 2026)
+- Il ne voit pas l'ensemble des projets ISPAG.
+- Il a accès au CRM, mais uniquement à ses clients et à ses projets, tels qu'ISPAG les lui attribue.
+- Interface en allemand, « probablement » selon Cyril (à confirmer).
+
+### Points de vigilance
+- Le prix brut doit venir d'une règle côté serveur.
+- Les données d'achat, de gain et de marge doivent être fermées côté serveur (requêtes AJAX / REST, exports), pas seulement masquées à l'écran.
+- Pages et sorties à vérifier : fiche projet, tableau de bord, PDF, configurateur ispag-tank-builder, ispag-achats, ispag-stock.
+- Le cloisonnement « ses clients seulement » doit aussi être serveur : listes, recherche, exports, notifications, e-mails et variables de workflow ne doivent rien montrer d'autre. Toute requête « contacts d'une entreprise » passe par `ISPAG_Crm_Company_Language::contact_ids_of_company()` (règle du backlog CRM).
+- Les champs `same_name_*` des workflows et autres alertes internes peuvent citer des deals d'autres clients : à vérifier pour ce rôle.
+
+### Questions ouvertes
+- Accès au configurateur ispag-tank-builder et au stock : non précisé.
+- Comment attribue-t-on un client ou un projet à un représentant (champ propriétaire, liste manuelle) ?
+- Phrase interrompue à l'oral (« assez co… ») : à clarifier avec Cyril.
+- Le rabais client est-il fixé par ISPAG ou proposé par le représentant ? Non dit.
+- Contrat et statut (indépendant, mandat) : hors périmètre technique, à ne pas oublier.
