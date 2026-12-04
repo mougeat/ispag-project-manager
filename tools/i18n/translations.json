@@ -50128,5 +50128,14 @@
     "fr": "Réessayer",
     "de": "Erneut versuchen",
     "it": "Riprova"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Tasks",
+    "msgid_plural": "",
+    "fr": "Tâches",
+    "de": "Aufgaben",
+    "it": "Attività"
   }
 ]
