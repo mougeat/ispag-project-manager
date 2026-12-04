@@ -47477,6 +47477,15 @@
   {
     "domain": "creation-reservoir",
     "msgctxt": "",
+    "msgid": "Tank base price (Ø%d mm × total height %d mm - %d bar - %s) : %.2f €",
+    "msgid_plural": "",
+    "fr": "Prix de base du réservoir (Ø%d mm × hauteur totale %d mm - %d bar - %s) : %.2f €",
+    "de": "Basispreis des Behälters (Ø%d mm × Gesamthöhe %d mm - %d bar - %s): %.2f €",
+    "it": "Prezzo base del serbatoio (Ø%d mm × altezza totale %d mm - %d bar - %s): %.2f €"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
     "msgid": "Request an offer",
     "msgid_plural": "",
     "fr": "Demander une offre",
