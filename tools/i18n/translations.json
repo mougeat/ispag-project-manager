@@ -50137,5 +50137,14 @@
     "fr": "Tâches",
     "de": "Aufgaben",
     "it": "Attività"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Projects",
+    "msgid_plural": "",
+    "fr": "Projets",
+    "de": "Projekte",
+    "it": "Progetti"
   }
 ]
