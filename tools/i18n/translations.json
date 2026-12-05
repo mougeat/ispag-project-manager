@@ -47621,11 +47621,11 @@
   {
     "domain": "creation-reservoir",
     "msgctxt": "",
-    "msgid": "No price for threaded fittings with an insulation of %1$s mm (maximum %2$s mm).",
+    "msgid": "No price for threaded fittings with an insulation of %1$s mm (maximum %2$s mm): priced with %2$s mm.",
     "msgid_plural": "",
-    "fr": "Pas de prix pour les raccords filetés avec une isolation de %1$s mm (maximum %2$s mm).",
-    "de": "Kein Preis für Gewindeanschlüsse bei einer Dämmung von %1$s mm (maximal %2$s mm).",
-    "it": "Nessun prezzo per i raccordi filettati con un isolamento di %1$s mm (massimo %2$s mm)."
+    "fr": "Pas de prix pour les raccords filetés avec une isolation de %1$s mm (maximum %2$s mm) : calculé avec %2$s mm.",
+    "de": "Kein Preis für Gewindeanschlüsse bei einer Dämmung von %1$s mm (maximal %2$s mm): mit %2$s mm berechnet.",
+    "it": "Nessun prezzo per i raccordi filettati con un isolamento di %1$s mm (massimo %2$s mm): calcolato con %2$s mm."
   },
   {
     "domain": "creation-reservoir",
