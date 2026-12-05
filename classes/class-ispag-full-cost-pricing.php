@@ -44,7 +44,7 @@ class ISPAG_Full_Cost_Pricing {
     }
 
     public static function enqueue_script() {
-        if (!self::can_preview()) {
+        if (!self::can_compare()) {
             return;
         }
         $file = plugin_dir_path(__FILE__) . '../assets/js/full-cost-preview.js';
@@ -118,6 +118,15 @@ class ISPAG_Full_Cost_Pricing {
     /** Administrateurs seulement (filtre ispag_full_cost_preview_allowed pour changer). */
     public static function can_preview() {
         return (bool) apply_filters('ispag_full_cost_preview_allowed', current_user_can('manage_options'));
+    }
+
+    /** Comparaison (lecture seule) : administrateurs et rôle « vente_ispag ». L'application des prix reste réservée à can_preview(). */
+    public static function can_compare() {
+        if (self::can_preview()) {
+            return true;
+        }
+        $user = wp_get_current_user();
+        return $user && $user->exists() && in_array('vente_ispag', (array) $user->roles, true);
     }
 
     /** Réglage général (section « Orders and prices » d'ISPAG Settings) : option => [libellé, type, défaut, aide]. */
@@ -546,9 +555,12 @@ class ISPAG_Full_Cost_Pricing {
             'no-purchase' => __('No purchase price', 'creation-reservoir'),
         ];
         $applicable = 0;
+        $can_apply = self::can_preview();   // les vendeurs comparent seulement
         foreach ($d['rows'] as $r) {
             $pct = $r['old'] > 0 ? (($r['new'] - $r['old']) / $r['old']) * 100 : null;
-            if ($r['eligible'] && $r['gross_new'] > 0) {
+            if ($r['eligible'] && $r['gross_new'] > 0 && !$can_apply) {
+                $apply_cell = self::money($r['gross_new']);
+            } elseif ($r['eligible'] && $r['gross_new'] > 0) {
                 $apply_cell = '<label><input type="checkbox" class="ispag-fullcost-pick" value="' . (int) $r['id'] . '" checked> ' . self::money($r['gross_new']) . '</label>';
                 $applicable++;
             } elseif ($r['eligible']) {
@@ -591,11 +603,11 @@ class ISPAG_Full_Cost_Pricing {
 
     /** Bloc affiché dans le « Project Dashboard » (administrateurs seulement), résultat chargé sur demande. */
     public static function render_block($deal_id) {
-        if (!self::can_preview() || (int) $deal_id <= 0) {
+        if (!self::can_compare() || (int) $deal_id <= 0) {
             return '';
         }
         return '<div class="ispag-fullcost-preview" style="grid-column:1/-1;border-top:1px dashed #ccc;padding-top:8px">'
-            . '<strong>' . esc_html__('Full-cost price (test, administrators only)', 'creation-reservoir') . '</strong> '
+            . '<strong>' . esc_html__('Full-cost price (test)', 'creation-reservoir') . '</strong> '
             . '<button type="button" class="button ispag-fullcost-run" data-deal="' . (int) $deal_id . '" data-nonce="' . esc_attr(wp_create_nonce(self::NONCE)) . '" data-url="' . esc_url(admin_url('admin-ajax.php')) . '">'
             . esc_html__('Compare with the current calculation', 'creation-reservoir') . '</button>'
             . '<div class="ispag-fullcost-result"></div></div>';
@@ -679,7 +691,7 @@ class ISPAG_Full_Cost_Pricing {
 
     public static function ajax_preview() {
         check_ajax_referer(self::NONCE, 'security');
-        if (!self::can_preview()) {
+        if (!self::can_compare()) {
             wp_send_json_error(['message' => __('You do not have the necessary rights for this action.', 'creation-reservoir')], 403);
         }
         $deal_id = absint($_POST['deal_id'] ?? 0);
