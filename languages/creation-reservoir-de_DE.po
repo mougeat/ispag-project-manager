@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: ispag-project-manager\n"
+"Project-Id-Version: wt\n"
 "Report-Msgid-Bugs-To: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -3520,7 +3520,11 @@ msgstr "PDF-Export (Bildschirm, leicht)"
 msgid "Export PDF (print, HD)"
 msgstr "PDF-Export (Druck, HD)"
 
-#: classes/class-ispag-price-list-check.php:674
+#: classes/class-ispag-price-list-check.php:440
+msgid "Export PDF (new layout, test)"
+msgstr "PDF-Export (neues Layout, Test)"
+
+#: classes/class-ispag-price-list-check.php:675
 msgid "No type is included in the price list yet."
 msgstr "Es ist noch kein Typ in der Preisliste enthalten."
 

@@ -50164,5 +50164,14 @@
     "fr": "Ouvrir le projet",
     "de": "Projekt öffnen",
     "it": "Apri il progetto"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Export PDF (new layout, test)",
+    "msgid_plural": "",
+    "fr": "Export PDF (nouvelle présentation, test)",
+    "de": "PDF-Export (neues Layout, Test)",
+    "it": "Esporta PDF (nuovo layout, test)"
   }
 ]
