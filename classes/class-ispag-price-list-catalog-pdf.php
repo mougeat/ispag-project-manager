@@ -71,11 +71,12 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
      *                     « front » après le sommaire, « back » après le dernier chapitre, « inside_back » = 3e de couverture (juste avant la page de fin).
      *                     Les 2e et 3e de couverture n'ont ni en-tête ni pied de page. Sans la bibliothèque FPDI utilisable, la liste se génère sans pages fixes.
      * @param array $photos photos de la médiathèque : ['cover' => id, 'end' => id] (les mêmes pour FR et DE) ; absentes : couverture et page de fin sans photo
+     * @param array $built pages construites de la langue, par position (voir ISPAG_Price_List_Check::built_pages())
      * @param string $layout 'classic' (actuelle) ou 'clean' (présentation sobre)
      * @param int $dpi 0 = images d'origine ; sinon résolution visée (ex. 170 écran, 350 imprimeur)
      * @param int $logo_id logo de la médiathèque pour cette langue ; 0 ou illisible = logo du site (comportement de ISPAG_PDF_Generator)
      */
-    public static function generate(array $data, $date, $lang, array $fixed = [], $logo_id = 0, array $photos = [], array $links = [], $dpi = 0, $layout = 'classic') {
+    public static function generate(array $data, $date, $lang, array $fixed = [], $logo_id = 0, array $photos = [], array $links = [], $dpi = 0, $layout = 'classic', array $built = []) {
         $lang  = isset(self::STRINGS[$lang]) ? $lang : 'fr';
         $fixed = array_filter([
             'inside_front' => (string) ($fixed['inside_front'] ?? ''), 'front' => (string) ($fixed['front'] ?? ''),
@@ -95,18 +96,22 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $pdf = new $class('P', 'sales');
             $pdf->image_dpi = max(0, (int) $dpi);
             $pdf->clean = $layout === 'clean';
+            $pdf->built = $built;
             $pdf->setup($lang, $date);
             $pdf->use_logo($logo_id);
             $pdf->links_info = $links;
             $pdf->cover($date, (int) ($photos['cover'] ?? 0));
             if (!empty($fixed['inside_front'])) $pdf->import_fixed($fixed['inside_front'], true);
+            $pdf->render_built('inside_front');
             $pdf->toc($data, $pages);
             if (!empty($fixed['front'])) $pdf->import_fixed($fixed['front']);
+            $pdf->render_built('front');
             foreach ($data['groups'] as $gi => $g) {
                 foreach ($g['chapters'] as $ch) $pdf->chapter($gi . '-' . $ch['id'], $g, $ch);
                 $pdf->end_run();                  // données techniques en attente, et fin de l'enchaînement à la fin du matériau
             }
             if (!empty($fixed['back'])) $pdf->import_fixed($fixed['back']);
+            $pdf->render_built('back');
             $pdf->pad_booklet((int) ($photos['end'] ?? 0), (string) ($fixed['inside_back'] ?? ''));
             $pages = $pdf->chapter_pages;
         }
@@ -135,6 +140,8 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     public $image_dpi = 0;
     /** Présentation sobre et aérée (3e export) : pas de cadres, onglet ni pastille ; un seul tableau prix + dimensions par type. */
     public $clean = false;
+    /** Pages construites (formulaire) par position : ['front' => [['tpl' => …, 'title' => …], …], …] */
+    public $built = [];
     protected static $photo_cache = [];
 
     /** Liens du bloc de contact du sommaire : ['quote' => URL du QR code, 'configurator' => adresse affichée]. */
@@ -179,8 +186,10 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     /** Livret : le nombre total de pages doit être un multiple de 4 : pages de notes à la fin, puis la 3e de couverture, puis la page de fin (dernière page). Le sommaire n'est pas décalé. */
     protected function pad_booklet($end_photo_id = 0, $inside_back = '') {
         $n = $inside_back !== '' ? $this->fixed_page_count($inside_back) : 0;       // pages de la 3e de couverture, comptées avant de compléter
+        $n += count($this->built['inside_back'] ?? []);
         while (($this->PageNo() + $n + 1) % 4 !== 0) $this->notes_page();
-        if ($n) $this->import_fixed($inside_back, true);
+        if ($inside_back !== '' && $this->fixed_page_count($inside_back)) $this->import_fixed($inside_back, true);
+        $this->render_built('inside_back');
         $this->end_page($end_photo_id);
     }
 
@@ -402,6 +411,209 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->SetLineWidth(0.2);
         $this->SetDrawColor(...self::LINE);
         $this->Ln(4);
+    }
+
+    // ------------------------------------------------------------------ Pages construites (gabarits à remplir)
+
+    /** Pages construites d'une position (2e / 3e de couverture : sans en-tête ni pied de page). */
+    public function render_built($pos) {
+        foreach ($this->built[$pos] ?? [] as $p) {
+            $plain = in_array($pos, ['inside_front', 'inside_back'], true) || ($p['tpl'] ?? '') === 'banner';
+            if ($plain) $this->next_plain = true;
+            $this->AddPage();
+            $tpl = (string) ($p['tpl'] ?? '');
+            if ($tpl === 'banner') $this->built_banner($p);
+            elseif ($tpl === 'tiles') $this->built_tiles($p, $plain);
+            else $this->built_text_image($p, $plain);
+            $this->SetTextColor(0);
+            $this->SetDrawColor(...self::LINE);
+        }
+    }
+
+    /** Variables des textes : {date}, {company}, {mail}, {phone}, {web}, {currency}. */
+    protected function built_vars($s) {
+        return strtr((string) $s, [
+            '{date}' => $this->valid_date, '{company}' => (string) get_option('wpcb_companyName'), '{mail}' => (string) get_option('wpcb_companyMail'),
+            '{phone}' => (string) get_option('wpcb_companyPhone'), '{web}' => (string) get_option('wpcb_companyWebsite'), '{currency}' => $this->currency,
+        ]);
+    }
+
+    /**
+     * Dessine un texte multiligne à partir de ($x, $y) ; s'arrête au bas de la zone ($ymax). Retourne le y après le texte.
+     * Une puce n'est dessinée que sur la 1re ligne de son élément ; les lignes suivantes sont décalées.
+     */
+    protected function draw_wrapped($text, $x, $y, $w, $lh, $ymax, array $color) {
+        $lines = [];
+        $in_bullet = false;
+        foreach (preg_split('/\r\n|\r|\n/', trim($this->built_vars($text))) as $raw) {
+            $raw = trim($raw);
+            if ($raw === '') { $lines[] = ['gap' => true]; continue; }
+            $bullet = strpos($raw, '- ') === 0;
+            if ($bullet) $raw = substr($raw, 2);
+            $avail = $bullet ? $w - 5 : $w;
+            $cur = '';
+            $first = true;
+            foreach (explode(' ', $this->cleanStr($raw)) as $word) {
+                $try = $cur === '' ? $word : $cur . ' ' . $word;
+                if ($cur !== '' && $this->GetStringWidth($try) > $avail) {
+                    $lines[] = ['t' => $cur, 'b' => $bullet, 'dot' => $bullet && $first];
+                    $first = false;
+                    $cur = $word;
+                } else $cur = $try;
+            }
+            if ($cur !== '') $lines[] = ['t' => $cur, 'b' => $bullet, 'dot' => $bullet && $first];
+        }
+        $this->SetTextColor(...$color);
+        foreach ($lines as $l) {
+            if (!empty($l['gap'])) { $y += $lh * 0.6; continue; }
+            if ($y + $lh > $ymax) break;                       // le texte qui ne tient pas est coupé
+            if ($l['b']) {
+                if ($l['dot']) { $this->SetFillColor(...$this->accent); $this->Rect($x + 0.4, $y + $lh / 2 - 0.9, 1.6, 1.6, 'F'); }
+                $this->Text($x + 5, $y + $lh * 0.72, $l['t']);
+            } else {
+                $this->Text($x, $y + $lh * 0.72, $l['t']);
+            }
+            $y += $lh;
+        }
+        return $y;
+    }
+
+    /** Hauteur (mm) qu'un texte occuperait (mêmes règles que draw_wrapped), pour dimensionner les tuiles. */
+    protected function wrapped_height($text, $w, $lh) {
+        $h = 0;
+        foreach (preg_split('/\r\n|\r|\n/', trim($this->built_vars($text))) as $raw) {
+            $raw = trim($raw);
+            if ($raw === '') { $h += $lh * 0.6; continue; }
+            $bullet = strpos($raw, '- ') === 0;
+            if ($bullet) $raw = substr($raw, 2);
+            $avail = $bullet ? $w - 5 : $w;
+            $cur = '';
+            $n = 0;
+            foreach (explode(' ', $this->cleanStr($raw)) as $word) {
+                $try = $cur === '' ? $word : $cur . ' ' . $word;
+                if ($cur !== '' && $this->GetStringWidth($try) > $avail) { $n++; $cur = $word; } else $cur = $try;
+            }
+            if ($cur !== '') $n++;
+            $h += $n * $lh;
+        }
+        return $h;
+    }
+
+    /** Titre de page construite : petit filet rouge puis titre en gras ; retourne le y après. */
+    protected function built_title($title, $x, $y, $w, $size = 24) {
+        $title = $this->cleanStr($this->built_vars($title));
+        if ($title === '') return $y;
+        $this->SetDrawColor(...$this->accent);
+        $this->SetLineWidth(0.9);
+        $this->Line($x, $y, $x + 12, $y);
+        $this->SetLineWidth(0.2);
+        $this->SetFont('Arial', 'B', $size);
+        $this->SetTextColor(...self::DARK);
+        $y += 4;
+        foreach ($this->wrap_plain($title, $w) as $l) {
+            $this->Text($x, $y + $size * 0.3528 * 0.85, $l);
+            $y += $size * 0.3528 * 1.2;
+        }
+        return $y + 3;
+    }
+
+    /** Coupe un titre simple (sans puces) à la largeur $w pour la police courante. */
+    protected function wrap_plain($text, $w) {
+        $lines = [];
+        $cur = '';
+        foreach (explode(' ', $text) as $word) {
+            $try = $cur === '' ? $word : $cur . ' ' . $word;
+            if ($cur !== '' && $this->GetStringWidth($try) > $w) { $lines[] = $cur; $cur = $word; } else $cur = $try;
+        }
+        if ($cur !== '') $lines[] = $cur;
+        return $lines;
+    }
+
+    protected function built_text_image(array $p, $plain) {
+        $x = $this->lMargin;
+        $top = $plain ? 28 : 36;
+        $w = $this->usable_width();
+        $bottom = $plain ? 282 : $this->PageBreakTrigger;
+        $img = $this->photo_file($p['img'] ?? 0, 70);
+        $img_w = 0;
+        if ($img) {
+            try {
+                $d = $this->fit_image($img['file'], 72, 110);
+                $ix = $x + $w - $d[0];
+                $this->Image($img['file'], $ix, $top, $d[0], $d[1], $img['type']);
+                $img_w = $d[0] + 8;
+            } catch (\Throwable $e) { /* image illisible : page sans image */ }
+        }
+        $tw = $w - $img_w;
+        $y = $this->built_title($p['title'] ?? '', $x, $top, $tw);
+        $this->SetFont('Arial', '', 10.5);
+        $this->draw_wrapped($p['text'] ?? '', $x, $y + 1, $tw, 5.6, $bottom, self::DARK);
+    }
+
+    protected function built_tiles(array $p, $plain) {
+        $x = $this->lMargin;
+        $top = $plain ? 28 : 36;
+        $w = $this->usable_width();
+        $bottom = $plain ? 282 : $this->PageBreakTrigger;
+        $y = $this->built_title($p['title'] ?? '', $x, $top, $w);
+        $this->SetFont('Arial', '', 10.5);
+        $y = $this->draw_wrapped($p['text'] ?? '', $x, $y + 1, $w, 5.6, $bottom, self::MID) + 8;
+        $gap = 6;
+        $tw = ($w - 2 * $gap) / 3;
+        $tiles = [];
+        for ($i = 1; $i <= 3; $i++) {
+            $t = (string) ($p['t' . $i . '_title'] ?? '');
+            $b = (string) ($p['t' . $i . '_text'] ?? '');
+            if ($t !== '' || $b !== '') $tiles[] = [$t, $b];
+        }
+        if (!$tiles) return;
+        // Hauteur commune : la plus grande tuile
+        $h = 0;
+        foreach ($tiles as [$t, $b]) {
+            $this->SetFont('Arial', 'B', 11);
+            $th = count($this->wrap_plain($this->cleanStr($this->built_vars($t)), $tw - 12)) * 5.6;
+            $this->SetFont('Arial', '', 9.5);
+            $h = max($h, 18 + $th + 3 + $this->wrapped_height($b, $tw - 12, 5) + 8);
+        }
+        $h = min($h, $bottom - $y);
+        foreach ($tiles as $i => [$t, $b]) {
+            $tx = $x + $i * ($tw + $gap);
+            $this->SetFillColor(...self::HEAD);
+            $this->SetDrawColor(...self::FRAME);
+            $this->SetLineWidth(0.5);
+            $this->rrect($tx, $y, $tw, $h, 3, 'FD');
+            $this->SetLineWidth(0.2);
+            $this->SetFillColor(...$this->accent);
+            $this->rrect($tx + 6, $y + 6, 10, 7, 1.6, 'F');
+            $this->SetFont('Arial', 'B', 9);
+            $this->SetTextColor(255);
+            $this->Text($tx + 6 + (10 - $this->GetStringWidth(sprintf('%02d', $i + 1))) / 2, $y + 11, sprintf('%02d', $i + 1));
+            $ty = $y + 20;
+            $this->SetFont('Arial', 'B', 11);
+            $this->SetTextColor(...self::DARK);
+            foreach ($this->wrap_plain($this->cleanStr($this->built_vars($t)), $tw - 12) as $l) { $this->Text($tx + 6, $ty + 4, $l); $ty += 5.6; }
+            $this->SetFont('Arial', '', 9.5);
+            $this->draw_wrapped($b, $tx + 6, $ty + 3, $tw - 12, 5, $y + $h - 4, self::MID);
+        }
+        $this->SetDrawColor(...self::LINE);
+    }
+
+    protected function built_banner(array $p) {
+        $this->SetFillColor(...$this->accent);
+        $this->Rect(0, 0, 210, 297, 'F');
+        $x = 22;
+        $w = 166;
+        $title = $this->cleanStr($this->built_vars($p['title'] ?? ''));
+        $y = 92;
+        $this->SetFont('Arial', 'B', 34);
+        $this->SetTextColor(255);
+        foreach ($this->wrap_plain($title, $w) as $l) { $this->Text($x, $y, $l); $y += 15; }
+        $this->SetDrawColor(255, 255, 255);
+        $this->SetLineWidth(1.2);
+        $this->Line($x, $y - 5, $x + 18, $y - 5);
+        $this->SetLineWidth(0.2);
+        $this->SetFont('Arial', '', 13);
+        $this->draw_wrapped($p['text'] ?? '', $x, $y + 4, $w, 7, 270, [255, 255, 255]);
     }
 
     /** Points de conduite (rectangles gris) entre $x1 et $x2 à la hauteur $y. */
