@@ -248,6 +248,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
 
     /** Couverture : photo pleine page (si choisie), logo dans un cadre blanc, deux blocs rouges et cadre de validité, comme le V02. */
     protected function cover($date, $photo_id = 0) {
+        if ($this->clean) { $this->cover_clean($date, $photo_id); return; }
         $this->next_plain = true;
         $this->AddPage();
         $img = $this->photo_file($photo_id, 210);
@@ -291,6 +292,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
 
     /** Page de fin : photo (si choisie) en haut, puis logo et coordonnées de l'entreprise (réglages de l'entreprise) sur fond blanc. */
     protected function end_page($photo_id = 0) {
+        if ($this->clean) { $this->end_page_clean($photo_id); return; }
         $this->next_plain = true;
         $this->AddPage();
         $img = $this->photo_file($photo_id, 210);
@@ -325,6 +327,79 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $this->Text(14, $y, $this->cleanStr((string) $l));
             $y += 5.6;
         }
+        $this->SetTextColor(0);
+    }
+
+    /** Couverture sobre : photo en haut (pleine largeur), filet rouge, puis sur fond blanc le logo, le titre en grand et la validité des prix. */
+    protected function cover_clean($date, $photo_id = 0) {
+        $this->next_plain = true;
+        $this->AddPage();
+        $img = $this->photo_file($photo_id, 210);
+        if ($img) {
+            try { $this->image_cover($img, 0, 0, 210, 170); } catch (\Throwable $e) { /* photo illisible : page sans photo */ }
+            if (isset($img['tmp'])) @unlink($img['tmp']);
+        }
+        $this->SetDrawColor(...$this->accent);
+        $this->SetLineWidth(1.4);
+        $this->Line(0, 170, 210, 170);
+        $this->SetLineWidth(0.2);
+        $this->drawLogo(18, 184, 64, 22);
+        // Titre : sur-titre gris en capitales, « Liste de prix » en grand, court filet rouge
+        $this->SetFont('Arial', 'B', 10);
+        $this->SetTextColor(...self::MID);
+        $this->Text(18, 232, $this->cleanStr(mb_strtoupper($this->t('cover_1'), 'UTF-8')));
+        $this->SetFont('Arial', 'B', 40);
+        $this->SetTextColor(...self::DARK);
+        $this->Text(18, 248, $this->cleanStr($this->t('title')));
+        $this->SetDrawColor(...$this->accent);
+        $this->SetLineWidth(1.0);
+        $this->Line(18, 255, 38, 255);
+        $this->SetLineWidth(0.2);
+        $this->SetFont('Arial', 'B', 11);
+        $this->SetTextColor(...self::DARK);
+        $this->Text(18, 267, $this->cleanStr(sprintf($this->t('valid'), date('d.m.Y', strtotime($date)))));
+        $this->SetFont('Arial', '', 9.5);
+        $this->SetTextColor(...self::MID);
+        $this->Text(18, 273, $this->cleanStr(sprintf($this->t('excl'), $this->currency)));
+        $this->SetTextColor(0);
+    }
+
+    /** Page de fin sobre : photo entière en haut, filet rouge, logo à gauche, adresse et contacts en deux colonnes. */
+    protected function end_page_clean($photo_id = 0) {
+        $this->next_plain = true;
+        $this->AddPage();
+        $img = $this->photo_file($photo_id, 210);
+        if ($img) {
+            try {
+                $d = $this->fit_image($img['file'], 210, 160);
+                $this->Image($img['file'], (210 - $d[0]) / 2, (160 - $d[1]) / 2, $d[0], $d[1], $img['type']);
+            } catch (\Throwable $e) { /* photo illisible */ }
+            if (isset($img['tmp'])) @unlink($img['tmp']);
+        }
+        $this->SetDrawColor(...$this->accent);
+        $this->SetLineWidth(1.4);
+        $this->Line(0, 160, 210, 160);
+        $this->SetLineWidth(0.2);
+        $this->drawLogo(18, 176, 64, 22);
+        $this->SetDrawColor(...self::LINE);
+        $this->Line(18, 212, 192, 212);
+        $name = (string) get_option('wpcb_companyName');
+        $addr = array_values(array_filter([
+            (string) get_option('wpcb_companyAdress'),
+            trim(get_option('wpcb_companyNIP') . ' ' . get_option('wpcb_companyCity')),
+            (string) get_option('wpcb_companyCountry'),
+        ], function ($l) { return trim((string) $l) !== ''; }));
+        $contact = array_values(array_filter([(string) get_option('wpcb_companyMail'), (string) get_option('wpcb_companyPhone'), (string) get_option('wpcb_companyWebsite')], function ($l) { return trim($l) !== ''; }));
+        $y = 224;
+        $this->SetFont('Arial', 'B', 11);
+        $this->SetTextColor(...self::DARK);
+        if ($name !== '') { $this->Text(18, $y, $this->cleanStr($name)); $y += 6.5; }
+        $this->SetFont('Arial', '', 10);
+        $this->SetTextColor(...self::MID);
+        foreach ($addr as $l) { $this->Text(18, $y, $this->cleanStr($l)); $y += 5.6; }
+        $y = 224;
+        $this->SetTextColor(...self::DARK);
+        foreach ($contact as $l) { $this->Text(112, $y, $this->cleanStr($l)); $y += 5.6; }
         $this->SetTextColor(0);
     }
 
