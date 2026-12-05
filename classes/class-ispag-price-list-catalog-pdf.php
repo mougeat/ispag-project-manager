@@ -213,6 +213,29 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $this->next_plain = false;
             return;
         }
+        if ($this->clean) {
+            // En-tête sobre : logo à gauche, titre en petites capitales grises à droite, filet gris clair avec un court segment rouge
+            $w = $this->usable_width();
+            $this->drawLogo($this->lMargin, 9, 34, 13);
+            $this->SetXY($this->lMargin, 10);
+            $this->SetFont('Arial', 'B', 8.5);
+            $this->SetTextColor(...self::DARK);
+            $this->Cell($w, 5, $this->cleanStr(mb_strtoupper($this->doc_title, 'UTF-8')), 0, 2, 'R');
+            $this->SetFont('Arial', '', 8);
+            $this->SetTextColor(...self::MID);
+            $this->Cell($w, 4.5, $this->cleanStr($this->doc_subtitle), 0, 0, 'R');
+            $this->SetDrawColor(225, 227, 231);
+            $this->SetLineWidth(0.3);
+            $this->Line($this->lMargin, 27, $this->lMargin + $w, 27);
+            $this->SetDrawColor(...$this->accent);
+            $this->SetLineWidth(0.8);
+            $this->Line($this->lMargin, 27, $this->lMargin + 14, 27);
+            $this->SetLineWidth(0.2);
+            $this->SetDrawColor(...self::LINE);
+            $this->SetTextColor(0);
+            $this->SetY(33);
+            return;
+        }
         parent::Header();
     }
 
@@ -368,6 +391,19 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->SetTextColor(0);
     }
 
+    /** Sur-titre sobre d'une section : petites capitales grises + court filet rouge dessous. */
+    protected function section_eyebrow($text) {
+        $this->SetFont('Arial', 'B', 8);
+        $this->SetTextColor(...self::MID);
+        $this->Cell(0, 5, $this->cleanStr(mb_strtoupper($text, 'UTF-8')), 0, 1, 'L');
+        $this->SetDrawColor(...$this->accent);
+        $this->SetLineWidth(0.7);
+        $this->Line($this->lMargin, $this->GetY() + 0.5, $this->lMargin + 12, $this->GetY() + 0.5);
+        $this->SetLineWidth(0.2);
+        $this->SetDrawColor(...self::LINE);
+        $this->Ln(4);
+    }
+
     /** Points de conduite (rectangles gris) entre $x1 et $x2 à la hauteur $y. */
     protected function dots($x1, $x2, $y) {
         $this->SetFillColor(175, 178, 186);
@@ -377,9 +413,17 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     /** Sommaire : rubriques (matériaux) en gris avec pointillés, chapitres en gras avec pointillés et numéro de page ; $pages = clé de chapitre => numéro de page (vide à la 1re passe). */
     protected function toc(array $data, array $pages) {
         $this->AddPage();
-        $this->SetFont('Arial', 'B', 20);
+        $this->SetFont('Arial', 'B', $this->clean ? 26 : 20);
         $this->SetTextColor(...self::DARK);
         $this->Cell(0, 11, $this->cleanStr($this->t('toc')), 0, 1, 'L');
+        if ($this->clean) {
+            $this->SetDrawColor(...$this->accent);
+            $this->SetLineWidth(0.8);
+            $this->Line($this->lMargin, $this->GetY() + 1.5, $this->lMargin + 14, $this->GetY() + 1.5);
+            $this->SetLineWidth(0.2);
+            $this->SetDrawColor(...self::LINE);
+            $this->Ln(4);
+        }
         $this->Ln(5);
         $w  = $this->usable_width();
         $x0 = $this->lMargin;
@@ -388,7 +432,18 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $visible = array_filter($g['chapters'], function ($c) { return !isset($c['in_toc']) || $c['in_toc']; });   // chapitres décochés « sommaire » : pas de ligne
             if (!$visible) continue;
             if ($this->GetY() + 24 > $this->PageBreakTrigger) { $this->AddPage(); $this->SetY(33); }
-            if ($g['material'] !== 'family') {                // les familles n'ont pas de titre de matériau
+            if ($g['material'] !== 'family' && $this->clean) {
+                // Sobre : rubrique en petites capitales grises, filet fin jusqu'à la marge, pas de pointillés
+                $this->SetFont('Arial', 'B', 8.5);
+                $this->SetTextColor(...self::MID);
+                $label = $this->cleanStr(mb_strtoupper($this->material_name($g['material']), 'UTF-8'));
+                $y = $this->GetY();
+                $this->Cell($this->GetStringWidth($label) + 1, 6, $label, 0, 0, 'L');
+                $this->SetDrawColor(225, 227, 231);
+                $this->Line($x0 + $this->GetStringWidth($label) + 4, $y + 3, $x0 + $w, $y + 3);
+                $this->SetDrawColor(...self::LINE);
+                $this->SetY($y + 9);
+            } elseif ($g['material'] !== 'family') {                // les familles n'ont pas de titre de matériau
                 $this->SetFont('Arial', 'B', 13);
                 $this->SetTextColor(175, 178, 186);
                 $label = $this->cleanStr(mb_strtoupper($this->material_name($g['material']), 'UTF-8'));
@@ -401,7 +456,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
                 if ($this->GetY() + 8 > $this->PageBreakTrigger) { $this->AddPage(); $this->SetY(33); }
                 $sub = !empty($ch['parent']);                     // sous-famille : décalée et plus petite sous son type parent
                 $ind = $sub ? 7 : 0;
-                $this->SetFont('Arial', 'B', $sub ? 9.5 : 10.5);
+                $this->SetFont('Arial', $this->clean ? ($sub ? '' : 'B') : 'B', $sub ? 9.5 : 10.5);
                 $this->SetTextColor($sub ? 90 : 0);
                 $key = $gi . '-' . $ch['id'];
                 $this->links[$key] = $this->AddLink();           // lien interne vers la page du chapitre (fixé dans chapter())
@@ -410,7 +465,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
                 $y    = $this->GetY();
                 $this->SetX($x0 + $ind);
                 $this->Cell($nw + 1, 7, $name, 0, 0, 'L', false, $this->links[$key]);
-                $this->dots($x0 + $ind + $nw + 3, $x0 + $w - $pw - 1, $y + 5.2);
+                if (!$this->clean) $this->dots($x0 + $ind + $nw + 3, $x0 + $w - $pw - 1, $y + 5.2);   // sobre : pas de pointillés, le numéro seul à droite
                 $this->SetXY($x0 + $w - $pw, $y);
                 $this->Cell($pw, 7, isset($pages[$key]) ? (string) $pages[$key] : '', 0, 1, 'R', false, $this->links[$key]);
                 $this->SetY($y + ($sub ? 7 : 8));
@@ -662,7 +717,9 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             }
             if (isset($photo['tmp'])) @unlink($photo['tmp']);
         }
-        if (!$flow) {                                         // titre « ACCESSOIRES » une seule fois par page
+        if (!$flow && $this->clean) {
+            $this->section_eyebrow($this->t('accessories'));
+        } elseif (!$flow) {                                         // titre « ACCESSOIRES » une seule fois par page
             $this->SetFont('Arial', 'B', 13);
             $this->SetTextColor(...self::DARK);
             $this->Cell(0, 8, $this->cleanStr(mb_strtoupper($this->t('accessories'), 'UTF-8')), 0, 1, 'L');
@@ -1145,6 +1202,16 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     /** Nouvelle page « Données techniques » du chapitre : titre + nom du chapitre. */
     protected function tech_heading($name, $sketch_id = 0) {
         $this->AddPage();
+        if ($this->clean) {
+            $this->section_eyebrow($this->t('tech_title'));
+            $this->SetFont('Arial', 'B', 15);
+            $this->SetTextColor(...self::DARK);
+            $this->Cell(0, 8, $this->cleanStr($name), 0, 1, 'L');
+            $this->Ln(3);
+            $this->SetTextColor(0);
+            if ($sketch_id) $this->sketch($sketch_id);
+            return;
+        }
         $this->SetFont('Arial', 'B', 13);
         $this->SetTextColor(...self::DARK);
         $this->Cell(0, 8, $this->cleanStr(mb_strtoupper($this->t('tech_title'), 'UTF-8')), 0, 1, 'L');
