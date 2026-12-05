@@ -10,6 +10,7 @@ class ISPAG_Price_List_Built_Pages {
 
     const OPTION = 'ispag_pl_built_pages';
     const ACTION = 'ispag_price_list_built_save';
+    const ACTION_PREVIEW = 'ispag_price_list_built_preview';
     const LANGS  = ['fr' => 'FR', 'de' => 'DE'];
 
     const TEMPLATES = [
@@ -28,6 +29,7 @@ class ISPAG_Price_List_Built_Pages {
 
     public static function init() {
         add_action('admin_post_' . self::ACTION, [self::class, 'handle_save']);
+        add_action('admin_post_' . self::ACTION_PREVIEW, [self::class, 'handle_preview']);
     }
 
     /** Pages enregistrées, dans l'ordre d'impression (trié par position puis rang). */
@@ -92,6 +94,56 @@ class ISPAG_Price_List_Built_Pages {
         exit;
     }
 
+    // ------------------------------------------------------------------ Aperçu
+
+    /** Pages d'exemple d'un gabarit (textes neutres, clairement factices). */
+    public static function sample($tpl, $lang) {
+        $de = $lang === 'de';
+        return [
+            'tpl' => $tpl, 'img' => 0,
+            'title'    => $de ? 'Titel der Seite' : 'Titre de la page',
+            'text'     => $de ? "Beispieltext: ersetzen Sie ihn durch Ihren eigenen Inhalt.\n\n- Erster Punkt\n- Zweiter Punkt, etwas länger, um den Zeilenumbruch zu zeigen\n\nKontakt: {mail}"
+                              : "Texte d'exemple : remplacez-le par votre propre contenu.\n\n- Premier point\n- Deuxième point, un peu plus long pour montrer le retour à la ligne\n\nContact : {mail}",
+            't1_title' => $de ? 'Erste Karte' : 'Première carte',  't1_text' => $de ? 'Beispieltext der ersten Karte.' : "Texte d'exemple de la première carte.",
+            't2_title' => $de ? 'Zweite Karte' : 'Deuxième carte', 't2_text' => $de ? 'Beispieltext der zweiten Karte.' : "Texte d'exemple de la deuxième carte.",
+            't3_title' => $de ? 'Dritte Karte' : 'Troisième carte', 't3_text' => $de ? 'Beispieltext der dritten Karte.' : "Texte d'exemple de la troisième carte.",
+        ];
+    }
+
+    /** Lien d'aperçu PDF : gabarit d'exemple (tpl), ou page enregistrée (i). */
+    public static function preview_url(array $args) {
+        return wp_nonce_url(add_query_arg(array_merge(['action' => self::ACTION_PREVIEW], $args), admin_url('admin-post.php')), self::ACTION_PREVIEW);
+    }
+
+    /** Aperçu PDF d'un gabarit avec textes d'exemple (tpl=text_image|tiles|banner|all) ou d'une page enregistrée (i=n), en FR ou DE, présentation actuelle ou sobre. */
+    public static function handle_preview() {
+        if (!current_user_can('manage_options') || !wp_verify_nonce($_GET['_wpnonce'] ?? '', self::ACTION_PREVIEW)) {
+            wp_die(esc_html__('Access denied', 'creation-reservoir'), '', ['response' => 403]);
+        }
+        $lang   = (($_GET['lang'] ?? '') === 'de') ? 'de' : 'fr';
+        $layout = (($_GET['layout'] ?? '') === 'clean') ? 'clean' : 'classic';
+        $pages  = [];
+        if (isset($_GET['i'])) {
+            $all = self::all();
+            $i = (int) $_GET['i'];
+            if (isset($all[$i])) {
+                $p = $all[$i];
+                $row = ['tpl' => (string) ($p['tpl'] ?? 'text_image'), 'img' => (int) ($p['img'] ?? 0)];
+                foreach (self::TEXT_KEYS as $k) $row[$k] = (string) ($p[$lang][$k] ?? '');
+                $pages[] = $row;
+            }
+        } else {
+            $tpl = (string) ($_GET['tpl'] ?? 'all');
+            foreach (array_keys(self::TEMPLATES) as $t) if ($tpl === 'all' || $tpl === $t) $pages[] = self::sample($t, $lang);
+        }
+        if (!$pages) wp_die(esc_html__('Nothing to preview.', 'creation-reservoir'), '', ['response' => 404]);
+        $pdf = ISPAG_Price_List_Catalog_PDF::preview_built($pages, $lang, $layout);
+        while (ob_get_level()) ob_end_clean();
+        nocache_headers();
+        $pdf->Output('I', 'ISPAG-built-page-preview.pdf');
+        exit;
+    }
+
     // ------------------------------------------------------------------ Formulaire
 
     private static function field($name, $value, $rows = 3, $placeholder = '') {
@@ -110,8 +162,8 @@ class ISPAG_Price_List_Built_Pages {
         foreach (self::positions() as $k => $label) echo '<option value="' . esc_attr($k) . '"' . selected($p['pos'] ?? '', $k, false) . '>' . esc_html($label) . '</option>';
         echo '</select> &nbsp; Template <select name="' . esc_attr($name) . '[tpl]">';
         foreach (self::TEMPLATES as $k => $label) echo '<option value="' . esc_attr($k) . '"' . selected($p['tpl'] ?? 'text_image', $k, false) . '>' . esc_html($label) . '</option>';
-        echo '</select> &nbsp; Order <input type="number" style="width:60px" name="' . esc_attr($name) . '[order]" value="' . esc_attr((string) (int) ($p['order'] ?? 0)) . '">';
-        if (!$new) echo ' &nbsp; <label style="color:#b32d2e"><input type="checkbox" name="' . esc_attr($name) . '[delete]" value="1"> Delete this page</label>';
+        echo '</select> <a class="ispag-pb-prev-link" target="_blank" href="' . esc_url(self::preview_url(['tpl' => (string) ($p['tpl'] ?? 'text_image')])) . '" data-base="' . esc_attr(self::preview_url(['tpl' => '__TPL__'])) . '">Preview template</a> &nbsp; Order <input type="number" style="width:60px" name="' . esc_attr($name) . '[order]" value="' . esc_attr((string) (int) ($p['order'] ?? 0)) . '">';
+        if (!$new) echo ' &nbsp; <a target="_blank" href="' . esc_url(self::preview_url(['i' => $i])) . '">Preview this page (FR)</a> · <a target="_blank" href="' . esc_url(self::preview_url(['i' => $i, 'lang' => 'de'])) . '">(DE)</a> &nbsp; <label style="color:#b32d2e"><input type="checkbox" name="' . esc_attr($name) . '[delete]" value="1"> Delete this page</label>';
         echo '</p>';
         echo '<p class="ispag-pb-img" data-empty="No image"><input type="hidden" name="' . esc_attr($name) . '[img]" value="' . esc_attr((string) $img) . '"> Image (text and image template): '
             . '<span class="ispag-pb-prev">' . ($url ? '<img src="' . esc_url($url) . '" alt="" style="height:36px;width:auto;vertical-align:middle">' : '<em>No image</em>') . '</span> '
@@ -140,10 +192,14 @@ class ISPAG_Price_List_Built_Pages {
         if (isset($_GET['built_saved'])) echo '<div class="notice notice-success inline"><p>Built pages saved.</p></div>';
         echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '"><input type="hidden" name="action" value="' . esc_attr(self::ACTION) . '">';
         wp_nonce_field(self::ACTION);
+        echo '<p><a class="button" target="_blank" href="' . esc_url(self::preview_url(['tpl' => 'all'])) . '">Preview the 3 templates (sample text, FR)</a> '
+            . '<a class="button" target="_blank" href="' . esc_url(self::preview_url(['tpl' => 'all', 'lang' => 'de'])) . '">(DE)</a> '
+            . '<a class="button" target="_blank" href="' . esc_url(self::preview_url(['tpl' => 'all', 'layout' => 'clean'])) . '">New layout (FR)</a> <span class="description">Pages with placeholder text, as they will look in the PDF; the picture is not shown.</span></p>';
         foreach ($pages as $i => $p) self::box($i, $p);
         self::box(count($pages), []);                                   // une page vierge pour en ajouter une
         echo '<p><button class="button button-primary">Save built pages</button></p></form></details>';
         echo '<script>jQuery(function($){'
+            . '$(document).on("change",".ispag-pb select[name$=\\"[tpl]\\"]",function(){var $a=$(this).closest(".ispag-pb").find(".ispag-pb-prev-link");$a.attr("href",String($a.data("base")).replace("__TPL__",this.value));});'
             . '$(document).on("click",".ispag-pb-pick",function(e){e.preventDefault();var $c=$(this).closest(".ispag-pb-img");'
             . 'var f=wp.media({title:"Choose image",button:{text:"Select"},multiple:false,library:{type:"image"}});'
             . 'f.on("select",function(){var a=f.state().get("selection").first().toJSON();var u=(a.sizes&&a.sizes.thumbnail)?a.sizes.thumbnail.url:a.url;$c.find("input[type=hidden]").val(a.id);$c.find(".ispag-pb-prev").html($("<img>").attr("src",u).css({height:"36px",width:"auto","vertical-align":"middle"}));});f.open();});'
