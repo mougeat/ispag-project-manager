@@ -205,43 +205,43 @@ msgstr "Restrizioni tecniche e materiali (file tank_data.json del configuratore 
 msgid "The article could not be moved."
 msgstr "Impossibile spostare l'articolo."
 
-#: classes/class-ispag-ajax-handler.php:1135
+#: classes/class-ispag-ajax-handler.php:1138
 msgid "Sub-families"
 msgstr "Sottofamiglie"
 
-#: classes/class-ispag-ajax-handler.php:1139
+#: classes/class-ispag-ajax-handler.php:1142
 msgid "Select article type to continue"
 msgstr "Selezionate il tipo di articolo per continuare"
 
-#: classes/class-ispag-ajax-handler.php:1142
+#: classes/class-ispag-ajax-handler.php:1145
 msgid "No article type has an active article. Reactivate an article in the standard articles list."
 msgstr "Nessun tipo di articolo ha un articolo attivo. Riattivate un articolo nell'elenco degli articoli standard."
 
-#: classes/class-ispag-ajax-handler.php:1143
+#: classes/class-ispag-ajax-handler.php:1146
 msgid "No service types defined (table achats_type_prestations is empty)."
 msgstr "Nessun tipo di prestazione definito (la tabella achats_type_prestations è vuota)."
 
-#: classes/class-ispag-ajax-handler.php:1160
+#: classes/class-ispag-ajax-handler.php:1163
 msgid "%s: select sub-family to continue"
 msgstr "%s: scegliete la sottofamiglia per continuare"
 
-#: classes/class-ispag-ajax-handler.php:1166
+#: classes/class-ispag-ajax-handler.php:1169
 msgid "%s (no sub-family)"
 msgstr "%s (senza sottofamiglia)"
 
-#: classes/class-ispag-ajax-handler.php:1251
+#: classes/class-ispag-ajax-handler.php:1254
 msgid "This article belongs to an order, not to an offer: it cannot be deleted because purchases, plans, deliveries and invoicing may rely on it. Only an administrator can delete it."
 msgstr "Questo articolo appartiene a un ordine e non a un'offerta: non può essere eliminato perché acquisti, disegni, consegne e fatturazione potrebbero dipenderne. Solo un amministratore può eliminarlo."
 
-#: classes/class-ispag-ajax-handler.php:1257
+#: classes/class-ispag-ajax-handler.php:1260
 msgid "This article belongs to an order, not to an offer. Deleting it may break purchases, plans, deliveries and invoicing that rely on it, and cannot be undone. Delete it anyway?"
 msgstr "Questo articolo appartiene a un ordine e non a un'offerta. Eliminarlo può compromettere gli acquisti, i disegni, le consegne e la fatturazione che ne dipendono, ed è irreversibile. Eliminarlo comunque?"
 
-#: classes/class-ispag-ajax-handler.php:1297
+#: classes/class-ispag-ajax-handler.php:1300
 msgid "Unauthorized or empty selection"
 msgstr "Selezione non autorizzata o vuota"
 
-#: classes/class-ispag-ajax-handler.php:1363
+#: classes/class-ispag-ajax-handler.php:1366
 msgid "%d article deleted"
 msgid_plural "%d articles deleted"
 msgstr[0] "%d articolo eliminato"
@@ -251,13 +251,13 @@ msgstr[1] "%d articoli eliminati"
 msgid "No article was found in this group, nothing was renamed."
 msgstr "Nessun articolo trovato in questo gruppo, nulla è stato rinominato."
 
-#: classes/class-ispag-ajax-handler.php:1406
+#: classes/class-ispag-ajax-handler.php:1409
 msgid "%d selected article is concerned."
 msgid_plural "%d selected articles are concerned."
 msgstr[0] "%d articolo selezionato è interessato."
 msgstr[1] "%d articoli selezionati sono interessati."
 
-#: classes/class-ispag-ajax-handler.php:1490
+#: classes/class-ispag-ajax-handler.php:1493
 msgid "Bulk update applied successfully"
 msgstr "Aggiornamento di gruppo applicato con successo"
 
@@ -285,31 +285,31 @@ msgstr "Parametri mancanti."
 msgid "Article not found"
 msgstr "Articolo non trovato"
 
-#: classes/class-ispag-ajax-handler.php:660
+#: classes/class-ispag-ajax-handler.php:663
 msgid "%s: choose how to add the article"
 msgstr "%s: scegli come aggiungere l'articolo"
 
-#: classes/class-ispag-ajax-handler.php:664
+#: classes/class-ispag-ajax-handler.php:667
 msgid "Title, description, price and supplier are filled in from the catalogue."
 msgstr "Titolo, descrizione, prezzo e fornitore vengono ripresi dal catalogo."
 
-#: classes/class-ispag-ajax-handler.php:665
+#: classes/class-ispag-ajax-handler.php:668
 msgid "Search a standard article…"
 msgstr "Cerca un articolo standard…"
 
-#: classes/class-ispag-ajax-handler.php:677
+#: classes/class-ispag-ajax-handler.php:680
 msgid "No standard article matches your search."
 msgstr "Nessun articolo standard corrisponde alla ricerca."
 
-#: classes/class-ispag-ajax-handler.php:680
+#: classes/class-ispag-ajax-handler.php:683
 msgid "Manual configuration"
 msgstr "Configurazione manuale"
 
-#: classes/class-ispag-ajax-handler.php:681
+#: classes/class-ispag-ajax-handler.php:684
 msgid "Fill in the article yourself: title, description, price and supplier."
 msgstr "Inserisci tu stesso l'articolo: titolo, descrizione, prezzo e fornitore."
 
-#: classes/class-ispag-ajax-handler.php:682
+#: classes/class-ispag-ajax-handler.php:685
 msgid "Configure manually"
 msgstr "Configura manualmente"
 
@@ -317,7 +317,7 @@ msgstr "Configura manualmente"
 msgid "Only main articles can be moved to another group."
 msgstr "Solo gli articoli principali possono essere spostati in un altro gruppo."
 
-#: classes/class-ispag-ajax-handler.php:733
+#: classes/class-ispag-ajax-handler.php:736
 msgid "The delivery date cannot be before the factory departure date."
 msgstr "La data di consegna non può essere precedente alla data di partenza dalla fabbrica."
 
@@ -1679,135 +1679,135 @@ msgstr "Senza gruppo"
 msgid "No title"
 msgstr "Senza titolo"
 
-#: classes/class-ispag-full-cost-pricing.php:513
+#: classes/class-ispag-full-cost-pricing.php:522
 msgid "Database error: the amounts below are not reliable."
 msgstr "Errore del database: gli importi seguenti non sono affidabili."
 
-#: classes/class-ispag-full-cost-pricing.php:518
+#: classes/class-ispag-full-cost-pricing.php:527
 msgid "Current calculation"
 msgstr "Calcolo attuale"
 
-#: classes/class-ispag-full-cost-pricing.php:518
+#: classes/class-ispag-full-cost-pricing.php:527
 msgid "Full-cost calculation"
 msgstr "Calcolo a costo pieno"
 
-#: classes/class-ispag-full-cost-pricing.php:519
+#: classes/class-ispag-full-cost-pricing.php:528
 msgid "Total Sales"
 msgstr "Vendite totali"
 
-#: classes/class-ispag-full-cost-pricing.php:520
+#: classes/class-ispag-full-cost-pricing.php:529
 msgid "Total Cost"
 msgstr "Costo totale"
 
-#: classes/class-ispag-full-cost-pricing.php:521
+#: classes/class-ispag-full-cost-pricing.php:530
 msgid "Project Gain"
 msgstr "Guadagno del progetto"
 
-#: classes/class-ispag-full-cost-pricing.php:522
+#: classes/class-ispag-full-cost-pricing.php:531
 msgid "Margin %"
 msgstr "Margine %"
 
-#: classes/class-ispag-full-cost-pricing.php:526
+#: classes/class-ispag-full-cost-pricing.php:535
 msgid "Estimated (full-cost calculation)"
 msgstr "Stimato (calcolo a costo pieno)"
 
-#: classes/class-ispag-full-cost-pricing.php:526
+#: classes/class-ispag-full-cost-pricing.php:535
 msgid "Real (purchase order lines)"
 msgstr "Reale (righe degli ordini fornitore)"
 
-#: classes/class-ispag-full-cost-pricing.php:527
+#: classes/class-ispag-full-cost-pricing.php:536
 msgid "Transport"
 msgstr "Trasporto"
 
-#: classes/class-ispag-full-cost-pricing.php:528
+#: classes/class-ispag-full-cost-pricing.php:537
 msgid "Customs clearance"
 msgstr "Sdoganamento"
 
-#: classes/class-ispag-full-cost-pricing.php:532
+#: classes/class-ispag-full-cost-pricing.php:541
 msgid "Article"
 msgstr "Articolo"
 
-#: classes/class-ispag-full-cost-pricing.php:533
+#: classes/class-ispag-full-cost-pricing.php:542
 msgid "Qty"
 msgstr "Q.tà"
 
-#: classes/class-ispag-full-cost-pricing.php:534
+#: classes/class-ispag-full-cost-pricing.php:543
 msgid "Purchase"
 msgstr "Acquisto"
 
-#: classes/class-ispag-full-cost-pricing.php:537
+#: classes/class-ispag-full-cost-pricing.php:546
 msgid "Current net price"
 msgstr "Prezzo netto attuale"
 
-#: classes/class-ispag-full-cost-pricing.php:538
+#: classes/class-ispag-full-cost-pricing.php:547
 msgid "Full-cost net price"
 msgstr "Prezzo netto a costo pieno"
 
-#: classes/class-ispag-full-cost-pricing.php:540
+#: classes/class-ispag-full-cost-pricing.php:549
 msgid "Use the formula (new gross price)"
 msgstr "Usare la formula (nuovo prezzo lordo)"
 
-#: classes/class-ispag-full-cost-pricing.php:542
+#: classes/class-ispag-full-cost-pricing.php:551
 msgid "Manual price"
 msgstr "Prezzo manuale"
 
-#: classes/class-ispag-full-cost-pricing.php:543
+#: classes/class-ispag-full-cost-pricing.php:552
 msgid "Full-cost formula active"
 msgstr "Formula a costo pieno attiva"
 
-#: classes/class-ispag-full-cost-pricing.php:544
+#: classes/class-ispag-full-cost-pricing.php:553
 msgid "Sub-article"
 msgstr "Sotto-articolo"
 
-#: classes/class-ispag-full-cost-pricing.php:545
+#: classes/class-ispag-full-cost-pricing.php:554
 msgid "Standard article"
 msgstr "Articolo standard"
 
-#: classes/class-ispag-full-cost-pricing.php:546
+#: classes/class-ispag-full-cost-pricing.php:555
 msgid "No purchase price"
 msgstr "Nessun prezzo d'acquisto"
 
-#: classes/class-ispag-full-cost-pricing.php:573
+#: classes/class-ispag-full-cost-pricing.php:585
 msgid "Switch %d line(s) to the full-cost formula? Their price changes everywhere (project dashboard, offers, PDF); sub-articles stay added. Untick “Full-cost formula” in the article window to go back."
 msgstr "Passare %d riga/righe alla formula a costo pieno? Il prezzo cambia ovunque (dashboard del progetto, offerte, PDF); i sotto-articoli restano sommati. Per tornare indietro deselezionare « Formula a costo pieno » nella finestra dell'articolo."
 
-#: classes/class-ispag-full-cost-pricing.php:574
+#: classes/class-ispag-full-cost-pricing.php:586
 msgid "No line selected."
 msgstr "Nessuna riga selezionata."
 
-#: classes/class-ispag-full-cost-pricing.php:575
+#: classes/class-ispag-full-cost-pricing.php:587
 msgid "Use the full-cost formula on the selected lines"
 msgstr "Usare la formula a costo pieno sulle righe selezionate"
 
-#: classes/class-ispag-full-cost-pricing.php:579
+#: classes/class-ispag-full-cost-pricing.php:591
 msgid "Net prices are per unit, after the customer discount. The gross price is before the customer discount and includes the sub-articles."
 msgstr "I prezzi netti sono unitari, dopo lo sconto cliente. Il prezzo lordo è prima dello sconto cliente e comprende i sotto-articoli."
 
-#: classes/class-ispag-full-cost-pricing.php:583
+#: classes/class-ispag-full-cost-pricing.php:595
 msgid "Parameters used: coefficient %1$s, customs %2$s %%, transport %3$s per started 1000 L, EUR → CHF rate %4$s (1 = no conversion). Standard-price and manual-price articles are identical in both calculations."
 msgstr "Parametri usati: coefficiente %1$s, sdoganamento %2$s %%, trasporto %3$s per 1000 L iniziato, tasso EUR → CHF %4$s (1 = nessuna conversione). Gli articoli a prezzo standard e a prezzo manuale sono identici nei due calcoli."
 
-#: classes/class-ispag-full-cost-pricing.php:598
-msgid "Full-cost price (test, administrators only)"
-msgstr "Prezzo a costo pieno (test, solo amministratori)"
+#: classes/class-ispag-full-cost-pricing.php:610
+msgid "Full-cost price (test)"
+msgstr "Prezzo a costo pieno (test)"
 
-#: classes/class-ispag-full-cost-pricing.php:600
+#: classes/class-ispag-full-cost-pricing.php:612
 msgid "Compare with the current calculation"
 msgstr "Confronta con il calcolo attuale"
 
-#: classes/class-ispag-full-cost-pricing.php:615
+#: classes/class-ispag-full-cost-pricing.php:627
 msgid "You do not have the necessary rights for this action."
 msgstr "Non avete i diritti necessari per questa azione."
 
-#: classes/class-ispag-full-cost-pricing.php:668
+#: classes/class-ispag-full-cost-pricing.php:680
 msgid "No line was switched (lines not eligible)."
 msgstr "Nessuna riga modificata (righe non idonee)."
 
-#: classes/class-ispag-full-cost-pricing.php:674
+#: classes/class-ispag-full-cost-pricing.php:686
 msgid "%d line(s) now use the full-cost formula. Reload the page to see the new prices."
 msgstr "%d riga/righe usano ora la formula a costo pieno. Ricarica la pagina per vedere i nuovi prezzi."
 
-#: classes/class-ispag-full-cost-pricing.php:687
+#: classes/class-ispag-full-cost-pricing.php:699
 msgid "No project specified."
 msgstr "Nessun progetto specificato."
 

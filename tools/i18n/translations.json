@@ -47837,11 +47837,11 @@
   {
     "domain": "creation-reservoir",
     "msgctxt": "",
-    "msgid": "Full-cost price (test, administrators only)",
+    "msgid": "Full-cost price (test)",
     "msgid_plural": "",
-    "fr": "Prix coût complet (test, administrateurs seulement)",
-    "de": "Vollkostenpreis (Test, nur Administratoren)",
-    "it": "Prezzo a costo pieno (test, solo amministratori)"
+    "fr": "Prix coût complet (test)",
+    "de": "Vollkostenpreis (Test)",
+    "it": "Prezzo a costo pieno (test)"
   },
   {
     "domain": "creation-reservoir",
