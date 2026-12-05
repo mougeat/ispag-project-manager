@@ -50146,5 +50146,23 @@
     "fr": "Projets",
     "de": "Projekte",
     "it": "Progetti"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Open the offer",
+    "msgid_plural": "",
+    "fr": "Ouvrir l'offre",
+    "de": "Angebot öffnen",
+    "it": "Apri l'offerta"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Open the project",
+    "msgid_plural": "",
+    "fr": "Ouvrir le projet",
+    "de": "Projekt öffnen",
+    "it": "Apri il progetto"
   }
 ]
