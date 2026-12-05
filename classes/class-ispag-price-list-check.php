@@ -436,7 +436,8 @@ class ISPAG_Price_List_Check {
         echo '<button class="button">Refresh</button> ';
         echo '<a class="button" href="' . esc_url(wp_nonce_url(add_query_arg(['action' => self::ACTION, 'date' => $date, 'lang' => $lang], admin_url('admin-post.php')), self::ACTION)) . '">Export CSV</a> '
             . '<a class="button button-primary" target="_blank" href="' . esc_url(wp_nonce_url(add_query_arg(['action' => self::ACTION_PDF, 'date' => $date, 'lang' => $lang, 'quality' => 'web'], admin_url('admin-post.php')), self::ACTION_PDF)) . '">' . esc_html__('Export PDF (screen, light)', 'creation-reservoir') . '</a> '
-            . '<a class="button" target="_blank" href="' . esc_url(wp_nonce_url(add_query_arg(['action' => self::ACTION_PDF, 'date' => $date, 'lang' => $lang, 'quality' => 'print'], admin_url('admin-post.php')), self::ACTION_PDF)) . '">' . esc_html__('Export PDF (print, HD)', 'creation-reservoir') . '</a></form>';
+            . '<a class="button" target="_blank" href="' . esc_url(wp_nonce_url(add_query_arg(['action' => self::ACTION_PDF, 'date' => $date, 'lang' => $lang, 'quality' => 'print'], admin_url('admin-post.php')), self::ACTION_PDF)) . '">' . esc_html__('Export PDF (print, HD)', 'creation-reservoir') . '</a> '
+            . '<a class="button" target="_blank" href="' . esc_url(wp_nonce_url(add_query_arg(['action' => self::ACTION_PDF, 'date' => $date, 'lang' => $lang, 'quality' => 'web', 'layout' => 'clean'], admin_url('admin-post.php')), self::ACTION_PDF)) . '">' . esc_html__('Export PDF (new layout, test)', 'creation-reservoir') . '</a></form>';
 
         self::render_fixed();
         if (!ISPAG_Reference_Tables::has_type_price_list()) {
@@ -676,10 +677,11 @@ class ISPAG_Price_List_Check {
         // Écran : images réduites à ≈170 dpi (fichier léger) ; imprimeur : 350 dpi. Sans paramètre (anciens liens) : images d'origine.
         $quality = sanitize_key($_REQUEST['quality'] ?? '');
         $dpi     = $quality === 'web' ? 170 : ($quality === 'print' ? 350 : 0);
-        $pdf = ISPAG_Price_List_Catalog_PDF::generate($data, $date, $lang, self::fixed_files($lang), self::logo_id($lang), ['cover' => self::photo_id('cover'), 'end' => self::photo_id('end')], self::contact_links(), $dpi);
+        $layout = ($_REQUEST['layout'] ?? '') === 'clean' ? 'clean' : 'classic';      // 3e export : présentation sobre (en test)
+        $pdf = ISPAG_Price_List_Catalog_PDF::generate($data, $date, $lang, self::fixed_files($lang), self::logo_id($lang), ['cover' => self::photo_id('cover'), 'end' => self::photo_id('end')], self::contact_links(), $dpi, $layout);
         while (ob_get_level()) ob_end_clean();
         nocache_headers();
-        $pdf->Output('I', 'ISPAG-Price-list-' . $date . '-' . $lang . ($quality === 'web' ? '-screen' : ($quality === 'print' ? '-print' : '')) . '.pdf');
+        $pdf->Output('I', 'ISPAG-Price-list-' . $date . '-' . $lang . ($layout === 'clean' ? '-pro' : '') . ($quality === 'web' ? '-screen' : ($quality === 'print' ? '-print' : '')) . '.pdf');
         exit;
     }
 }
