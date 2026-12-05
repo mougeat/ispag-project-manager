@@ -415,6 +415,18 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
 
     // ------------------------------------------------------------------ Pages construites (gabarits à remplir)
 
+    /** Aperçu : un PDF ne contenant que ces pages construites (avec en-tête et pied de page), langue et présentation au choix. */
+    public static function preview_built(array $pages, $lang, $layout = 'classic') {
+        $lang = isset(self::STRINGS[$lang]) ? $lang : 'fr';
+        $pdf = new self('P', 'sales');
+        $pdf->clean = $layout === 'clean';
+        $pdf->built = ['front' => $pages];
+        $pdf->setup($lang, date('Y-m-d'));
+        $pdf->use_logo(0);
+        $pdf->render_built('front');
+        return $pdf;
+    }
+
     /** Pages construites d'une position (2e / 3e de couverture : sans en-tête ni pied de page). */
     public function render_built($pos) {
         foreach ($this->built[$pos] ?? [] as $p) {
@@ -468,7 +480,8 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             if (!empty($l['gap'])) { $y += $lh * 0.6; continue; }
             if ($y + $lh > $ymax) break;                       // le texte qui ne tient pas est coupé
             if ($l['b']) {
-                if ($l['dot']) { $this->SetFillColor(...$this->accent); $this->Rect($x + 0.4, $y + $lh / 2 - 0.9, 1.6, 1.6, 'F'); }
+                if ($l['dot']) { $this->SetFillColor(...($color === [255, 255, 255] ? $color : $this->accent));   // puce blanche sur le bandeau rouge
+                $this->Rect($x + 0.4, $y + $lh / 2 - 0.9, 1.6, 1.6, 'F'); }
                 $this->Text($x + 5, $y + $lh * 0.72, $l['t']);
             } else {
                 $this->Text($x, $y + $lh * 0.72, $l['t']);
