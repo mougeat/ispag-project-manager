@@ -50173,5 +50173,23 @@
     "fr": "Export PDF (nouvelle présentation, test)",
     "de": "PDF-Export (neues Layout, Test)",
     "it": "Esporta PDF (nuovo layout, test)"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Meeting, message or e-mail in (SMS, WhatsApp, LinkedIn)",
+    "msgid_plural": "",
+    "fr": "Rendez-vous, message ou e-mail reçu (SMS, WhatsApp, LinkedIn)",
+    "de": "Termin, Nachricht oder eingehende E-Mail (SMS, WhatsApp, LinkedIn)",
+    "it": "Appuntamento, messaggio o e-mail ricevuta (SMS, WhatsApp, LinkedIn)"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "E-mail in (received from the contact)",
+    "msgid_plural": "",
+    "fr": "E-mail reçu (envoyé par le contact)",
+    "de": "Eingehende E-Mail (vom Kontakt erhalten)",
+    "it": "E-mail ricevuta (inviata dal contatto)"
   }
 ]
