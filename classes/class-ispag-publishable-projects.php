@@ -16,7 +16,8 @@ defined('ABSPATH') || exit;
 class ISPAG_Publishable_Projects {
 
     const META_KEY = 'ispag_publishable';
-    const PHASE_SLUG = 'post_linkedin';        // étape « Post linkedin » du flux du projet : « Fait » = le projet a déjà servi à une publication
+    const PHASE_SLUG = 'post_linkedin';        // étape « Post linkedin » du flux du projet : « Fait » = le projet a déjà servi à une publication en français
+    const PHASE_SLUG_DE = 'post_linkedin_de';  // étape « Post linkedin DE » : même chose pour les publications en allemand (suivi séparé)
     const DONE_CSS   = 'PhaseCmdFait';         // statut de phase « Done » (« N/A » ne compte pas)
     const CAP      = 'export_publishable_projects';
     const LOG_OPT  = 'ispag_pub_api_log';
@@ -42,12 +43,22 @@ class ISPAG_Publishable_Projects {
      * La routine hebdomadaire ne reprend plus les projets publiés.
      */
     public static function is_published($deal_id) {
+        return self::phase_done($deal_id, self::PHASE_SLUG);
+    }
+
+    /** Publié en allemand = l'étape « Post linkedin DE » est à « Fait ». Indépendant du français. */
+    public static function is_published_de($deal_id) {
+        return self::phase_done($deal_id, self::PHASE_SLUG_DE);
+    }
+
+    /** Dernier statut enregistré de cette étape pour ce projet = « Fait » (« N/A » ne compte pas). */
+    private static function phase_done($deal_id, $slug) {
         global $wpdb;
         $css = $wpdb->get_var($wpdb->prepare(
             "SELECT m.ClasseCss FROM {$wpdb->prefix}achats_suivi_phase_commande s
                JOIN {$wpdb->prefix}achats_meta_phase_commande m ON m.Id = s.status_id
               WHERE s.hubspot_deal_id = %d AND s.slug_phase = %s ORDER BY s.id DESC LIMIT 1",
-            (int) $deal_id, self::PHASE_SLUG
+            (int) $deal_id, $slug
         ));
         return $css === self::DONE_CSS;
     }
@@ -407,7 +418,8 @@ class ISPAG_Publishable_Projects {
             'tanks'       => $tanks,
             'other_items' => $other,
             'photo_count' => count(self::photo_ids($deal_id)),
-            'published'   => self::is_published($deal_id),   // étape « Post linkedin » à « Fait » : déjà utilisé pour une publication, à ne pas reprendre
+            'published'   => self::is_published($deal_id),   // étape « Post linkedin » à « Fait » : déjà utilisé pour une publication en français, à ne pas reprendre en français
+            'published_de' => self::is_published_de($deal_id),   // étape « Post linkedin DE » à « Fait » : déjà utilisé pour une publication en allemand
         ];
         if ($with_photos_urls) {
             // Croquis des cuves (à défaut de photo) : images générées, sans cotes ni nom de projet ou de client

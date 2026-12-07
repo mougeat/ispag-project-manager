@@ -17,7 +17,7 @@ defined('ABSPATH') || exit;
  */
 class ISPAG_Installer {
 
-    const DB_VERSION = '1.2.19';
+    const DB_VERSION = '1.2.20';
     const OPTION     = 'ispag_project_manager_db_version';
 
     /** Droits utilisés par ce plugin (voir grant_default_caps()). */
@@ -63,6 +63,7 @@ class ISPAG_Installer {
         self::grant_default_caps();
         self::ensure_doc_types();
         self::enable_id_plate_automation();
+        self::ensure_linkedin_de_phase();
 
         // Documents déjà déposés sur des articles d'achat (notes de calcul, plans…) : rendus disponibles sur le projet, une seule fois
         if (!get_option('ispag_purchase_docs_shared_backfill_v2') && class_exists('ISPAG_Document_Manager')) {
@@ -109,6 +110,30 @@ class ISPAG_Installer {
         $t = $wpdb->prefix . 'achats_slug_phase';
         if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $t)) !== $t) return;
         $wpdb->query("UPDATE `{$t}` SET is_automatic = 1 WHERE SlugPhase = 'id_plate'");
+        if (class_exists('ISPAG_Project_Phase_Catalog')) ISPAG_Project_Phase_Catalog::clear_cache();
+    }
+
+    /**
+     * Étape « Post linkedin DE » (post_linkedin_de) : suivi des publications LinkedIn en allemand, séparé du français (post_linkedin).
+     * Ajoutée sur les sites existants si elle manque, en copiant les réglages de l'étape « Post linkedin » (mêmes statuts, même visibilité),
+     * mais sans fermer le projet. Une étape déjà présente n'est jamais modifiée.
+     */
+    private static function ensure_linkedin_de_phase() {
+        global $wpdb;
+        $t = $wpdb->prefix . 'achats_slug_phase';
+        if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $t)) !== $t) return;
+        if ((int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM `{$t}` WHERE SlugPhase = %s", 'post_linkedin_de')) > 0) return;
+        $row = $wpdb->get_row($wpdb->prepare("SELECT * FROM `{$t}` WHERE SlugPhase = %s LIMIT 1", 'post_linkedin'), ARRAY_A);
+        if (!$row) return;   // pas d'étape française de référence : rien n'est inventé
+        unset($row['Id']);
+        $row['SlugPhase']    = 'post_linkedin_de';
+        $row['TitrePhase']   = 'Post linkedin DE';
+        $row['Ordre']        = (int) $row['Ordre'] + 1;
+        $row['CloseProject'] = 0;
+        $row['Brevo_id']     = 0;
+        if ($wpdb->insert($t, $row) === false) {
+            error_log('[ISPAG Project Manager] Étape post_linkedin_de non créée : ' . $wpdb->last_error);
+        }
         if (class_exists('ISPAG_Project_Phase_Catalog')) ISPAG_Project_Phase_Catalog::clear_cache();
     }
 
