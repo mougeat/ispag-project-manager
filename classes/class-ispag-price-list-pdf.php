@@ -20,6 +20,19 @@ class ISPAG_Price_List_PDF extends ISPAG_PDF_Generator {
     const MID   = [110, 110, 110];
     const LINE  = [215, 215, 215];
 
+    /**
+     * Typographie unique des listes de prix : Roboto (normal + gras, intégrée au PDF, encodage cp1252), six tailles fixes.
+     * Aucune réduction automatique : un texte trop long passe à la ligne (titres) ou est coupé avec « ... » (cellules).
+     * Fichiers : libs/fpdf/font/Roboto-*.php / .z, générés avec libs/fpdf/makefont (Roboto, licence SIL OFL 1.1).
+     */
+    const FONT        = 'Roboto';
+    const FS_COVER    = 28;    // couverture, bandeau
+    const FS_TITLE    = 18;    // titre de page / de chapitre
+    const FS_SUBTITLE = 12;    // sous-titre, titre de bloc
+    const FS_BODY     = 9.5;   // texte courant
+    const FS_TABLE    = 8.5;   // tableaux, étiquettes
+    const FS_SMALL    = 7.5;   // en-tête, pied de page, sur-titres, notes
+
     /** Thème « achat » : bleu ardoise à la place du rouge ISPAG, pour ne jamais confondre avec un tarif de vente. */
     const PURCHASE_ACCENT = [31, 78, 121];
     const PURCHASE_DARK   = [17, 45, 78];
@@ -36,6 +49,8 @@ class ISPAG_Price_List_PDF extends ISPAG_PDF_Generator {
     /** @param string $theme 'sales' (rouge ISPAG, liste clients) ou 'purchase' (bleu, usage interne) */
     public function __construct($orientation = 'P', $theme = 'sales') {
         parent::__construct($orientation, 'mm', 'A4');
+        $this->AddFont(self::FONT, '', 'Roboto-Regular.php');
+        $this->AddFont(self::FONT, 'B', 'Roboto-Bold.php');
         if ($theme === 'purchase') {
             $this->purchase    = true;
             $this->accent      = self::PURCHASE_ACCENT;
@@ -66,10 +81,10 @@ class ISPAG_Price_List_PDF extends ISPAG_PDF_Generator {
         $this->drawLogo($this->lMargin, 9, 38, 15);
 
         $this->SetXY($this->lMargin, 9);
-        $this->SetFont('Arial', 'B', 17);
+        $this->SetFont(self::FONT, 'B', self::FS_TITLE);
         $this->SetTextColor(...$this->accent);
         $this->Cell($w, 8, $this->cleanStr($this->doc_title), 0, 2, 'R');
-        $this->SetFont('Arial', '', 9.5);
+        $this->SetFont(self::FONT, '', self::FS_BODY);
         $this->SetTextColor(...self::MID);
         $this->Cell($w, 5, $this->cleanStr($this->doc_subtitle), 0, 0, 'R');
 
@@ -81,7 +96,7 @@ class ISPAG_Price_List_PDF extends ISPAG_PDF_Generator {
             // Pastille « usage interne » à côté du logo
             $this->SetFillColor(...$this->accent_dark);
             $this->SetTextColor(255);
-            $this->SetFont('Arial', 'B', 8.5);
+            $this->SetFont(self::FONT, 'B', self::FS_SMALL);
             $bw = 52;
             $this->SetXY($this->lMargin + 46, 14); // à droite du logo, hors du titre et du sous-titre
             $this->Cell($bw, 6.5, $this->cleanStr('USAGE INTERNE - CONFIDENTIEL'), 0, 0, 'C', true);
@@ -96,7 +111,7 @@ class ISPAG_Price_List_PDF extends ISPAG_PDF_Generator {
         $this->SetDrawColor(...self::LINE);
         $this->Line($this->lMargin, $this->GetY(), $this->lMargin + $w, $this->GetY());
         $this->Ln(1.5);
-        $this->SetFont('Arial', '', 8);
+        $this->SetFont(self::FONT, '', self::FS_SMALL);
         $this->SetTextColor(...self::MID);
 
         $line1 = implode(' - ', array_filter([
@@ -117,11 +132,11 @@ class ISPAG_Price_List_PDF extends ISPAG_PDF_Generator {
     /** Titre de section (nouvelle page) : grand titre + sous-titre gris. */
     public function section($title, $subtitle = '') {
         $this->AddPage();
-        $this->SetFont('Arial', 'B', 14);
+        $this->SetFont(self::FONT, 'B', self::FS_TITLE);
         $this->SetTextColor(...self::DARK);
         $this->Cell(0, 7, $this->cleanStr($title), 0, 1, 'L');
         if ($subtitle !== '') {
-            $this->SetFont('Arial', '', 9.5);
+            $this->SetFont(self::FONT, '', self::FS_BODY);
             $this->SetTextColor(...self::MID);
             $this->MultiCell(0, 4.6, $this->cleanStr($subtitle), 0, 'L');
         }
@@ -145,13 +160,13 @@ class ISPAG_Price_List_PDF extends ISPAG_PDF_Generator {
         $col_w   = ($this->usable_width() - $first_w) / max(1, $n);
         $x0      = $this->lMargin;
         // Beaucoup de colonnes : police un peu plus petite pour que « 13 574.00 » tienne
-        $fs      = $col_w < 17 ? 8 : 9.5;
+        $fs      = self::FS_TABLE;                                  // taille fixe (uniformité de la liste de prix)
 
         $draw_head = function () use ($groups, $subgroups, $heads, $first, $first_w, $col_w, $x0) {
             $this->SetFillColor(...$this->accent);
             $this->SetTextColor(255);
             $this->SetDrawColor(255);
-            $this->SetFont('Arial', 'B', 9);
+            $this->SetFont(self::FONT, 'B', self::FS_TABLE);
             $y = $this->GetY();
             $has_groups = !empty($groups);
             $h1 = $has_groups ? 7 : 0;
@@ -173,7 +188,7 @@ class ISPAG_Price_List_PDF extends ISPAG_PDF_Generator {
                 $this->SetFillColor(...$this->accent);
                 $this->SetXY($x0 + $first_w, $y + $h1 + $hm);
             }
-            $this->SetFont('Arial', 'B', 8.5);
+            $this->SetFont(self::FONT, 'B', self::FS_TABLE);
             foreach ($heads as $h) {
                 $this->Cell($col_w, $h2, $this->cleanStr($h), 1, 0, 'C', true);
             }
@@ -193,9 +208,9 @@ class ISPAG_Price_List_PDF extends ISPAG_PDF_Generator {
             }
             $fill = ($i++ % 2) === 1;
             $this->SetFillColor(...$this->tint);
-            $this->SetFont('Arial', 'B', $fs);
+            $this->SetFont(self::FONT, 'B', $fs);
             $this->Cell($first_w, $rh, $this->cleanStr($row['label']), 'B', 0, 'C', $fill);
-            $this->SetFont('Arial', '', $fs);
+            $this->SetFont(self::FONT, '', $fs);
             foreach ($row['cells'] as $v) {
                 $txt = $v === null ? '-' : ISPAG_Price_List_Export::money($v);
                 $this->SetTextColor(...($v === null ? self::MID : self::DARK));
@@ -218,15 +233,15 @@ class ISPAG_Price_List_PDF extends ISPAG_PDF_Generator {
         }
         $this->SetFillColor(...$this->tint);
         $this->SetTextColor(...$this->accent);
-        $this->SetFont('Arial', 'B', 10);
+        $this->SetFont(self::FONT, 'B', self::FS_SUBTITLE);
         $this->Cell($w, 7, $this->cleanStr('  ' . $title), 0, 1, 'L', true);
-        $this->SetFont('Arial', '', 9);
+        $this->SetFont(self::FONT, '', self::FS_BODY);
         foreach ($lines as $l) {
             $this->SetTextColor(...self::DARK);
             $this->Cell($w * 0.72, 5.2, $this->cleanStr('   ' . $l[0]), 0, 0, 'L', true);
-            $this->SetFont('Arial', 'B', 9);
+            $this->SetFont(self::FONT, 'B', self::FS_BODY);
             $this->Cell($w * 0.28, 5.2, $this->cleanStr($l[1] . '  '), 0, 1, 'R', true);
-            $this->SetFont('Arial', '', 9);
+            $this->SetFont(self::FONT, '', self::FS_BODY);
         }
         $this->SetTextColor(0);
         $this->Ln(3);
@@ -240,10 +255,10 @@ class ISPAG_Price_List_PDF extends ISPAG_PDF_Generator {
             $this->AddPage();
             $this->SetY(33);
         }
-        $this->SetFont('Arial', 'B', 10);
+        $this->SetFont(self::FONT, 'B', self::FS_SUBTITLE);
         $this->SetTextColor(...$this->accent);
         $this->Cell(0, 6, $this->cleanStr($title), 0, 1, 'L');
-        $this->SetFont('Arial', '', 9);
+        $this->SetFont(self::FONT, '', self::FS_BODY);
         $this->SetTextColor(...self::DARK);
         foreach ($items as $it) {
             $this->Cell(5, 4.8, chr(149), 0, 0, 'C');

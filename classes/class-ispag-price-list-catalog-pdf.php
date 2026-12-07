@@ -227,10 +227,10 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $w = $this->usable_width();
             $this->drawLogo($this->lMargin, 9, 34, 13);
             $this->SetXY($this->lMargin, 10);
-            $this->SetFont('Arial', 'B', 8.5);
+            $this->SetFont(self::FONT, 'B', self::FS_SMALL);
             $this->SetTextColor(...self::DARK);
             $this->Cell($w, 5, $this->cleanStr(mb_strtoupper($this->doc_title, 'UTF-8')), 0, 2, 'R');
-            $this->SetFont('Arial', '', 8);
+            $this->SetFont(self::FONT, '', self::FS_SMALL);
             $this->SetTextColor(...self::MID);
             $this->Cell($w, 4.5, $this->cleanStr($this->doc_subtitle), 0, 0, 'R');
             $this->SetDrawColor(225, 227, 231);
@@ -256,10 +256,10 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->SetDrawColor(...self::LINE);
         $this->Line($this->lMargin, $this->GetY(), $this->lMargin + $w, $this->GetY());
         $this->Ln(2.5);
-        $this->SetFont('Arial', '', 8);
+        $this->SetFont(self::FONT, '', self::FS_SMALL);
         $this->SetTextColor(...self::MID);
         $this->Cell($w - 20, 5, $this->cleanStr(sprintf($this->t('footer'), $this->valid_date)), 0, 0, 'L');
-        $this->SetFont('Arial', 'B', 9);
+        $this->SetFont(self::FONT, 'B', self::FS_SMALL);
         $this->SetTextColor(...self::DARK);
         $this->Cell(20, 5, (string) $this->PageNo(), 0, 0, 'R');
         $this->SetTextColor(0);
@@ -297,7 +297,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $y = 176;
         foreach ([mb_strtoupper($this->t('cover_1'), 'UTF-8'), mb_strtoupper($this->t('title'), 'UTF-8')] as $line) {
             $txt = $this->cleanStr($line);
-            $this->SetFont('Arial', '', 26);
+            $this->SetFont(self::FONT, '', self::FS_COVER);
             $w = $this->GetStringWidth($txt) + 14;
             $this->Rect(14, $y, $w, 17, 'F');
             $this->Text(21, $y + 12, $txt);
@@ -306,16 +306,16 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         // Cadre blanc : validité des prix
         $v1 = $this->cleanStr(sprintf($this->t('valid'), date('d.m.Y', strtotime($date))));
         $v2 = $this->cleanStr(sprintf($this->t('excl'), $this->currency));
-        $this->SetFont('Arial', 'B', 11);
+        $this->SetFont(self::FONT, 'B', self::FS_SUBTITLE);
         $bw = max($this->GetStringWidth($v1), 0) + 12;
-        $this->SetFont('Arial', '', 9.5);
+        $this->SetFont(self::FONT, '', self::FS_BODY);
         $bw = max($bw, $this->GetStringWidth($v2) + 12);
         $this->SetFillColor(255, 255, 255);
         $this->rrect(14, $y + 4, $bw, 20, 2.5, 'F');
         $this->SetTextColor(...self::DARK);
-        $this->SetFont('Arial', 'B', 11);
+        $this->SetFont(self::FONT, 'B', self::FS_SUBTITLE);
         $this->Text(20, $y + 12.5, $v1);
-        $this->SetFont('Arial', '', 9.5);
+        $this->SetFont(self::FONT, '', self::FS_BODY);
         $this->SetTextColor(...self::MID);
         $this->Text(20, $y + 19, $v2);
         $this->SetTextColor(0);
@@ -353,7 +353,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $y = 242;
         foreach ($lines as $l) {
             if ($l === '') { $y += 3; continue; }
-            $this->SetFont('Arial', $y === 242 ? 'B' : '', 10.5);
+            $this->SetFont(self::FONT, $y === 242 ? 'B' : '', self::FS_BODY);
             $this->SetTextColor(...self::DARK);
             $this->Text(14, $y, $this->cleanStr((string) $l));
             $y += 5.6;
@@ -388,10 +388,10 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         ], function ($l) { return trim((string) $l) !== ''; }));
         $contact = array_values(array_filter([(string) get_option('wpcb_companyMail'), (string) get_option('wpcb_companyPhone'), (string) get_option('wpcb_companyWebsite')], function ($l) { return trim($l) !== ''; }));
         $y = 224;
-        $this->SetFont('Arial', 'B', 11);
+        $this->SetFont(self::FONT, 'B', self::FS_SUBTITLE);
         $this->SetTextColor(...self::DARK);
         if ($name !== '') { $this->Text(18, $y, $this->cleanStr($name)); $y += 6.5; }
-        $this->SetFont('Arial', '', 10);
+        $this->SetFont(self::FONT, '', self::FS_BODY);
         $this->SetTextColor(...self::MID);
         foreach ($addr as $l) { $this->Text(18, $y, $this->cleanStr($l)); $y += 5.6; }
         $y = 224;
@@ -402,7 +402,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
 
     /** Sur-titre sobre d'une section : petites capitales grises + court filet rouge dessous. */
     protected function section_eyebrow($text) {
-        $this->SetFont('Arial', 'B', 8);
+        $this->SetFont(self::FONT, 'B', self::FS_SMALL);
         $this->SetTextColor(...self::MID);
         $this->Cell(0, 5, $this->cleanStr(mb_strtoupper($text, 'UTF-8')), 0, 1, 'L');
         $this->SetDrawColor(...$this->accent);
@@ -513,14 +513,14 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     }
 
     /** Titre de page construite : petit filet rouge puis titre en gras ; retourne le y après. */
-    protected function built_title($title, $x, $y, $w, $size = 24) {
+    protected function built_title($title, $x, $y, $w, $size = self::FS_TITLE) {
         $title = $this->cleanStr($this->built_vars($title));
         if ($title === '') return $y;
         $this->SetDrawColor(...$this->accent);
         $this->SetLineWidth(0.9);
         $this->Line($x, $y, $x + 12, $y);
         $this->SetLineWidth(0.2);
-        $this->SetFont('Arial', 'B', $size);
+        $this->SetFont(self::FONT, 'B', $size);
         $this->SetTextColor(...self::DARK);
         $y += 4;
         foreach ($this->wrap_plain($title, $w) as $l) {
@@ -559,7 +559,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         }
         $tw = $w - $img_w;
         $y = $this->built_title($p['title'] ?? '', $x, $top, $tw);
-        $this->SetFont('Arial', '', 10.5);
+        $this->SetFont(self::FONT, '', self::FS_BODY);
         $this->draw_wrapped($p['text'] ?? '', $x, $y + 1, $tw, 5.6, $bottom, self::DARK);
     }
 
@@ -569,7 +569,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $w = $this->usable_width();
         $bottom = $plain ? 282 : $this->PageBreakTrigger;
         $y = $this->built_title($p['title'] ?? '', $x, $top, $w);
-        $this->SetFont('Arial', '', 10.5);
+        $this->SetFont(self::FONT, '', self::FS_BODY);
         $y = $this->draw_wrapped($p['text'] ?? '', $x, $y + 1, $w, 5.6, $bottom, self::MID) + 8;
         $gap = 6;
         $tw = ($w - 2 * $gap) / 3;
@@ -583,9 +583,9 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         // Hauteur commune : la plus grande tuile
         $h = 0;
         foreach ($tiles as [$t, $b]) {
-            $this->SetFont('Arial', 'B', 11);
+            $this->SetFont(self::FONT, 'B', self::FS_SUBTITLE);
             $th = count($this->wrap_plain($this->cleanStr($this->built_vars($t)), $tw - 12)) * 5.6;
-            $this->SetFont('Arial', '', 9.5);
+            $this->SetFont(self::FONT, '', self::FS_BODY);
             $h = max($h, 18 + $th + 3 + $this->wrapped_height($b, $tw - 12, 5) + 8);
         }
         $h = min($h, $bottom - $y);
@@ -598,14 +598,14 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $this->SetLineWidth(0.2);
             $this->SetFillColor(...$this->accent);
             $this->rrect($tx + 6, $y + 6, 10, 7, 1.6, 'F');
-            $this->SetFont('Arial', 'B', 9);
+            $this->SetFont(self::FONT, 'B', self::FS_TABLE);
             $this->SetTextColor(255);
             $this->Text($tx + 6 + (10 - $this->GetStringWidth(sprintf('%02d', $i + 1))) / 2, $y + 11, sprintf('%02d', $i + 1));
             $ty = $y + 20;
-            $this->SetFont('Arial', 'B', 11);
+            $this->SetFont(self::FONT, 'B', self::FS_SUBTITLE);
             $this->SetTextColor(...self::DARK);
             foreach ($this->wrap_plain($this->cleanStr($this->built_vars($t)), $tw - 12) as $l) { $this->Text($tx + 6, $ty + 4, $l); $ty += 5.6; }
-            $this->SetFont('Arial', '', 9.5);
+            $this->SetFont(self::FONT, '', self::FS_BODY);
             $this->draw_wrapped($b, $tx + 6, $ty + 3, $tw - 12, 5, $y + $h - 4, self::MID);
         }
         $this->SetDrawColor(...self::LINE);
@@ -618,14 +618,14 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $w = 166;
         $title = $this->cleanStr($this->built_vars($p['title'] ?? ''));
         $y = 92;
-        $this->SetFont('Arial', 'B', 34);
+        $this->SetFont(self::FONT, 'B', self::FS_COVER);
         $this->SetTextColor(255);
         foreach ($this->wrap_plain($title, $w) as $l) { $this->Text($x, $y, $l); $y += 15; }
         $this->SetDrawColor(255, 255, 255);
         $this->SetLineWidth(1.2);
         $this->Line($x, $y - 5, $x + 18, $y - 5);
         $this->SetLineWidth(0.2);
-        $this->SetFont('Arial', '', 13);
+        $this->SetFont(self::FONT, '', self::FS_SUBTITLE);
         $this->draw_wrapped($p['text'] ?? '', $x, $y + 4, $w, 7, 270, [255, 255, 255]);
     }
 
@@ -638,7 +638,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     /** Sommaire : rubriques (matériaux) en gris avec pointillés, chapitres en gras avec pointillés et numéro de page ; $pages = clé de chapitre => numéro de page (vide à la 1re passe). */
     protected function toc(array $data, array $pages) {
         $this->AddPage();
-        $this->SetFont('Arial', 'B', $this->clean ? 26 : 20);
+        $this->SetFont(self::FONT, 'B', self::FS_TITLE);
         $this->SetTextColor(...self::DARK);
         $this->Cell(0, 11, $this->cleanStr($this->t('toc')), 0, 1, 'L');
         if ($this->clean) {
@@ -659,7 +659,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             if ($this->GetY() + 24 > $this->PageBreakTrigger) { $this->AddPage(); $this->SetY(33); }
             if ($g['material'] !== 'family' && $this->clean) {
                 // Sobre : rubrique en petites capitales grises, filet fin jusqu'à la marge, pas de pointillés
-                $this->SetFont('Arial', 'B', 8.5);
+                $this->SetFont(self::FONT, 'B', self::FS_SMALL);
                 $this->SetTextColor(...self::MID);
                 $label = $this->cleanStr(mb_strtoupper($this->material_name($g['material']), 'UTF-8'));
                 $y = $this->GetY();
@@ -669,7 +669,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
                 $this->SetDrawColor(...self::LINE);
                 $this->SetY($y + 9);
             } elseif ($g['material'] !== 'family') {                // les familles n'ont pas de titre de matériau
-                $this->SetFont('Arial', 'B', 13);
+                $this->SetFont(self::FONT, 'B', self::FS_SUBTITLE);
                 $this->SetTextColor(175, 178, 186);
                 $label = $this->cleanStr(mb_strtoupper($this->material_name($g['material']), 'UTF-8'));
                 $y = $this->GetY();
@@ -681,7 +681,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
                 if ($this->GetY() + 8 > $this->PageBreakTrigger) { $this->AddPage(); $this->SetY(33); }
                 $sub = !empty($ch['parent']);                     // sous-famille : décalée et plus petite sous son type parent
                 $ind = $sub ? 7 : 0;
-                $this->SetFont('Arial', $this->clean ? ($sub ? '' : 'B') : 'B', $sub ? 9.5 : 10.5);
+                $this->SetFont(self::FONT, $this->clean ? ($sub ? '' : 'B') : 'B', self::FS_BODY);
                 $this->SetTextColor($sub ? 90 : 0);
                 $key = $gi . '-' . $ch['id'];
                 $this->links[$key] = $this->AddLink();           // lien interne vers la page du chapitre (fixé dans chapter())
@@ -733,7 +733,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
 
         // Demande d'offre rapide + QR code
         if ($quote !== '') {
-            $this->SetFont('Arial', 'B', 9);
+            $this->SetFont(self::FONT, 'B', self::FS_TABLE);
             $this->SetTextColor(...$this->accent);
             $this->Text($x + 7, $y + 9, $this->cleanStr($this->t('quick_offer')));
             $this->drawQr($quote, $x + 9, $y + 12, 26);
@@ -743,13 +743,13 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $this->SetFillColor(255, 255, 255);
             $this->SetDrawColor(...self::FRAME);
             $this->rrect($cx, $y + 5, $card_w, $h - 10, 3, 'FD');
-            $this->SetFont('Arial', 'B', 8.5);
+            $this->SetFont(self::FONT, 'B', self::FS_TABLE);
             $this->SetTextColor(...self::TAB);
             $this->Text($cx + 3, $y + 12, $this->cleanStr($title));
         };
         if ($support) {
             $card($cx, $this->t('support'));
-            $this->SetFont('Arial', 'B', 8.5);
+            $this->SetFont(self::FONT, 'B', self::FS_TABLE);
             $this->SetTextColor(...self::DARK);
             $ty = $y + 21;
             foreach ($support as $line) { $this->Text($cx + 3, $ty, $this->cleanStr($line)); $ty += 4.6; }
@@ -757,7 +757,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         }
         if ($conf !== '') {
             $card($cx, $this->t('configurator'));
-            $this->SetFont('Arial', 'B', 8.5);
+            $this->SetFont(self::FONT, 'B', self::FS_TABLE);
             $this->SetTextColor(...self::DARK);
             $this->Text($cx + 3, $y + 26, $this->cleanStr($conf));
             $this->SetDrawColor(...$this->accent);
@@ -795,7 +795,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $this->SetX($this->lMargin);
             $this->chapter_title($ch['name'], '', $this->usable_width());
             if ($ch['description'] !== '') {
-                $this->SetFont('Arial', '', 9.5);
+                $this->SetFont(self::FONT, '', self::FS_BODY);
                 $this->SetTextColor(...self::MID);
                 $this->MultiCell(0, 4.8, $this->cleanStr($ch['description']), 0, 'L');
                 $this->Ln(2);
@@ -818,7 +818,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $mat = $group['material'] === 'family' ? (string) ($ch['material'] ?? '') : $group['material'];
         if ($this->clean && ($group['material'] !== 'family' || $mat !== '')) {
             // Présentation sobre : matériau en petites capitales grises, court filet rouge, pas d'onglet ni de pastille
-            $this->SetFont('Arial', 'B', 8);
+            $this->SetFont(self::FONT, 'B', self::FS_SMALL);
             $this->SetTextColor(...self::MID);
             $this->Cell(0, 5, $this->cleanStr(mb_strtoupper($this->material_name($mat), 'UTF-8')), 0, 1, 'L');
             $this->SetDrawColor(...$this->accent);
@@ -832,7 +832,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             // Pastille arrondie du matériau
             $this->SetFillColor(...$this->accent);
             $this->SetTextColor(255);
-            $this->SetFont('Arial', 'B', 8.5);
+            $this->SetFont(self::FONT, 'B', self::FS_TABLE);
             $label = $this->cleanStr(mb_strtoupper($this->material_name($mat), 'UTF-8'));
             $pw = $this->GetStringWidth($label) + 9;
             $this->rrect($this->lMargin, $this->GetY(), $pw, 6, 3, 'F');
@@ -862,7 +862,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         }
         $this->chapter_title($ch['name'], $this->volume_range($ch['tech'] ?? []), $text_w ?: $this->usable_width());
         if ($ch['description'] !== '') {
-            $this->SetFont('Arial', '', 9.5);
+            $this->SetFont(self::FONT, '', self::FS_BODY);
             $this->SetTextColor(...self::MID);
             $this->MultiCell($text_w, 4.8, $this->cleanStr($ch['description']), 0, 'L');
             $this->Ln(2);
@@ -945,7 +945,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         if (!$flow && $this->clean) {
             $this->section_eyebrow($this->t('accessories'));
         } elseif (!$flow) {                                         // titre « ACCESSOIRES » une seule fois par page
-            $this->SetFont('Arial', 'B', 13);
+            $this->SetFont(self::FONT, 'B', self::FS_SUBTITLE);
             $this->SetTextColor(...self::DARK);
             $this->Cell(0, 8, $this->cleanStr(mb_strtoupper($this->t('accessories'), 'UTF-8')), 0, 1, 'L');
             $this->SetDrawColor(...$this->accent);
@@ -954,7 +954,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $this->SetLineWidth(0.2);
             $this->Ln(2);
         }
-        $this->SetFont('Arial', '', 9.5);
+        $this->SetFont(self::FONT, '', self::FS_BODY);
         $this->SetTextColor(...self::MID);
         $this->Cell(0, 6, $this->cleanStr($chapter_name . ' - ' . $g['name']), 0, 1, 'L');
         $this->Ln(3);
@@ -1080,7 +1080,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     /** Onglet gris arrondi sur le bord gauche de la page, texte vertical (de bas en haut). */
     protected function side_tab($text) {
         $label = $this->cleanStr(mb_strtoupper($text, 'UTF-8'));
-        $this->SetFont('Arial', 'B', 11);
+        $this->SetFont(self::FONT, 'B', self::FS_SUBTITLE);
         $len = max(40, $this->GetStringWidth($label) + 16);
         $y = 36;
         $this->SetFillColor(...self::TAB);
@@ -1117,29 +1117,29 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $range_c = $this->cleanStr($range);
         $x = $this->lMargin;
         $y = $this->GetY();
+        // Taille fixe : nom et plage sur une ligne s'ils tiennent, sinon le nom passe à la ligne et la plage dessous
+        $fs = self::FS_TITLE;
         if ($range_c !== '') {
-            $this->SetFont('Arial', '', 12);
+            $this->SetFont(self::FONT, '', self::FS_SUBTITLE);
             $rw = $this->GetStringWidth($range_c);
-            for ($fs = 24; $fs >= 15; $fs -= 1) {
-                $this->SetFont('Arial', 'B', $fs);
-                if ($this->GetStringWidth($name_c) + 4 + $rw <= $w) {
-                    $nw = $this->GetStringWidth($name_c);
-                    $this->SetTextColor(...self::DARK);
-                    $this->Text($x, $y + $fs * 0.3528 * 0.85 + 1, $name_c);
-                    $this->SetFont('Arial', '', 12);
-                    $this->SetTextColor(...$this->accent);
-                    $this->Text($x + $nw + 4, $y + $fs * 0.3528 * 0.85 + 1, $range_c);
-                    $this->SetY($y + $fs * 0.3528 * 1.15 + 3);
-                    $this->SetTextColor(0);
-                    return;
-                }
+            $this->SetFont(self::FONT, 'B', $fs);
+            if ($this->GetStringWidth($name_c) + 4 + $rw <= $w) {
+                $nw = $this->GetStringWidth($name_c);
+                $this->SetTextColor(...self::DARK);
+                $this->Text($x, $y + $fs * 0.3528 * 0.85 + 1, $name_c);
+                $this->SetFont(self::FONT, '', self::FS_SUBTITLE);
+                $this->SetTextColor(...$this->accent);
+                $this->Text($x + $nw + 4, $y + $fs * 0.3528 * 0.85 + 1, $range_c);
+                $this->SetY($y + $fs * 0.3528 * 1.15 + 3);
+                $this->SetTextColor(0);
+                return;
             }
         }
-        $this->SetFont('Arial', 'B', 16);
+        $this->SetFont(self::FONT, 'B', $fs);
         $this->SetTextColor(...self::DARK);
         $this->MultiCell($w, 9, $name_c, 0, 'L');
         if ($range_c !== '') {
-            $this->SetFont('Arial', '', 12);
+            $this->SetFont(self::FONT, '', self::FS_SUBTITLE);
             $this->SetTextColor(...$this->accent);
             $this->Cell($w, 6, $range_c, 0, 1, 'L');
         }
@@ -1158,7 +1158,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     protected function notes_page() {
         $this->AddPage();
         $w = $this->usable_width();
-        $this->SetFont('Arial', 'B', 17);
+        $this->SetFont(self::FONT, 'B', self::FS_TITLE);
         $this->SetTextColor(...self::DARK);
         $first = $this->cleanStr($this->t_notes(0) . ' ');
         $this->Cell($this->GetStringWidth($first), 9, $first, 0, 0, 'L');
@@ -1190,12 +1190,12 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $this->Link($x0, $qy, 20, 20, $url);
         }
         $this->SetXY($x0 + 24, $qy + 4);
-        $this->SetFont('Arial', 'B', 8.5);
+        $this->SetFont(self::FONT, 'B', self::FS_TABLE);
         $this->SetTextColor(...self::DARK);
         $this->Cell(0, 4.5, $this->cleanStr($this->t('notes_online')), 0, 2, 'L');
-        $this->SetFont('Arial', '', 8.5);
+        $this->SetFont(self::FONT, '', self::FS_TABLE);
         $this->Cell(0, 4.5, $this->cleanStr($this->t('notes_text')), 0, 2, 'L');
-        $this->SetFont('Arial', 'B', 8.5);
+        $this->SetFont(self::FONT, 'B', self::FS_TABLE);
         $this->Cell(0, 4.5, $this->cleanStr($host), 0, 1, 'L', false, $url);
         $this->SetTextColor(0);
         $this->SetDrawColor(...self::LINE);
@@ -1227,15 +1227,10 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
 
     // ------------------------------------------------------------------ Tableau
 
-    /** Texte tenant dans $w mm : police réduite jusqu'à 6,5 pt, puis coupé avec « ... ». La police est laissée réglée. */
-    protected function fit($text, $w, $fs = 8.5, $style = '') {
+    /** Texte tenant dans $w mm, à taille fixe (uniformité de la liste de prix) : coupé avec « ... » s'il est trop long. La police est laissée réglée. */
+    protected function fit($text, $w, $fs = self::FS_TABLE, $style = '') {
         $txt = $this->cleanStr($text);
-        while ($fs > 6.5) {
-            $this->SetFont('Arial', $style, $fs);
-            if ($this->GetStringWidth($txt) <= $w - 2) return $txt;
-            $fs -= 0.5;
-        }
-        $this->SetFont('Arial', $style, 6.5);
+        $this->SetFont(self::FONT, $style, $fs);
         if ($this->GetStringWidth($txt) <= $w - 2) return $txt;
         while ($txt !== '' && $this->GetStringWidth($txt . '...') > $w - 2) $txt = substr($txt, 0, -1);
         return $txt . '...';
@@ -1258,7 +1253,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $this->SetFillColor(...self::HEAD);
             $this->SetTextColor(...self::DARK);
             $this->SetDrawColor(...self::LINE);
-            $this->SetFont('Arial', 'B', 8.5);
+            $this->SetFont(self::FONT, 'B', self::FS_TABLE);
             $this->SetX($x0);
             if ($has_ref) $this->Cell($ref_w, 7.5, $this->cleanStr('  ' . $this->t('short')), 0, 0, 'L', true);
             $this->Cell($title_w, 7.5, $this->cleanStr('  ' . $this->t('article')), 0, 0, 'L', true);
@@ -1288,30 +1283,30 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $this->SetTextColor(...self::DARK);
             $this->SetX($x0);
             if ($has_ref) {
-                $this->SetFont('Arial', 'B', 8.5);
+                $this->SetFont(self::FONT, 'B', self::FS_TABLE);
                 $this->Cell($ref_w, $rh, $this->cleanStr('  ' . (($r['short'] ?? '') !== '' ? $r['short'] : '-')), $bd, 0, 'L');
             }
-            $txt = $this->fit($r['title'], $title_w, 8.5);
+            $txt = $this->fit($r['title'], $title_w, self::FS_TABLE);
             $this->Cell($title_w, $rh, '  ' . $txt, $bd, 0, 'L');
-            $this->SetFont('Arial', '', 8.5);
+            $this->SetFont(self::FONT, '', self::FS_TABLE);
             foreach ($columns as $c) {
                 $v = (string) ($r['cells'][$c] ?? '');
                 if ($c === 'for') {                                  // colonne « Pour » (accessoires) : texte à gauche, réduit si trop long
-                    $this->Cell($widths[$c], $rh, '  ' . $this->fit($v !== '' ? $v : '-', $widths[$c] - 2, 8), $bd, 0, 'L');
-                    $this->SetFont('Arial', '', 8.5);
+                    $this->Cell($widths[$c], $rh, '  ' . $this->fit($v !== '' ? $v : '-', $widths[$c] - 2, self::FS_TABLE), $bd, 0, 'L');
+                    $this->SetFont(self::FONT, '', self::FS_TABLE);
                     continue;
                 }
                 if ($c === 'exchanger' && strpos($v, ' / ') !== false) $has_both = true;
                 $this->Cell($widths[$c], $rh, $this->cleanStr($v !== '' ? $v : '-'), $bd, 0, 'C');
             }
             $ok = $r['price'] !== null && (float) $r['price'] > 0;
-            $this->SetFont('Arial', 'B', 9);
+            $this->SetFont(self::FONT, 'B', self::FS_TABLE);
             $this->Cell(self::PRICE_W, $rh, $ok ? $this->cleanStr(ISPAG_Price_List_Check::price_ch($r['price'])) . ' ' : '-', $bd, 1, 'R');
         }
         $this->table_frame($x0, $seg, $tw, $this->GetY());
         $this->Ln(1.5);
         $this->SetTextColor(...self::MID);
-        $this->SetFont('Arial', '', 8);
+        $this->SetFont(self::FONT, '', self::FS_SMALL);
         if ($has_both) $this->Cell(0, 5, $this->cleanStr($this->t('exchanger_note')), 0, 1, 'L');
         $this->SetTextColor(0);
         $this->Ln(3);
@@ -1354,7 +1349,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
 
         $head = function () use ($columns, $widths, $title_w, $x0, $has_ref, $ref_w, $tw, $dims, $dim_w, $price_w, $cap, $labels) {
             $this->SetTextColor(...self::MID);
-            $this->SetFont('Arial', 'B', 7);
+            $this->SetFont(self::FONT, 'B', self::FS_SMALL);
             $this->SetX($x0);
             if ($has_ref) $this->Cell($ref_w, 7, $cap($this->t('short')), 0, 0, 'L');
             $this->Cell($title_w, 7, $cap($this->t('article')), 0, 0, 'L');
@@ -1382,16 +1377,16 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $this->SetTextColor(...self::DARK);
             $this->SetX($x0);
             if ($has_ref) {
-                $this->SetFont('Arial', 'B', 8.5);
+                $this->SetFont(self::FONT, 'B', self::FS_TABLE);
                 $this->Cell($ref_w, $rh, $this->cleanStr(($r['short'] ?? '') !== '' ? $r['short'] : '-'), 0, 0, 'L');
             }
-            $this->Cell($title_w, $rh, $this->fit($r['title'], $title_w, 8.5), 0, 0, 'L');
-            $this->SetFont('Arial', '', 8.5);
+            $this->Cell($title_w, $rh, $this->fit($r['title'], $title_w, self::FS_TABLE), 0, 0, 'L');
+            $this->SetFont(self::FONT, '', self::FS_TABLE);
             foreach ($columns as $c) {
                 $v = (string) ($r['cells'][$c] ?? '');
                 if ($c === 'for') {
-                    $this->Cell($widths[$c], $rh, $this->fit($v !== '' ? $v : '-', $widths[$c] - 2, 8), 0, 0, 'L');
-                    $this->SetFont('Arial', '', 8.5);
+                    $this->Cell($widths[$c], $rh, $this->fit($v !== '' ? $v : '-', $widths[$c] - 2, self::FS_TABLE), 0, 0, 'L');
+                    $this->SetFont(self::FONT, '', self::FS_TABLE);
                     continue;
                 }
                 if ($c === 'exchanger' && strpos($v, ' / ') !== false) $has_both = true;
@@ -1404,7 +1399,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             }
             $this->SetTextColor(...self::DARK);
             $ok = $r['price'] !== null && (float) $r['price'] > 0;
-            $this->SetFont('Arial', 'B', 9);
+            $this->SetFont(self::FONT, 'B', self::FS_TABLE);
             $this->Cell($price_w, $rh, $ok ? $this->cleanStr(ISPAG_Price_List_Check::price_ch($r['price'])) : '-', 0, 1, 'R');
             // filet fin sous chaque ligne (légèrement plus marqué sous la dernière)
             $this->SetDrawColor(...($last ? self::MID : [226, 228, 232]));
@@ -1413,7 +1408,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         }
         $this->Ln(1.5);
         $this->SetTextColor(...self::MID);
-        $this->SetFont('Arial', '', 7.5);
+        $this->SetFont(self::FONT, '', self::FS_SMALL);
         if ($has_both) $this->Cell(0, 5, $this->cleanStr($this->t('exchanger_note')), 0, 1, 'L');
         $this->SetTextColor(0);
         $this->Ln(5);
@@ -1429,7 +1424,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->AddPage();
         if ($this->clean) {
             $this->section_eyebrow($this->t('tech_title'));
-            $this->SetFont('Arial', 'B', 15);
+            $this->SetFont(self::FONT, 'B', self::FS_TITLE);
             $this->SetTextColor(...self::DARK);
             $this->Cell(0, 8, $this->cleanStr($name), 0, 1, 'L');
             $this->Ln(3);
@@ -1437,14 +1432,14 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             if ($sketch_id) $this->sketch($sketch_id);
             return;
         }
-        $this->SetFont('Arial', 'B', 13);
+        $this->SetFont(self::FONT, 'B', self::FS_SUBTITLE);
         $this->SetTextColor(...self::DARK);
         $this->Cell(0, 8, $this->cleanStr(mb_strtoupper($this->t('tech_title'), 'UTF-8')), 0, 1, 'L');
         $this->SetDrawColor(...$this->accent);
         $this->SetLineWidth(0.6);
         $this->Line($this->lMargin, $this->GetY(), $this->lMargin + 30, $this->GetY());
         $this->SetLineWidth(0.2);
-        $this->SetFont('Arial', '', 9.5);
+        $this->SetFont(self::FONT, '', self::FS_BODY);
         $this->SetTextColor(...self::MID);
         $this->Ln(2);
         $this->Cell(0, 6, $this->cleanStr($name), 0, 1, 'L');
@@ -1518,17 +1513,17 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $this->SetFillColor(...self::HEAD);
             $this->SetTextColor(...self::DARK);
             $this->SetDrawColor(...self::LINE);
-            $this->SetFont('Arial', 'B', 8);
+            $this->SetFont(self::FONT, 'B', self::FS_TABLE);
             $this->SetXY($x0, $y);
             $fill = !$this->clean;
             $this->Cell(self::TECH_LABEL_W, 11, $this->cleanStr('  ' . $this->t('article')), 0, 0, 'L', $fill);
             foreach ($block as $i => $c) {
                 $this->SetXY($x0 + self::TECH_LABEL_W + $i * $cw, $y);
-                $this->Cell($cw, 5.5, $this->fit($c['series'], $cw, 8, 'B'), 0, 0, 'C', $fill);
+                $this->Cell($cw, 5.5, $this->fit($c['series'], $cw, self::FS_TABLE, 'B'), 0, 0, 'C', $fill);
             }
             foreach ($block as $i => $c) {
                 $this->SetXY($x0 + self::TECH_LABEL_W + $i * $cw, $y + 5.5);
-                $this->Cell($cw, 5.5, $this->fit($c['vol'], $cw, 8, 'B'), 0, 0, 'C', $fill);
+                $this->Cell($cw, 5.5, $this->fit($c['vol'], $cw, self::FS_TABLE, 'B'), 0, 0, 'C', $fill);
             }
             $this->SetDrawColor(...$this->accent);
             $this->SetLineWidth(0.4);
@@ -1550,15 +1545,15 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
                 if ($l['type'] === 'section') {
                     $this->SetFillColor(...$this->tint);
                     $this->SetTextColor(...$this->accent);
-                    $this->SetFont('Arial', 'B', 8.5);
+                    $this->SetFont(self::FONT, 'B', self::FS_TABLE);
                     $this->Cell($this->usable_width(), $rh, $this->cleanStr('  ' . $l['label']), $bd, 1, 'L', $fill);
                     $this->SetTextColor(...self::DARK);
                     continue;
                 }
-                $this->SetFont('Arial', '', 8);
-                $this->Cell(self::TECH_LABEL_W, $rh, $this->fit('  ' . $l['label'], self::TECH_LABEL_W, 8), $bd, 0, 'L');
-                $this->SetFont('Arial', '', 8);
-                foreach ($l['vals'] as $v) $this->Cell($cw, $rh, $this->fit($v !== '' ? $v : '-', $cw, 8), $bd, 0, 'C');
+                $this->SetFont(self::FONT, '', self::FS_TABLE);
+                $this->Cell(self::TECH_LABEL_W, $rh, $this->fit('  ' . $l['label'], self::TECH_LABEL_W, self::FS_TABLE), $bd, 0, 'L');
+                $this->SetFont(self::FONT, '', self::FS_TABLE);
+                foreach ($l['vals'] as $v) $this->Cell($cw, $rh, $this->fit($v !== '' ? $v : '-', $cw, self::FS_TABLE), $bd, 0, 'C');
                 $this->Ln($rh);
             }
             $this->table_frame($x0, $seg, $this->usable_width(), $this->GetY());
