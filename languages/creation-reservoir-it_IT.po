@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: wt\n"
+"Project-Id-Version: ispag-project-manager\n"
 "Report-Msgid-Bugs-To: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -3508,23 +3508,23 @@ msgstr "Scadenza di restituzione"
 msgid "Would notify"
 msgstr "Notificherebbe"
 
-#: classes/class-ispag-price-list-check.php:424
+#: classes/class-ispag-price-list-built-pages.php:78
 msgid "Access denied"
 msgstr "Accesso negato"
 
-#: classes/class-ispag-price-list-check.php:438
+#: classes/class-ispag-price-list-check.php:439
 msgid "Export PDF (screen, light)"
 msgstr "Esporta PDF (schermo, leggero)"
 
-#: classes/class-ispag-price-list-check.php:439
+#: classes/class-ispag-price-list-check.php:440
 msgid "Export PDF (print, HD)"
 msgstr "Esporta PDF (stampa, HD)"
 
-#: classes/class-ispag-price-list-check.php:440
+#: classes/class-ispag-price-list-check.php:441
 msgid "Export PDF (new layout, test)"
 msgstr "Esporta PDF (nuovo layout, test)"
 
-#: classes/class-ispag-price-list-check.php:675
+#: classes/class-ispag-price-list-check.php:687
 msgid "No type is included in the price list yet."
 msgstr "Nessun tipo è ancora incluso nel listino prezzi."
 
@@ -3982,11 +3982,11 @@ msgstr "versione"
 msgid "Closed"
 msgstr "Chiuso"
 
-#: classes/class-ispag-publishable-projects.php:110
+#: classes/class-ispag-publishable-projects.php:121
 msgid "Allows an anonymised summary of this project and its photos to inspire posts (LinkedIn, blog)."
 msgstr "Autorizza un riepilogo anonimizzato di questo progetto e le sue foto a ispirare pubblicazioni (LinkedIn, blog)."
 
-#: classes/class-ispag-publishable-projects.php:111
+#: classes/class-ispag-publishable-projects.php:122
 msgid "Publishable"
 msgstr "Pubblicabile"
 
@@ -4384,227 +4384,227 @@ msgstr "Create la vostra <a href=\"%s\">password per le applicazioni</a> (nome: 
 msgid "Customer order"
 msgstr "Ordine cliente"
 
-#: classes/helpers/ispag-translations-support.php:100
+#: classes/helpers/ispag-translations-support.php:101
 msgid "On site welding"
 msgstr "Saldatura in cantiere"
 
-#: classes/helpers/ispag-translations-support.php:101
+#: classes/helpers/ispag-translations-support.php:102
 msgid "Heating elements"
 msgstr "Resistenze riscaldanti"
 
-#: classes/helpers/ispag-translations-support.php:102
+#: classes/helpers/ispag-translations-support.php:103
 msgid "Plate exchanger"
 msgstr "Scambiatore a piastre"
 
-#: classes/helpers/ispag-translations-support.php:103
+#: classes/helpers/ispag-translations-support.php:104
 msgid "Accessories plate exchanger"
 msgstr "Accessori scambiatore a piastre"
 
-#: classes/helpers/ispag-translations-support.php:104
+#: classes/helpers/ispag-translations-support.php:105
 msgid "Water heater RET"
 msgstr "Scaldacqua RET"
 
-#: classes/helpers/ispag-translations-support.php:105
+#: classes/helpers/ispag-translations-support.php:106
 msgid "Water heater Thermostar"
 msgstr "Scaldacqua Thermostar"
 
-#: classes/helpers/ispag-translations-support.php:106
+#: classes/helpers/ispag-translations-support.php:107
 msgid "Consumable"
 msgstr "Materiale di consumo"
 
-#: classes/helpers/ispag-translations-support.php:107
+#: classes/helpers/ispag-translations-support.php:108
 msgid "Water heater RHLS"
 msgstr "Scaldacqua RHLS"
 
-#: classes/helpers/ispag-translations-support.php:108
+#: classes/helpers/ispag-translations-support.php:109
 msgid "Water heater MULTI"
 msgstr "Scaldacqua MULTI"
-
-#: classes/helpers/ispag-translations-support.php:109
-msgid "Energy accumulator PF"
-msgstr "Accumulatore di energia PF"
 
 #: classes/helpers/ispag-translations-support.php:11
 msgid "Order"
 msgstr "Ordine"
 
 #: classes/helpers/ispag-translations-support.php:110
+msgid "Energy accumulator PF"
+msgstr "Accumulatore di energia PF"
+
+#: classes/helpers/ispag-translations-support.php:111
 msgid "DIV"
 msgstr "DIV"
 
-#: classes/helpers/ispag-translations-support.php:111
+#: classes/helpers/ispag-translations-support.php:112
 msgid "Insulation Added value"
 msgstr "Valore aggiunto isolamento"
 
-#: classes/helpers/ispag-translations-support.php:114
+#: classes/helpers/ispag-translations-support.php:115
 msgid "Energy accumulator"
 msgstr "Accumulatore di energia"
 
-#: classes/helpers/ispag-translations-support.php:115
+#: classes/helpers/ispag-translations-support.php:116
 msgid "Sanitary accumulator"
 msgstr "Accumulatore sanitario"
 
-#: classes/helpers/ispag-translations-support.php:116
+#: classes/helpers/ispag-translations-support.php:117
 msgid "Cold water tank"
 msgstr "Serbatoio acqua fredda"
 
-#: classes/helpers/ispag-translations-support.php:117
+#: classes/helpers/ispag-translations-support.php:118
 msgid "Chilled water tank"
 msgstr "Serbatoio acqua refrigerata"
 
-#: classes/helpers/ispag-translations-support.php:118
+#: classes/helpers/ispag-translations-support.php:119
 msgid "Water heater"
 msgstr "Scaldacqua"
-
-#: classes/helpers/ispag-translations-support.php:119
-msgid "Pressure relief bottle"
-msgstr "Bottiglia di disaccoppiamento"
 
 #: classes/helpers/ispag-translations-support.php:12
 msgid "Order confirmation"
 msgstr "Conferma d'ordine"
 
 #: classes/helpers/ispag-translations-support.php:120
+msgid "Pressure relief bottle"
+msgstr "Bottiglia di disaccoppiamento"
+
+#: classes/helpers/ispag-translations-support.php:121
 msgid "feet"
 msgstr "piedi"
 
-#: classes/helpers/ispag-translations-support.php:121
+#: classes/helpers/ispag-translations-support.php:122
 msgid "ring"
 msgstr "virola"
 
-#: classes/helpers/ispag-translations-support.php:122
+#: classes/helpers/ispag-translations-support.php:123
 msgid "threaded fitting"
 msgstr "raccordo filettato"
 
-#: classes/helpers/ispag-translations-support.php:123
+#: classes/helpers/ispag-translations-support.php:124
 msgid "flange"
 msgstr "flangia"
 
-#: classes/helpers/ispag-translations-support.php:124
+#: classes/helpers/ispag-translations-support.php:125
 msgid "bend pipe"
 msgstr "tubo curvo"
 
-#: classes/helpers/ispag-translations-support.php:125
+#: classes/helpers/ispag-translations-support.php:126
 msgid "bend pipe with conical flow diffuser"
 msgstr "tubo curvo con diffusore conico"
 
-#: classes/helpers/ispag-translations-support.php:126
+#: classes/helpers/ispag-translations-support.php:127
 msgid "loading spray tube"
 msgstr "tubo diffusore"
 
-#: classes/helpers/ispag-translations-support.php:127
+#: classes/helpers/ispag-translations-support.php:128
 msgid "baffle plate"
 msgstr "lamiera deflettrice"
 
-#: classes/helpers/ispag-translations-support.php:128
+#: classes/helpers/ispag-translations-support.php:129
 msgid "Heat exchanger"
 msgstr "Scambiatore di calore"
 
-#: classes/helpers/ispag-translations-support.php:129
+#: classes/helpers/ispag-translations-support.php:130
 msgid "drilled plate"
 msgstr "lamiera forata"
 
-#: classes/helpers/ispag-translations-support.php:130
+#: classes/helpers/ispag-translations-support.php:131
 msgid "drilled plate 35%"
 msgstr "lamiera forata 35%"
 
-#: classes/helpers/ispag-translations-support.php:131
+#: classes/helpers/ispag-translations-support.php:132
 msgid "drilled plate (35%)"
 msgstr "lamiera forata (35%)"
 
-#: classes/helpers/ispag-translations-support.php:133
+#: classes/helpers/ispag-translations-support.php:134
 msgid "revision flange"
 msgstr "flangia d'ispezione"
 
-#: classes/helpers/ispag-translations-support.php:134
+#: classes/helpers/ispag-translations-support.php:135
 msgid "heating flange"
 msgstr "corpo scaldante a flangia"
 
-#: classes/helpers/ispag-translations-support.php:135
+#: classes/helpers/ispag-translations-support.php:136
 msgid "Bride chauffante"
 msgstr "Corpo scaldante a flangia"
 
-#: classes/helpers/ispag-translations-support.php:136
+#: classes/helpers/ispag-translations-support.php:137
 msgid "rockwool insulation with Stucco sheet metal coat"
 msgstr "isolamento in lana di roccia con mantello in lamiera Aluman"
 
-#: classes/helpers/ispag-translations-support.php:137
+#: classes/helpers/ispag-translations-support.php:138
 msgid "polyester fiber fleece with polystyrene jacket"
 msgstr "tessuto non tessuto in fibre di poliestere con rivestimento in polistirolo"
 
-#: classes/helpers/ispag-translations-support.php:138
+#: classes/helpers/ispag-translations-support.php:139
 msgid "Armaflex"
 msgstr "Armaflex"
-
-#: classes/helpers/ispag-translations-support.php:139
-msgid "Armaflex insulation with Stucco sheet metal coat"
-msgstr "isolamento Armaflex con mantello in lamiera Aluman"
 
 #: classes/helpers/ispag-translations-support.php:14
 msgid "Invoice"
 msgstr "Fattura"
 
 #: classes/helpers/ispag-translations-support.php:140
+msgid "Armaflex insulation with Stucco sheet metal coat"
+msgstr "isolamento Armaflex con mantello in lamiera Aluman"
+
+#: classes/helpers/ispag-translations-support.php:141
 msgid "flange adapter Ø400/480 -> Ø120/180"
 msgstr "adattatore per flangia Ø400/480 -> Ø120/180"
 
-#: classes/helpers/ispag-translations-support.php:141
+#: classes/helpers/ispag-translations-support.php:142
 msgid "flange adapter Ø400/480 -> Ø200/280"
 msgstr "adattatore per flangia Ø400/480 -> Ø200/280"
 
-#: classes/helpers/ispag-translations-support.php:142
+#: classes/helpers/ispag-translations-support.php:143
 msgid "PIR"
 msgstr "PIR"
 
-#: classes/helpers/ispag-translations-support.php:143
+#: classes/helpers/ispag-translations-support.php:144
 msgid "NEODUL"
 msgstr "NEODUL"
 
-#: classes/helpers/ispag-translations-support.php:144
+#: classes/helpers/ispag-translations-support.php:145
 msgid "Collector"
 msgstr "Collettore"
 
-#: classes/helpers/ispag-translations-support.php:145
+#: classes/helpers/ispag-translations-support.php:146
 msgid "Horizontal energy accumulator"
 msgstr "Accumulatore di energia orizzontale"
 
-#: classes/helpers/ispag-translations-support.php:146
+#: classes/helpers/ispag-translations-support.php:147
 msgid "AISI316L"
 msgstr "AISI316L"
 
-#: classes/helpers/ispag-translations-support.php:147
+#: classes/helpers/ispag-translations-support.php:148
 msgid "S235JR"
 msgstr "S235JR"
 
-#: classes/helpers/ispag-translations-support.php:148
+#: classes/helpers/ispag-translations-support.php:149
 msgid "AISI304L"
 msgstr "AISI304L"
 
-#: classes/helpers/ispag-translations-support.php:149
+#: classes/helpers/ispag-translations-support.php:150
 msgid "enamel-coated steel"
 msgstr "acciaio smaltato"
 
-#: classes/helpers/ispag-translations-support.php:150
+#: classes/helpers/ispag-translations-support.php:151
 msgid "over"
 msgstr "sopra"
 
-#: classes/helpers/ispag-translations-support.php:151
+#: classes/helpers/ispag-translations-support.php:152
 msgid "under"
 msgstr "sotto"
 
-#: classes/helpers/ispag-translations-support.php:152
+#: classes/helpers/ispag-translations-support.php:153
 msgid "with Stucco sheet metal coat"
 msgstr "con mantello in lamiera Aluman"
 
-#: classes/helpers/ispag-translations-support.php:153
+#: classes/helpers/ispag-translations-support.php:154
 msgid "with Inox sheet metal coat"
 msgstr "con mantello in lamiera inox"
 
-#: classes/helpers/ispag-translations-support.php:154
+#: classes/helpers/ispag-translations-support.php:155
 msgid "without coat"
 msgstr "senza mantello"
 
-#: classes/helpers/ispag-translations-support.php:156
+#: classes/helpers/ispag-translations-support.php:157
 msgid "rockwool insulation"
 msgstr "isolamento in lana di roccia"
 
@@ -4809,34 +4809,38 @@ msgid "Post linkedin"
 msgstr "Pubblica su LinkedIn"
 
 #: classes/helpers/ispag-translations-support.php:88
-msgid "Order Id plate"
-msgstr "Ordinare la targhetta"
+msgid "Post linkedin DE"
+msgstr "Pubblica su LinkedIn (tedesco)"
 
 #: classes/helpers/ispag-translations-support.php:89
-msgid "Get customer order"
-msgstr "Recuperare l'ordine cliente"
+msgid "Order Id plate"
+msgstr "Ordinare la targhetta"
 
 #: classes/helpers/ispag-translations-support.php:9
 msgid "Supplier order"
 msgstr "Ordine fornitore"
 
 #: classes/helpers/ispag-translations-support.php:90
+msgid "Get customer order"
+msgstr "Recuperare l'ordine cliente"
+
+#: classes/helpers/ispag-translations-support.php:91
 msgid "No article(s)"
 msgstr "Nessun articolo"
 
-#: classes/helpers/ispag-translations-support.php:92
+#: classes/helpers/ispag-translations-support.php:93
 msgid "Items need sales price"
 msgstr "Articoli senza prezzo di vendita"
 
-#: classes/helpers/ispag-translations-support.php:93
+#: classes/helpers/ispag-translations-support.php:94
 msgid "Webtool drawing update"
 msgstr "Aggiornamento del disegno (strumento web)"
 
-#: classes/helpers/ispag-translations-support.php:94
+#: classes/helpers/ispag-translations-support.php:95
 msgid "Competitor in request"
 msgstr "Concorrente nella richiesta"
 
-#: classes/helpers/ispag-translations-support.php:98
+#: classes/helpers/ispag-translations-support.php:99
 msgid "Special tanks"
 msgstr "Serbatoi speciali"
 

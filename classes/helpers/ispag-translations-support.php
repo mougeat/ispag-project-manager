@@ -85,6 +85,7 @@ if (false) {
     __('Satisfaction survey', 'creation-reservoir');
     __('Pictures', 'creation-reservoir');
     __('Post linkedin', 'creation-reservoir');
+    __('Post linkedin DE', 'creation-reservoir');
     __('Order Id plate', 'creation-reservoir');
     __('Get customer order', 'creation-reservoir');
     __('No article(s)', 'creation-reservoir');

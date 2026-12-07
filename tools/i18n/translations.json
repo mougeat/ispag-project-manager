@@ -5987,6 +5987,15 @@
   {
     "domain": "creation-reservoir",
     "msgctxt": "",
+    "msgid": "Post linkedin DE",
+    "msgid_plural": "",
+    "fr": "Publier sur LinkedIn (allemand)",
+    "de": "Auf LinkedIn posten (Deutsch)",
+    "it": "Pubblica su LinkedIn (tedesco)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
     "msgid": "Order Id plate",
     "msgid_plural": "",
     "fr": "Commander plaque signalétique",
