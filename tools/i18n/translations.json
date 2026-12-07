@@ -50200,5 +50200,86 @@
     "fr": "E-mail reçu (envoyé par le contact)",
     "de": "Eingehende E-Mail (vom Kontakt erhalten)",
     "it": "E-mail ricevuta (inviata dal contatto)"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "decision %s",
+    "msgid_plural": "",
+    "fr": "décision %s",
+    "de": "Entscheid %s",
+    "it": "decisione %s"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "This follow-up also covers these offers of the same contact (decision soon):",
+    "msgid_plural": "",
+    "fr": "Cette relance couvre aussi ces offres du même contact (décision proche) :",
+    "de": "Dieses Nachfassen betrifft auch diese Angebote desselben Kontakts (Entscheid steht bevor):",
+    "it": "Questo sollecito riguarda anche queste offerte dello stesso contatto (decisione imminente):"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Other owners concerned (to inform): %s",
+    "msgid_plural": "",
+    "fr": "Autres responsables concernés (à informer) : %s",
+    "de": "Weitere betroffene Verantwortliche (zu informieren): %s",
+    "it": "Altri responsabili interessati (da informare): %s"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Other offers of the same contact covered by this call",
+    "msgid_plural": "",
+    "fr": "Autres offres du même contact traitées dans cet appel",
+    "de": "Weitere Angebote desselben Kontakts, die in diesem Anruf besprochen werden",
+    "it": "Altre offerte dello stesso contatto trattate in questa chiamata"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Other offers of the same contact followed up together (list, for the client)",
+    "msgid_plural": "",
+    "fr": "Autres offres du même contact relancées ensemble (liste, pour le client)",
+    "de": "Weitere gemeinsam nachgefasste Angebote desselben Kontakts (Liste, für den Kunden)",
+    "it": "Altre offerte dello stesso contatto sollecitate insieme (elenco, per il cliente)"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Group with the other offers of the same contact whose decision falls within the following days (0 = no grouping; one follow-up per contact, on the largest offer)",
+    "msgid_plural": "",
+    "fr": "Regrouper avec les autres offres du même contact dont la décision tombe dans les jours suivants (0 = pas de regroupement ; une seule relance par contact, sur la plus grosse offre)",
+    "de": "Mit den anderen Angeboten desselben Kontakts zusammenfassen, deren Entscheid in die folgenden Tage fällt (0 = keine Zusammenfassung; ein Nachfassen pro Kontakt, beim grössten Angebot)",
+    "it": "Raggruppa con le altre offerte dello stesso contatto la cui decisione cade nei giorni seguenti (0 = nessun raggruppamento; un solo sollecito per contatto, sull'offerta più grande)"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "grouped by contact",
+    "msgid_plural": "",
+    "fr": "regroupé par contact",
+    "de": "nach Kontakt zusammengefasst",
+    "it": "raggruppato per contatto"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "+ %d other offer of the same contact",
+    "msgid_plural": "+ %d other offers of the same contact",
+    "fr": [
+      "+ %d autre offre du même contact",
+      "+ %d autres offres du même contact"
+    ],
+    "de": [
+      "+ %d weiteres Angebot desselben Kontakts",
+      "+ %d weitere Angebote desselben Kontakts"
+    ],
+    "it": [
+      "+ %d altra offerta dello stesso contatto",
+      "+ %d altre offerte dello stesso contatto"
+    ]
   }
 ]
