@@ -662,7 +662,7 @@ class ISPAG_Reference_Tables {
                     'prestation'    => ['label' => 'Service code', 'type' => 'text', 'list' => true, 'help' => 'Used by the program (e.g. Product, Isol, Welding, div).'],
                     'description'   => ['label' => 'Description', 'type' => 'textarea'],
                 ] + (self::has_type_description_i18n() ? [
-                    'description_i18n' => ['label' => 'Description (translations)', 'type' => 'i18n', 'multiline' => true, 'no_copy' => true, 'help' => 'Description in the visitor\'s language (used for the intro text of each chapter of the price list). If a language is left empty, the English description above is used.'],
+                    'description_i18n' => ['label' => 'Description (translations)', 'type' => 'i18n', 'multiline' => true, 'list' => true, 'no_copy' => true, 'help' => 'Description in the visitor\'s language (used for the intro text of each chapter of the price list). If a language is left empty, the English description above is used.'],
                 ] : []) + [
                     'stockManaged'  => ['label' => 'Stock managed', 'type' => 'bool', 'list' => true],
                     'sort'          => ['label' => 'Order', 'type' => 'int', 'list' => true],
