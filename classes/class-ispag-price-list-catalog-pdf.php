@@ -1314,7 +1314,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
 
     /**
      * Libellé court d'un accessoire (présentation sobre) : début du titre, diamètre lu dans le titre (« Ø180 », « Ø 400/480mm », « 1½" ») et
-     * puissance (« Corps de chauffe Ø180 / 4.0 kW »). Seulement pour un article avec une puissance (corps de chauffe) ; sans puissance ou sans diamètre reconnu
+     * puissance, sans le nom de marque en capitales (« Corps de chauffe à visser 3 kW 1½" »). Seulement pour un article avec une puissance (corps de chauffe) ; sans puissance ou sans diamètre reconnu
      * dans le titre, le titre complet est gardé tel quel.
      */
     public static function short_label($title, $power = '') {
@@ -1326,13 +1326,16 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $dia = 'Ø' . preg_replace('~\s+~', '', $m[1][0]);
             $pos = $m[0][1];
         } elseif (preg_match('~(?<![\d/])(\d+\s*[½¼¾]|\d+\s+\d/\d|[½¼¾]|\d+)\s*(?:"|″|”|\'\'|pouces?|Zoll)~u', $t, $m, PREG_OFFSET_CAPTURE)) {
-            $dia = preg_replace('~\s+~', ' ', trim($m[1][0])) . '"';
+            $dia = preg_replace(['~\s+~', '~(\d) ([½¼¾])~u'], [' ', '$1$2'], trim($m[1][0])) . '"';
             $pos = $m[0][1];
         }
         if ($dia === '') return $title;
         // Début du titre gardé (« Corps de chauffe », « Corps de chauffe céramique »…), sans ce qui suit le diamètre
         $prefix = trim(preg_replace('~[\s\-–/,:]+$~u', '', substr($t, 0, $pos)));
-        return ($prefix !== '' ? $prefix . ' ' : '') . $dia . ' / ' . $power . ' kW';
+        // Nom de marque / modèle en capitales (« ASKOHEAT-S ») retiré : « Corps de chauffe à visser 3 kW 1½" »
+        $prefix = trim(preg_replace('~\s+~u', ' ', preg_replace('~(?<!\S)(?=[^\s]*\p{Lu}{2})[\p{Lu}\d][\p{Lu}\d\-+/.]*(?!\S)~u', '', $prefix)));
+        $kw = preg_replace('~\.0$~', '', $power);
+        return ($prefix !== '' ? $prefix . ' ' : '') . $kw . ' kW ' . $dia;
     }
 
     /**
