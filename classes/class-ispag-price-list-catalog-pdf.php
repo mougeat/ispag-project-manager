@@ -1313,8 +1313,9 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     }
 
     /**
-     * Présentation sobre : un seul tableau « réf. / article / caractéristiques / dimensions / prix », sans cadre ni fond, en-tête en petites capitales grises,
-     * filets fins. Les dimensions (Ød, ØD, hauteur) viennent des données techniques de l'article (même ordre que les lignes) ; une colonne vide est omise.
+     * Présentation sobre : un seul tableau « réf. / caractéristiques / dimensions / prix », sans cadre ni fond, en-tête en petites capitales grises,
+     * filets fins. La colonne « Article » (titre complet) n'apparaît que si aucune ligne n'a de réf. (accessoires) : la réf. suffit à identifier l'article,
+     * et la place libérée est répartie entre les colonnes de données. Les dimensions (Ød, ØD, hauteur) viennent des données techniques de l'article (même ordre que les lignes) ; une colonne vide est omise.
      */
     protected function article_table_clean(array $columns, array $rows, $indent, array $tech) {
         $tw = $this->usable_width() - $indent;
@@ -1332,10 +1333,25 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $ref_w = $has_ref ? 24 : 0;
         $dim_w = 19;
         $price_w = 25;
+        $show_title = !$has_ref;                                                       // sans réf., le titre reste le seul repère de la ligne
+        $min_title = $show_title ? 52 : 0;
         while (true) {
             $title_w = $tw - array_sum($widths) - $price_w - $ref_w - $dim_w * count($dims);
-            if ($title_w >= 52 || !$dims) break;
+            if ($title_w >= $min_title || !$dims) break;
             array_pop($dims);                                                          // tableau trop serré : on retire d'abord la dernière dimension
+        }
+        if (!$show_title) {
+            // Pas de colonne Article : la place restante est répartie à parts égales entre les colonnes de données (caractéristiques et dimensions)
+            $n_data = count($columns) + count($dims);
+            $extra  = max(0, $title_w);
+            if ($n_data > 0) {
+                $add = $extra / $n_data;
+                foreach ($widths as $c => $w) $widths[$c] = $w + $add;
+                $dim_w += $add;
+            } else {
+                $ref_w += $extra;
+            }
+            $title_w = 0;
         }
         $x0 = $this->lMargin + $indent;
         $rh = 7.4;
@@ -1347,12 +1363,12 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             return $this->cleanStr((strpos($word, 'Ø') === 0 ? $word : mb_strtoupper($word, 'UTF-8')) . ($p === false ? '' : substr($s, $p)));
         };
 
-        $head = function () use ($columns, $widths, $title_w, $x0, $has_ref, $ref_w, $tw, $dims, $dim_w, $price_w, $cap, $labels) {
+        $head = function () use ($columns, $widths, $title_w, $show_title, $x0, $has_ref, $ref_w, $tw, $dims, $dim_w, $price_w, $cap, $labels) {
             $this->SetTextColor(...self::MID);
             $this->SetFont(self::FONT, 'B', self::FS_SMALL);
             $this->SetX($x0);
             if ($has_ref) $this->Cell($ref_w, 7, $cap($this->t('short')), 0, 0, 'L');
-            $this->Cell($title_w, 7, $cap($this->t('article')), 0, 0, 'L');
+            if ($show_title) $this->Cell($title_w, 7, $cap($this->t('article')), 0, 0, 'L');
             foreach ($columns as $c) $this->Cell($widths[$c], 7, $cap($this->t($c)), 0, 0, $c === 'for' ? 'L' : 'C');
             foreach ($dims as $k) $this->Cell($dim_w, 7, $cap($labels[$k]), 0, 0, 'C');
             $this->Cell($price_w, 7, $cap(sprintf($this->t('price'), $this->currency)), 0, 1, 'R');
@@ -1380,7 +1396,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
                 $this->SetFont(self::FONT, 'B', self::FS_TABLE);
                 $this->Cell($ref_w, $rh, $this->cleanStr(($r['short'] ?? '') !== '' ? $r['short'] : '-'), 0, 0, 'L');
             }
-            $this->Cell($title_w, $rh, $this->fit($r['title'], $title_w, self::FS_TABLE), 0, 0, 'L');
+            if ($show_title) $this->Cell($title_w, $rh, $this->fit($r['title'], $title_w, self::FS_TABLE), 0, 0, 'L');
             $this->SetFont(self::FONT, '', self::FS_TABLE);
             foreach ($columns as $c) {
                 $v = (string) ($r['cells'][$c] ?? '');
