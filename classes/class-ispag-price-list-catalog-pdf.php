@@ -1313,20 +1313,26 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     }
 
     /**
-     * Libellé court d'un accessoire (présentation sobre) : diamètre lu dans le titre (« Ø180 », « Ø 400/480mm », « 1½" ») et puissance
-     * (« Ø180 / 4.0 kW »). Seulement pour un article avec une puissance (corps de chauffe) ; sans puissance ou sans diamètre reconnu
+     * Libellé court d'un accessoire (présentation sobre) : début du titre, diamètre lu dans le titre (« Ø180 », « Ø 400/480mm », « 1½" ») et
+     * puissance (« Corps de chauffe Ø180 / 4.0 kW »). Seulement pour un article avec une puissance (corps de chauffe) ; sans puissance ou sans diamètre reconnu
      * dans le titre, le titre complet est gardé tel quel.
      */
     public static function short_label($title, $power = '') {
         if ($power === '') return $title;                  // seulement les accessoires avec une puissance (corps de chauffe)
         $t = html_entity_decode($title, ENT_QUOTES | ENT_HTML5, 'UTF-8');
         $dia = '';
-        if (preg_match('~Ø\s*(\d+(?:[.,]\d+)?(?:\s*/\s*\d+(?:[.,]\d+)?(?![\d.,]*\s*kW))?)\s*(mm)?~u', $t, $m)) {
-            $dia = 'Ø' . preg_replace('~\s+~', '', $m[1]);
-        } elseif (preg_match('~(?<![\d/])(\d+\s*[½¼¾]|\d+\s+\d/\d|[½¼¾]|\d+)\s*(?:"|″|”|\'\'|pouces?|Zoll)~u', $t, $m)) {
-            $dia = preg_replace('~\s+~', ' ', trim($m[1])) . '"';
+        $pos = null;
+        if (preg_match('~Ø\s*(\d+(?:[.,]\d+)?(?:\s*/\s*\d+(?:[.,]\d+)?(?![\d.,]*\s*kW))?)\s*(mm)?~u', $t, $m, PREG_OFFSET_CAPTURE)) {
+            $dia = 'Ø' . preg_replace('~\s+~', '', $m[1][0]);
+            $pos = $m[0][1];
+        } elseif (preg_match('~(?<![\d/])(\d+\s*[½¼¾]|\d+\s+\d/\d|[½¼¾]|\d+)\s*(?:"|″|”|\'\'|pouces?|Zoll)~u', $t, $m, PREG_OFFSET_CAPTURE)) {
+            $dia = preg_replace('~\s+~', ' ', trim($m[1][0])) . '"';
+            $pos = $m[0][1];
         }
-        return $dia !== '' ? $dia . ' / ' . $power . ' kW' : $title;
+        if ($dia === '') return $title;
+        // Début du titre gardé (« Corps de chauffe », « Corps de chauffe céramique »…), sans ce qui suit le diamètre
+        $prefix = trim(preg_replace('~[\s\-–/,:]+$~u', '', substr($t, 0, $pos)));
+        return ($prefix !== '' ? $prefix . ' ' : '') . $dia . ' / ' . $power . ' kW';
     }
 
     /**
