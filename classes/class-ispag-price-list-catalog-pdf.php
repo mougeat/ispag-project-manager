@@ -1313,6 +1313,23 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     }
 
     /**
+     * Libellé court d'un accessoire (présentation sobre) : diamètre lu dans le titre (« Ø180 », « Ø 400/480mm », « 1½" ») et puissance
+     * (« Ø180 / 4.0 kW »). Seulement pour un article avec une puissance (corps de chauffe) ; sans puissance ou sans diamètre reconnu
+     * dans le titre, le titre complet est gardé tel quel.
+     */
+    public static function short_label($title, $power = '') {
+        if ($power === '') return $title;                  // seulement les accessoires avec une puissance (corps de chauffe)
+        $t = html_entity_decode($title, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $dia = '';
+        if (preg_match('~Ø\s*(\d+(?:[.,]\d+)?(?:\s*/\s*\d+(?:[.,]\d+)?(?![\d.,]*\s*kW))?)\s*(mm)?~u', $t, $m)) {
+            $dia = 'Ø' . preg_replace('~\s+~', '', $m[1]);
+        } elseif (preg_match('~(?<![\d/])(\d+\s*[½¼¾]|\d+\s+\d/\d|[½¼¾]|\d+)\s*(?:"|″|”|\'\'|pouces?|Zoll)~u', $t, $m)) {
+            $dia = preg_replace('~\s+~', ' ', trim($m[1])) . '"';
+        }
+        return $dia !== '' ? $dia . ' / ' . $power . ' kW' : $title;
+    }
+
+    /**
      * Présentation sobre : un seul tableau « réf. / caractéristiques / dimensions / prix », sans cadre ni fond, en-tête en petites capitales grises,
      * filets fins. La colonne « Article » (titre complet) n'apparaît que si aucune ligne n'a de réf. (accessoires) : la réf. suffit à identifier l'article,
      * et la place libérée est répartie entre les colonnes de données. Les dimensions (Ød, ØD, hauteur) viennent des données techniques de l'article (même ordre que les lignes) ; une colonne vide est omise.
@@ -1396,7 +1413,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
                 $this->SetFont(self::FONT, 'B', self::FS_TABLE);
                 $this->Cell($ref_w, $rh, $this->cleanStr(($r['short'] ?? '') !== '' ? $r['short'] : '-'), 0, 0, 'L');
             }
-            if ($show_title) $this->Cell($title_w, $rh, $this->fit($r['title'], $title_w, self::FS_TABLE), 0, 0, 'L');
+            if ($show_title) $this->Cell($title_w, $rh, $this->fit(self::short_label((string) $r['title'], (string) ($r['cells']['power'] ?? '')), $title_w, self::FS_TABLE), 0, 0, 'L');
             $this->SetFont(self::FONT, '', self::FS_TABLE);
             foreach ($columns as $c) {
                 $v = (string) ($r['cells'][$c] ?? '');
