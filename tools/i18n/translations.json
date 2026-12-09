@@ -50704,5 +50704,59 @@
     "fr": "Santé : actif tant que le dernier vrai contact est dans le délai de relance ci-dessus, à relancer une fois le délai dépassé, dormant au-delà de deux fois le délai.",
     "de": "Zustand: aktiv, solange der letzte echte Kontakt innerhalb der obigen Nachfassfrist liegt, nachzufassen nach Überschreiten, ruhend nach mehr als der doppelten Frist.",
     "it": "Stato: attivo finché l'ultimo contatto reale è entro il termine di ricontatto sopra, da ricontattare una volta superato, dormiente oltre il doppio del termine."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Own: offers / orders over the period",
+    "msgid_plural": "",
+    "fr": "Personnel : offres / commandes sur la période",
+    "de": "Persönlich: Angebote / Bestellungen im Zeitraum",
+    "it": "Personale: offerte / ordini nel periodo"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Company: offers / orders over the period",
+    "msgid_plural": "",
+    "fr": "Entreprise : offres / commandes sur la période",
+    "de": "Firma: Angebote / Bestellungen im Zeitraum",
+    "it": "Azienda: offerte / ordini nel periodo"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Own last order",
+    "msgid_plural": "",
+    "fr": "Dernière commande personnelle",
+    "de": "Letzte eigene Bestellung",
+    "it": "Ultimo ordine personale"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Companies probably in duplicate: %d groups",
+    "msgid_plural": "",
+    "fr": "Entreprises probablement en double : %d groupes",
+    "de": "Wahrscheinlich doppelte Firmen: %d Gruppen",
+    "it": "Aziende probabilmente duplicate: %d gruppi"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Offers and orders of a company recorded twice are split between the records, which can make a regular customer look occasional. Merge them from the company page (delete → merge).",
+    "msgid_plural": "",
+    "fr": "Les offres et commandes d'une entreprise saisie deux fois sont réparties entre les fiches, ce qui peut faire passer un client régulier pour occasionnel. Fusionnez-les depuis la fiche entreprise (supprimer → fusionner).",
+    "de": "Angebote und Bestellungen einer doppelt erfassten Firma verteilen sich auf die Einträge, wodurch ein Stammkunde wie ein Gelegenheitskunde wirken kann. Führen Sie sie auf der Firmenseite zusammen (löschen → zusammenführen).",
+    "it": "Le offerte e gli ordini di un'azienda registrata due volte sono divisi tra le schede, e un cliente abituale può sembrare occasionale. Unitele dalla pagina dell'azienda (elimina → unisci)."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Suggests the relation of each contact with ISPAG. A contact is judged on his own orders (deals where he is a contact); a cost estimator is judged on his company, which orders for him. Low potential is always judged on the company. The prescriber is computed only for engineering offices (engineer of the deals). Offers lost because the company lost the bid are counted and shown separately.",
+    "msgid_plural": "",
+    "fr": "Suggère la relation de chaque contact avec ISPAG. Un contact est jugé sur ses propres commandes (affaires où il est contact) ; un chiffreur est jugé sur son entreprise, qui commande pour lui. Le faible potentiel se juge toujours sur l'entreprise. Le prescripteur n'est calculé que pour les bureaux d'ingénieurs (ingénieur des affaires). Les offres perdues parce que l'entreprise a perdu la soumission sont comptées et affichées à part.",
+    "de": "Schlägt die Beziehung jedes Kontakts zu ISPAG vor. Ein Kontakt wird nach seinen eigenen Bestellungen beurteilt (Geschäfte, bei denen er Kontakt ist); ein Kalkulator nach seiner Firma, die für ihn bestellt. Geringes Potenzial wird immer nach der Firma beurteilt. Der Verschreiber wird nur für Ingenieurbüros berechnet (Ingenieur der Geschäfte). Angebote, die verloren gingen, weil die Firma die Ausschreibung verloren hat, werden gezählt und separat angezeigt.",
+    "it": "Suggerisce la relazione di ogni contatto con ISPAG. Un contatto è valutato sui propri ordini (affari in cui è contatto); un preventivista sulla sua azienda, che ordina per lui. Il basso potenziale si valuta sempre sull'azienda. Il prescrittore è calcolato solo per gli studi di ingegneria (ingegnere degli affari). Le offerte perse perché l'azienda ha perso la gara sono contate e mostrate a parte."
   }
 ]
