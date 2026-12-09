@@ -50758,5 +50758,59 @@
     "fr": "Suggère la relation de chaque contact avec ISPAG. Un contact est jugé sur ses propres commandes (affaires où il est contact) ; un chiffreur est jugé sur son entreprise, qui commande pour lui. Le faible potentiel se juge toujours sur l'entreprise. Le prescripteur n'est calculé que pour les bureaux d'ingénieurs (ingénieur des affaires). Les offres perdues parce que l'entreprise a perdu la soumission sont comptées et affichées à part.",
     "de": "Schlägt die Beziehung jedes Kontakts zu ISPAG vor. Ein Kontakt wird nach seinen eigenen Bestellungen beurteilt (Geschäfte, bei denen er Kontakt ist); ein Kalkulator nach seiner Firma, die für ihn bestellt. Geringes Potenzial wird immer nach der Firma beurteilt. Der Verschreiber wird nur für Ingenieurbüros berechnet (Ingenieur der Geschäfte). Angebote, die verloren gingen, weil die Firma die Ausschreibung verloren hat, werden gezählt und separat angezeigt.",
     "it": "Suggerisce la relazione di ogni contatto con ISPAG. Un contatto è valutato sui propri ordini (affari in cui è contatto); un preventivista sulla sua azienda, che ordina per lui. Il basso potenziale si valuta sempre sull'azienda. Il prescrittore è calcolato solo per gli studi di ingegneria (ingegnere degli affari). Le offerte perse perché l'azienda ha perso la gara sono contate e mostrate a parte."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "suggested: %s",
+    "msgid_plural": "",
+    "fr": "suggéré : %s",
+    "de": "vorgeschlagen: %s",
+    "it": "suggerito: %s"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "automatic",
+    "msgid_plural": "",
+    "fr": "automatique",
+    "de": "automatisch",
+    "it": "automatico"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Automatic (%s)",
+    "msgid_plural": "",
+    "fr": "Automatique (%s)",
+    "de": "Automatisch (%s)",
+    "it": "Automatico (%s)"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Off target",
+    "msgid_plural": "",
+    "fr": "Hors cible",
+    "de": "Nicht Zielgruppe",
+    "it": "Fuori target"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "manual: %s",
+    "msgid_plural": "",
+    "fr": "manuel : %s",
+    "de": "manuell: %s",
+    "it": "manuale: %s"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "manual",
+    "msgid_plural": "",
+    "fr": "manuel",
+    "de": "manuell",
+    "it": "manuale"
   }
 ]
