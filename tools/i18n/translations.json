@@ -50281,5 +50281,149 @@
       "+ %d altra offerta dello stesso contatto",
       "+ %d altre offerte dello stesso contatto"
     ]
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Created",
+    "msgid_plural": "",
+    "fr": "Créée",
+    "de": "Erstellt",
+    "it": "Creata"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "by %s",
+    "msgid_plural": "",
+    "fr": "par %s",
+    "de": "von %s",
+    "it": "da %s"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Workflow “%s”",
+    "msgid_plural": "",
+    "fr": "Workflow « %s »",
+    "de": "Workflow „%s“",
+    "it": "Workflow «%s»"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "triggered by %s",
+    "msgid_plural": "",
+    "fr": "déclenché par %s",
+    "de": "ausgelöst von %s",
+    "it": "avviato da %s"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Automatic offer follow-up",
+    "msgid_plural": "",
+    "fr": "Relance d'offre automatique",
+    "de": "Automatische Angebotsnachfassung",
+    "it": "Sollecito automatico dell'offerta"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Automatic grouped follow-up",
+    "msgid_plural": "",
+    "fr": "Relance groupée automatique",
+    "de": "Automatische Sammelnachfassung",
+    "it": "Sollecito raggruppato automatico"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "E-mail sequence",
+    "msgid_plural": "",
+    "fr": "Séquence d'e-mails",
+    "de": "E-Mail-Sequenz",
+    "it": "Sequenza di e-mail"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Contact health check",
+    "msgid_plural": "",
+    "fr": "Suivi de la santé du contact",
+    "de": "Kontaktpflege-Prüfung",
+    "it": "Controllo dello stato del contatto"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Incoming e-mail",
+    "msgid_plural": "",
+    "fr": "E-mail reçu",
+    "de": "Eingehende E-Mail",
+    "it": "E-mail ricevuta"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Web form",
+    "msgid_plural": "",
+    "fr": "Formulaire web",
+    "de": "Webformular",
+    "it": "Modulo web"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "iPhone shortcut",
+    "msgid_plural": "",
+    "fr": "Raccourci iPhone",
+    "de": "iPhone-Kurzbefehl",
+    "it": "Comando rapido iPhone"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Automatic task",
+    "msgid_plural": "",
+    "fr": "Tâche automatique",
+    "de": "Automatische Aufgabe",
+    "it": "Attività automatica"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "bulk creation",
+    "msgid_plural": "",
+    "fr": "création groupée",
+    "de": "Sammelerstellung",
+    "it": "creazione multipla"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "System",
+    "msgid_plural": "",
+    "fr": "Système",
+    "de": "System",
+    "it": "Sistema"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "A workflow",
+    "msgid_plural": "",
+    "fr": "Un workflow",
+    "de": "Ein Workflow",
+    "it": "Un workflow"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Creator not recorded",
+    "msgid_plural": "",
+    "fr": "Créateur non enregistré",
+    "de": "Ersteller nicht erfasst",
+    "it": "Autore non registrato"
   }
 ]
