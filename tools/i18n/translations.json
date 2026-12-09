@@ -50425,5 +50425,284 @@
     "fr": "Créateur non enregistré",
     "de": "Ersteller nicht erfasst",
     "it": "Autore non registrato"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Prescriber (engineering office)",
+    "msgid_plural": "",
+    "fr": "Prescripteur (bureau d'ingénieurs)",
+    "de": "Verschreiber (Ingenieurbüro)",
+    "it": "Prescrittore (studio di ingegneria)"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Regular customer",
+    "msgid_plural": "",
+    "fr": "Client régulier",
+    "de": "Stammkunde",
+    "it": "Cliente abituale"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Occasional customer",
+    "msgid_plural": "",
+    "fr": "Client occasionnel",
+    "de": "Gelegenheitskunde",
+    "it": "Cliente occasionale"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Former customer",
+    "msgid_plural": "",
+    "fr": "Ancien client",
+    "de": "Ehemaliger Kunde",
+    "it": "Ex cliente"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Active prospect",
+    "msgid_plural": "",
+    "fr": "Prospect actif",
+    "de": "Aktiver Interessent",
+    "it": "Potenziale cliente attivo"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "To win",
+    "msgid_plural": "",
+    "fr": "À conquérir",
+    "de": "Zu gewinnen",
+    "it": "Da conquistare"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Low potential",
+    "msgid_plural": "",
+    "fr": "Faible potentiel",
+    "de": "Geringes Potenzial",
+    "it": "Basso potenziale"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "No company",
+    "msgid_plural": "",
+    "fr": "Sans entreprise",
+    "de": "Ohne Firma",
+    "it": "Senza azienda"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "To follow up",
+    "msgid_plural": "",
+    "fr": "À relancer",
+    "de": "Nachzufassen",
+    "it": "Da ricontattare"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Dormant",
+    "msgid_plural": "",
+    "fr": "Dormant",
+    "de": "Ruhend",
+    "it": "Dormiente"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Analysis period",
+    "msgid_plural": "",
+    "fr": "Période d'analyse",
+    "de": "Analysezeitraum",
+    "it": "Periodo di analisi"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "months (orders and offers counted over this period)",
+    "msgid_plural": "",
+    "fr": "mois (commandes et offres comptées sur cette période)",
+    "de": "Monate (Bestellungen und Angebote in diesem Zeitraum gezählt)",
+    "it": "mesi (ordini e offerte contati in questo periodo)"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Recent offer",
+    "msgid_plural": "",
+    "fr": "Offre récente",
+    "de": "Aktuelles Angebot",
+    "it": "Offerta recente"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "months (an offer this recent makes an active prospect)",
+    "msgid_plural": "",
+    "fr": "mois (une offre aussi récente fait un prospect actif)",
+    "de": "Monate (ein so aktuelles Angebot macht einen aktiven Interessenten)",
+    "it": "mesi (un'offerta così recente rende un potenziale cliente attivo)"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "orders or more over the period",
+    "msgid_plural": "",
+    "fr": "commandes ou plus sur la période",
+    "de": "Bestellungen oder mehr im Zeitraum",
+    "it": "ordini o più nel periodo"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "offers or more over the period, and never an order",
+    "msgid_plural": "",
+    "fr": "offres ou plus sur la période, et jamais de commande",
+    "de": "Angebote oder mehr im Zeitraum und nie eine Bestellung",
+    "it": "offerte o più nel periodo, e mai un ordine"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "won deals or more over the period where the office was the engineer",
+    "msgid_plural": "",
+    "fr": "affaires gagnées ou plus sur la période où le bureau était l'ingénieur",
+    "de": "gewonnene Geschäfte oder mehr im Zeitraum, bei denen das Büro der Ingenieur war",
+    "it": "affari vinti o più nel periodo in cui lo studio era l'ingegnere"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Qualification report (read only)",
+    "msgid_plural": "",
+    "fr": "Rapport de qualification (lecture seule)",
+    "de": "Qualifizierungsbericht (nur Lesen)",
+    "it": "Rapporto di qualifica (sola lettura)"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Shows how the contacts would be classified with the settings above. Nothing is changed on the contacts.",
+    "msgid_plural": "",
+    "fr": "Montre comment les contacts seraient classés avec les réglages ci-dessus. Rien n'est modifié sur les contacts.",
+    "de": "Zeigt, wie die Kontakte mit den obigen Einstellungen eingestuft würden. An den Kontakten wird nichts geändert.",
+    "it": "Mostra come i contatti verrebbero classificati con le impostazioni sopra. Nessuna modifica ai contatti."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Compute the report",
+    "msgid_plural": "",
+    "fr": "Calculer le rapport",
+    "de": "Bericht berechnen",
+    "it": "Calcola il rapporto"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Period: since %1$s; recent offers: since %2$s. Contacts: %3$d.",
+    "msgid_plural": "",
+    "fr": "Période : depuis le %1$s ; offres récentes : depuis le %2$s. Contacts : %3$d.",
+    "de": "Zeitraum: seit %1$s; aktuelle Angebote: seit %2$s. Kontakte: %3$d.",
+    "it": "Periodo: dal %1$s; offerte recenti: dal %2$s. Contatti: %3$d."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Relation",
+    "msgid_plural": "",
+    "fr": "Relation",
+    "de": "Beziehung",
+    "it": "Relazione"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Total contacts",
+    "msgid_plural": "",
+    "fr": "Total contacts",
+    "de": "Kontakte gesamt",
+    "it": "Totale contatti"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Offers / orders over the period",
+    "msgid_plural": "",
+    "fr": "Offres / commandes sur la période",
+    "de": "Angebote / Bestellungen im Zeitraum",
+    "it": "Offerte / ordini nel periodo"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Bids lost by the company",
+    "msgid_plural": "",
+    "fr": "Soumissions perdues par l'entreprise",
+    "de": "Von der Firma verlorene Ausschreibungen",
+    "it": "Gare perse dall'azienda"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Last real contact",
+    "msgid_plural": "",
+    "fr": "Dernier vrai contact",
+    "de": "Letzter echter Kontakt",
+    "it": "Ultimo contatto reale"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Health",
+    "msgid_plural": "",
+    "fr": "Santé",
+    "de": "Zustand",
+    "it": "Stato"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "%d more contacts not shown.",
+    "msgid_plural": "",
+    "fr": "%d autres contacts non affichés.",
+    "de": "%d weitere Kontakte nicht angezeigt.",
+    "it": "Altri %d contatti non mostrati."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Contact qualification",
+    "msgid_plural": "",
+    "fr": "Qualification des contacts",
+    "de": "Kontaktqualifizierung",
+    "it": "Qualifica dei contatti"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Suggests the relation of each contact with ISPAG. Orders and offers are counted per company: a cost estimator never orders himself, his company does. The prescriber is computed only for engineering offices (engineer of the deals). Offers lost because the company lost the bid are counted and shown separately.",
+    "msgid_plural": "",
+    "fr": "Suggère la relation de chaque contact avec ISPAG. Les commandes et les offres sont comptées par entreprise : un chiffreur ne commande jamais lui-même, c'est son entreprise qui commande. Le prescripteur n'est calculé que pour les bureaux d'ingénieurs (ingénieur des affaires). Les offres perdues parce que l'entreprise a perdu la soumission sont comptées et affichées à part.",
+    "de": "Schlägt die Beziehung jedes Kontakts zu ISPAG vor. Bestellungen und Angebote werden pro Firma gezählt: Ein Kalkulator bestellt nie selbst, seine Firma bestellt. Der Verschreiber wird nur für Ingenieurbüros berechnet (Ingenieur der Geschäfte). Angebote, die verloren gingen, weil die Firma die Ausschreibung verloren hat, werden gezählt und separat angezeigt.",
+    "it": "Suggerisce la relazione di ogni contatto con ISPAG. Ordini e offerte sono contati per azienda: un preventivista non ordina mai di persona, ordina la sua azienda. Il prescrittore è calcolato solo per gli studi di ingegneria (ingegnere degli affari). Le offerte perse perché l'azienda ha perso la gara sono contate e mostrate a parte."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Health: active while the last real contact is within the follow-up delay above, to follow up once it is exceeded, dormant beyond twice the delay.",
+    "msgid_plural": "",
+    "fr": "Santé : actif tant que le dernier vrai contact est dans le délai de relance ci-dessus, à relancer une fois le délai dépassé, dormant au-delà de deux fois le délai.",
+    "de": "Zustand: aktiv, solange der letzte echte Kontakt innerhalb der obigen Nachfassfrist liegt, nachzufassen nach Überschreiten, ruhend nach mehr als der doppelten Frist.",
+    "it": "Stato: attivo finché l'ultimo contatto reale è entro il termine di ricontatto sopra, da ricontattare una volta superato, dormiente oltre il doppio del termine."
   }
 ]
