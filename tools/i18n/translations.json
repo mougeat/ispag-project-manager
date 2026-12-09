@@ -50812,5 +50812,14 @@
     "fr": "manuel",
     "de": "manuell",
     "it": "manuale"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "auto",
+    "msgid_plural": "",
+    "fr": "auto",
+    "de": "auto",
+    "it": "auto"
   }
 ]
