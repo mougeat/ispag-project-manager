@@ -63,6 +63,12 @@ class ISPAG_Price_List_Check {
         return $f == floor($f) ? (string) (int) $f : (string) $f;
     }
 
+    /** Volume en litres arrondi à l'entier (« 754.9 » → « 755 ») : la liste de prix n'affiche pas de décimales de volume. '' si absent. */
+    public static function litres($v) {
+        if ($v === null || $v === '' || !is_numeric($v)) return '';
+        return (string) (int) round((float) $v);
+    }
+
     /** Prix : sans décimales s'il est entier (« 3'431 »), sinon 2 décimales : aucun arrondi caché. '' si absent. */
     public static function price($p) {
         if ($p === null) return '';
@@ -110,7 +116,7 @@ class ISPAG_Price_List_Check {
             }
             $flange = isset($c['inspection_flange']) && is_string($c['inspection_flange']) ? trim($c['inspection_flange']) : '';
             $v = [
-                'volume'   => self::whole($c['effective_volume_l'] ?? null),
+                'volume'   => self::litres($c['effective_volume_l'] ?? null),
                 'pressure' => self::whole($c['max_pressure_bar'] ?? null),
                 'exchanger' => $cells['exchanger'],
                 'erp'      => $cells['erp'],
@@ -122,7 +128,7 @@ class ISPAG_Price_List_Check {
                 'conn'     => $conn,
             ];
             if ($v['volume'] !== '' || $v['d_in'] !== '' || $v['d_out'] !== '' || $v['height'] !== '' || $v['tilt'] !== '' || $conn) $any = true;
-            $cols[] = ['series' => is_string($c['series'] ?? null) ? trim($c['series']) : '', 'vol' => self::whole($c['nominal_volume_l'] ?? null), 'v' => $v];
+            $cols[] = ['series' => is_string($c['series'] ?? null) ? trim($c['series']) : '', 'vol' => self::litres($c['nominal_volume_l'] ?? null), 'v' => $v];
         }
         return $any ? $cols : [];
     }
@@ -163,7 +169,7 @@ class ISPAG_Price_List_Check {
         $lower = self::num($c['exchanger_lower_m2'] ?? null);
         $upper = self::num($c['exchanger_upper_m2'] ?? null);
         return [
-            'volume'    => self::whole($c['nominal_volume_l'] ?? null),
+            'volume'    => self::litres($c['nominal_volume_l'] ?? null),
             'erp'       => $erp,
             'upper'     => $upper,
             'lower'     => $lower,
@@ -203,7 +209,7 @@ class ISPAG_Price_List_Check {
     /** Désignation courte « série + volume nominal » (ex. « ATX 200 »), comme l'en-tête du tableau technique ; '' si la série ou le volume manque. */
     public static function short_name(array $c) {
         $series = is_string($c['series'] ?? null) ? trim($c['series']) : '';
-        $vol    = self::whole($c['nominal_volume_l'] ?? null);
+        $vol    = self::litres($c['nominal_volume_l'] ?? null);
         return ($series !== '' && $vol !== '') ? $series . ' ' . $vol : '';
     }
 
@@ -281,7 +287,7 @@ class ISPAG_Price_List_Check {
         $parts = [];
         foreach ($series as $s => $vols) {
             $min = min($vols); $max = max($vols);
-            $parts[] = $s . ' ' . self::whole($min) . ($max > $min ? '–' . self::whole($max) : '') . ' L';
+            $parts[] = $s . ' ' . self::litres($min) . ($max > $min ? '–' . self::litres($max) : '') . ' L';
         }
         $txt = implode(' / ', array_merge($parts, $named));
         if ($press) {
