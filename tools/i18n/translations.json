@@ -50821,5 +50821,113 @@
     "fr": "auto",
     "de": "auto",
     "it": "auto"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Contact relation changed",
+    "msgid_plural": "",
+    "fr": "Relation du contact modifiée",
+    "de": "Beziehung des Kontakts geändert",
+    "it": "Relazione del contatto modificata"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Starts when the relation of a contact with ISPAG changes (contact qualification): recomputed every night, or changed by hand on the contact page",
+    "msgid_plural": "",
+    "fr": "Démarre quand la relation d'un contact avec ISPAG change (qualification des contacts) : recalculée chaque nuit, ou modifiée à la main sur la fiche contact",
+    "de": "Startet, wenn sich die Beziehung eines Kontakts zu ISPAG ändert (Kontaktqualifizierung): jede Nacht neu berechnet oder auf der Kontaktseite von Hand geändert",
+    "it": "Si avvia quando cambia la relazione di un contatto con ISPAG (qualificazione dei contatti): ricalcolata ogni notte o modificata a mano nella scheda contatto"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "From relation (any if empty)",
+    "msgid_plural": "",
+    "fr": "Relation de départ (toutes si vide)",
+    "de": "Von Beziehung (alle, wenn leer)",
+    "it": "Dalla relazione (tutte se vuoto)"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "To relation (any if empty)",
+    "msgid_plural": "",
+    "fr": "Relation d'arrivée (toutes si vide)",
+    "de": "Zu Beziehung (alle, wenn leer)",
+    "it": "Alla relazione (tutte se vuoto)"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Relation with ISPAG",
+    "msgid_plural": "",
+    "fr": "Relation avec ISPAG",
+    "de": "Beziehung zu ISPAG",
+    "it": "Relazione con ISPAG"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "starts on « Contact status changed »",
+    "msgid_plural": "",
+    "fr": "démarre sur « Statut du contact modifié »",
+    "de": "startet bei « Kontaktstatus geändert »",
+    "it": "si avvia su « Stato del contatto modificato »"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "has a condition on the lead status",
+    "msgid_plural": "",
+    "fr": "a une condition sur le statut de lead",
+    "de": "hat eine Bedingung auf den Lead-Status",
+    "it": "ha una condizione sullo stato del lead"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "changes the lead status",
+    "msgid_plural": "",
+    "fr": "modifie le statut de lead",
+    "de": "ändert den Lead-Status",
+    "it": "modifica lo stato del lead"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Workflows still using the lead status",
+    "msgid_plural": "",
+    "fr": "Workflows qui utilisent encore le statut de lead",
+    "de": "Workflows, die noch den Lead-Status verwenden",
+    "it": "Workflow che usano ancora lo stato del lead"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "The lead status is no longer shown on the contacts; it is replaced by the relation. Before the automatic lead status and lifecycle phase are switched off, move these active workflows to the trigger « Contact relation changed » or to the condition « Relation with ISPAG ».",
+    "msgid_plural": "",
+    "fr": "Le statut de lead n'est plus affiché sur les contacts : il est remplacé par la relation. Avant de couper le calcul automatique du statut de lead et de la phase du cycle de vie, passez ces workflows actifs sur le déclencheur « Relation du contact modifiée » ou sur la condition « Relation avec ISPAG ».",
+    "de": "Der Lead-Status wird bei den Kontakten nicht mehr angezeigt; er wird durch die Beziehung ersetzt. Bevor die automatische Berechnung von Lead-Status und Lebenszyklusphase abgeschaltet wird, stellen Sie diese aktiven Workflows auf den Auslöser « Beziehung des Kontakts geändert » oder die Bedingung « Beziehung zu ISPAG » um.",
+    "it": "Lo stato del lead non è più mostrato sui contatti: è sostituito dalla relazione. Prima di disattivare il calcolo automatico dello stato del lead e della fase del ciclo di vita, spostate questi workflow attivi sul trigger « Relazione del contatto modificata » o sulla condizione « Relazione con ISPAG »."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "No active workflow uses the lead status any more.",
+    "msgid_plural": "",
+    "fr": "Plus aucun workflow actif n'utilise le statut de lead.",
+    "de": "Kein aktiver Workflow verwendet den Lead-Status mehr.",
+    "it": "Nessun workflow attivo usa più lo stato del lead."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Uses the lead status",
+    "msgid_plural": "",
+    "fr": "Utilise le statut de lead",
+    "de": "Verwendet den Lead-Status",
+    "it": "Usa lo stato del lead"
   }
 ]
