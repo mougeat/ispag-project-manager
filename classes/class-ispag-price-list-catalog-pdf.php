@@ -1569,7 +1569,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             return array_filter($vals, function ($v) { return $v !== ''; }) ? ['type' => 'row', 'label' => $label, 'vals' => $vals] : null;
         };
         $out = [];
-        foreach ($this->clean ? ['volume', 'pressure', 'weight'] : ['volume', 'pressure', 'exchanger', 'erp', 'weight'] as $k) {   // sobre : surface et ErP sont déjà dans le tableau de prix
+        foreach ($this->clean ? ['volume', 'pressure', 'exchanger', 'weight'] : ['volume', 'pressure', 'exchanger', 'erp', 'weight'] as $k) {   // sobre : ErP est déjà dans le tableau de prix
             if ($r = $row($labels[$k], function ($c) use ($get, $k) { return $get($c, $k); })) $out[] = $r;
         }
         $sec = [];
