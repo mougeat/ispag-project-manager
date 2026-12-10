@@ -238,7 +238,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         }
         if ($this->clean) {
             // En-tête sobre : logo côté extérieur du livret (page paire à gauche, page impaire à droite), titre en petites capitales grises
-            // de l'autre côté, filet gris clair avec un court segment rouge sous le logo
+            // de l'autre côté, filet gris clair (sans segment rouge)
             $w   = $this->usable_width();
             $odd = $this->PageNo() % 2 === 1;
             $lx  = $odd ? $this->lMargin + $w - $this->logo_width(34, 13) : $this->lMargin;
@@ -254,10 +254,6 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $this->SetDrawColor(225, 227, 231);
             $this->SetLineWidth(0.3);
             $this->Line($this->lMargin, 27, $this->lMargin + $w, 27);
-            $this->SetDrawColor(...$this->accent);
-            $this->SetLineWidth(0.8);
-            $sx = $odd ? $this->lMargin + $w - 14 : $this->lMargin;
-            $this->Line($sx, 27, $sx + 14, 27);
             $this->SetLineWidth(0.2);
             $this->SetDrawColor(...self::LINE);
             $this->SetTextColor(0);
