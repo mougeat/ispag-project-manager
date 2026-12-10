@@ -469,7 +469,7 @@ class ISPAG_Price_List_Check {
             . 'Only a fixed list of technical values is read from each article (never the brand, the country of origin or the customs code).</p>';
         echo '<form method="get" style="margin:12px 0"><input type="hidden" name="page" value="' . esc_attr(self::PAGE) . '">';
         echo '<label>Prices valid on <input type="date" name="date" value="' . esc_attr($date) . '"></label> ';
-        echo '<label>Language <select name="lang"><option value="fr"' . selected($lang, 'fr', false) . '>FR</option><option value="de"' . selected($lang, 'de', false) . '>DE</option></select></label> ';
+        echo '<label>Language <select name="lang" onchange="this.form.submit()"><option value="fr"' . selected($lang, 'fr', false) . '>FR</option><option value="de"' . selected($lang, 'de', false) . '>DE</option></select></label> ';
         echo '<button class="button">Refresh</button> ';
         echo '<a class="button" href="' . esc_url(wp_nonce_url(add_query_arg(['action' => self::ACTION, 'date' => $date, 'lang' => $lang], admin_url('admin-post.php')), self::ACTION)) . '">Export CSV</a> '
             . '<a class="button button-primary" target="_blank" href="' . esc_url(wp_nonce_url(add_query_arg(['action' => self::ACTION_PDF, 'date' => $date, 'lang' => $lang, 'quality' => 'web'], admin_url('admin-post.php')), self::ACTION_PDF)) . '">' . esc_html__('Export PDF (screen, light)', 'creation-reservoir') . '</a> '
@@ -718,8 +718,11 @@ class ISPAG_Price_List_Check {
         }
         $date = self::request_date();
         $lang = self::request_lang();
+        // Textes traduits par __() (noms de types sans traduction saisie, etc.) dans la langue du PDF, pas dans celle de l'utilisateur
+        $switched = function_exists('switch_to_locale') && switch_to_locale($lang === 'de' ? 'de_DE' : 'fr_FR');
         $data = self::build($date, $lang);
         if (!$data['groups']) {
+            if ($switched) restore_previous_locale();
             wp_die(esc_html__('No type is included in the price list yet.', 'creation-reservoir'), '', ['response' => 404]);
         }
         // Écran : images réduites à ≈170 dpi (fichier léger) ; imprimeur : 350 dpi. Sans paramètre (anciens liens) : images d'origine.
@@ -727,6 +730,7 @@ class ISPAG_Price_List_Check {
         $dpi     = $quality === 'web' ? 170 : ($quality === 'print' ? 350 : 0);
         $layout = ($_REQUEST['layout'] ?? '') === 'clean' ? 'clean' : 'classic';      // 3e export : présentation sobre (en test)
         $pdf = ISPAG_Price_List_Catalog_PDF::generate($data, $date, $lang, self::fixed_files($lang), self::logo_id($lang), ['cover' => self::photo_id('cover'), 'end' => self::photo_id('end')], self::contact_links(), $dpi, $layout, self::built_pages($lang));
+        if ($switched) restore_previous_locale();
         while (ob_get_level()) ob_end_clean();
         nocache_headers();
         $pdf->Output('I', 'ISPAG-Price-list-' . $date . '-' . $lang . ($layout === 'clean' ? '-pro' : '') . ($quality === 'web' ? '-screen' : ($quality === 'print' ? '-print' : '')) . '.pdf');
