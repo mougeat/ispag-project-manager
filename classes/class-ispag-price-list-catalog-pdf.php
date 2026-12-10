@@ -910,8 +910,8 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             else $this->article_table($ch['columns'], $ch['rows'], 0, $ch['tech'] ?? []);
         }
         // Les familles d'accessoires s'enchaînent sur la même page tant qu'il y a de la place et pas de données techniques entre deux.
-        // Présentation sobre : la première famille suit aussi le tableau de prix du chapitre s'il reste de la place (pas de page presque vide).
-        $flow  = $this->clean;
+        // La première famille commence toujours sur une nouvelle page (décision de Cyril, 10.12.2026).
+        $flow  = false;
         $first = true;
         foreach ($ch['accessories'] ?? [] as $g) {
             if (!$g['rows']) continue;
