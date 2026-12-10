@@ -1528,15 +1528,15 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         }
         if ($sec) $out = array_merge($out, [['type' => 'section', 'label' => $this->t('tech_dim')]], $sec);
         $sec = [];
-        // Ordre : liste fixe, puis les fonctions de piquage hors liste dans leur ordre d'apparition. Libellé : textes du PDF, sinon liste
-        // « Connection functions » (Reference tables) dans la langue du PDF, sinon la clé lisible.
+        // Ordre : liste fixe, puis les fonctions de piquage hors liste dans leur ordre d'apparition. Libellé : liste « Connection functions »
+        // (Reference tables) dans la langue du PDF, comme la liste déroulante de la fiche article ; sinon textes du PDF, sinon la clé lisible.
         $keys = ISPAG_Price_List_Check::CONNECTION_KEYS;
         foreach ($cols as $c) {
             foreach (array_keys((array) ($c['v']['conn'] ?? [])) as $k) if (!in_array($k, $keys, true)) $keys[] = $k;
         }
         $fns = class_exists('ISPAG_Reference_Tables') ? ISPAG_Reference_Tables::connection_functions($this->lang) : [];
         foreach ($keys as $k) {
-            $label = $conn[$k] ?? ($fns[$k]['name'] ?? (preg_match('/^[a-z0-9_]+$/', $k) ? ucfirst(str_replace('_', ' ', $k)) : $k));
+            $label = ($fns[$k]['name'] ?? '') !== '' ? $fns[$k]['name'] : ($conn[$k] ?? (preg_match('/^[a-z0-9_]+$/', $k) ? ucfirst(str_replace('_', ' ', $k)) : $k));
             if ($r = $row($label, function ($c) use ($k) { return (string) ($c['v']['conn'][$k] ?? ''); })) $sec[] = $r;
         }
         if ($r = $row($labels['flange'], function ($c) use ($get) { return $get($c, 'flange'); })) $sec[] = $r;
