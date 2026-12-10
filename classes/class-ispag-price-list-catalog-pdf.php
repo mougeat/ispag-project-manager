@@ -899,10 +899,14 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             if ($side_photo) $this->table_with_photo($ch);
             else $this->article_table($ch['columns'], $ch['rows'], 0, $ch['tech'] ?? []);
         }
-        $flow = false;                                     // les familles d'accessoires s'enchaînent sur la même page tant qu'il y a de la place et pas de données techniques entre deux
+        // Les familles d'accessoires s'enchaînent sur la même page tant qu'il y a de la place et pas de données techniques entre deux.
+        // Présentation sobre : la première famille suit aussi le tableau de prix du chapitre s'il reste de la place (pas de page presque vide).
+        $flow  = $this->clean;
+        $first = true;
         foreach ($ch['accessories'] ?? [] as $g) {
             if (!$g['rows']) continue;
-            $flow = !$this->accessory_pages($ch['name'], $g, $flow);
+            $flow  = !$this->accessory_pages($ch['name'], $g, $flow, $first);
+            $first = false;
         }
         if (!empty($ch['tech']) && $defer_tech) {
             $this->pending_tech[] = [$ch['name'], $ch['tech'], (int) ($ch['sketch_id'] ?? 0)];   // chapitre « à la suite » : les tableaux de prix d'abord
@@ -933,9 +937,10 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
 
     /** Pages d'un groupe d'accessoires liés au chapitre : tableau de prix (colonne « Pour »), puis données techniques des accessoires. */
     /** Retourne true si la famille a imprimé des pages de données techniques (la suivante repart alors sur une nouvelle page). */
-    protected function accessory_pages($chapter_name, array $g, $continue = false) {
+    protected function accessory_pages($chapter_name, array $g, $continue = false, $first = false) {
         if (!$g['rows']) return false;
-        $need = 36 + 6.6 * (count($g['rows']) + 1);          // titre + photo + tableau complet
+        // titre + photo + tableau complet ; sobre : photo plus basse et lignes de 7.4 mm
+        $need = $this->clean ? 8 + ($first ? 10 : 0) + 22 + 7.4 * (count($g['rows']) + 1) : 36 + 6.6 * (count($g['rows']) + 1);
         $flow = $continue && $this->PageBreakTrigger - $this->GetY() >= $need;
         if ($flow) {
             $this->Ln(8);
@@ -943,25 +948,28 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $this->AddPage();
             $this->SetY(33);
         }
-        // Photo du type d'accessoire en haut à droite, à la hauteur du titre : le tableau garde toute sa largeur
+        $eyebrow = !$flow || ($this->clean && $first);              // sobre : « ACCESSOIRES » aussi quand la 1re famille suit le tableau du chapitre
+        // Photo du type d'accessoire en haut à droite, à la hauteur du titre : le tableau garde toute sa largeur.
+        // Sobre : photo limitée à la hauteur du titre (18 mm) pour ne pas repousser le tableau.
         $photo = $this->photo_file($g['image_id'] ?? 0, 31);
         $top = $this->GetY();
         $ph_bottom = $top;
         if ($photo) {
-            $dims = $this->fit_image($photo['file'], 26, 26);
-            $fw = $dims[0] + 5;
-            $fh = $dims[1] + 5;
+            $dims = $this->clean ? $this->fit_image($photo['file'], 34, 18) : $this->fit_image($photo['file'], 26, 26);
+            $pad = $this->clean ? 0 : 2.5;                          // sobre : photo nue, sans marge de cadre
+            $fw = $dims[0] + 2 * $pad;
+            $fh = $dims[1] + 2 * $pad;
             try {
-                $fx = $this->lMargin + $this->usable_width() - $fw - 1.2;
+                $fx = $this->lMargin + $this->usable_width() - $fw - ($this->clean ? 0 : 1.2);
                 $this->photo_frame($fx, $top, $fw, $fh);
-                $this->Image($photo['file'], $fx + 2.5, $top + 2.5, $dims[0], $dims[1], $photo['type']);
-                $ph_bottom = $top + $fh + 4;
+                $this->Image($photo['file'], $fx + $pad, $top + $pad, $dims[0], $dims[1], $photo['type']);
+                $ph_bottom = $top + $fh + ($this->clean ? 1 : 4);
             } catch (Exception $e) {
                 // image illisible : la page s'imprime sans photo
             }
             if (isset($photo['tmp'])) @unlink($photo['tmp']);
         }
-        if (!$flow && $this->clean) {
+        if ($eyebrow && $this->clean) {
             $this->section_eyebrow($this->t('accessories'));
         } elseif (!$flow) {                                         // titre « ACCESSOIRES » une seule fois par page
             $this->SetFont(self::FONT, 'B', self::FS_SUBTITLE);
