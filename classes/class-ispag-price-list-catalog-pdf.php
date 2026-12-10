@@ -263,7 +263,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         parent::Header();
     }
 
-    /** Pied de page : mention de validité à gauche, numéro de page à droite (les pages sans habillage n'en ont pas). */
+    /** Pied de page : mention de validité et numéro de page (à droite ; sobre : côté extérieur du livret). Les pages sans habillage n'en ont pas. */
     function Footer() {
         if (!empty($this->plain_pages[$this->page])) return;
         $w = $this->usable_width();
@@ -271,12 +271,23 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->SetDrawColor(...self::LINE);
         $this->Line($this->lMargin, $this->GetY(), $this->lMargin + $w, $this->GetY());
         $this->Ln(2.5);
-        $this->SetFont(self::FONT, '', self::FS_SMALL);
-        $this->SetTextColor(...self::MID);
-        $this->Cell($w - 20, 5, $this->cleanStr(sprintf($this->t('footer'), $this->valid_date)), 0, 0, 'L');
-        $this->SetFont(self::FONT, 'B', self::FS_SMALL);
-        $this->SetTextColor(...self::DARK);
-        $this->Cell(20, 5, (string) $this->PageNo(), 0, 0, 'R');
+        $note = $this->cleanStr(sprintf($this->t('footer'), $this->valid_date));
+        if ($this->clean && $this->PageNo() % 2 === 0) {
+            // Sobre, page paire (gauche du livret) : numéro côté extérieur à gauche, mention à droite (comme le logo de l'en-tête)
+            $this->SetFont(self::FONT, 'B', self::FS_SMALL);
+            $this->SetTextColor(...self::DARK);
+            $this->Cell(20, 5, (string) $this->PageNo(), 0, 0, 'L');
+            $this->SetFont(self::FONT, '', self::FS_SMALL);
+            $this->SetTextColor(...self::MID);
+            $this->Cell($w - 20, 5, $note, 0, 0, 'R');
+        } else {
+            $this->SetFont(self::FONT, '', self::FS_SMALL);
+            $this->SetTextColor(...self::MID);
+            $this->Cell($w - 20, 5, $note, 0, 0, 'L');
+            $this->SetFont(self::FONT, 'B', self::FS_SMALL);
+            $this->SetTextColor(...self::DARK);
+            $this->Cell(20, 5, (string) $this->PageNo(), 0, 0, 'R');
+        }
         $this->SetTextColor(0);
     }
 
