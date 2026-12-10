@@ -174,6 +174,19 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         return parent::drawLogo($x, $y, $max_w, $max_h);
     }
 
+    /** Largeur (mm) que drawLogo() donnerait au logo dans la boîte $max_w × $max_h ; 0 si aucun logo lisible. */
+    protected function logo_width($max_w, $max_h) {
+        if ($this->pl_logo) {
+            try {
+                return $this->fit_image($this->pl_logo['file'], $max_w, $max_h)[0];
+            } catch (\Throwable $e) {
+                // logo illisible : drawLogo retombe sur celui du site
+            }
+        }
+        if (!empty($this->logo_url) && class_exists('ISPAG_Site_Logo')) return ISPAG_Site_Logo::fit($this->logo_url, $max_w, $max_h)[0];
+        return 0;
+    }
+
     /** Import des pages d'un PDF fourni (pages fixes) : seule la sous-classe FPDI le fait ; ici rien. @return int pages importées */
     protected function import_fixed($file, $plain = false) {
         return 0;
@@ -224,22 +237,27 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             return;
         }
         if ($this->clean) {
-            // En-tête sobre : logo à gauche, titre en petites capitales grises à droite, filet gris clair avec un court segment rouge
-            $w = $this->usable_width();
-            $this->drawLogo($this->lMargin, 9, 34, 13);
+            // En-tête sobre : logo côté extérieur du livret (page paire à gauche, page impaire à droite), titre en petites capitales grises
+            // de l'autre côté, filet gris clair avec un court segment rouge sous le logo
+            $w   = $this->usable_width();
+            $odd = $this->PageNo() % 2 === 1;
+            $lx  = $odd ? $this->lMargin + $w - $this->logo_width(34, 13) : $this->lMargin;
+            $this->drawLogo($lx, 9, 34, 13);
+            $align = $odd ? 'L' : 'R';
             $this->SetXY($this->lMargin, 10);
             $this->SetFont(self::FONT, 'B', self::FS_SMALL);
             $this->SetTextColor(...self::DARK);
-            $this->Cell($w, 5, $this->cleanStr(mb_strtoupper($this->doc_title, 'UTF-8')), 0, 2, 'R');
+            $this->Cell($w, 5, $this->cleanStr(mb_strtoupper($this->doc_title, 'UTF-8')), 0, 2, $align);
             $this->SetFont(self::FONT, '', self::FS_SMALL);
             $this->SetTextColor(...self::MID);
-            $this->Cell($w, 4.5, $this->cleanStr($this->doc_subtitle), 0, 0, 'R');
+            $this->Cell($w, 4.5, $this->cleanStr($this->doc_subtitle), 0, 0, $align);
             $this->SetDrawColor(225, 227, 231);
             $this->SetLineWidth(0.3);
             $this->Line($this->lMargin, 27, $this->lMargin + $w, 27);
             $this->SetDrawColor(...$this->accent);
             $this->SetLineWidth(0.8);
-            $this->Line($this->lMargin, 27, $this->lMargin + 14, 27);
+            $sx = $odd ? $this->lMargin + $w - 14 : $this->lMargin;
+            $this->Line($sx, 27, $sx + 14, 27);
             $this->SetLineWidth(0.2);
             $this->SetDrawColor(...self::LINE);
             $this->SetTextColor(0);
