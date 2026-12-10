@@ -1523,7 +1523,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             if ($r = $row($labels[$k], function ($c) use ($get, $k) { return $get($c, $k); })) $out[] = $r;
         }
         $sec = [];
-        foreach ($this->clean ? ['tilt'] : ['d_in', 'd_out', 'height', 'tilt'] as $k) {   // sobre : diamètres et hauteur sont dans le tableau de prix
+        foreach (['d_in', 'd_out', 'height', 'tilt'] as $k) {   // aussi en présentation sobre : le tableau de prix peut retirer les dimensions faute de place
             if ($r = $row($labels[$k], function ($c) use ($get, $k) { return $get($c, $k); })) $sec[] = $r;
         }
         if ($sec) $out = array_merge($out, [['type' => 'section', 'label' => $this->t('tech_dim')]], $sec);
