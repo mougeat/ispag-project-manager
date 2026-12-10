@@ -650,7 +650,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         for ($x = $x1; $x < $x2 - 0.4; $x += 1.25) $this->Rect($x, $y, 0.3, 0.3, 'F');
     }
 
-    /** Sommaire : rubriques (matériaux) en gris avec pointillés, chapitres en gras avec pointillés et numéro de page ; $pages = clé de chapitre => numéro de page (vide à la 1re passe). */
+    /** Sommaire : rubriques (matériaux) en gris (pointillés en classique, filet en sobre), chapitres avec pointillés et numéro de page ; $pages = clé de chapitre => numéro de page (vide à la 1re passe). */
     protected function toc(array $data, array $pages) {
         $this->AddPage();
         $this->SetFont(self::FONT, 'B', self::FS_TITLE);
@@ -705,9 +705,12 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
                 $y    = $this->GetY();
                 $this->SetX($x0 + $ind);
                 $this->Cell($nw + 1, 7, $name, 0, 0, 'L', false, $this->links[$key]);
-                if (!$this->clean) $this->dots($x0 + $ind + $nw + 3, $x0 + $w - $pw - 1, $y + 5.2);   // sobre : pas de pointillés, le numéro seul à droite
+                $num = isset($pages[$key]) ? (string) $pages[$key] : '';
+                // Pointillés entre le nom et le numéro (sobre : ils s'arrêtent juste avant le numéro, aligné à droite)
+                $dots_end = $this->clean ? $x0 + $w - max(4, $this->GetStringWidth($num)) - 2 : $x0 + $w - $pw - 1;
+                $this->dots($x0 + $ind + $nw + 3, $dots_end, $y + 5.2);
                 $this->SetXY($x0 + $w - $pw, $y);
-                $this->Cell($pw, 7, isset($pages[$key]) ? (string) $pages[$key] : '', 0, 1, 'R', false, $this->links[$key]);
+                $this->Cell($pw, 7, $num, 0, 1, 'R', false, $this->links[$key]);
                 $this->SetY($y + ($sub ? 7 : 8));
             }
             $this->Ln(4);
