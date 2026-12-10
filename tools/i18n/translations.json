@@ -51046,5 +51046,14 @@
     "fr": "Tous les articles livrés par ce fournisseur ont été facturés.",
     "de": "Alle von diesem Lieferanten gelieferten Artikel wurden verrechnet.",
     "it": "Tutti gli articoli consegnati da questo fornitore sono stati fatturati."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "(of %d)",
+    "msgid_plural": "",
+    "fr": "(sur %d)",
+    "de": "(von %d)",
+    "it": "(su %d)"
   }
 ]
