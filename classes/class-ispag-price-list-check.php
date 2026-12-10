@@ -121,7 +121,7 @@ class ISPAG_Price_List_Check {
      * Données techniques d'un type (une colonne par article, comme la page « Données techniques » du V02).
      * Lit uniquement : série, volume nominal / effectif, pression, surfaces d'échange, ErP, Ø, hauteur, cote de basculement, bride de révision et
      * les raccords listés dans CONNECTION_KEYS. Jamais la marque, le pays d'origine ni le code douanier ; pas de positions de raccords (mm).
-     * @return array [['series','vol','v' => ['volume','pressure','exchanger','erp','d_in','d_out','height','tilt','flange','conn' => [clé => '1¼"' ou '2 × 3"']]], …] ; [] si rien de technique
+     * @return array [['series','vol','v' => ['volume','pressure','exchanger','erp','d_in','d_out','height','tilt','weight','flange','conn' => [clé => '1¼"' ou '2 × 3"']]], …] ; [] si rien de technique
      */
     public static function tech(array $articles) {
         $cols = [];
@@ -154,6 +154,8 @@ class ISPAG_Price_List_Check {
                 'd_out'    => self::whole($c['ext_diameter_mm'] ?? null),
                 'height'   => self::whole($c['height_mm'] ?? null),
                 'tilt'     => self::whole($c['tilt_height_mm'] ?? null),
+                // poids à vide : celui des données techniques (weight_kg), sinon le poids de la fiche article (kg)
+                'weight'   => self::whole($c['weight_kg'] ?? null) !== '' ? self::whole($c['weight_kg']) : (($a['weight'] ?? 0) > 0 ? self::whole($a['weight']) : ''),
                 'flange'   => $flange,
                 'conn'     => $conn,
             ];
@@ -273,7 +275,7 @@ class ISPAG_Price_List_Check {
         $a = $wpdb->prefix . 'achats_articles';
         $h = $wpdb->prefix . 'achats_articles_price_history';
         $active = $wpdb->get_var("SHOW COLUMNS FROM `{$a}` LIKE 'is_active'") ? ' AND a.is_active = 1' : '';
-        $sql = "SELECT a.Id, a.TypeArticle, a.ref_article_ispag, a.TitreArticle, a.conception, a.sales_price AS base_price,
+        $sql = "SELECT a.Id, a.TypeArticle, a.ref_article_ispag, a.TitreArticle, a.conception, a.Poids, a.sales_price AS base_price,
                        (SELECT COUNT(*) FROM {$h} hc WHERE hc.article_id = a.Id) AS nb_history,
                        (SELECT hh.sales_price FROM {$h} hh WHERE hh.article_id = a.Id AND hh.valid_from <= %s AND (hh.valid_to IS NULL OR hh.valid_to >= %s)
                          ORDER BY hh.valid_from DESC, hh.Id DESC LIMIT 1) AS price_at,
@@ -288,7 +290,7 @@ class ISPAG_Price_List_Check {
             $conception = json_decode((string) $r->conception, true);
             $out[] = [
                 'Id' => (int) $r->Id, 'type_id' => (int) $r->TypeArticle, 'ref' => (string) $r->ref_article_ispag, 'title' => ISPAG_Price_List_Export::text($r->TitreArticle),
-                'conception' => is_array($conception) ? $conception : [], 'price' => $price, 'valid_from' => $r->valid_from,
+                'conception' => is_array($conception) ? $conception : [], 'weight' => (float) ($r->Poids ?? 0), 'price' => $price, 'valid_from' => $r->valid_from,
             ];
         }
         return $out;
