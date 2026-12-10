@@ -121,7 +121,7 @@ $classification_row_html = ob_get_clean();
 
         <aside class="ispag-art-side">
             <div class="ispag-modal-left visual-container" id="modal_img">
-                <div class="image-wrapper">
+                <div class="image-wrapper" data-type-image="<?= esc_attr(ISPAG_Article_Repository::type_image($article->Type ?? 0)) ?>">
                     <?php echo ISPAG_Article_Repository::image_html($article->image ?? '', 'responsive-svg', 50); ?>
                 </div>
             </div>
