@@ -98,6 +98,9 @@ class ISPAG_Delivery_Note_PDF extends ISPAG_PDF_Generator {
         $gap = self::CONTENT - 2 * $w;
         $xL  = self::MARGIN;
         $xR  = self::MARGIN + $w + $gap;
+        // Adresse à droite pour la fenêtre des enveloppes (Suisse), références à gauche.
+        $xAddr = $xR;
+        $xRef  = $xL;
 
         // --- Adresse de livraison ---
         $lines = [];
@@ -135,13 +138,13 @@ class ISPAG_Delivery_Note_PDF extends ISPAG_PDF_Generator {
         }
 
         // Carte adresse
-        $this->SetXY($xL + 6, $top + 3);
+        $this->SetXY($xAddr + 6, $top + 3);
         $this->SetFont('Arial', 'B', 8);
         $this->color(self::MUTED);
         $this->Cell($w - 8, 4, $this->cleanStr(mb_strtoupper(__('Delivery address', 'creation-reservoir'))), 0, 1);
         $y = $top + 9;
         foreach ($lines as $i => $line) {
-            $this->SetXY($xL + 6, $y);
+            $this->SetXY($xAddr + 6, $y);
             $this->SetFont('Arial', $i === 0 ? 'B' : '', $i === 0 ? 11 : 10);
             $this->color(self::INK);
             $this->Cell($w - 8, 5.2, $this->cleanStr($line), 0, 1);
@@ -150,10 +153,10 @@ class ISPAG_Delivery_Note_PDF extends ISPAG_PDF_Generator {
         if ($contact) {
             $y += 1.5;
             $this->color(self::LINE, 'draw');
-            $this->Line($xL + 6, $y, $xL + $w - 4, $y);
+            $this->Line($xAddr + 6, $y, $xAddr + $w - 4, $y);
             $y += 1.5;
             foreach ($contact as $i => $line) {
-                $this->SetXY($xL + 6, $y);
+                $this->SetXY($xAddr + 6, $y);
                 $this->SetFont('Arial', $i === 0 ? 'B' : '', 9);
                 $this->color($i === 0 ? self::INK : self::MUTED);
                 $this->Cell($w - 8, 5.2, $this->cleanStr($line), 0, 1);
@@ -162,13 +165,13 @@ class ISPAG_Delivery_Note_PDF extends ISPAG_PDF_Generator {
         }
 
         // Carte références
-        $this->SetXY($xR + 6, $top + 3);
+        $this->SetXY($xRef + 6, $top + 3);
         $this->SetFont('Arial', 'B', 8);
         $this->color(self::MUTED);
         $this->Cell($w - 8, 4, $this->cleanStr(mb_strtoupper(__('Reference', 'creation-reservoir'))), 0, 1);
         $y = $top + 9;
         foreach ($meta as $label => $value) {
-            $this->SetXY($xR + 6, $y);
+            $this->SetXY($xRef + 6, $y);
             $this->SetFont('Arial', '', 9);
             $this->color(self::MUTED);
             $this->Cell(30, 6.2, $this->cleanStr($label), 0, 0);
