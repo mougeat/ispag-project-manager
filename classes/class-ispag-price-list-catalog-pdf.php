@@ -58,6 +58,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     const FRAME = [205, 216, 238];
     const TAB   = [118, 118, 124];
     const HEAD  = [246, 248, 252];
+    const SECTION_GREY = [238, 238, 238];   // présentation sobre : fond des lignes de section (Dimensions, Raccords) du tableau technique
 
     protected $lang = 'fr';
     protected $currency = 'CHF';
@@ -1593,10 +1594,10 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
                 $this->SetX($x0);
                 $bd = $li === $nl - 1 ? 0 : 'B';     // le cadre ferme la dernière ligne
                 if ($l['type'] === 'section') {
-                    $this->SetFillColor(...$this->tint);
+                    $this->SetFillColor(...($this->clean ? self::SECTION_GREY : $this->tint));
                     $this->SetTextColor(...$this->accent);
                     $this->SetFont(self::FONT, 'B', self::FS_TABLE);
-                    $this->Cell($this->usable_width(), $rh, $this->cleanStr('  ' . $l['label']), $bd, 1, 'L', $fill);
+                    $this->Cell($this->usable_width(), $rh, $this->cleanStr('  ' . $l['label']), $bd, 1, 'L', true);   // sobre aussi : fond gris
                     $this->SetTextColor(...self::DARK);
                     continue;
                 }
