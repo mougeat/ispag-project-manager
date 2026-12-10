@@ -1602,7 +1602,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             if (!$lines) continue;
             $rh = 5.6;
             $need = 11 + count($lines) * $rh + 6;
-            if ($this->GetY() + $need > $this->PageBreakTrigger) $this->tech_heading($name);
+            if ($this->GetY() + $need > $this->PageBreakTrigger) $this->tech_heading($name, $sketch_id);   // croquis répété sur chaque page technique
             $n  = count($block);
             $cw = ($this->usable_width() - self::TECH_LABEL_W) / $n;
             $x0 = $this->lMargin;
@@ -1637,7 +1637,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             foreach ($lines as $li => $l) {
                 if ($this->GetY() + $rh > $this->PageBreakTrigger) {
                     $this->table_frame($x0, $seg, $this->usable_width(), $this->GetY());
-                    $this->tech_heading($name);
+                    $this->tech_heading($name, $sketch_id);
                     $seg = $this->GetY();
                 }
                 $this->SetX($x0);
