@@ -106,9 +106,11 @@ class ISPAG_Standard_Article_Description {
 
         $fittings = [];
         $ports = self::ports($c);
-        foreach ((array) ($c['connections'] ?? []) as $key => $size) {
+        // Dès qu'un piquage détaillé (« ports ») existe, l'ancien objet « connections » est ignoré en entier : sinon les deux listes se mélangent
+        // (ex. « Départ / retour installation 3" » à côté de « 2 Entrées 3" »).
+        foreach ($ports ? [] : (array) ($c['connections'] ?? []) as $key => $size) {
             $size = trim((string) $size);
-            if ($size === '' || isset($ports[$key])) continue;   // un piquage détaillé (« ports ») remplace la ligne simple de même fonction
+            if ($size === '') continue;
             $fittings[] = self::fitting_line((string) $key, $size, null, '');
         }
         foreach ($ports as $key => $list) {
