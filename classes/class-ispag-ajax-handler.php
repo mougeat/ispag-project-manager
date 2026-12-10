@@ -668,6 +668,12 @@ class ISPAG_Ajax_Handler
             }
         }
 
+        // Sans photo : même cadre avec l'image du type, sinon l'icône neutre, pour que toutes les cartes aient la même hauteur
+        $type_img = ISPAG_Article_Repository::type_image($type_id);
+        $no_photo = $type_img !== ''
+            ? '<img src="' . esc_url($type_img) . '" alt="" class="ispag-picker-card-noimg">'
+            : '<span class="dashicons dashicons-format-image ispag-picker-card-noimg"></span>';
+
         ob_start();
         ?>
         <div class="ispag-picker">
@@ -684,7 +690,7 @@ class ISPAG_Ajax_Handler
                             $price_txt = $price > 0 ? number_format($price, 2, '.', "'") . ($currency !== '' ? ' ' . $currency : '') : '-';
                             ?>
                             <button type="button" class="ispag-picker-card" data-id="<?= esc_attr($t['id']) ?>" data-title="<?= esc_attr($t['title']) ?>" data-search="<?= esc_attr(strtolower(remove_accents($t['title']))) ?>">
-                                <?php if (!empty($images[(int) $t['id']])): ?><img class="ispag-picker-card-img" src="<?= esc_url($images[(int) $t['id']]) ?>" alt="" loading="lazy" onerror="this.remove()"><?php endif; ?>
+                                <span class="ispag-picker-card-img"><?php if (!empty($images[(int) $t['id']])): ?><img src="<?= esc_url($images[(int) $t['id']]) ?>" alt="" loading="lazy" onerror="this.outerHTML=<?= esc_attr(wp_json_encode($no_photo)) ?>"><?php else: echo $no_photo; endif; ?></span>
                                 <span class="ispag-picker-card-title"><?= esc_html($t['title']) ?></span>
                                 <?php if ($show_price): ?><span class="ispag-picker-card-price"><?= esc_html($price_txt) ?></span><?php endif; ?>
                             </button>

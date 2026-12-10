@@ -170,7 +170,10 @@
 .ispag-picker-card[hidden] { display: none; }
 .ispag-picker-card-title { font-size: 13px; line-height: 1.3; font-weight: 600; }
 .ispag-picker-card-price { font-size: 13px; font-weight: 700; color: #b91c1c; }
-.ispag-picker-card-img { display: block; width: 100%; height: 90px; object-fit: contain; background: #f8fafc; border-radius: 6px; }
+.ispag-picker-card-img { display: flex; align-items: center; justify-content: center; width: 100%; height: 90px; background: #f8fafc; border-radius: 6px; overflow: hidden; }
+.ispag-picker-card-img img { width: 100%; height: 100%; object-fit: contain; }
+.ispag-picker-card-img img.ispag-picker-card-noimg { width: 48px; height: 48px; opacity: .5; }
+.ispag-picker-card-img .dashicons.ispag-picker-card-noimg { font-size: 40px; width: 40px; height: 40px; color: #cbd5e1; }
 .ispag-picker-empty { margin: 8px 0 0; font-size: 13px; color: #64748b; }
 .ispag-picker-manual { width: 100%; }
 @media (max-width: 800px) { .ispag-picker-frames { grid-template-columns: 1fr; } }
