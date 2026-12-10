@@ -50929,5 +50929,122 @@
     "fr": "Utilise le statut de lead",
     "de": "Verwendet den Lead-Status",
     "it": "Usa lo stato del lead"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Delivery note: %s",
+    "msgid_plural": "",
+    "fr": "Bulletin de livraison : %s",
+    "de": "Lieferschein: %s",
+    "it": "Bolla di consegna: %s"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "(%1$d of %2$d ordered)",
+    "msgid_plural": "",
+    "fr": "(%1$d sur %2$d commandés)",
+    "de": "(%1$d von %2$d bestellt)",
+    "it": "(%1$d su %2$d ordinati)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Orders",
+    "msgid_plural": "",
+    "fr": "Commandes",
+    "de": "Bestellungen",
+    "it": "Ordini"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Lines",
+    "msgid_plural": "",
+    "fr": "Lignes",
+    "de": "Positionen",
+    "it": "Righe"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Items to invoice",
+    "msgid_plural": "",
+    "fr": "Articles à facturer",
+    "de": "Zu verrechnende Artikel",
+    "it": "Articoli da fatturare"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Here are the items you delivered to us that we have not received an invoice for yet. Please invoice them, quoting our order numbers.",
+    "msgid_plural": "",
+    "fr": "Voici les articles que vous nous avez livrés et pour lesquels nous n'avons pas encore reçu de facture. Merci de nous les facturer en indiquant nos numéros de commande.",
+    "de": "Hier die Artikel, die Sie uns geliefert haben und für die wir noch keine Rechnung erhalten haben. Bitte stellen Sie sie uns unter Angabe unserer Bestellnummern in Rechnung.",
+    "it": "Ecco gli articoli che ci avete consegnato e per i quali non abbiamo ancora ricevuto una fattura. Vi preghiamo di fatturarli indicando i nostri numeri d'ordine."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Every item you delivered to us has been invoiced. Nothing is left to invoice.",
+    "msgid_plural": "",
+    "fr": "Tous les articles que vous nous avez livrés ont été facturés. Il ne reste rien à facturer.",
+    "de": "Alle Artikel, die Sie uns geliefert haben, wurden verrechnet. Es ist nichts mehr zu verrechnen.",
+    "it": "Tutti gli articoli che ci avete consegnato sono stati fatturati. Non resta nulla da fatturare."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "The PDF generator is not available (Project Manager plugin inactive).",
+    "msgid_plural": "",
+    "fr": "Le générateur de PDF n'est pas disponible (extension Project Manager inactive).",
+    "de": "Der PDF-Generator ist nicht verfügbar (Plugin Project Manager inaktiv).",
+    "it": "Il generatore di PDF non è disponibile (plugin Project Manager inattivo)."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Company not found.",
+    "msgid_plural": "",
+    "fr": "Entreprise introuvable.",
+    "de": "Firma nicht gefunden.",
+    "it": "Azienda non trovata."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Delivered, not invoiced",
+    "msgid_plural": "",
+    "fr": "Livré, non facturé",
+    "de": "Geliefert, nicht verrechnet",
+    "it": "Consegnato, non fatturato"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "%1$d item(s) delivered in %2$d order(s) have not been invoiced yet.",
+    "msgid_plural": "",
+    "fr": "%1$d article(s) livré(s) dans %2$d commande(s) ne sont pas encore facturés.",
+    "de": "%1$d gelieferte Artikel aus %2$d Bestellung(en) sind noch nicht verrechnet.",
+    "it": "%1$d articolo/i consegnato/i in %2$d ordine/i non sono ancora fatturati."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "PDF of the items to invoice",
+    "msgid_plural": "",
+    "fr": "PDF des articles à facturer",
+    "de": "PDF der zu verrechnenden Artikel",
+    "it": "PDF degli articoli da fatturare"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Every item delivered by this supplier has been invoiced.",
+    "msgid_plural": "",
+    "fr": "Tous les articles livrés par ce fournisseur ont été facturés.",
+    "de": "Alle von diesem Lieferanten gelieferten Artikel wurden verrechnet.",
+    "it": "Tutti gli articoli consegnati da questo fornitore sono stati fatturati."
   }
 ]
