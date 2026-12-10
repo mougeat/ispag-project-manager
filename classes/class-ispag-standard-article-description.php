@@ -106,15 +106,17 @@ class ISPAG_Standard_Article_Description {
 
         $fittings = [];
         $ports = self::ports($c);
-        foreach ((array) ($c['connections'] ?? []) as $key => $size) {
+        // Dès qu'un piquage détaillé (« ports ») existe, l'ancien objet « connections » est ignoré en entier : sinon les deux listes se mélangent
+        // (ex. « Départ / retour installation 3" » à côté de « 2 Entrées 3" »).
+        foreach ($ports ? [] : (array) ($c['connections'] ?? []) as $key => $size) {
             $size = trim((string) $size);
-            if ($size === '' || isset($ports[$key])) continue;   // un piquage détaillé (« ports ») remplace la ligne simple de même fonction
+            if ($size === '') continue;
             $fittings[] = self::fitting_line((string) $key, $size, null, '');
         }
         foreach ($ports as $key => $list) {
             foreach ($list as $p) $fittings[] = self::fitting_line((string) $key, $p['size'], $p['qty'], $p['height']);
         }
-        $flange = trim((string) ($c['inspection_flange'] ?? ''));
+        $flange = isset($ports['inspection_flange']) ? '' : trim((string) ($c['inspection_flange'] ?? ''));   // piquage « bride de révision » saisi : il remplace la clé
         if ($flange !== '') $fittings[] = __('Inspection flange', 'creation-reservoir') . ' Ø ' . $flange . ' mm';
         if ($fittings) $out[] = __('Fittings', 'creation-reservoir') . $sep . implode(' ; ', $fittings);
 

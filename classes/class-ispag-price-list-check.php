@@ -85,7 +85,7 @@ class ISPAG_Price_List_Check {
 
     /**
      * Ordre d'affichage des raccords dans le tableau des données techniques. Seules ces clés sont lues dans l'ancien objet `connections` ;
-     * les piquages détaillés (`ports`) sont tous lus, une fonction hors de cette liste s'affiche après.
+     * les piquages détaillés (`ports`) sont tous lus (et remplacent alors `connections` en entier), une fonction hors de cette liste s'affiche après.
      */
     const CONNECTION_KEYS = [
         'cold_water_in_u_hot_out', 'hp_exchanger', 'hp_and_solar_exchangers', 'primary_exchanger', 'upper_exchanger', 'lower_solar_exchanger', 'exchangers',
@@ -130,21 +130,21 @@ class ISPAG_Price_List_Check {
             $c     = is_array($a['conception'] ?? null) ? $a['conception'] : [];
             $cells = self::cells($c);
             $conn  = [];
-            if (is_array($c['connections'] ?? null)) {
+            $ports = self::ports_cells($c);
+            // Dès qu'un piquage détaillé existe, l'ancien objet `connections` est ignoré en entier (comme la description de l'article)
+            if (!$ports && is_array($c['connections'] ?? null)) {
                 foreach (self::CONNECTION_KEYS as $k) {
                     if (isset($c['connections'][$k]) && is_string($c['connections'][$k]) && trim($c['connections'][$k]) !== '') $conn[$k] = self::inch($c['connections'][$k]);
                 }
             }
-            // Piquages détaillés (`ports`) : « 2 × 3" », plusieurs tailles « 1 × ½" + 1 × ¾" ». Ils remplacent la valeur `connections` de même fonction,
-            // comme dans la description de l'article. Quantité absente : taille seule (rien n'est déduit).
-            $ports = self::ports_cells($c);
+            // Piquages détaillés (`ports`) : « 2 × 3" », plusieurs tailles « 1 × ½" + 1 × ¾" ». Quantité absente : taille seule (rien n'est déduit).
             foreach (self::CONNECTION_KEYS as $k) {
                 if (isset($ports[$k])) $conn[$k] = $ports[$k];
             }
             foreach ($ports as $k => $v) {
                 if (!isset($conn[$k])) $conn[$k] = $v;
             }
-            $flange = isset($c['inspection_flange']) && is_string($c['inspection_flange']) ? trim($c['inspection_flange']) : '';
+            $flange = !isset($ports['inspection_flange']) && isset($c['inspection_flange']) && is_string($c['inspection_flange']) ? trim($c['inspection_flange']) : '';   // piquage saisi : il remplace la clé
             $v = [
                 'volume'   => self::litres($c['effective_volume_l'] ?? null),
                 'pressure' => self::whole($c['max_pressure_bar'] ?? null),
