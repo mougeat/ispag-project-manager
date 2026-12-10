@@ -119,6 +119,12 @@ class ISPAG_Article_Repository {
         return $cache[$type_id];
     }
 
+    /** URL de la photo de l'article standard lié (colonne standard_image de la requête), '' s'il n'y en a pas. */
+    private static function standard_image_url($article) {
+        $id = (int) ($article->standard_image ?? 0);
+        return $id > 0 ? (string) wp_get_attachment_url($id) : '';
+    }
+
     /**
      * HTML de l'image d'un article : SVG en ligne, <img> ou, si l'image est absente ou introuvable (404),
      * l'icône neutre utilisée dans la fenêtre d'ajout d'article.
@@ -592,10 +598,12 @@ class ISPAG_Article_Repository {
                 p.sort AS prestation_sort,
                 p.prestation,
                 f.company_name AS fournisseur_nom,
+                ta.image AS standard_image,
                 ph.sales_price
             FROM {$this->table_articles} a
             LEFT JOIN {$this->table_prestations} p ON p.type = a.Type
             LEFT JOIN {$this->table_fournisseurs} f ON f.Id = a.IdFournisseur
+            LEFT JOIN {$this->table_article} ta ON ta.Id = a.IdArticleStandard
             LEFT JOIN {$this->table_price_history} ph
                 ON ph.article_id = a.Id
                 AND ph.valid_from <= %s
@@ -615,7 +623,7 @@ class ISPAG_Article_Repository {
                 $article->sales_price = apply_filters('ispag_calculate_sales_price', $article->Id, 'default');
             }
 
-            $article->image = self::type_image($article->Type ?? 0) ?: plugin_dir_url(__FILE__) . "../assets/img/placeholder.webp";
+            $article->image = self::standard_image_url($article) ?: self::type_image($article->Type ?? 0) ?: plugin_dir_url(__FILE__) . "../assets/img/placeholder.webp";
             $article->date_livraison = date('d.m.Y', $article->TimestampDateDeLivraisonFin);
             $article->date_facturation = (!empty($article->invoiced) && $article->invoiced != 0 ) ? date('d.m.Y', $article->invoiced) : '';
 
@@ -673,10 +681,12 @@ class ISPAG_Article_Repository {
                 a.*,
                 p.sort AS prestation_sort,
                 p.prestation,
-                f.company_name AS fournisseur_nom
+                f.company_name AS fournisseur_nom,
+                ta.image AS standard_image
             FROM {$this->table_articles} a
             LEFT JOIN {$this->table_prestations} p ON p.type = a.Type
             LEFT JOIN {$this->table_fournisseurs} f ON f.Id = a.IdFournisseur
+            LEFT JOIN {$this->table_article} ta ON ta.Id = a.IdArticleStandard
             WHERE a.Id = %d
             ORDER BY a.Groupe ASC, p.sort ASC, a.tri ASC
         ";
@@ -703,7 +713,7 @@ class ISPAG_Article_Repository {
             $article->sales_price = apply_filters('ispag_calculate_sales_price', $article->Id, 'default');
         }
 
-        $article->image = self::type_image($article->Type ?? 0) ?: plugin_dir_url(__FILE__) . "../assets/img/placeholder.webp";
+        $article->image = self::standard_image_url($article) ?: self::type_image($article->Type ?? 0) ?: plugin_dir_url(__FILE__) . "../assets/img/placeholder.webp";
         $article->date_livraison = date('d.m.Y', $article->TimestampDateDeLivraisonFin);
         $article->date_facturation = (!empty($article->invoiced) && $article->invoiced != 0 ) ? date('d.m.Y', $article->invoiced) : '';
         
