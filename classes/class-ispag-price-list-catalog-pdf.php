@@ -935,31 +935,38 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     /** Retourne true si la famille a imprimé des pages de données techniques (la suivante repart alors sur une nouvelle page). */
     protected function accessory_pages($chapter_name, array $g, $continue = false, $first = false) {
         if (!$g['rows']) return false;
-        // titre + photo + tableau complet ; sobre : photo plus basse et lignes de 7.4 mm
-        $need = $this->clean ? 8 + ($first ? 10 : 0) + 22 + 7.4 * (count($g['rows']) + 1) : 36 + 6.6 * (count($g['rows']) + 1);
+        // Place pour titre + tableau complet. Sobre : tableau compact (lignes de 6 mm), photo à côté du titre qui ne repousse pas le tableau,
+        // petits écarts entre familles, pour tenir si possible toutes les familles d'un chapitre sur une page.
+        $need = $this->clean ? 4 + ($first ? 9.5 : 0) + 9 + 7 + 6.0 * count($g['rows']) + 4 : 36 + 6.6 * (count($g['rows']) + 1);
         $flow = $continue && $this->PageBreakTrigger - $this->GetY() >= $need;
         if ($flow) {
-            $this->Ln(8);
+            $this->Ln($this->clean ? 4 : 8);
         } else {
             $this->AddPage();
             $this->SetY(33);
         }
         $eyebrow = !$flow || ($this->clean && $first);              // sobre : « ACCESSOIRES » aussi quand la 1re famille suit le tableau du chapitre
         // Photo du type d'accessoire en haut à droite, à la hauteur du titre : le tableau garde toute sa largeur.
-        // Sobre : photo limitée à la hauteur du titre (18 mm) pour ne pas repousser le tableau.
+        // Sobre : photo (16 mm de haut au plus) posée sur le tableau, son bas aligné sur le bas du titre ; elle peut monter dans l'écart
+        // au-dessus du titre mais ne repousse jamais le tableau.
         $photo = $this->photo_file($g['image_id'] ?? 0, 31);
         $top = $this->GetY();
         $ph_bottom = $top;
         if ($photo) {
-            $dims = $this->clean ? $this->fit_image($photo['file'], 34, 18) : $this->fit_image($photo['file'], 26, 26);
+            $dims = $this->clean ? $this->fit_image($photo['file'], 34, 16) : $this->fit_image($photo['file'], 26, 26);
             $pad = $this->clean ? 0 : 2.5;                          // sobre : photo nue, sans marge de cadre
             $fw = $dims[0] + 2 * $pad;
             $fh = $dims[1] + 2 * $pad;
+            $fy = $top;
+            if ($this->clean) {
+                $title_bottom = $top + ($eyebrow ? 9.5 : 0) + 9;   // sur-titre (5 + 4.5) + titre (6 + 3)
+                $fy = max($top - ($flow ? 7 : 0), $title_bottom - 1 - $fh);
+            }
             try {
                 $fx = $this->lMargin + $this->usable_width() - $fw - ($this->clean ? 0 : 1.2);
-                $this->photo_frame($fx, $top, $fw, $fh);
-                $this->Image($photo['file'], $fx + $pad, $top + $pad, $dims[0], $dims[1], $photo['type']);
-                $ph_bottom = $top + $fh + ($this->clean ? 1 : 4);
+                $this->photo_frame($fx, $fy, $fw, $fh);
+                $this->Image($photo['file'], $fx + $pad, $fy + $pad, $dims[0], $dims[1], $photo['type']);
+                $ph_bottom = $fy + $fh + ($this->clean ? 1 : 4);
             } catch (Exception $e) {
                 // image illisible : la page s'imprime sans photo
             }
@@ -983,7 +990,9 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->Ln(3);
         if ($this->GetY() < $ph_bottom) $this->SetY($ph_bottom);
         $this->SetTextColor(0);
+        $this->compact_table = $this->clean;
         $this->article_table($g['columns'], $g['rows'], 0, $g['tech'] ?? []);
+        $this->compact_table = false;
         if (!empty($g['tech'])) {
             $this->tech_pages($chapter_name . ' - ' . $g['name'], $g['tech']);
             return true;
@@ -1366,6 +1375,9 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
      * filets fins. La colonne « Article » (titre complet) n'apparaît que si aucune ligne n'a de réf. (accessoires) : la réf. suffit à identifier l'article,
      * et la place libérée est répartie entre les colonnes de données. Les dimensions (Ød, ØD, hauteur) viennent des données techniques de l'article (même ordre que les lignes) ; une colonne vide est omise.
      */
+    /** Tableaux d'accessoires en présentation sobre : lignes et en-tête plus bas pour tenir toutes les familles sur une page. */
+    protected $compact_table = false;
+
     protected function article_table_clean(array $columns, array $rows, $indent, array $tech) {
         $tw = $this->usable_width() - $indent;
         $has_ref = false;
@@ -1403,7 +1415,8 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $title_w = 0;
         }
         $x0 = $this->lMargin + $indent;
-        $rh = 7.4;
+        $rh = $this->compact_table ? 6.0 : 7.4;
+        $hh = $this->compact_table ? 6.4 : 7;                                         // hauteur de l'en-tête
         $labels = self::STRINGS[$this->lang]['tech'];
         // Petites capitales sur le mot seulement : l'unité [mm] et les symboles Ød / ØD (intérieur / extérieur) restent tels quels
         $cap = function ($s) {
@@ -1412,15 +1425,15 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             return $this->cleanStr((strpos($word, 'Ø') === 0 ? $word : mb_strtoupper($word, 'UTF-8')) . ($p === false ? '' : substr($s, $p)));
         };
 
-        $head = function () use ($columns, $widths, $title_w, $show_title, $x0, $has_ref, $ref_w, $tw, $dims, $dim_w, $price_w, $cap, $labels) {
+        $head = function () use ($hh, $columns, $widths, $title_w, $show_title, $x0, $has_ref, $ref_w, $tw, $dims, $dim_w, $price_w, $cap, $labels) {
             $this->SetTextColor(...self::MID);
             $this->SetFont(self::FONT, 'B', self::FS_SMALL);
             $this->SetX($x0);
-            if ($has_ref) $this->Cell($ref_w, 7, $cap($this->t('short')), 0, 0, 'L');
-            if ($show_title) $this->Cell($title_w, 7, $cap($this->t('article')), 0, 0, 'L');
-            foreach ($columns as $c) $this->Cell($widths[$c], 7, $cap($this->t($c)), 0, 0, $c === 'for' ? 'L' : 'C');
-            foreach ($dims as $k) $this->Cell($dim_w, 7, $cap($labels[$k]), 0, 0, 'C');
-            $this->Cell($price_w, 7, $cap(sprintf($this->t('price'), $this->currency)), 0, 1, 'R');
+            if ($has_ref) $this->Cell($ref_w, $hh, $cap($this->t('short')), 0, 0, 'L');
+            if ($show_title) $this->Cell($title_w, $hh, $cap($this->t('article')), 0, 0, 'L');
+            foreach ($columns as $c) $this->Cell($widths[$c], $hh, $cap($this->t($c)), 0, 0, $c === 'for' ? 'L' : 'C');
+            foreach ($dims as $k) $this->Cell($dim_w, $hh, $cap($labels[$k]), 0, 0, 'C');
+            $this->Cell($price_w, $hh, $cap(sprintf($this->t('price'), $this->currency)), 0, 1, 'R');
             $this->SetDrawColor(...self::DARK);
             $this->SetLineWidth(0.35);
             $this->Line($x0, $this->GetY(), $x0 + $tw, $this->GetY());
@@ -1476,7 +1489,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->SetFont(self::FONT, '', self::FS_SMALL);
         if ($has_both) $this->Cell(0, 5, $this->cleanStr($this->t('exchanger_note')), 0, 1, 'L');
         $this->SetTextColor(0);
-        $this->Ln(5);
+        $this->Ln($this->compact_table ? 2 : 5);
     }
 
     // ------------------------------------------------------------------ Données techniques
