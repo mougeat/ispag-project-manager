@@ -634,6 +634,24 @@ function attachEditModalEvents() {
 }
 
 /**
+ * Remplace l'image de la fenêtre d'article : <img> si une URL est donnée, sinon l'icône neutre (comme image_html côté PHP).
+ */
+function ispagSetModalImage(url) {
+    const wrapper = document.querySelector('#modal_img .image-wrapper');
+    if (!wrapper) return;
+    const icon = '<span class="dashicons dashicons-format-image ispag-image-fallback" style="font-size:50px;width:auto;height:auto;color:#ccc;"></span>';
+    url = String(url || '').replace('../../', '').trim();
+    if (!url || /\/placeholder\.webp(\?.*)?$/i.test(url)) { wrapper.innerHTML = icon; return; }
+    const img = document.createElement('img');
+    img.src = url;
+    img.alt = 'image';
+    img.className = 'responsive-svg';
+    img.onerror = function () { this.onerror = null; this.outerHTML = icon; };
+    wrapper.innerHTML = '';
+    wrapper.appendChild(img);
+}
+
+/**
  * Attache un écouteur pour les titres standards (sélection d'un article standard).
  */
 function bindStandardTitleListener() {
@@ -679,6 +697,9 @@ function bindStandardTitleListener() {
                 if (descriptionField) descriptionField.value = article['description_ispag'] || '';
                 if (salesPriceField) salesPriceField.value = article['sales_price'] || '';
                 if (idArticleStandardField) idArticleStandardField.value = article['Id_article_standard'] || '';
+
+                // Photo de l'article standard dans la fenêtre (cuves et échangeurs gardent leur image calculée)
+                if (['1', '5', '500'].indexOf(String(articleType)) === -1) ispagSetModalImage(article['image'] || '');
 
                 // Mettre à jour la liste des fournisseurs
                 const supplierField = document.querySelector('[name="supplier"]');
@@ -2176,6 +2197,9 @@ jQuery(document).on('ispag:attachment-uploaded', function (e, data) {
         var f = form(), id = f && f.querySelector('[name="IdArticleStandard"]');
         if (id) { id.value = 0; id.dispatchEvent(new Event('change', { bubbles: true })); }
         var b = document.getElementById('ispag-standard-banner'); if (b) b.hidden = true;
+        // Sans lien au catalogue, la ligne reprendra l'image de son type
+        var t = document.getElementById('article-title'), w = document.querySelector('#modal_img .image-wrapper');
+        if (w && t && ['1', '5', '500'].indexOf(String(t.dataset.type)) === -1) ispagSetModalImage(w.dataset.typeImage || '');
     });
 
     updateSummary();

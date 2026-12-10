@@ -911,7 +911,7 @@ class ISPAG_Article_Repository {
         $today = current_time('Y-m-d');
 
         $sql = $this->wpdb->prepare("
-            SELECT a.TitreArticle, a.description_ispag, a.conception, a.TypeArticle, f.company_name AS Fournisseur, a.Id,
+            SELECT a.TitreArticle, a.description_ispag, a.conception, a.TypeArticle, f.company_name AS Fournisseur, a.Id, a.image,
                 ph.sales_price
             FROM {$this->table_article} a
             LEFT JOIN {$this->table_article_purchase} ap ON ap.article_id = a.Id
@@ -942,6 +942,8 @@ class ISPAG_Article_Repository {
             'sales_price'         => $results[0]->sales_price, // ← vient maintenant de ph
             'Id_article_standard' => $results[0]->Id,
             'suppliers'           => [],
+            // Photo de l'article standard (URL), sinon l'image du type : celle que la ligne affichera une fois enregistrée
+            'image'               => (!empty($results[0]->image) ? (string) wp_get_attachment_url((int) $results[0]->image) : '') ?: self::type_image($type),
         ];
 
         // Fournisseurs de cet article dans l'ordre d'enregistrement : le premier est celui proposé par défaut
