@@ -201,6 +201,12 @@ class ISPAG_Standard_Article_Description {
         $out = [];
         foreach (class_exists('ISPAG_Reference_Tables') ? ISPAG_Reference_Tables::connection_functions() : [] as $k => $d) $out[$k] = ['label' => $d['name'], 'kind' => $d['kind']];
         if (!$out) foreach (self::connection_labels() as $k => $label) $out[$k] = ['label' => $label, 'kind' => 'port'];
+        // Liste déroulante triée par ordre alphabétique du libellé dans la langue affichée (accents ignorés)
+        $collator = class_exists('Collator') ? new Collator((string) determine_locale()) : null;
+        uasort($out, function ($a, $b) use ($collator) {
+            if ($collator) return $collator->compare($a['label'], $b['label']);
+            return strcasecmp(remove_accents($a['label']), remove_accents($b['label']));
+        });
         return $out;
     }
 
