@@ -268,6 +268,29 @@ class ISPAG_Price_List_Check {
         return $ids ? self::fetch_articles('a.Id IN (' . implode(',', $ids) . ')', [], $date) : [];
     }
 
+    /** Articles dont la hauteur et la cote de basculement ont été inversées pendant cette requête : [['id', 'ref', 'height', 'tilt']] (après correction). */
+    public static $tilt_swapped = [];
+
+    /**
+     * Correction ponctuelle (décembre 2026) : dans certaines conceptions, la hauteur de la cuve (height_mm) et la cote de basculement (tilt_height_mm)
+     * ont été saisies l'une à la place de l'autre. La cote de basculement est la diagonale de la cuve, donc toujours plus grande que la hauteur :
+     * si tilt < hauteur, les deux valeurs sont inversées et la conception est réenregistrée. Égalité ou valeur manquante : rien ne change.
+     * Sans effet une fois les données corrigées ; à retirer quand la liste de prix a été générée une fois.
+     */
+    private static function fix_tilt_height($id, array $c) {
+        $h = $c['height_mm'] ?? null;
+        $t = $c['tilt_height_mm'] ?? null;
+        if (!is_numeric($h) || !is_numeric($t) || (float) $t >= (float) $h) return $c;
+        $c['height_mm'] = $t;
+        $c['tilt_height_mm'] = $h;
+        global $wpdb;
+        $json = wp_json_encode($c, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRESERVE_ZERO_FRACTION);
+        if ($json !== false && $wpdb->update($wpdb->prefix . 'achats_articles', ['conception' => $json], ['Id' => (int) $id], ['%s'], ['%d']) !== false) {
+            self::$tilt_swapped[(int) $id] = ['id' => (int) $id, 'ref' => self::short_name($c), 'height' => $t, 'tilt' => $h];
+        }
+        return $c;
+    }
+
     private static function fetch_articles($condition, array $cond_params, $date) {
         global $wpdb;
         $a = $wpdb->prefix . 'achats_articles';
@@ -286,6 +309,7 @@ class ISPAG_Price_List_Check {
         foreach ((array) $wpdb->get_results($wpdb->prepare($sql, array_merge([$date, $date, $date, $date], $cond_params))) as $r) {
             $price = $r->price_at !== null ? (float) $r->price_at : ((int) $r->nb_history === 0 ? (float) $r->base_price : null);
             $conception = json_decode((string) $r->conception, true);
+            if (is_array($conception)) $conception = self::fix_tilt_height((int) $r->Id, $conception);
             $out[] = [
                 'Id' => (int) $r->Id, 'type_id' => (int) $r->TypeArticle, 'ref' => (string) $r->ref_article_ispag, 'title' => ISPAG_Price_List_Export::text($r->TitreArticle),
                 'conception' => is_array($conception) ? $conception : [], 'price' => $price, 'valid_from' => $r->valid_from,
@@ -486,6 +510,10 @@ class ISPAG_Price_List_Check {
             (int) $data['articles'], array_sum(array_map(function ($g) { return count($g['chapters']); }, $data['groups'])), $data['warnings'] ? '#b32d2e' : '#1a7f37', (int) $data['warnings']);
         if ($data['ignored']) {
             echo '<div class="notice notice-warning inline"><p>Checked « Include in price list » but <strong>left out</strong> because « Selectable by all users » is unchecked: ' . esc_html(implode(', ', $data['ignored'])) . '.</p></div>';
+        }
+        if (self::$tilt_swapped) {
+            $l = array_map(function ($x) { return sprintf('#%d %s (height %s mm, tipping height %s mm)', $x['id'], $x['ref'], $x['height'], $x['tilt']); }, self::$tilt_swapped);
+            echo '<div class="notice notice-info inline"><p>Height and tipping height were swapped (tipping height was smaller than the height) and saved for: ' . esc_html(implode(' ; ', $l)) . '.</p></div>';
         }
         if (!$data['groups']) echo '<p>No type is included yet. Check « Include in price list » on the types to publish.</p>';
 
