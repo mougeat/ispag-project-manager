@@ -394,6 +394,7 @@ class ISPAG_Reference_Tables {
             ['inlet', 'port', 'Inlet', ['fr' => 'Entrée', 'de' => 'Eingang', 'it' => 'Ingresso'], 'Inlets', ['fr' => 'Entrées', 'de' => 'Eingänge', 'it' => 'Ingressi']],
             ['outlet', 'port', 'Outlet', ['fr' => 'Sortie', 'de' => 'Ausgang', 'it' => 'Uscita'], 'Outlets', ['fr' => 'Sorties', 'de' => 'Ausgänge', 'it' => 'Uscite']],
             ['sensor', 'port', 'Sensor', ['fr' => 'Sonde', 'de' => 'Fühler', 'it' => 'Sonda'], 'Sensors', ['fr' => 'Sondes', 'de' => 'Fühler', 'it' => 'Sonde']],
+            ['thermometer', 'port', 'Thermometer', ['fr' => 'Thermomètre', 'de' => 'Thermometer', 'it' => 'Termometro'], 'Thermometers', ['fr' => 'Thermomètres', 'de' => 'Thermometer', 'it' => 'Termometri']],
             ['heating_and_service', 'port', 'Sleeve', ['fr' => 'Manchon', 'de' => 'Muffe', 'it' => 'Manicotto'], 'Sleeves', ['fr' => 'Manchons', 'de' => 'Muffen', 'it' => 'Manicotti'],
                 'for heating element and connection', ['fr' => 'pour corps de chauffe et raccordement', 'de' => 'für Heizeinsatz und Anschluss', 'it' => 'per corpo riscaldante e raccordo']],
             ['drain', 'port', 'Drain', ['fr' => 'Vidange', 'de' => 'Entleerung', 'it' => 'Scarico'], 'Drains', ['fr' => 'Vidanges', 'de' => 'Entleerungen', 'it' => 'Scarichi']],
@@ -422,7 +423,10 @@ class ISPAG_Reference_Tables {
 
     /** Crée la table « Connection functions » (Reference tables) et la remplit avec les fonctions d'origine, une seule fois. */
     public static function ensure_connection_functions() {
-        if (get_option('ispag_ref_conn_functions_table')) return;
+        if (get_option('ispag_ref_conn_functions_table')) {
+            self::add_missing_connection_functions();
+            return;
+        }
         global $wpdb;
         $table = $wpdb->prefix . 'achats_connection_functions';
         $wpdb->query("CREATE TABLE IF NOT EXISTS `{$table}` (
@@ -452,6 +456,40 @@ class ISPAG_Reference_Tables {
             }
         }
         update_option('ispag_ref_conn_functions_table', 1, true);
+        update_option('ispag_ref_conn_functions_added', self::ADDED_CONNECTION_FUNCTIONS, true);
+        self::reset_connection_functions();
+    }
+
+    /** Fonctions ajoutées après la création de la table : insérées une fois sur une table existante (jamais réinsérées si l'utilisateur les supprime). */
+    const ADDED_CONNECTION_FUNCTIONS = ['thermometer'];
+
+    private static function add_missing_connection_functions() {
+        $done = (array) get_option('ispag_ref_conn_functions_added', []);
+        $todo = array_diff(self::ADDED_CONNECTION_FUNCTIONS, $done);
+        if (!$todo) return;
+        global $wpdb;
+        $table = $wpdb->prefix . 'achats_connection_functions';
+        foreach (self::default_connection_functions() as $r) {
+            if (!in_array($r[0], $todo, true)) continue;
+            if ($wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM `{$table}` WHERE slug = %s", $r[0]))) continue;
+            // Placée juste après la fonction qui la précède dans la liste d'origine (sinon en fin de liste)
+            $defaults = array_column(self::default_connection_functions(), 0);
+            $prev     = $defaults[array_search($r[0], $defaults, true) - 1] ?? '';
+            $sort     = $prev !== '' ? $wpdb->get_var($wpdb->prepare("SELECT sort FROM `{$table}` WHERE slug = %s", $prev)) : null;
+            if ($sort !== null) {
+                $wpdb->query($wpdb->prepare("UPDATE `{$table}` SET sort = sort + 1 WHERE sort > %d", (int) $sort));
+                $sort = (int) $sort + 1;
+            } else {
+                $sort = (int) $wpdb->get_var("SELECT COALESCE(MAX(sort), 0) FROM `{$table}`") + 1;
+            }
+            $wpdb->insert($table, [
+                'slug' => $r[0], 'kind' => $r[1], 'name' => $r[2], 'name_i18n' => wp_json_encode($r[3], JSON_UNESCAPED_UNICODE),
+                'plural' => $r[4] ?? '', 'plural_i18n' => isset($r[5]) ? wp_json_encode($r[5], JSON_UNESCAPED_UNICODE) : null,
+                'suffix' => $r[6] ?? '', 'suffix_i18n' => isset($r[7]) ? wp_json_encode($r[7], JSON_UNESCAPED_UNICODE) : null,
+                'sort' => $sort,
+            ]);
+        }
+        update_option('ispag_ref_conn_functions_added', array_values(array_unique(array_merge($done, $todo))), true);
         self::reset_connection_functions();
     }
 

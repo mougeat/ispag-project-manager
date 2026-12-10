@@ -210,6 +210,7 @@ class ISPAG_Standard_Article_Description {
             'service'                 => __('Service connection', 'creation-reservoir'),
             'anode'                   => __('Anode', 'creation-reservoir'),
             'sensor'                  => __('Sensor', 'creation-reservoir'),
+            'thermometer'             => __('Thermometer', 'creation-reservoir'),
             'electric_heater'         => __('Electric heater', 'creation-reservoir'),
             'hp_exchanger'            => __('Heat pump exchanger', 'creation-reservoir'),
             'hp_and_solar_exchangers' => __('Heat pump and solar exchangers', 'creation-reservoir'),

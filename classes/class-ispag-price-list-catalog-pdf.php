@@ -26,7 +26,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
                        'd_in' => 'Ød [mm]', 'd_out' => 'ØD [mm]', 'height' => 'Hauteur [mm]', 'tilt' => 'Côte de basculement [mm]', 'flange' => 'Bride de révision'],
             'conn' => ['cold_water_in_u_hot_out' => 'Eau froide / eau chaude', 'hp_exchanger' => 'Échangeur PAC', 'hp_and_solar_exchangers' => 'Échangeurs PAC et solaire',
                        'primary_exchanger' => 'Échangeur primaire', 'upper_exchanger' => 'Échangeur haut', 'lower_solar_exchanger' => 'Échangeur bas (solaire)', 'exchangers' => 'Échangeurs',
-                       'recirculation' => 'Circulation', 'drain' => 'Vidange', 'anode' => 'Anode', 'sensor' => 'Sonde', 'electric_heater' => 'Corps de chauffe électrique',
+                       'recirculation' => 'Circulation', 'drain' => 'Vidange', 'anode' => 'Anode', 'sensor' => 'Sonde', 'thermometer' => 'Thermomètre', 'electric_heater' => 'Corps de chauffe électrique',
                        'service' => 'Service', 'heating_and_service' => 'Chauffage et service', 'system_in_out' => 'Départ / retour installation', 'vent_safety' => 'Purge / sécurité',
                        'control_instruments' => 'Instruments de contrôle', 'service_electric_heater' => 'Service / corps de chauffe électrique'],
         ],
@@ -43,7 +43,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
                        'd_in' => 'Ød [mm]', 'd_out' => 'ØD [mm]', 'height' => 'Höhe [mm]', 'tilt' => 'Kippmass [mm]', 'flange' => 'Revisionsflansch'],
             'conn' => ['cold_water_in_u_hot_out' => 'Kaltwasser / Warmwasser', 'hp_exchanger' => 'Wärmetauscher WP', 'hp_and_solar_exchangers' => 'Wärmetauscher WP und Solar',
                        'primary_exchanger' => 'Primärwärmetauscher', 'upper_exchanger' => 'Oberer Wärmetauscher', 'lower_solar_exchanger' => 'Unterer Wärmetauscher (Solar)', 'exchangers' => 'Wärmetauscher',
-                       'recirculation' => 'Zirkulation', 'drain' => 'Entleerung', 'anode' => 'Anode', 'sensor' => 'Fühler', 'electric_heater' => 'Elektro-Heizeinsatz',
+                       'recirculation' => 'Zirkulation', 'drain' => 'Entleerung', 'anode' => 'Anode', 'sensor' => 'Fühler', 'thermometer' => 'Thermometer', 'electric_heater' => 'Elektro-Heizeinsatz',
                        'service' => 'Service', 'heating_and_service' => 'Heizung und Service', 'system_in_out' => 'Vor- / Rücklauf Anlage', 'vent_safety' => 'Entlüftung / Sicherheit',
                        'control_instruments' => 'Kontrollinstrumente', 'service_electric_heater' => 'Service / Elektro-Heizeinsatz'],
         ],
@@ -1528,8 +1528,16 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         }
         if ($sec) $out = array_merge($out, [['type' => 'section', 'label' => $this->t('tech_dim')]], $sec);
         $sec = [];
-        foreach (ISPAG_Price_List_Check::CONNECTION_KEYS as $k) {
-            if ($r = $row($conn[$k] ?? $k, function ($c) use ($k) { return (string) ($c['v']['conn'][$k] ?? ''); })) $sec[] = $r;
+        // Ordre : liste fixe, puis les fonctions de piquage hors liste dans leur ordre d'apparition. Libellé : textes du PDF, sinon liste
+        // « Connection functions » (Reference tables) dans la langue du PDF, sinon la clé lisible.
+        $keys = ISPAG_Price_List_Check::CONNECTION_KEYS;
+        foreach ($cols as $c) {
+            foreach (array_keys((array) ($c['v']['conn'] ?? [])) as $k) if (!in_array($k, $keys, true)) $keys[] = $k;
+        }
+        $fns = class_exists('ISPAG_Reference_Tables') ? ISPAG_Reference_Tables::connection_functions($this->lang) : [];
+        foreach ($keys as $k) {
+            $label = $conn[$k] ?? ($fns[$k]['name'] ?? (preg_match('/^[a-z0-9_]+$/', $k) ? ucfirst(str_replace('_', ' ', $k)) : $k));
+            if ($r = $row($label, function ($c) use ($k) { return (string) ($c['v']['conn'][$k] ?? ''); })) $sec[] = $r;
         }
         if ($r = $row($labels['flange'], function ($c) use ($get) { return $get($c, 'flange'); })) $sec[] = $r;
         if ($sec) $out = array_merge($out, [['type' => 'section', 'label' => $this->t('tech_conn')]], $sec);

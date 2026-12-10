@@ -83,10 +83,13 @@ class ISPAG_Price_List_Check {
         return $f == floor($f) ? number_format($f, 0, '.', "'") . '.-' : number_format($f, 2, '.', "'");
     }
 
-    /** Clés de `connections` lues pour le tableau des données techniques (ordre d'affichage). Rien d'autre n'est lu dans `connections`. */
+    /**
+     * Ordre d'affichage des raccords dans le tableau des données techniques. Seules ces clés sont lues dans l'ancien objet `connections` ;
+     * les piquages détaillés (`ports`) sont tous lus, une fonction hors de cette liste s'affiche après.
+     */
     const CONNECTION_KEYS = [
         'cold_water_in_u_hot_out', 'hp_exchanger', 'hp_and_solar_exchangers', 'primary_exchanger', 'upper_exchanger', 'lower_solar_exchanger', 'exchangers',
-        'recirculation', 'drain', 'anode', 'sensor', 'electric_heater', 'service', 'heating_and_service', 'system_in_out', 'vent_safety',
+        'recirculation', 'drain', 'anode', 'sensor', 'thermometer', 'electric_heater', 'service', 'heating_and_service', 'system_in_out', 'vent_safety',
         'control_instruments', 'service_electric_heater',
     ];
 
@@ -97,10 +100,28 @@ class ISPAG_Price_List_Check {
     }
 
     /**
+     * Piquages détaillés d'une conception regroupés par fonction : [fonction => '2 × 3"' | '½"' | '1 × ½" + 1 × ¾"'], dans l'ordre de saisie.
+     * Une ligne sans fonction ou sans taille (accessoire, saisie incomplète) est ignorée.
+     */
+    public static function ports_cells(array $c) {
+        $out = [];
+        if (!is_array($c['ports'] ?? null)) return $out;
+        foreach ($c['ports'] as $p) {
+            if (!is_array($p)) continue;
+            $fn   = trim((string) ($p['function'] ?? ''));
+            $size = self::inch($p['size'] ?? '');
+            if ($fn === '' || $size === '') continue;
+            $qty = isset($p['qty']) && is_numeric($p['qty']) && (int) $p['qty'] > 0 ? (int) $p['qty'] : 0;
+            $out[$fn][] = ($qty ? $qty . ' × ' : '') . $size;
+        }
+        return array_map(function ($l) { return implode(' + ', $l); }, $out);
+    }
+
+    /**
      * Données techniques d'un type (une colonne par article, comme la page « Données techniques » du V02).
      * Lit uniquement : série, volume nominal / effectif, pression, surfaces d'échange, ErP, Ø, hauteur, cote de basculement, bride de révision et
      * les raccords listés dans CONNECTION_KEYS. Jamais la marque, le pays d'origine ni le code douanier ; pas de positions de raccords (mm).
-     * @return array [['series','vol','v' => ['volume','pressure','exchanger','erp','d_in','d_out','height','tilt','flange','conn' => [clé => '1¼"']]], …] ; [] si rien de technique
+     * @return array [['series','vol','v' => ['volume','pressure','exchanger','erp','d_in','d_out','height','tilt','flange','conn' => [clé => '1¼"' ou '2 × 3"']]], …] ; [] si rien de technique
      */
     public static function tech(array $articles) {
         $cols = [];
@@ -113,6 +134,15 @@ class ISPAG_Price_List_Check {
                 foreach (self::CONNECTION_KEYS as $k) {
                     if (isset($c['connections'][$k]) && is_string($c['connections'][$k]) && trim($c['connections'][$k]) !== '') $conn[$k] = self::inch($c['connections'][$k]);
                 }
+            }
+            // Piquages détaillés (`ports`) : « 2 × 3" », plusieurs tailles « 1 × ½" + 1 × ¾" ». Ils remplacent la valeur `connections` de même fonction,
+            // comme dans la description de l'article. Quantité absente : taille seule (rien n'est déduit).
+            $ports = self::ports_cells($c);
+            foreach (self::CONNECTION_KEYS as $k) {
+                if (isset($ports[$k])) $conn[$k] = $ports[$k];
+            }
+            foreach ($ports as $k => $v) {
+                if (!isset($conn[$k])) $conn[$k] = $v;
             }
             $flange = isset($c['inspection_flange']) && is_string($c['inspection_flange']) ? trim($c['inspection_flange']) : '';
             $v = [
