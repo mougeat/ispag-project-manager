@@ -656,6 +656,18 @@ class ISPAG_Ajax_Handler
         // Monnaie du site (réglage wpcb_currency, comme les totaux de la page projet) : jamais écrite en dur
         $currency   = trim((string) get_option('wpcb_currency'));
 
+        // Photos des articles standard (id média) : montrées dans les cartes de ceux qui en ont une
+        global $wpdb;
+        $ids    = array_map('intval', array_column($titles, 'id'));
+        $images = [];
+        if ($ids) {
+            $rows = $wpdb->get_results("SELECT Id, image FROM {$wpdb->prefix}achats_articles WHERE Id IN (" . implode(',', $ids) . ") AND image > 0");
+            foreach ((array) $rows as $r) {
+                $url = wp_get_attachment_image_url((int) $r->image, 'medium');
+                if ($url) $images[(int) $r->Id] = $url;
+            }
+        }
+
         ob_start();
         ?>
         <div class="ispag-picker">
@@ -672,6 +684,7 @@ class ISPAG_Ajax_Handler
                             $price_txt = $price > 0 ? number_format($price, 2, '.', "'") . ($currency !== '' ? ' ' . $currency : '') : '-';
                             ?>
                             <button type="button" class="ispag-picker-card" data-id="<?= esc_attr($t['id']) ?>" data-title="<?= esc_attr($t['title']) ?>" data-search="<?= esc_attr(strtolower(remove_accents($t['title']))) ?>">
+                                <?php if (!empty($images[(int) $t['id']])): ?><img class="ispag-picker-card-img" src="<?= esc_url($images[(int) $t['id']]) ?>" alt="" loading="lazy" onerror="this.remove()"><?php endif; ?>
                                 <span class="ispag-picker-card-title"><?= esc_html($t['title']) ?></span>
                                 <?php if ($show_price): ?><span class="ispag-picker-card-price"><?= esc_html($price_txt) ?></span><?php endif; ?>
                             </button>
