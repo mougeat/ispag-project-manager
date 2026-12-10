@@ -393,6 +393,8 @@ class ISPAG_Reference_Tables {
         return [
             ['inlet', 'port', 'Inlet', ['fr' => 'Entrée', 'de' => 'Eingang', 'it' => 'Ingresso'], 'Inlets', ['fr' => 'Entrées', 'de' => 'Eingänge', 'it' => 'Ingressi']],
             ['outlet', 'port', 'Outlet', ['fr' => 'Sortie', 'de' => 'Ausgang', 'it' => 'Uscita'], 'Outlets', ['fr' => 'Sorties', 'de' => 'Ausgänge', 'it' => 'Uscite']],
+            ['inlet_outlet', 'port', 'Inlet / outlet', ['fr' => 'Entrée / sortie', 'de' => 'Eingang / Ausgang', 'it' => 'Ingresso / uscita'],
+                'Inlets / outlets', ['fr' => 'Entrées / sorties', 'de' => 'Eingänge / Ausgänge', 'it' => 'Ingressi / uscite']],
             ['sensor', 'port', 'Sensor', ['fr' => 'Sonde', 'de' => 'Fühler', 'it' => 'Sonda'], 'Sensors', ['fr' => 'Sondes', 'de' => 'Fühler', 'it' => 'Sonde']],
             ['thermometer', 'port', 'Thermometer', ['fr' => 'Thermomètre', 'de' => 'Thermometer', 'it' => 'Termometro'], 'Thermometers', ['fr' => 'Thermomètres', 'de' => 'Thermometer', 'it' => 'Termometri']],
             ['heating_and_service', 'port', 'Sleeve', ['fr' => 'Manchon', 'de' => 'Muffe', 'it' => 'Manicotto'], 'Sleeves', ['fr' => 'Manchons', 'de' => 'Muffen', 'it' => 'Manicotti'],
@@ -405,6 +407,8 @@ class ISPAG_Reference_Tables {
                 'Service connections', ['fr' => 'Raccords de service', 'de' => 'Serviceanschlüsse', 'it' => 'Raccordi di servizio']],
             ['electric_heater', 'port', 'Electric heater', ['fr' => 'Corps de chauffe électrique', 'de' => 'Elektro-Heizeinsatz', 'it' => 'Resistenza elettrica'],
                 'Electric heaters', ['fr' => 'Corps de chauffe électriques', 'de' => 'Elektro-Heizeinsätze', 'it' => 'Resistenze elettriche']],
+            ['inspection_flange', 'port', 'Inspection flange', ['fr' => 'Bride de révision', 'de' => 'Revisionsflansch', 'it' => "Flangia d'ispezione"],
+                'Inspection flanges', ['fr' => 'Brides de révision', 'de' => 'Revisionsflansche', 'it' => "Flange d'ispezione"]],
             ['bent_tube', 'accessory', 'Bent tube', ['fr' => 'Tube coudé', 'de' => 'Gebogenes Rohr', 'it' => 'Tubo curvo']],
             ['deflector_plate', 'accessory', 'Deflector plate', ['fr' => 'Tôle de déflexion', 'de' => 'Prallblech', 'it' => 'Lamiera deflettrice']],
             ['cold_water_in_u_hot_out', 'port', 'Cold water inlet / hot water outlet', ['fr' => 'Entrée eau froide / sortie ECS', 'de' => 'Kaltwassereintritt / Warmwasseraustritt', 'it' => 'Ingresso acqua fredda / uscita ACS']],
@@ -461,7 +465,7 @@ class ISPAG_Reference_Tables {
     }
 
     /** Fonctions ajoutées après la création de la table : insérées une fois sur une table existante (jamais réinsérées si l'utilisateur les supprime). */
-    const ADDED_CONNECTION_FUNCTIONS = ['thermometer'];
+    const ADDED_CONNECTION_FUNCTIONS = ['thermometer', 'inlet_outlet', 'inspection_flange'];
 
     private static function add_missing_connection_functions() {
         $done = (array) get_option('ispag_ref_conn_functions_added', []);

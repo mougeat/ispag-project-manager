@@ -116,7 +116,7 @@ class ISPAG_Standard_Article_Description {
         foreach ($ports as $key => $list) {
             foreach ($list as $p) $fittings[] = self::fitting_line((string) $key, $p['size'], $p['qty'], $p['height']);
         }
-        $flange = trim((string) ($c['inspection_flange'] ?? ''));
+        $flange = isset($ports['inspection_flange']) ? '' : trim((string) ($c['inspection_flange'] ?? ''));   // piquage « bride de révision » saisi : il remplace la clé
         if ($flange !== '') $fittings[] = __('Inspection flange', 'creation-reservoir') . ' Ø ' . $flange . ' mm';
         if ($fittings) $out[] = __('Fittings', 'creation-reservoir') . $sep . implode(' ; ', $fittings);
 

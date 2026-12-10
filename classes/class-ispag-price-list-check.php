@@ -144,7 +144,7 @@ class ISPAG_Price_List_Check {
             foreach ($ports as $k => $v) {
                 if (!isset($conn[$k])) $conn[$k] = $v;
             }
-            $flange = isset($c['inspection_flange']) && is_string($c['inspection_flange']) ? trim($c['inspection_flange']) : '';
+            $flange = !isset($ports['inspection_flange']) && isset($c['inspection_flange']) && is_string($c['inspection_flange']) ? trim($c['inspection_flange']) : '';   // piquage saisi : il remplace la clé
             $v = [
                 'volume'   => self::litres($c['effective_volume_l'] ?? null),
                 'pressure' => self::whole($c['max_pressure_bar'] ?? null),
