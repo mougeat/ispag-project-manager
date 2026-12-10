@@ -51055,5 +51055,59 @@
     "fr": "(sur %d)",
     "de": "(von %d)",
     "it": "(su %d)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Invoiced on %s",
+    "msgid_plural": "",
+    "fr": "Facturé le %s",
+    "de": "Verrechnet am %s",
+    "it": "Fatturato il %s"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Invoice date not recorded",
+    "msgid_plural": "",
+    "fr": "Date de facturation non enregistrée",
+    "de": "Rechnungsdatum nicht erfasst",
+    "it": "Data di fatturazione non registrata"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Received %1$d pc on %2$s",
+    "msgid_plural": "Received %1$d pcs on %2$s",
+    "fr": [
+      "%1$d pce reçue le %2$s",
+      "%1$d pces reçues le %2$s"
+    ],
+    "de": [
+      "%1$d Stk. erhalten am %2$s",
+      "%1$d Stk. erhalten am %2$s"
+    ],
+    "it": [
+      "%1$d pz ricevuto il %2$s",
+      "%1$d pz ricevuti il %2$s"
+    ]
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Received %d pc (date not recorded)",
+    "msgid_plural": "Received %d pcs (date not recorded)",
+    "fr": [
+      "%d pce reçue (date non enregistrée)",
+      "%d pces reçues (date non enregistrée)"
+    ],
+    "de": [
+      "%d Stk. erhalten (Datum nicht erfasst)",
+      "%d Stk. erhalten (Datum nicht erfasst)"
+    ],
+    "it": [
+      "%d pz ricevuto (data non registrata)",
+      "%d pz ricevuti (data non registrata)"
+    ]
   }
 ]
