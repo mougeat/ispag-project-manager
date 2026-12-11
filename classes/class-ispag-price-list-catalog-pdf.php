@@ -15,7 +15,18 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     const STRINGS = [
         'fr' => [
             'footer' => 'Modifications réservées, prix sans TVA, valable dès %s', 'quick_offer' => 'Demande d\'offre rapide', 'support' => 'SUPPORT', 'configurator' => 'CONFIGURATEUR APP',
-            'cover_1' => 'Données techniques', 'index' => 'Index des références', 'range' => '%s à %s litres', 'range_one' => '%s litres',
+            'cover_1' => 'Données techniques', 'index' => 'Index des références',
+            'guide' => [
+                'title' => 'Guide de choix : volume d\'eau chaude',
+                'intro' => 'Besoins journaliers en eau chaude à 60 °C, par personne, selon la norme SIA 385/3 (sans pertes de circulation).',
+                'head'  => ['Logement', 'Minimum', 'Moyen', 'Élevé'], 'unit' => 'litres par personne et par jour',
+                'rows'  => ['Maison individuelle, PPE : standard simple', 'Maison individuelle, PPE : standard moyen', 'Maison individuelle, PPE : standard élevé', 'Immeuble locatif : standard général', 'Immeuble locatif : haut de gamme'],
+                'notes' => ['Minimum : valeur à atteindre dans tous les cas. Moyen : base du calcul des besoins annuels en eau et en énergie. Élevé : base du dimensionnement du volume et de la puissance.',
+                            'Exemple : 4 personnes, maison individuelle de standard moyen, valeur élevée : 4 × 50 = 200 litres par jour à 60 °C.',
+                            'Installations avec circulation d\'eau chaude : ajouter les pertes de circulation.',
+                            'Extrait de la norme SIA 385/3 ; son application suppose la connaissance de l\'ensemble de la norme. Le dimensionnement définitif relève du planificateur.'],
+            ],
+            'range' => '%s à %s litres', 'range_one' => '%s litres',
             'title' => 'Liste de prix', 'valid' => 'Prix valables dès le %s', 'excl' => 'Prix en %s, hors TVA', 'toc' => 'Sommaire', 'page' => 'Page',
             'article' => 'Article', 'short' => 'Réf.', 'price' => 'Prix [%s]', 'volume' => 'Volume [l]', 'erp' => 'ErP', 'exchanger' => 'Surface [m²]', 'pressure' => 'Pression [bar]',
             'power' => 'Puissance [kW]', 'immersion' => 'Immersion [mm]', 'exchanger_note' => 'Surface d\'échange : serpentin haut / serpentin bas.', 'accessories' => 'Accessoires', 'for' => 'Pour',
@@ -32,7 +43,18 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         ],
         'de' => [
             'footer' => 'Änderungen vorbehalten, Preise ohne MwSt., gültig ab %s', 'quick_offer' => 'Schnelle Offertanfrage', 'support' => 'SUPPORT', 'configurator' => 'KONFIGURATOR APP',
-            'cover_1' => 'Technische Daten', 'index' => 'Referenzverzeichnis', 'range' => '%s bis %s Liter', 'range_one' => '%s Liter',
+            'cover_1' => 'Technische Daten', 'index' => 'Referenzverzeichnis',
+            'guide' => [
+                'title' => 'Auswahlhilfe: Warmwasservolumen',
+                'intro' => 'Täglicher Warmwasserbedarf bei 60 °C pro Person nach Norm SIA 385/3 (ohne Zirkulationsverluste).',
+                'head'  => ['Wohnung', 'Minimum', 'Mittel', 'Hoch'], 'unit' => 'Liter pro Person und Tag',
+                'rows'  => ['Einfamilienhaus, Stockwerkeigentum: einfacher Standard', 'Einfamilienhaus, Stockwerkeigentum: mittlerer Standard', 'Einfamilienhaus, Stockwerkeigentum: gehobener Standard', 'Mietwohnungsbau: allgemeiner Standard', 'Mietwohnungsbau: gehobener Standard'],
+                'notes' => ['Minimum: in jedem Fall einzuhaltender Wert. Mittel: Grundlage für den jährlichen Wasser- und Energiebedarf. Hoch: Grundlage für die Bemessung von Volumen und Leistung.',
+                            'Beispiel: 4 Personen, Einfamilienhaus mit mittlerem Standard, hoher Wert: 4 × 50 = 200 Liter pro Tag bei 60 °C.',
+                            'Anlagen mit Warmwasserzirkulation: Zirkulationsverluste hinzurechnen.',
+                            'Auszug aus der Norm SIA 385/3; ihre Anwendung setzt die Kenntnis der gesamten Norm voraus. Die definitive Bemessung ist Sache des Planers.'],
+            ],
+            'range' => '%s bis %s Liter', 'range_one' => '%s Liter',
             'title' => 'Preisliste', 'valid' => 'Preise gültig ab %s', 'excl' => 'Preise in %s, exkl. MwSt.', 'toc' => 'Inhalt', 'page' => 'Seite',
             'article' => 'Artikel', 'short' => 'Ref.', 'price' => 'Preis [%s]', 'volume' => 'Volumen [l]', 'erp' => 'ErP', 'exchanger' => 'Fläche [m²]', 'pressure' => 'Druck [bar]',
             'power' => 'Leistung [kW]', 'immersion' => 'Eintauchtiefe [mm]', 'exchanger_note' => 'Wärmetauscherfläche: oberer / unterer Register.', 'accessories' => 'Zubehör', 'for' => 'Für',
@@ -113,6 +135,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             }
             $pdf->running_title = '';             // pages après les chapitres : en-tête habituel
             $pdf->ref_index();
+            $pdf->guide_page();
             if (!empty($fixed['back'])) $pdf->import_fixed($fixed['back']);
             $pdf->render_built('back');
             $pdf->pad_booklet((int) ($photos['end'] ?? 0), (string) ($fixed['inside_back'] ?? ''));
@@ -1440,6 +1463,65 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $this->Text($x, $base, $label);
             $this->dots($x + $this->GetStringWidth($label) + 1.5, $x + $cw - $nw - 1.5, $base - 0.3);
             $i++;
+        }
+        $this->SetTextColor(0);
+    }
+
+    /**
+     * Valeurs de la norme SIA 385/3 (besoins en eau chaude à 60 °C, l par personne et par jour : minimum, moyen, élevé), relevées dans l'extrait
+     * cité par un catalogue concurrent (2026) ; à vérifier dans la norme. Même ordre que STRINGS[…]['guide']['rows'].
+     */
+    const GUIDE_SIA_385_3 = [[30, 35, 40], [35, 40, 50], [40, 50, 60], [30, 35, 45], [35, 40, 50]];
+
+    /**
+     * Sobre : page « Guide de choix » après l'index (avant les pages fixes de fin et les CGV en 3e de couverture) : dimensionnement du volume
+     * selon SIA 385/3 seulement (décision de Cyril, 11.12.2026). Les autres sujets (inox / émaillé, registres, accumulateurs d'énergie,
+     * corps de chauffe) attendent les règles d'ISPAG.
+     */
+    protected function guide_page() {
+        if (!$this->clean) return;
+        $g = self::STRINGS[$this->lang]['guide'] ?? null;
+        if (!$g) return;
+        $this->AddPage();
+        $w = $this->usable_width();
+        $this->SetFont(self::FONT, 'B', self::FS_TITLE);
+        $this->SetTextColor(...self::DARK);
+        $this->MultiCell($w, 9, $this->cleanStr($g['title']), 0, 'L');
+        $this->Ln(1);
+        $this->SetFont(self::FONT, '', self::FS_BODY);
+        $this->SetTextColor(...self::MID);
+        $this->MultiCell($w, 4.8, $this->cleanStr($g['intro']), 0, 'L');
+        $this->Ln(5);
+        // Tableau : logement à gauche, trois valeurs à droite ; en-tête en petites capitales grises, filet rouge, lignes fines
+        $vw = 26;
+        $lw = $w - 3 * $vw;
+        $x0 = $this->lMargin;
+        $this->SetFont(self::FONT, 'B', self::FS_SMALL);
+        $this->SetTextColor(...self::MID);
+        foreach ($g['head'] as $i => $h) $this->Cell($i === 0 ? $lw : $vw, 6, $this->cleanStr(mb_strtoupper($h, 'UTF-8')), 0, 0, $i === 0 ? 'L' : 'C');
+        $this->Ln(6);
+        $this->SetDrawColor(...$this->accent);
+        $this->SetLineWidth(0.4);
+        $this->Line($x0, $this->GetY(), $x0 + $w, $this->GetY());
+        $this->SetLineWidth(0.2);
+        $this->SetDrawColor(...self::LINE);
+        foreach ($g['rows'] as $r => $label) {
+            $this->SetX($x0);
+            $this->SetFont(self::FONT, '', self::FS_TABLE);
+            $this->SetTextColor(...self::DARK);
+            $this->Cell($lw, 7.4, $this->fit($label, $lw), 'B', 0, 'L');
+            $this->SetFont(self::FONT, 'B', self::FS_TABLE);
+            foreach (self::GUIDE_SIA_385_3[$r] as $v) $this->Cell($vw, 7.4, (string) $v, 'B', 0, 'C');
+            $this->Ln(7.4);
+        }
+        $this->SetFont(self::FONT, '', self::FS_SMALL);
+        $this->SetTextColor(...self::MID);
+        $this->Cell($w, 6, $this->cleanStr($g['unit']), 0, 1, 'R');
+        $this->Ln(4);
+        $this->SetFont(self::FONT, '', self::FS_BODY);
+        foreach ($g['notes'] as $n) {
+            $this->MultiCell($w, 4.8, $this->cleanStr($n), 0, 'L');
+            $this->Ln(2);
         }
         $this->SetTextColor(0);
     }
