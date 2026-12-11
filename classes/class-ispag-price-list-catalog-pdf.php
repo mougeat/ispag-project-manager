@@ -1681,7 +1681,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $this->section_eyebrow($this->t('tech_title'));
             $this->SetFont(self::FONT, 'B', self::FS_TITLE);
             $this->SetTextColor(...self::DARK);
-            $this->Cell(0, 8, $this->cleanStr($name), 0, 1, 'L');
+            $this->MultiCell($this->tech_title_width($sketch_id), 8, $this->cleanStr($name), 0, 'L');   // titre long : à la ligne, pas sous le croquis
             $this->Ln(3);
             $this->SetTextColor(0);
             if ($sketch_id) $this->sketch($sketch_id);
@@ -1697,10 +1697,25 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->SetFont(self::FONT, '', self::FS_BODY);
         $this->SetTextColor(...self::MID);
         $this->Ln(2);
-        $this->Cell(0, 6, $this->cleanStr($name), 0, 1, 'L');
+        $this->MultiCell($this->tech_title_width($sketch_id), 6, $this->cleanStr($name), 0, 'L');
         $this->Ln(3);
         $this->SetTextColor(0);
         if ($sketch_id) $this->sketch($sketch_id);
+    }
+
+    /** Largeur du titre de la page technique : la place à gauche du croquis (6 mm d'écart), toute la largeur sans croquis. Police inchangée. */
+    protected function tech_title_width($sketch_id) {
+        $w = $this->usable_width();
+        if (!$sketch_id) return $w;
+        $img = $this->photo_file($sketch_id, 120);
+        if (!$img) return $w;
+        try {
+            $dims = $this->fit_image($img['file'], 80, 62);
+        } catch (Exception $e) {
+            $dims = [0, 0];
+        }
+        if (isset($img['tmp'])) @unlink($img['tmp']);
+        return $dims[0] > 0 ? $w - $dims[0] - 6 : $w;
     }
 
     /** Croquis du type en haut à droite de la page technique ; le tableau commence sous le croquis. Image illisible : ignorée. */
