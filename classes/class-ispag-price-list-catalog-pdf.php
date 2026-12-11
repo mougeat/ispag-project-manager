@@ -1678,6 +1678,21 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         return $out;
     }
 
+    /**
+     * Valeurs d'une ligne technique : si une cellule dépasse sa colonne, toute la ligne est écrite serrée (« 2×1¼" », « 120/180mm ») pour
+     * rester homogène ; la taille de police ne change pas. Seules les espaces à côté d'un chiffre ou d'un signe sont retirées (« sur demande » reste).
+     * Ce qui ne tient toujours pas est coupé « ... » par fit().
+     */
+    protected function tech_row_values(array $vals, $cw) {
+        $this->SetFont(self::FONT, '', self::FS_TABLE);
+        foreach ($vals as $v) {
+            if ($this->GetStringWidth($this->cleanStr($v)) > $cw - 2) {
+                return array_map(function ($v) { return preg_replace('/\s+(?=[^\p{L}\s])|(?<=[^\p{L}\s])\s+/u', '', (string) $v); }, $vals);
+            }
+        }
+        return $vals;
+    }
+
     protected function tech_pages($name, array $cols, $sketch_id = 0) {
         $this->tech_heading($name, $sketch_id);
         $nb_blocks = (int) ceil(count($cols) / self::TECH_PER_BLOCK);            // blocs de même taille (11 articles : 6 + 5, pas 9 + 2)
@@ -1737,7 +1752,8 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
                 $this->SetFont(self::FONT, '', self::FS_TABLE);
                 $this->Cell(self::TECH_LABEL_W, $rh, $this->fit('  ' . $l['label'], self::TECH_LABEL_W, self::FS_TABLE), $bd, 0, 'L');
                 $this->SetFont(self::FONT, '', self::FS_TABLE);
-                foreach ($l['vals'] as $v) $this->Cell($cw, $rh, $this->fit($v !== '' ? $v : '-', $cw, self::FS_TABLE), $bd, 0, 'C');
+                $vals = $this->tech_row_values($l['vals'], $cw);
+                foreach ($vals as $v) $this->Cell($cw, $rh, $this->fit($v !== '' ? $v : '-', $cw, self::FS_TABLE), $bd, 0, 'C');
                 $this->Ln($rh);
             }
             $this->table_frame($x0, $seg, $this->usable_width(), $this->GetY());

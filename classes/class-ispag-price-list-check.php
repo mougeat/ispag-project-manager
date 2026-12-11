@@ -100,7 +100,8 @@ class ISPAG_Price_List_Check {
     }
 
     /**
-     * Piquages détaillés d'une conception regroupés par fonction : [fonction => '2 × 3"' | '½"' | '1 × ½" + 1 × ¾"'], dans l'ordre de saisie.
+     * Piquages détaillés d'une conception regroupés par fonction : [fonction => '2 × 3"' | '½"' | '½" + 2 × ¾"'], dans l'ordre de saisie.
+     * Une seule pièce : taille seule, sans « 1 × ».
      * Une ligne sans fonction ou sans taille (accessoire, saisie incomplète) est ignorée.
      */
     public static function ports_cells(array $c) {
@@ -111,10 +112,15 @@ class ISPAG_Price_List_Check {
             $fn   = trim((string) ($p['function'] ?? ''));
             $size = self::inch($p['size'] ?? '');
             if ($fn === '' || $size === '') continue;
-            $qty = isset($p['qty']) && is_numeric($p['qty']) && (int) $p['qty'] > 0 ? (int) $p['qty'] : 0;
-            $out[$fn][] = ($qty ? $qty . ' × ' : '') . $size;
+            $qty = isset($p['qty']) && is_numeric($p['qty']) && (int) $p['qty'] > 0 ? (int) $p['qty'] : 1;   // quantité absente = une pièce
+            $out[$fn][$size] = ($out[$fn][$size] ?? 0) + $qty;                                              // même taille saisie deux fois : quantités additionnées
         }
-        return array_map(function ($l) { return implode(' + ', $l); }, $out);
+        // « 1 × » n'est pas écrit (place dans les colonnes étroites du PDF) : « ½" », « 2 × 1" », « ½" + 2 × ¾" »
+        return array_map(function ($sizes) {
+            $parts = [];
+            foreach ($sizes as $size => $qty) $parts[] = ($qty > 1 ? $qty . ' × ' : '') . $size;
+            return implode(' + ', $parts);
+        }, $out);
     }
 
     /**
@@ -137,7 +143,7 @@ class ISPAG_Price_List_Check {
                     if (isset($c['connections'][$k]) && is_string($c['connections'][$k]) && trim($c['connections'][$k]) !== '') $conn[$k] = self::inch($c['connections'][$k]);
                 }
             }
-            // Piquages détaillés (`ports`) : « 2 × 3" », plusieurs tailles « 1 × ½" + 1 × ¾" ». Quantité absente : taille seule (rien n'est déduit).
+            // Piquages détaillés (`ports`) : « 2 × 3" », plusieurs tailles « ½" + ¾" ». Une pièce ou quantité absente : taille seule.
             foreach (self::CONNECTION_KEYS as $k) {
                 if (isset($ports[$k])) $conn[$k] = $ports[$k];
             }
