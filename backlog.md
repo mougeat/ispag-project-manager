@@ -46,3 +46,12 @@ Voir aussi (documents du projet) : `backlog-commissions-commerciaux.md` (primes 
 ## Liste de prix : données techniques communes à deux types identiques
 
 **Idée (11 décembre 2026)** : les accumulateurs PF 4 bar et 6 bar ont les mêmes données techniques, seule la pression change (et le prix). Aujourd'hui deux chapitres de données techniques presque identiques (4 pages). Piste, rien n'est construit : quand deux sous-familles d'un même parent ont les mêmes articles (mêmes volumes) et les mêmes valeurs hormis la pression, n'imprimer qu'une seule fois les données techniques, titre du type parent, ligne « Pression nominale » écrite « 4 / 6 ». Validé par Cyril le 11.12.2026, construit en règle automatique (sous-familles d'un même parent qui se suivent dans une suite « même page »).
+
+## Liste de prix : réservoirs sur mesure, soudure et isolation sur site
+
+**Idée (11 décembre 2026, « peut-être »)** : ajouter à la liste de prix les réservoirs sur mesure (inox et acier, dimensionnement), la soudure sur site, l'isolation sur site et un formulaire de demande d'offre, comme dans le catalogue actuel des réservoirs. Le sommaire de ce catalogue a un niveau « section » au-dessus des chapitres : titre gris en majuscules avec filet pointillé (« RÉSERVOIR ET INGÉNIERIE », « SERVICE SUR SITE », « FORMULAIRE »).
+
+Rien n'est construit. Points connus :
+- Le sommaire sait déjà afficher ce niveau : c'est la rubrique de matériau (petites capitales grises et filet, version sobre). Il faudrait un groupe « section » choisi sur le type de prestation au lieu du matériau.
+- Place : le sommaire resserré (PR 601) laisse environ 15 mm libres. Environ 3 sections, 5 chapitres et 2 sous-chapitres de plus demandent environ 80 mm : le sommaire repasserait sur 2 pages. À décider : 2 pages assumées, ou sommaire sur deux colonnes.
+- Prix : un réservoir sur mesure n'a pas de prix catalogue. Il faudrait des pages de texte (pages construites) ou un barème, à définir avec Cyril.
