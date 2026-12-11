@@ -35,3 +35,10 @@ Voir aussi (documents du projet) : `backlog-commissions-commerciaux.md` (primes 
 - Phrase interrompue à l'oral (« assez co… ») : à clarifier avec Cyril.
 - Le rabais client est-il fixé par ISPAG ou proposé par le représentant ? Non dit.
 - Contrat et statut (indépendant, mandat) : hors périmètre technique, à ne pas oublier.
+
+## Liste de prix : place dans les colonnes « Raccords » des données techniques
+
+**Idée (11 décembre 2026)** : avec 9 articles par tableau, une colonne fait environ 12 mm utiles en 8.5 pt. Déjà fait (PR « raccords sans 1 × ») : « 1 × » n'est plus écrit et une ligne trop longue est écrite serrée (« 2×1¼" », « 120/180mm »). Pistes si cela ne suffit pas, rien n'est construit :
+- Mettre l'unité dans le libellé (« Bride de révision [mm] ») et ne garder que les chiffres dans les cellules.
+- Autoriser une cellule sur deux lignes (ligne plus haute) plutôt que la couper « ... ».
+- Passer à 8 articles par tableau quand une ligne ne tient pas.
