@@ -128,7 +128,50 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     protected function flush_tech() {
         $list = $this->pending_tech;
         $this->pending_tech = [];
-        foreach ($list as $t) $this->tech_pages($t[0], $t[1], $t[2]);
+        foreach ($this->merge_same_tech($list) as $t) $this->tech_pages($t[0], $t[1], $t[2]);
+    }
+
+    protected $chapter_names = [];        // id du type => nom du chapitre (titre des données techniques fusionnées)
+
+    /**
+     * Données techniques en attente : des sous-familles qui se suivent, d'un même type parent, avec les mêmes articles et les mêmes valeurs
+     * hormis la pression (ex. accumulateur PF 4 bar et 6 bar), sont imprimées une seule fois, sous le nom du type parent, pression « 4 / 6 »
+     * (décision de Cyril, 11.12.2026).
+     * @param array $list [[nom, colonnes tech, croquis, id du parent], …]
+     */
+    protected function merge_same_tech(array $list) {
+        $same = function (array $a, array $b) {
+            if (count($a) !== count($b)) return false;
+            foreach ($a as $i => $c) {
+                $d = $b[$i];
+                if ((string) $c['series'] !== (string) $d['series'] || (string) $c['vol'] !== (string) $d['vol']) return false;
+                $va = (array) $c['v'];
+                $vb = (array) $d['v'];
+                unset($va['pressure'], $vb['pressure']);
+                if ($va != $vb) return false;
+            }
+            return true;
+        };
+        $out = [];
+        foreach ($list as $t) {
+            $parent = (int) ($t[3] ?? 0);
+            $k = count($out) - 1;
+            if ($k >= 0 && $parent > 0 && $out[$k][3] === $parent && $same($out[$k][1], $t[1])) {
+                foreach ($out[$k][1] as $i => $c) {
+                    $p = (string) ($t[1][$i]['v']['pressure'] ?? '');
+                    $list_p = $c['v']['pressure'] === '' ? [] : explode(' / ', (string) $c['v']['pressure']);
+                    if ($p !== '' && !in_array($p, $list_p, true)) $list_p[] = $p;
+                    $out[$k][1][$i]['v']['pressure'] = implode(' / ', $list_p);
+                }
+                $out[$k][0] = $this->chapter_names[$parent] ?? $out[$k][0];
+                if (!$out[$k][2]) $out[$k][2] = $t[2];
+                continue;
+            }
+            foreach ($t[1] as $i => $c) $t[1][$i]['v']['pressure'] = (string) ($c['v']['pressure'] ?? '');
+            $t[3] = $parent;
+            $out[] = $t;
+        }
+        return $out;
     }
 
     public function end_run() {
@@ -808,6 +851,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     }
 
     protected function chapter($key, array $group, array $ch) {
+        $this->chapter_names[(int) ($ch['id'] ?? 0)] = (string) $ch['name'];
         $cont = !empty($ch['continuous']);
         // Type parent sans article, sans données techniques ni accessoires, coché « à la suite » : pas de page à lui ; le sommaire renvoie à la page suivante
         if ($cont && empty($ch['rows']) && empty($ch['tech']) && empty($ch['accessories'])) {
@@ -941,7 +985,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $first = false;
         }
         if (!empty($ch['tech']) && $defer_tech) {
-            $this->pending_tech[] = [$ch['name'], $ch['tech'], (int) ($ch['sketch_id'] ?? 0)];   // chapitre « à la suite » : les tableaux de prix d'abord
+            $this->pending_tech[] = [$ch['name'], $ch['tech'], (int) ($ch['sketch_id'] ?? 0), (int) ($ch['parent'] ?? 0)];   // chapitre « à la suite » : les tableaux de prix d'abord
         } elseif (!empty($ch['tech'])) $this->tech_pages($ch['name'], $ch['tech'], (int) ($ch['sketch_id'] ?? 0));
     }
 
