@@ -122,6 +122,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     protected $pl_logo = null;
     protected $valid_date = '';
     protected $prev_continuous = false;   // le chapitre précédent était « à la suite »
+    protected $prev_family = -1;          // type parent du chapitre précédent (0 = sans parent) : une suite « même page » ne change pas de parent
     protected $pending_tech = [];         // données techniques des chapitres « à la suite », imprimées après leurs tableaux de prix
 
     /** Imprime les données techniques mises en attente (fin d'une suite de chapitres). */
@@ -178,6 +179,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->flush_tech();
         $this->resolve_pending();
         $this->prev_continuous = false;
+        $this->prev_family = -1;
     }
 
     /** Résolution visée des images (dpi) : 0 = images d'origine ; 350 = version imprimeur (HD) ; ≈170 = version écran, légère. */
@@ -861,7 +863,10 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         // Chapitre « à la suite » (petits chapitres : corps de chauffe, accessoires, divers) : il reste sur la page du chapitre précédent
         // s'il est « à la suite » lui aussi et qu'il reste de la place (60 mm au moins, et tout le titre + tableau de prix) ; sinon nouvelle page, sans
         // règle de la page paire. Un tableau qui tiendrait sur une page n'est ainsi plus coupé (ex. accumulateur 6 bar après le 4 bar, 11.12.2026).
-        if ($cont && $this->prev_continuous && $this->PageNo() > 0 && $this->PageBreakTrigger - $this->GetY() >= max(60, $this->continuous_height($ch))) {
+        // Il doit aussi appartenir au même type parent que le chapitre précédent (ou être sans parent comme lui) : les corps de chauffe (autre parent)
+        // ne démarrent pas sur la page de l'accumulateur 6 bar (11.12.2026).
+        $family = (int) ($ch['parent'] ?? 0);
+        if ($cont && $this->prev_continuous && $family === $this->prev_family && $this->PageNo() > 0 && $this->PageBreakTrigger - $this->GetY() >= max(60, $this->continuous_height($ch))) {
             $this->Ln(6);
             $this->chapter_pages[$key] = $this->PageNo();
             if (isset($this->links[$key])) $this->SetLink($this->links[$key], $this->GetY(), $this->PageNo());
@@ -880,6 +885,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $this->prev_continuous = true;
             return;
         }
+        $this->prev_family = $family;
         if (!$cont) $this->flush_tech();      // un chapitre normal ferme la suite : on imprime les données techniques en attente (page pleine : la suite continue sur la page suivante)
         $this->prev_continuous = $cont;
         // Un chapitre commence sur une page paire (recto-verso) : si la prochaine page est impaire, on insère une page de notes (sauf chapitre « à la suite »)
