@@ -949,6 +949,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     /** Retourne true si la famille a imprimé des pages de données techniques (la suivante repart alors sur une nouvelle page). */
     protected function accessory_pages($chapter_name, array $g, $continue = false, $first = false) {
         if (!$g['rows']) return false;
+        if ($this->clean) return $this->accessory_block_clean($chapter_name, $g, $continue, $first);
         // Place pour titre + tableau complet. Sobre : tableau compact (lignes de 6 mm), photo à côté du titre qui ne repousse pas le tableau,
         // petits écarts entre familles, pour tenir si possible toutes les familles d'un chapitre sur une page.
         $need = $this->clean ? 4 + ($first ? 9.5 : 0) + 9 + 7 + 6.0 * count($g['rows']) + 4 : 36 + 6.6 * (count($g['rows']) + 1);
@@ -1013,6 +1014,60 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         }
         return false;
     }
+
+    /**
+     * Présentation sobre, version compacte (inspirée des catalogues concurrents, demande de Cyril du 11.12.2026) :
+     * photo du type dans une colonne à gauche, nom du type en gras à sa droite, tableau juste dessous dans la même colonne (lignes de 4.8 mm).
+     * Le nom du chapitre n'est plus répété sur chaque famille : il est dans le sur-titre « ACCESSOIRES – chapitre », imprimé une fois par page.
+     * Retourne true si la famille a imprimé des pages de données techniques (la suivante repart alors sur une nouvelle page).
+     */
+    protected function accessory_block_clean($chapter_name, array $g, $continue = false, $first = false) {
+        $n = count($g['rows']);
+        $photo = $this->photo_file($g['image_id'] ?? 0, 31);
+        $dims = $photo ? $this->fit_image($photo['file'], self::ACC_PHOTO_W, self::ACC_PHOTO_H) : null;
+        $body_h = 5.5 + 1 + 5.2 + 0.6 + 4.8 * $n + 3.5;                // titre, en-tête, lignes, marge sous le tableau
+        $flow = $continue && $this->PageBreakTrigger - $this->GetY() >= ($first ? 9.5 : 0) + max($body_h, $dims ? $dims[1] : 0) + 4;
+        if ($flow) {
+            $this->Ln(3);
+        } else {
+            $this->AddPage();
+            $this->SetY(33);
+        }
+        if ($first || !$flow) $this->section_eyebrow($this->t('accessories') . ' - ' . $chapter_name);
+        $top    = $this->GetY();
+        $page   = $this->PageNo();
+        $indent = 0;
+        $ph_bottom = $top;
+        if ($photo) {
+            try {
+                $this->Image($photo['file'], $this->lMargin + (self::ACC_PHOTO_W - $dims[0]) / 2, $top + 0.5, $dims[0], $dims[1], $photo['type']);
+                $indent = self::ACC_PHOTO_W + 4;
+                $ph_bottom = $top + 0.5 + $dims[1] + 3;
+            } catch (Exception $e) {
+                // image illisible : la famille s'imprime sans photo, tableau pleine largeur
+            }
+            if (isset($photo['tmp'])) @unlink($photo['tmp']);
+        }
+        $this->SetX($this->lMargin + $indent);
+        $this->SetFont(self::FONT, 'B', self::FS_BODY);
+        $this->SetTextColor(...self::DARK);
+        $this->Cell($this->usable_width() - $indent, 5.5, $this->fit($g['name'], $this->usable_width() - $indent, self::FS_BODY, 'B'), 0, 1, 'L');
+        $this->Ln(1);
+        $this->SetTextColor(0);
+        $this->compact_table = true;
+        $this->article_table($g['columns'], $g['rows'], $indent, $g['tech'] ?? []);
+        $this->compact_table = false;
+        if ($this->PageNo() === $page && $this->GetY() < $ph_bottom) $this->SetY($ph_bottom);   // photo plus haute que le tableau
+        if (!empty($g['tech'])) {
+            $this->tech_pages($chapter_name . ' - ' . $g['name'], $g['tech']);
+            return true;
+        }
+        return false;
+    }
+
+    /** Colonne photo des familles d'accessoires (présentation sobre) : largeur et hauteur maximales de l'image, en mm. */
+    const ACC_PHOTO_W = 28;
+    const ACC_PHOTO_H = 22;
 
     /**
      * Fichier image utilisable par FPDF (JPEG / PNG / GIF) pour une pièce jointe de la médiathèque ; WebP converti en PNG temporaire (extension GD).
@@ -1428,9 +1483,14 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             }
             $title_w = 0;
         }
+        $labels_short = [];
+        if ($show_title) {
+            foreach ($rows as $k => $r) $labels_short[$k] = self::short_label((string) $r['title'], (string) ($r['cells']['power'] ?? ''));
+            if ($this->compact_table) $labels_short = $this->drop_common_words($labels_short, $title_w);
+        }
         $x0 = $this->lMargin + $indent;
-        $rh = $this->compact_table ? 6.0 : 7.4;
-        $hh = $this->compact_table ? 6.4 : 7;                                         // hauteur de l'en-tête
+        $rh = $this->compact_table ? 4.8 : 7.4;                                       // accessoires : lignes serrées (version compacte, 11.12.2026)
+        $hh = $this->compact_table ? 5.2 : 7;                                         // hauteur de l'en-tête
         $labels = self::STRINGS[$this->lang]['tech'];
         // Petites capitales sur le mot seulement : l'unité [mm] et les symboles Ød / ØD (intérieur / extérieur) restent tels quels
         $cap = function ($s) {
@@ -1472,7 +1532,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
                 $this->SetFont(self::FONT, 'B', self::FS_TABLE);
                 $this->Cell($ref_w, $rh, $this->cleanStr(($r['short'] ?? '') !== '' ? $r['short'] : '-'), 0, 0, 'L');
             }
-            if ($show_title) $this->Cell($title_w, $rh, $this->fit(self::short_label((string) $r['title'], (string) ($r['cells']['power'] ?? '')), $title_w, self::FS_TABLE), 0, 0, 'L');
+            if ($show_title) $this->Cell($title_w, $rh, $this->fit($labels_short[$k], $title_w, self::FS_TABLE), 0, 0, 'L');
             $this->SetFont(self::FONT, '', self::FS_TABLE);
             foreach ($columns as $c) {
                 $v = (string) ($r['cells'][$c] ?? '');
@@ -1503,7 +1563,31 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->SetFont(self::FONT, '', self::FS_SMALL);
         if ($has_both) $this->Cell(0, 5, $this->cleanStr($this->t('exchanger_note')), 0, 1, 'L');
         $this->SetTextColor(0);
-        $this->Ln($this->compact_table ? 2 : 5);
+        $this->Ln($this->compact_table ? 1 : 5);
+    }
+
+    /**
+     * Accessoires (version compacte) : si un libellé ne tient pas dans la colonne Article, les mots communs au début de tous les libellés
+     * sont retirés (« Corps de chauffe à visser 3 kW 1½" » devient « 3 kW 1½" ») : le nom de la famille, au-dessus du tableau, les porte déjà.
+     * Rien n'est retiré s'il ne reste rien à une ligne, ou s'il n'y a qu'une ligne.
+     */
+    protected function drop_common_words(array $labels, $w) {
+        if (count($labels) < 2) return $labels;
+        $this->SetFont(self::FONT, '', self::FS_TABLE);
+        $too_wide = false;
+        foreach ($labels as $l) if ($this->GetStringWidth($this->cleanStr($l)) > $w - 2) { $too_wide = true; break; }
+        if (!$too_wide) return $labels;
+        $words = [];
+        foreach ($labels as $k => $l) $words[$k] = preg_split('~\s+~u', trim($l));
+        $first = reset($words);
+        $n = 0;
+        while (isset($first[$n])) {
+            foreach ($words as $ws) if (!isset($ws[$n + 1]) || $ws[$n] !== $first[$n]) break 2;   // chaque ligne doit garder au moins un mot
+            $n++;
+        }
+        if ($n === 0) return $labels;
+        foreach ($words as $k => $ws) $labels[$k] = implode(' ', array_slice($ws, $n));
+        return $labels;
     }
 
     // ------------------------------------------------------------------ Données techniques
