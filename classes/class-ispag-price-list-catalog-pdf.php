@@ -111,6 +111,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
                 foreach ($g['chapters'] as $ch) $pdf->chapter($gi . '-' . $ch['id'], $g, $ch);
                 $pdf->end_run();                  // données techniques en attente, et fin de l'enchaînement à la fin du matériau
             }
+            $pdf->running_title = '';             // pages après les chapitres : en-tête habituel
             if (!empty($fixed['back'])) $pdf->import_fixed($fixed['back']);
             $pdf->render_built('back');
             $pdf->pad_booklet((int) ($photos['end'] ?? 0), (string) ($fixed['inside_back'] ?? ''));
@@ -124,6 +125,8 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     protected $prev_continuous = false;   // le chapitre précédent était « à la suite »
     protected $prev_family = -1;          // type parent du chapitre précédent (0 = sans parent) : une suite « même page » ne change pas de parent
     protected $pending_tech = [];         // données techniques des chapitres « à la suite », imprimées après leurs tableaux de prix
+    /** Sobre : nom du chapitre en cours, écrit dans l'en-tête (titre courant) ; '' = en-tête « Liste de prix / Prix valables dès… ». */
+    protected $running_title = '';
 
     /** Imprime les données techniques mises en attente (fin d'une suite de chapitres). */
     protected function flush_tech() {
@@ -290,12 +293,15 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $this->drawLogo($lx, 9, 34, 13);
             $align = $odd ? 'L' : 'R';
             $this->SetXY($this->lMargin, 10);
+            // Pages d'un chapitre : nom du chapitre (titre courant) au-dessus de « Liste de prix » ; la date de validité reste au pied de page
+            // (décision de Cyril, 11.12.2026). Autres pages (sommaire, notes, pages fixes) : « Liste de prix / Prix valables dès… ».
+            $running = $this->running_title !== '';
             $this->SetFont(self::FONT, 'B', self::FS_SMALL);
             $this->SetTextColor(...self::DARK);
-            $this->Cell($w, 5, $this->cleanStr(mb_strtoupper($this->doc_title, 'UTF-8')), 0, 2, $align);
+            $this->Cell($w, 5, $this->cleanStr(mb_strtoupper($running ? $this->running_title : $this->doc_title, 'UTF-8')), 0, 2, $align);
             $this->SetFont(self::FONT, '', self::FS_SMALL);
             $this->SetTextColor(...self::MID);
-            $this->Cell($w, 4.5, $this->cleanStr($this->doc_subtitle), 0, 0, $align);
+            $this->Cell($w, 4.5, $this->cleanStr($running ? $this->doc_title : $this->doc_subtitle), 0, 0, $align);
             $this->SetDrawColor(225, 227, 231);
             $this->SetLineWidth(0.3);
             $this->Line($this->lMargin, 27, $this->lMargin + $w, 27);
@@ -881,6 +887,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $family = (int) ($ch['parent'] ?? 0);
         if ($cont && $this->prev_continuous && $family === $this->prev_family && $this->PageNo() > 0 && $this->PageBreakTrigger - $this->GetY() >= max(60, $this->continuous_height($ch))) {
             $this->Ln(6);
+            $this->running_title = (string) $ch['name'];     // pour les pages suivantes (l'en-tête de cette page est déjà écrit)
             $this->chapter_pages[$key] = $this->PageNo();
             if (isset($this->links[$key])) $this->SetLink($this->links[$key], $this->GetY(), $this->PageNo());
             $this->resolve_pending();
@@ -907,6 +914,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->prev_continuous = $cont;
         // Un chapitre principal commence sur une page paire (recto-verso) : si la prochaine page est impaire, on insère une page de notes
         if ($main && ($this->PageNo() + 1) % 2 === 1) $this->notes_page();
+        $this->running_title = (string) $ch['name'];
         $this->AddPage();
         $this->chapter_pages[$key] = $this->PageNo();
         if (isset($this->links[$key])) $this->SetLink($this->links[$key], 0, $this->PageNo());
@@ -1363,7 +1371,10 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
 
     /** Page de notes (comme le V02) : titre, grille à carreaux, QR code et lien vers l'application. */
     protected function notes_page() {
+        $running = $this->running_title;
+        $this->running_title = '';                   // page de notes : en-tête habituel, pas le nom du chapitre précédent
         $this->AddPage();
+        $this->running_title = $running;
         $w = $this->usable_width();
         $this->SetFont(self::FONT, 'B', self::FS_TITLE);
         $this->SetTextColor(...self::DARK);
