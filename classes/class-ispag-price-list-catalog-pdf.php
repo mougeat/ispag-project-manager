@@ -748,8 +748,14 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
                 $this->dots($x0 + $this->GetStringWidth($label) + 3, $x0 + $w, $y + 6);
                 $this->SetY($y + 10);
             }
-            foreach ($visible as $ch) {
-                if ($this->GetY() + 8 > $this->PageBreakTrigger) { $this->AddPage(); $this->SetY(33); }
+            $visible = array_values($visible);
+            foreach ($visible as $vi => $ch) {
+                // Un type parent et ses sous-familles restent ensemble : s'ils ne tiennent pas sur la page, tout le bloc passe à la suivante (Cyril, 11.12.2026)
+                $need = 8;
+                if (empty($ch['parent'])) {
+                    for ($j = $vi + 1; isset($visible[$j]) && (int) ($visible[$j]['parent'] ?? 0) === (int) $ch['id']; $j++) $need += 7;
+                }
+                if ($this->GetY() + max(8, $need) > $this->PageBreakTrigger && ($this->GetY() > 34 || $this->GetY() + 8 > $this->PageBreakTrigger)) { $this->AddPage(); $this->SetY(33); }   // bloc plus haut qu'une page : pas de page vide
                 $sub = !empty($ch['parent']);                     // sous-famille : décalée et plus petite sous son type parent
                 $ind = $sub ? 7 : 0;
                 $this->SetFont(self::FONT, $this->clean ? ($sub ? '' : 'B') : 'B', self::FS_BODY);
