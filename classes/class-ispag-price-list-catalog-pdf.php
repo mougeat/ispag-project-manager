@@ -372,7 +372,18 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->SetFillColor(...$this->accent);
         $this->SetTextColor(255);
         $y = 176;
-        foreach ([mb_strtoupper($this->t('cover_1'), 'UTF-8'), mb_strtoupper($this->t('title'), 'UTF-8')] as $line) {
+        if ($this->clean) {
+            // Sobre : « Liste de prix » domine (grand bloc, gras), « Données techniques » dessous en bloc plus petit (décision de Cyril, 11.12.2026)
+            foreach ([[$this->t('title'), self::FS_COVER, 'B', 17, 12], [$this->t('cover_1'), self::FS_TITLE, '', 11, 7.8]] as [$line, $fs, $st, $bh, $by]) {
+                $txt = $this->cleanStr(mb_strtoupper($line, 'UTF-8'));
+                $this->SetFont(self::FONT, $st, $fs);
+                $this->Rect(14, $y, $this->GetStringWidth($txt) + 14, $bh, 'F');
+                $this->Text(21, $y + $by, $txt);
+                $y += $bh + 4;
+            }
+            $y += 4;
+        }
+        foreach ($this->clean ? [] : [mb_strtoupper($this->t('cover_1'), 'UTF-8'), mb_strtoupper($this->t('title'), 'UTF-8')] as $line) {
             $txt = $this->cleanStr($line);
             $this->SetFont(self::FONT, '', self::FS_COVER);
             $w = $this->GetStringWidth($txt) + 14;
