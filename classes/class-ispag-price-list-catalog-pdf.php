@@ -15,7 +15,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     const STRINGS = [
         'fr' => [
             'footer' => 'Modifications réservées, prix sans TVA, valable dès %s', 'quick_offer' => 'Demande d\'offre rapide', 'support' => 'SUPPORT', 'configurator' => 'CONFIGURATEUR APP',
-            'cover_1' => 'Données techniques', 'range' => '%s à %s litres', 'range_one' => '%s litres',
+            'cover_1' => 'Données techniques', 'index' => 'Index des références', 'range' => '%s à %s litres', 'range_one' => '%s litres',
             'title' => 'Liste de prix', 'valid' => 'Prix valables dès le %s', 'excl' => 'Prix en %s, hors TVA', 'toc' => 'Sommaire', 'page' => 'Page',
             'article' => 'Article', 'short' => 'Réf.', 'price' => 'Prix [%s]', 'volume' => 'Volume [l]', 'erp' => 'ErP', 'exchanger' => 'Surface [m²]', 'pressure' => 'Pression [bar]',
             'power' => 'Puissance [kW]', 'immersion' => 'Immersion [mm]', 'exchanger_note' => 'Surface d\'échange : serpentin haut / serpentin bas.', 'accessories' => 'Accessoires', 'for' => 'Pour',
@@ -32,7 +32,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         ],
         'de' => [
             'footer' => 'Änderungen vorbehalten, Preise ohne MwSt., gültig ab %s', 'quick_offer' => 'Schnelle Offertanfrage', 'support' => 'SUPPORT', 'configurator' => 'KONFIGURATOR APP',
-            'cover_1' => 'Technische Daten', 'range' => '%s bis %s Liter', 'range_one' => '%s Liter',
+            'cover_1' => 'Technische Daten', 'index' => 'Referenzverzeichnis', 'range' => '%s bis %s Liter', 'range_one' => '%s Liter',
             'title' => 'Preisliste', 'valid' => 'Preise gültig ab %s', 'excl' => 'Preise in %s, exkl. MwSt.', 'toc' => 'Inhalt', 'page' => 'Seite',
             'article' => 'Artikel', 'short' => 'Ref.', 'price' => 'Preis [%s]', 'volume' => 'Volumen [l]', 'erp' => 'ErP', 'exchanger' => 'Fläche [m²]', 'pressure' => 'Druck [bar]',
             'power' => 'Leistung [kW]', 'immersion' => 'Eintauchtiefe [mm]', 'exchanger_note' => 'Wärmetauscherfläche: oberer / unterer Register.', 'accessories' => 'Zubehör', 'for' => 'Für',
@@ -112,6 +112,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
                 $pdf->end_run();                  // données techniques en attente, et fin de l'enchaînement à la fin du matériau
             }
             $pdf->running_title = '';             // pages après les chapitres : en-tête habituel
+            $pdf->ref_index();
             if (!empty($fixed['back'])) $pdf->import_fixed($fixed['back']);
             $pdf->render_built('back');
             $pdf->pad_booklet((int) ($photos['end'] ?? 0), (string) ($fixed['inside_back'] ?? ''));
@@ -127,6 +128,8 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     protected $pending_tech = [];         // données techniques des chapitres « à la suite », imprimées après leurs tableaux de prix
     /** Sobre : nom du chapitre en cours, écrit dans l'en-tête (titre courant) ; '' = en-tête « Liste de prix / Prix valables dès… ». */
     protected $running_title = '';
+    /** Sobre : réf. du tableau de prix => [page => true], pour l'index des références en fin de livret. */
+    protected $ref_pages = [];
 
     /** Imprime les données techniques mises en attente (fin d'une suite de chapitres). */
     protected function flush_tech() {
@@ -1380,6 +1383,56 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         return [$info[0] * $ratio, $info[1] * $ratio];
     }
 
+    /**
+     * Sobre : index des références après le dernier chapitre (décision de Cyril, 11.12.2026). Chaque réf. du tableau de prix (« ATX 500 »)
+     * avec sa ou ses pages, tri naturel (ATX 200 avant ATX 1000), en 4 colonnes remplies de haut en bas ; autant de pages qu'il faut.
+     */
+    protected function ref_index() {
+        if (!$this->clean || !$this->ref_pages) return;
+        $refs = $this->ref_pages;
+        uksort($refs, 'strnatcasecmp');
+        $this->AddPage();
+        $this->SetFont(self::FONT, 'B', self::FS_TITLE);
+        $this->SetTextColor(...self::DARK);
+        $this->Cell(0, 11, $this->cleanStr($this->t('index')), 0, 1, 'L');
+        $this->Ln(2);
+        $ncol = 4;
+        $gap  = 8;
+        $cw   = ($this->usable_width() - ($ncol - 1) * $gap) / $ncol;
+        $rh   = 4.6;
+        $top  = $this->GetY();
+        $per  = (int) floor(($this->PageBreakTrigger - $top) / $rh);
+        $col  = 0;
+        $i    = 0;
+        $this->SetFont(self::FONT, '', self::FS_TABLE);
+        foreach ($refs as $ref => $pages) {
+            if ($i === $per) {                     // colonne pleine : colonne suivante, ou nouvelle page
+                $i = 0;
+                if (++$col === $ncol) {
+                    $col = 0;
+                    $this->AddPage();
+                    $top = $this->GetY();
+                    $per = (int) floor(($this->PageBreakTrigger - $top) / $rh);
+                    $this->SetFont(self::FONT, '', self::FS_TABLE);
+                }
+            }
+            $x   = $this->lMargin + $col * ($cw + $gap);
+            $y   = $top + $i * $rh;
+            $num = implode(', ', array_keys($pages));
+            $base = $y + $rh * 0.72;                               // ligne de base du texte
+            $this->SetTextColor(...self::DARK);
+            $this->SetFont(self::FONT, 'B', self::FS_TABLE);
+            $nw = $this->GetStringWidth($num);
+            $this->Text($x + $cw - $nw, $base, $num);
+            $this->SetFont(self::FONT, '', self::FS_TABLE);
+            $label = $this->fit((string) $ref, $cw - $nw - 1);   // fit() garde 2 mm de marge
+            $this->Text($x, $base, $label);
+            $this->dots($x + $this->GetStringWidth($label) + 1.5, $x + $cw - $nw - 1.5, $base - 0.3);
+            $i++;
+        }
+        $this->SetTextColor(0);
+    }
+
     /** Page de notes (comme le V02) : titre, grille à carreaux, QR code et lien vers l'application. */
     protected function notes_page() {
         $running = $this->running_title;
@@ -1659,6 +1712,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             if ($has_ref) {
                 $this->SetFont(self::FONT, 'B', self::FS_TABLE);
                 $this->Cell($ref_w, $rh, $this->cleanStr(($r['short'] ?? '') !== '' ? $r['short'] : '-'), 0, 0, 'L');
+                if (($r['short'] ?? '') !== '') $this->ref_pages[(string) $r['short']][$this->PageNo()] = true;   // index des références
             }
             if ($show_title) $this->Cell($title_w, $rh, $this->fit($labels_short[$k], $title_w, self::FS_TABLE), 0, 0, 'L');
             $this->SetFont(self::FONT, '', self::FS_TABLE);
@@ -1722,6 +1776,41 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
 
     const TECH_PER_BLOCK = 9;   // colonnes (articles) par tableau
     const TECH_LABEL_W   = 56;
+    /** Sobre : jusqu'à 12 articles dans un seul tableau, colonne des libellés à la largeur du plus long (40 à 56 mm) : 11 articles (ATX 200 à 5000)
+     *  tiennent sur une page au lieu de deux demi-pages (décision de Cyril, 11.12.2026). */
+    const TECH_PER_BLOCK_CLEAN = 12;
+
+    /**
+     * Sobre : nombre d'articles par tableau, au plus 12, tant que la valeur la plus large (écrite serrée comme tech_row_values()) tient
+     * dans sa colonne avec 1.5 mm d'air ; sinon un article de moins par tableau (11 articles : 11, puis 6 + 5…). Police inchangée.
+     */
+    protected function tech_per_block(array $cols, $lw) {
+        $this->SetFont(self::FONT, '', self::FS_TABLE);
+        $widest = 0;
+        foreach ($this->tech_lines($cols) as $l) {
+            if ($l['type'] !== 'row') continue;
+            foreach ($l['vals'] as $v) {
+                $tight = preg_replace('/\s+(?=[^\p{L}\s])|(?<=[^\p{L}\s])\s+/u', '', (string) $v);
+                $widest = max($widest, $this->GetStringWidth($this->cleanStr($tight)));
+            }
+        }
+        for ($per = min(self::TECH_PER_BLOCK_CLEAN, max(1, count($cols))); $per > self::TECH_PER_BLOCK; $per--) {
+            $n = (int) ceil(count($cols) / (int) ceil(count($cols) / $per));     // articles du plus grand bloc
+            if (($this->usable_width() - $lw) / $n >= $widest + 1.5) return $per;
+        }
+        return self::TECH_PER_BLOCK;
+    }
+
+    /** Largeur de la colonne des libellés : fixe (56 mm) ; sobre : le plus long libellé + marge, entre 40 et 56 mm. */
+    protected function tech_label_width(array $cols) {
+        if (!$this->clean) return self::TECH_LABEL_W;
+        $this->SetFont(self::FONT, '', self::FS_TABLE);
+        $w = $this->GetStringWidth($this->cleanStr('  ' . $this->t('article')));
+        foreach ($this->tech_lines($cols) as $l) {
+            if ($l['type'] === 'row') $w = max($w, $this->GetStringWidth($this->cleanStr('  ' . $l['label'])));
+        }
+        return min(self::TECH_LABEL_W, max(40, ceil($w + 3)));
+    }
 
     /** Nouvelle page « Données techniques » du chapitre : titre + nom du chapitre. */
     protected function tech_heading($name, $sketch_id = 0) {
@@ -1845,7 +1934,9 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
 
     protected function tech_pages($name, array $cols, $sketch_id = 0) {
         $this->tech_heading($name, $sketch_id);
-        $nb_blocks = (int) ceil(count($cols) / self::TECH_PER_BLOCK);            // blocs de même taille (11 articles : 6 + 5, pas 9 + 2)
+        $lw  = $this->tech_label_width($cols);
+        $per = $this->clean ? $this->tech_per_block($cols, $lw) : self::TECH_PER_BLOCK;
+        $nb_blocks = (int) ceil(count($cols) / $per);                             // blocs de même taille (11 articles : 6 + 5, pas 9 + 2)
         foreach (array_chunk($cols, (int) ceil(count($cols) / max(1, $nb_blocks))) as $block) {
             $lines = $this->tech_lines($block);
             if (!$lines) continue;
@@ -1853,7 +1944,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $need = 11 + count($lines) * $rh + 6;
             if ($this->GetY() + $need > $this->PageBreakTrigger) $this->tech_heading($name, $sketch_id);   // croquis répété sur chaque page technique
             $n  = count($block);
-            $cw = ($this->usable_width() - self::TECH_LABEL_W) / $n;
+            $cw = ($this->usable_width() - $lw) / $n;
             $x0 = $this->lMargin;
 
             // En-tête : série (1re ligne) et volume nominal (2e ligne), comme « RET 200 » du V02 ; fond clair, filet rouge dessous
@@ -1865,13 +1956,13 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $this->SetFont(self::FONT, 'B', self::FS_TABLE);
             $this->SetXY($x0, $y);
             $fill = !$this->clean;
-            $this->Cell(self::TECH_LABEL_W, 11, $this->cleanStr('  ' . $this->t('article')), 0, 0, 'L', $fill);
+            $this->Cell($lw, 11, $this->cleanStr('  ' . $this->t('article')), 0, 0, 'L', $fill);
             foreach ($block as $i => $c) {
-                $this->SetXY($x0 + self::TECH_LABEL_W + $i * $cw, $y);
+                $this->SetXY($x0 + $lw + $i * $cw, $y);
                 $this->Cell($cw, 5.5, $this->fit($c['series'], $cw, self::FS_TABLE, 'B'), 0, 0, 'C', $fill);
             }
             foreach ($block as $i => $c) {
-                $this->SetXY($x0 + self::TECH_LABEL_W + $i * $cw, $y + 5.5);
+                $this->SetXY($x0 + $lw + $i * $cw, $y + 5.5);
                 $this->Cell($cw, 5.5, $this->fit($c['vol'], $cw, self::FS_TABLE, 'B'), 0, 0, 'C', $fill);
             }
             $this->SetDrawColor(...$this->accent);
@@ -1900,10 +1991,10 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
                     continue;
                 }
                 $this->SetFont(self::FONT, '', self::FS_TABLE);
-                $this->Cell(self::TECH_LABEL_W, $rh, $this->fit('  ' . $l['label'], self::TECH_LABEL_W, self::FS_TABLE), $bd, 0, 'L');
+                $this->Cell($lw, $rh, $this->fit('  ' . $l['label'], $lw, self::FS_TABLE), $bd, 0, 'L');
                 $this->SetFont(self::FONT, '', self::FS_TABLE);
                 $vals = $this->tech_row_values($l['vals'], $cw);
-                foreach ($vals as $v) $this->Cell($cw, $rh, $this->fit($v !== '' ? $v : '-', $cw, self::FS_TABLE), $bd, 0, 'C');
+                foreach ($vals as $v) $this->Cell($cw, $rh, $this->fit($v !== '' ? $v : '-', $cw + ($this->clean ? 0.5 : 0), self::FS_TABLE), $bd, 0, 'C');   // sobre : valeur centrée, 0.75 mm d'air de chaque côté suffit
                 $this->Ln($rh);
             }
             $this->table_frame($x0, $seg, $this->usable_width(), $this->GetY());
