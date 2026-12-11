@@ -22,7 +22,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             'material' => ['v4a' => 'Inox', 'enamel' => 'Émaillé', 's235jr' => 'Acier', '' => 'Autres'],
             'notes_title' => ['NOTES', 'TECHNIQUES'], 'notes_online' => 'CONFIGURATEUR EN LIGNE', 'notes_text' => 'Plans et fiches techniques sur',
             'tech_title' => 'Données techniques', 'tech_dim' => 'Dimensions', 'tech_conn' => 'Raccords',
-            'tech' => ['volume' => 'Volume [l]', 'pressure' => 'Pression nominale [bar]', 'exchanger' => 'Surface d\'échange [m²]', 'erp' => 'Classe ErP',
+            'tech' => ['volume' => 'Volume [l]', 'pressure' => 'Pression nominale [bar]', 'exchanger' => 'Surface d\'échange [m²]', 'ex_upper' => 'Surface d\'échange haut [m²]', 'ex_lower' => 'Surface d\'échange bas [m²]', 'erp' => 'Classe ErP',
                        'd_in' => 'Ød [mm]', 'd_out' => 'ØD [mm]', 'height' => 'Hauteur [mm]', 'tilt' => 'Côte de basculement [mm]', 'weight' => 'Poids à vide [kg]', 'flange' => 'Bride de révision'],
             'conn' => ['cold_water_in_u_hot_out' => 'Eau froide / eau chaude', 'hp_exchanger' => 'Échangeur PAC', 'hp_and_solar_exchangers' => 'Échangeurs PAC et solaire',
                        'primary_exchanger' => 'Échangeur primaire', 'upper_exchanger' => 'Échangeur haut', 'lower_solar_exchanger' => 'Échangeur bas (solaire)', 'exchangers' => 'Échangeurs',
@@ -39,7 +39,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             'material' => ['v4a' => 'Edelstahl', 'enamel' => 'Emailliert', 's235jr' => 'Stahl', '' => 'Andere'],
             'notes_title' => ['TECHNISCHE', 'NOTIZEN'], 'notes_online' => 'ONLINE-KONFIGURATOR', 'notes_text' => 'Pläne und technische Datenblätter auf',
             'tech_title' => 'Technische Daten', 'tech_dim' => 'Abmessungen', 'tech_conn' => 'Anschlüsse',
-            'tech' => ['volume' => 'Volumen [l]', 'pressure' => 'Nenndruck [bar]', 'exchanger' => 'Wärmetauscherfläche [m²]', 'erp' => 'ErP-Klasse',
+            'tech' => ['volume' => 'Volumen [l]', 'pressure' => 'Nenndruck [bar]', 'exchanger' => 'Wärmetauscherfläche [m²]', 'ex_upper' => 'Wärmetauscherfläche oben [m²]', 'ex_lower' => 'Wärmetauscherfläche unten [m²]', 'erp' => 'ErP-Klasse',
                        'd_in' => 'Ød [mm]', 'd_out' => 'ØD [mm]', 'height' => 'Höhe [mm]', 'tilt' => 'Kippmass [mm]', 'weight' => 'Leergewicht [kg]', 'flange' => 'Revisionsflansch'],
             'conn' => ['cold_water_in_u_hot_out' => 'Kaltwasser / Warmwasser', 'hp_exchanger' => 'Wärmetauscher WP', 'hp_and_solar_exchangers' => 'Wärmetauscher WP und Solar',
                        'primary_exchanger' => 'Primärwärmetauscher', 'upper_exchanger' => 'Oberer Wärmetauscher', 'lower_solar_exchanger' => 'Unterer Wärmetauscher (Solar)', 'exchangers' => 'Wärmetauscher',
@@ -1653,7 +1653,14 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             return array_filter($vals, function ($v) { return $v !== ''; }) ? ['type' => 'row', 'label' => $label, 'vals' => $vals] : null;
         };
         $out = [];
-        foreach ($this->clean ? ['volume', 'pressure', 'exchanger', 'weight'] : ['volume', 'pressure', 'exchanger', 'erp', 'weight'] as $k) {   // sobre : ErP est déjà dans le tableau de prix
+        // Surface d'échange : dès qu'un article du tableau a deux serpentins, deux lignes « haut » et « bas » (un « 1.0 / 2.4 » ne dit pas lequel est
+        // lequel) ; un article à un seul serpentin met sa valeur sur la ligne saisie. Sinon une seule ligne.
+        $both = false;
+        foreach ($cols as $c) if ($get($c, 'ex_upper') !== '' && $get($c, 'ex_lower') !== '') { $both = true; break; }
+        $ex   = $both ? ['ex_upper', 'ex_lower'] : ['exchanger'];
+        $keys = $this->clean ? ['volume', 'pressure', 'EX', 'weight'] : ['volume', 'pressure', 'EX', 'erp', 'weight'];   // sobre : ErP est déjà dans le tableau de prix
+        array_splice($keys, 2, 1, $ex);
+        foreach ($keys as $k) {
             if ($r = $row($labels[$k], function ($c) use ($get, $k) { return $get($c, $k); })) $out[] = $r;
         }
         $sec = [];
