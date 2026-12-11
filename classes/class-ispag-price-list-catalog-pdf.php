@@ -925,7 +925,10 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         }
 
         // Photo du type (médiathèque) dans un cadre arrondi avec ombre, à droite du titre et de la description
-        $photo = $cont ? null : $this->photo_file($ch['image_id'] ?? 0, 53);   // chapitre « à la suite » : la photo est à gauche du tableau
+        // Chapitre « à la suite » : la photo est à gauche du tableau, sauf pour un article avec données techniques (accumulateurs PF 4 / 6 bar) :
+        // grande photo à droite du titre comme les autres articles (décision de Cyril, 11.12.2026)
+        $side  = $cont && empty($ch['tech']);
+        $photo = $side ? null : $this->photo_file($ch['image_id'] ?? 0, 53);
         $top   = $this->GetY();
         $text_w = 0;                       // 0 = jusqu'à la marge droite
         $bottom = $top;
@@ -954,7 +957,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         if ($this->GetY() < $bottom) $this->SetY($bottom);
         $this->SetX($this->lMargin);
         $this->SetTextColor(0);
-        $this->chapter_body($ch, $cont, $cont);
+        $this->chapter_body($ch, $cont, $side);
         if (isset($photo['tmp'])) @unlink($photo['tmp']);
     }
 
