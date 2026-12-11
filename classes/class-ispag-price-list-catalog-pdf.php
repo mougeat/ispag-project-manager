@@ -885,11 +885,15 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $this->prev_continuous = true;
             return;
         }
+        // Article principal (chapitre avec données techniques) coché « à la suite » qui ouvre une nouvelle suite (premier de son type parent,
+        // ex. accumulateur PF 4 bar) : mêmes règles qu'un chapitre normal, page paire et données techniques en attente imprimées avant
+        // (décision de Cyril, 11.12.2026). Le 6 bar (même parent, nouvelle page faute de place) et les corps de chauffe (sans données techniques) n'y sont pas soumis.
+        $main = !$cont || (!empty($ch['tech']) && !($this->prev_continuous && $family === $this->prev_family));
         $this->prev_family = $family;
-        if (!$cont) $this->flush_tech();      // un chapitre normal ferme la suite : on imprime les données techniques en attente (page pleine : la suite continue sur la page suivante)
+        if ($main) $this->flush_tech();       // un chapitre principal ferme la suite : on imprime les données techniques en attente (page pleine : la suite continue sur la page suivante)
         $this->prev_continuous = $cont;
-        // Un chapitre commence sur une page paire (recto-verso) : si la prochaine page est impaire, on insère une page de notes (sauf chapitre « à la suite »)
-        if (!$cont && ($this->PageNo() + 1) % 2 === 1) $this->notes_page();
+        // Un chapitre principal commence sur une page paire (recto-verso) : si la prochaine page est impaire, on insère une page de notes
+        if ($main && ($this->PageNo() + 1) % 2 === 1) $this->notes_page();
         $this->AddPage();
         $this->chapter_pages[$key] = $this->PageNo();
         if (isset($this->links[$key])) $this->SetLink($this->links[$key], 0, $this->PageNo());
