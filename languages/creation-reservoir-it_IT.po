@@ -4010,11 +4010,11 @@ msgstr "ID della trattativa mancante"
 msgid "Order generated"
 msgstr "Ordine generato"
 
-#: classes/class-ispag-reference-tables.php:587
+#: classes/class-ispag-reference-tables.php:607
 msgid "Other"
 msgstr "Altro"
 
-#: classes/class-ispag-reference-tables.php:607
+#: classes/class-ispag-reference-tables.php:627
 msgid "Enamel"
 msgstr "Smalto"
 
@@ -4051,12 +4051,12 @@ msgid "Cold water inlet / hot water outlet"
 msgstr "Ingresso acqua fredda / uscita ACS"
 
 #: classes/class-ispag-standard-article-description.php:216
-msgid "Cold water inlet"
-msgstr "Ingresso acqua fredda"
+msgid "Cold water"
+msgstr "Acqua fredda"
 
 #: classes/class-ispag-standard-article-description.php:217
-msgid "Hot water outlet"
-msgstr "Uscita acqua calda"
+msgid "Hot water"
+msgstr "Acqua calda"
 
 #: classes/class-ispag-standard-article-description.php:218
 msgid "Recirculation"
