@@ -1351,7 +1351,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         return $min === $max ? sprintf($this->t('range_one'), $f($min)) : sprintf($this->t('range'), $f($min), $f($max));
     }
 
-    /** Titre du chapitre : nom en gros + plage de volume en rouge sur la même ligne si ça tient, sinon la plage dessous (sobre : toujours dessous, en gris, plus petite). */
+    /** Titre du chapitre : nom en gros + plage de volume en rouge sur la même ligne si ça tient, sinon la plage dessous (sobre : à droite en gris, plus petite ; dessous si le titre est trop long). */
     protected function chapter_title($name, $range, $w) {
         $name_c  = $this->cleanStr($name);
         $range_c = $this->cleanStr($range);
@@ -1360,7 +1360,23 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         // Taille fixe : nom et plage sur une ligne s'ils tiennent, sinon le nom passe à la ligne et la plage dessous
         $fs = self::FS_TITLE;
         if ($this->clean) {
-            // Sobre : plage toujours sous le titre, en gris et plus petite, pour ne pas concurrencer le nom (décision de Cyril, 11.12.2026)
+            // Sobre : plage à droite du titre, sur la même ligne, en gris et plus petite (9.5 pt), alignée sur la ligne de base du titre
+            // (décision de Cyril, 11.12.2026, après un essai sous le titre). Titre trop long pour les deux : la plage passe dessous.
+            $this->SetFont(self::FONT, '', self::FS_BODY);
+            $rw = $range_c !== '' ? $this->GetStringWidth($range_c) : 0;
+            $this->SetFont(self::FONT, 'B', $fs);
+            if ($range_c !== '' && $this->GetStringWidth($name_c) + 4 + $rw <= $w) {
+                $base = $y + $fs * 0.3528 * 0.85 + 1;
+                $nw = $this->GetStringWidth($name_c);
+                $this->SetTextColor(...self::DARK);
+                $this->Text($x, $base, $name_c);
+                $this->SetFont(self::FONT, '', self::FS_BODY);
+                $this->SetTextColor(...self::MID);
+                $this->Text($x + $nw + 4, $base, $range_c);
+                $this->SetY($y + $fs * 0.3528 * 1.15 + 3);
+                $this->SetTextColor(0);
+                return;
+            }
             $this->SetFont(self::FONT, 'B', $fs);
             $this->SetTextColor(...self::DARK);
             $this->MultiCell($w, 9, $name_c, 0, 'L');
