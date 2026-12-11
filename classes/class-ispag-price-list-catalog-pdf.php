@@ -815,8 +815,9 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             return;
         }
         // Chapitre « à la suite » (petits chapitres : corps de chauffe, accessoires, divers) : il reste sur la page du chapitre précédent
-        // s'il est « à la suite » lui aussi et qu'il reste de la place (60 mm au moins) ; sinon nouvelle page, sans règle de la page paire
-        if ($cont && $this->prev_continuous && $this->PageNo() > 0 && $this->PageBreakTrigger - $this->GetY() >= 60) {
+        // s'il est « à la suite » lui aussi et qu'il reste de la place (60 mm au moins, et tout le titre + tableau de prix) ; sinon nouvelle page, sans
+        // règle de la page paire. Un tableau qui tiendrait sur une page n'est ainsi plus coupé (ex. accumulateur 6 bar après le 4 bar, 11.12.2026).
+        if ($cont && $this->prev_continuous && $this->PageNo() > 0 && $this->PageBreakTrigger - $this->GetY() >= max(60, $this->continuous_height($ch))) {
             $this->Ln(6);
             $this->chapter_pages[$key] = $this->PageNo();
             if (isset($this->links[$key])) $this->SetLink($this->links[$key], $this->GetY(), $this->PageNo());
@@ -901,6 +902,27 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->SetTextColor(0);
         $this->chapter_body($ch, $cont, $cont);
         if (isset($photo['tmp'])) @unlink($photo['tmp']);
+    }
+
+    /**
+     * Hauteur (mm, estimée un peu large) d'un chapitre « à la suite » posé sur la page en cours : espace, titre, description, tableau de prix
+     * (ou photo à sa gauche si elle est plus haute). Les accessoires partent de toute façon sur une nouvelle page, ils ne comptent pas.
+     */
+    protected function continuous_height(array $ch) {
+        $w = $this->usable_width();
+        $this->SetFont(self::FONT, 'B', self::FS_TITLE);
+        $h = 6 + max(9, $this->wrapped_height((string) $ch['name'], $w, 9));
+        if ((string) $ch['description'] !== '') {
+            $this->SetFont(self::FONT, '', self::FS_BODY);
+            $h += $this->wrapped_height((string) $ch['description'], $w, 4.8) + 2 + 4.8;   // + une ligne de marge : MultiCell coupe un peu autrement
+        }
+        $n = count($ch['rows'] ?? []);
+        if ($n) {
+            $table = $this->clean ? 7 + 0.6 + $n * 7.4 + 1.5 + 5 + 5 : 7.5 + $n * 6.6 + 1.5 + 5 + 3;   // en-tête, lignes, note éventuelle, espace
+            $photo = (int) ($ch['image_id'] ?? 0) ? 34 + 5 + 4 : 0;                                 // cadre photo de table_with_photo (au plus)
+            $h += max($table, $photo);
+        }
+        return $h;
     }
 
     /** Tableau de prix du chapitre, accessoires liés, puis données techniques. */
