@@ -17,12 +17,13 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             'footer' => 'Modifications réservées, prix sans TVA, valable dès %s', 'quick_offer' => 'Demande d\'offre rapide', 'support' => 'SUPPORT', 'configurator' => 'CONFIGURATEUR APP',
             'cover_1' => 'Données techniques', 'index' => 'Index des références',
             'guide' => [
-                'title' => 'Guide de choix : volume d\'eau chaude',
+                'eyebrow' => 'Guide de choix', 'title' => 'Volume d\'eau chaude',
                 'intro' => 'Besoins journaliers en eau chaude à 60 °C, par personne, selon la norme SIA 385/3 (sans pertes de circulation).',
-                'head'  => ['Logement', 'Minimum', 'Moyen', 'Élevé'], 'unit' => 'litres par personne et par jour',
-                'rows'  => ['Maison individuelle, PPE : standard simple', 'Maison individuelle, PPE : standard moyen', 'Maison individuelle, PPE : standard élevé', 'Immeuble locatif : standard général', 'Immeuble locatif : haut de gamme'],
+                'steps' => [['Nombre de personnes', 'Occupants prévus du logement.'], ['Standard du logement', 'Repérez la ligne dans le tableau, colonne « Élevé ».'], ['Besoin journalier', 'Personnes × valeur = litres à 60 °C par jour.']],
+                'head'  => ['l / personne / jour', 'Minimum', 'Moyen', 'Élevé'],
+                'groups' => [['Maison individuelle, PPE', ['Standard simple', 'Standard moyen', 'Standard élevé']], ['Immeuble locatif', ['Standard général', 'Haut de gamme']]],
+                'example_label' => 'Exemple', 'example' => '4 personnes, maison individuelle de standard moyen', 'example_calc' => '4 × 50 l = 200 l par jour à 60 °C',
                 'notes' => ['Minimum : valeur à atteindre dans tous les cas. Moyen : base du calcul des besoins annuels en eau et en énergie. Élevé : base du dimensionnement du volume et de la puissance.',
-                            'Exemple : 4 personnes, maison individuelle de standard moyen, valeur élevée : 4 × 50 = 200 litres par jour à 60 °C.',
                             'Installations avec circulation d\'eau chaude : ajouter les pertes de circulation.',
                             'Extrait de la norme SIA 385/3 ; son application suppose la connaissance de l\'ensemble de la norme. Le dimensionnement définitif relève du planificateur.'],
             ],
@@ -45,12 +46,13 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             'footer' => 'Änderungen vorbehalten, Preise ohne MwSt., gültig ab %s', 'quick_offer' => 'Schnelle Offertanfrage', 'support' => 'SUPPORT', 'configurator' => 'KONFIGURATOR APP',
             'cover_1' => 'Technische Daten', 'index' => 'Referenzverzeichnis',
             'guide' => [
-                'title' => 'Auswahlhilfe: Warmwasservolumen',
+                'eyebrow' => 'Auswahlhilfe', 'title' => 'Warmwasservolumen',
                 'intro' => 'Täglicher Warmwasserbedarf bei 60 °C pro Person nach Norm SIA 385/3 (ohne Zirkulationsverluste).',
-                'head'  => ['Wohnung', 'Minimum', 'Mittel', 'Hoch'], 'unit' => 'Liter pro Person und Tag',
-                'rows'  => ['Einfamilienhaus, Stockwerkeigentum: einfacher Standard', 'Einfamilienhaus, Stockwerkeigentum: mittlerer Standard', 'Einfamilienhaus, Stockwerkeigentum: gehobener Standard', 'Mietwohnungsbau: allgemeiner Standard', 'Mietwohnungsbau: gehobener Standard'],
+                'steps' => [['Anzahl Personen', 'Vorgesehene Bewohner der Wohnung.'], ['Wohnungsstandard', 'Zeile in der Tabelle suchen, Spalte «Hoch».'], ['Tagesbedarf', 'Personen × Wert = Liter bei 60 °C pro Tag.']],
+                'head'  => ['l / Person / Tag', 'Minimum', 'Mittel', 'Hoch'],
+                'groups' => [['Einfamilienhaus, Stockwerkeigentum', ['Einfacher Standard', 'Mittlerer Standard', 'Gehobener Standard']], ['Mietwohnungsbau', ['Allgemeiner Standard', 'Gehobener Standard']]],
+                'example_label' => 'Beispiel', 'example' => '4 Personen, Einfamilienhaus mit mittlerem Standard', 'example_calc' => '4 × 50 l = 200 l pro Tag bei 60 °C',
                 'notes' => ['Minimum: in jedem Fall einzuhaltender Wert. Mittel: Grundlage für den jährlichen Wasser- und Energiebedarf. Hoch: Grundlage für die Bemessung von Volumen und Leistung.',
-                            'Beispiel: 4 Personen, Einfamilienhaus mit mittlerem Standard, hoher Wert: 4 × 50 = 200 Liter pro Tag bei 60 °C.',
                             'Anlagen mit Warmwasserzirkulation: Zirkulationsverluste hinzurechnen.',
                             'Auszug aus der Norm SIA 385/3; ihre Anwendung setzt die Kenntnis der gesamten Norm voraus. Die definitive Bemessung ist Sache des Planers.'],
             ],
@@ -1483,45 +1485,105 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $g = self::STRINGS[$this->lang]['guide'] ?? null;
         if (!$g) return;
         $this->AddPage();
-        $w = $this->usable_width();
+        $w  = $this->usable_width();
+        $x0 = $this->lMargin;
+        // Même ouverture qu'un chapitre : sur-titre gris + court filet rouge, titre, texte d'introduction
+        $this->section_eyebrow($g['eyebrow']);
         $this->SetFont(self::FONT, 'B', self::FS_TITLE);
         $this->SetTextColor(...self::DARK);
         $this->MultiCell($w, 9, $this->cleanStr($g['title']), 0, 'L');
-        $this->Ln(1);
         $this->SetFont(self::FONT, '', self::FS_BODY);
         $this->SetTextColor(...self::MID);
         $this->MultiCell($w, 4.8, $this->cleanStr($g['intro']), 0, 'L');
-        $this->Ln(5);
-        // Tableau : logement à gauche, trois valeurs à droite ; en-tête en petites capitales grises, filet rouge, lignes fines
-        $vw = 26;
+        $this->Ln(8);
+
+        // Trois étapes côte à côte : grand chiffre rouge, intitulé en gras, une ligne d'explication
+        $gap = 8;
+        $sw  = ($w - 2 * $gap) / 3;
+        $top = $this->GetY();
+        $bottom = $top;
+        foreach ($g['steps'] as $i => [$label, $text]) {
+            $sx = $x0 + $i * ($sw + $gap);
+            $this->SetFont(self::FONT, 'B', self::FS_COVER);
+            $this->SetTextColor(...$this->accent);
+            $this->Text($sx, $top + 9, (string) ($i + 1));
+            $this->SetXY($sx + 10, $top + 1.5);
+            $this->SetFont(self::FONT, 'B', self::FS_BODY);
+            $this->SetTextColor(...self::DARK);
+            $this->MultiCell($sw - 10, 4.8, $this->cleanStr($label), 0, 'L');
+            $this->SetX($sx + 10);
+            $this->SetFont(self::FONT, '', self::FS_TABLE);
+            $this->SetTextColor(...self::MID);
+            $this->MultiCell($sw - 10, 4.2, $this->cleanStr($text), 0, 'L');
+            $bottom = max($bottom, $this->GetY());
+        }
+        $this->SetY($bottom + 8);
+
+        // Tableau dans le style des données techniques : en-tête, filet rouge, lignes de groupe sur fond gris, colonne « Élevé » mise en avant
+        $vw = 30;
         $lw = $w - 3 * $vw;
-        $x0 = $this->lMargin;
+        $rh = 7.4;
+        $this->SetX($x0);
         $this->SetFont(self::FONT, 'B', self::FS_SMALL);
-        $this->SetTextColor(...self::MID);
-        foreach ($g['head'] as $i => $h) $this->Cell($i === 0 ? $lw : $vw, 6, $this->cleanStr(mb_strtoupper($h, 'UTF-8')), 0, 0, $i === 0 ? 'L' : 'C');
-        $this->Ln(6);
+        foreach ($g['head'] as $i => $h) {
+            $this->SetTextColor(...($i === 3 ? $this->accent : self::MID));
+            $this->Cell($i === 0 ? $lw : $vw, 7, $this->cleanStr($i === 0 ? $h : mb_strtoupper($h, 'UTF-8')), 0, 0, $i === 0 ? 'L' : 'C');
+        }
+        $this->Ln(7);
         $this->SetDrawColor(...$this->accent);
         $this->SetLineWidth(0.4);
         $this->Line($x0, $this->GetY(), $x0 + $w, $this->GetY());
         $this->SetLineWidth(0.2);
         $this->SetDrawColor(...self::LINE);
-        foreach ($g['rows'] as $r => $label) {
+        $r = 0;
+        foreach ($g['groups'] as [$group, $rows]) {
             $this->SetX($x0);
-            $this->SetFont(self::FONT, '', self::FS_TABLE);
-            $this->SetTextColor(...self::DARK);
-            $this->Cell($lw, 7.4, $this->fit($label, $lw), 'B', 0, 'L');
+            $this->SetFillColor(...self::SECTION_GREY);
             $this->SetFont(self::FONT, 'B', self::FS_TABLE);
-            foreach (self::GUIDE_SIA_385_3[$r] as $v) $this->Cell($vw, 7.4, (string) $v, 'B', 0, 'C');
-            $this->Ln(7.4);
+            $this->SetTextColor(...$this->accent);
+            $this->Cell($w, 6, $this->cleanStr('  ' . $group), 0, 1, 'L', true);
+            foreach ($rows as $label) {
+                $vals = self::GUIDE_SIA_385_3[$r++];
+                $this->SetX($x0);
+                $this->SetFont(self::FONT, '', self::FS_TABLE);
+                $this->SetTextColor(...self::DARK);
+                $this->Cell($lw, $rh, $this->fit('  ' . $label, $lw), 'B', 0, 'L');
+                foreach ($vals as $k => $v) {
+                    $this->SetFont(self::FONT, $k === 2 ? 'B' : '', $k === 2 ? self::FS_BODY : self::FS_TABLE);
+                    $this->SetTextColor(...($k === 2 ? self::DARK : self::MID));
+                    $this->Cell($vw, $rh, (string) $v, 'B', 0, 'C');
+                }
+                $this->Ln($rh);
+            }
         }
+        $this->Ln(8);
+
+        // Exemple dans un bandeau gris : contexte en petit, calcul en gras
+        $by = $this->GetY();
+        $this->SetFillColor(...self::SECTION_GREY);
+        $this->Rect($x0, $by, $w, 18, 'F');
+        $this->SetDrawColor(...$this->accent);
+        $this->SetLineWidth(0.7);
+        $this->Line($x0, $by, $x0, $by + 18);
+        $this->SetLineWidth(0.2);
+        $this->SetDrawColor(...self::LINE);
+        $this->SetXY($x0 + 6, $by + 3);
+        $this->SetFont(self::FONT, 'B', self::FS_SMALL);
+        $this->SetTextColor(...self::MID);
+        $this->Cell($w - 12, 4.5, $this->cleanStr(mb_strtoupper($g['example_label'], 'UTF-8') . '  ·  ' . $g['example']), 0, 2, 'L');
+        $this->SetXY($x0 + 6, $by + 9);
+        $this->SetFont(self::FONT, 'B', self::FS_SUBTITLE);
+        $this->SetTextColor(...self::DARK);
+        $this->Cell($w - 12, 7, $this->cleanStr($g['example_calc']), 0, 1, 'L');
+        $this->SetY($by + 18 + 8);
+
+        // Notes sous l'exemple, en petit
         $this->SetFont(self::FONT, '', self::FS_SMALL);
         $this->SetTextColor(...self::MID);
-        $this->Cell($w, 6, $this->cleanStr($g['unit']), 0, 1, 'R');
-        $this->Ln(4);
-        $this->SetFont(self::FONT, '', self::FS_BODY);
         foreach ($g['notes'] as $n) {
-            $this->MultiCell($w, 4.8, $this->cleanStr($n), 0, 'L');
-            $this->Ln(2);
+            $this->SetX($x0);
+            $this->MultiCell($w, 3.8, $this->cleanStr($n), 0, 'L');
+            $this->Ln(1.5);
         }
         $this->SetTextColor(0);
     }
