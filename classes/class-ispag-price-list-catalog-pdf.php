@@ -749,14 +749,21 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
                 $this->SetY($y + 10);
             }
             $visible = array_values($visible);
+            // Interlignes serrés pour que le sommaire tienne sur une page (Cyril, 11.12.2026) : chapitre 6.4 mm précédé de 2.2 mm d'air, sous-chapitre 5.2 mm.
+            // Police inchangée.
+            $rh_main = 6.4;
+            $rh_sub  = 5.2;
+            $gap     = 2.2;
             foreach ($visible as $vi => $ch) {
-                // Un type parent et ses sous-familles restent ensemble : s'ils ne tiennent pas sur la page, tout le bloc passe à la suivante (Cyril, 11.12.2026)
-                $need = 8;
-                if (empty($ch['parent'])) {
-                    for ($j = $vi + 1; isset($visible[$j]) && (int) ($visible[$j]['parent'] ?? 0) === (int) $ch['id']; $j++) $need += 7;
-                }
-                if ($this->GetY() + max(8, $need) > $this->PageBreakTrigger && ($this->GetY() > 34 || $this->GetY() + 8 > $this->PageBreakTrigger)) { $this->AddPage(); $this->SetY(33); }   // bloc plus haut qu'une page : pas de page vide
                 $sub = !empty($ch['parent']);                     // sous-famille : décalée et plus petite sous son type parent
+                if (!$sub && $vi > 0) $this->SetY($this->GetY() + $gap);
+                // Un type parent et ses sous-familles restent ensemble : s'ils ne tiennent pas sur la page, tout le bloc passe à la suivante (Cyril, 11.12.2026)
+                $need = $sub ? $rh_sub : $rh_main;
+                if (!$sub) {
+                    for ($j = $vi + 1; isset($visible[$j]) && (int) ($visible[$j]['parent'] ?? 0) === (int) $ch['id']; $j++) $need += $rh_sub;
+                }
+                if ($this->GetY() + $need > $this->PageBreakTrigger && ($this->GetY() > 34 || $this->GetY() + $rh_main > $this->PageBreakTrigger)) { $this->AddPage(); $this->SetY(33); }   // bloc plus haut qu'une page : pas de page vide
+                $rh = $sub ? $rh_sub : $rh_main;
                 $ind = $sub ? 7 : 0;
                 $this->SetFont(self::FONT, $this->clean ? ($sub ? '' : 'B') : 'B', self::FS_BODY);
                 $this->SetTextColor($sub ? 90 : 0);
@@ -766,14 +773,14 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
                 $nw   = $this->GetStringWidth($name);
                 $y    = $this->GetY();
                 $this->SetX($x0 + $ind);
-                $this->Cell($nw + 1, 7, $name, 0, 0, 'L', false, $this->links[$key]);
+                $this->Cell($nw + 1, $rh, $name, 0, 0, 'L', false, $this->links[$key]);
                 $num = isset($pages[$key]) ? (string) $pages[$key] : '';
                 // Pointillés entre le nom et le numéro (sobre : ils s'arrêtent juste avant le numéro, aligné à droite)
                 $dots_end = $this->clean ? $x0 + $w - max(4, $this->GetStringWidth($num)) - 2 : $x0 + $w - $pw - 1;
-                $this->dots($x0 + $ind + $nw + 3, $dots_end, $y + 5.2);
+                $this->dots($x0 + $ind + $nw + 3, $dots_end, $y + $rh / 2 + 1.7);   // sur la ligne de base du texte centré
                 $this->SetXY($x0 + $w - $pw, $y);
-                $this->Cell($pw, 7, $num, 0, 1, 'R', false, $this->links[$key]);
-                $this->SetY($y + ($sub ? 7 : 8));
+                $this->Cell($pw, $rh, $num, 0, 1, 'R', false, $this->links[$key]);
+                $this->SetY($y + $rh);
             }
             $this->Ln(4);
         }
