@@ -1385,7 +1385,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
 
     /**
      * Sobre : index des références après le dernier chapitre (décision de Cyril, 11.12.2026). Chaque réf. du tableau de prix (« ATX 500 »)
-     * avec sa ou ses pages, tri naturel (ATX 200 avant ATX 1000), en 4 colonnes remplies de haut en bas ; autant de pages qu'il faut.
+     * avec sa ou ses pages (cliquables), tri naturel (ATX 200 avant ATX 1000), en 4 colonnes remplies de haut en bas ; autant de pages qu'il faut.
      */
     protected function ref_index() {
         if (!$this->clean || !$this->ref_pages) return;
@@ -1424,6 +1424,17 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $this->SetFont(self::FONT, 'B', self::FS_TABLE);
             $nw = $this->GetStringWidth($num);
             $this->Text($x + $cw - $nw, $base, $num);
+            // Chaque numéro de page est un lien vers sa page (décision de Cyril, 11.12.2026)
+            $nx = $x + $cw - $nw;
+            foreach (array_keys($pages) as $k => $pg) {
+                $part = ($k > 0 ? ', ' : '') . $pg;
+                $pw   = $this->GetStringWidth($part);
+                $sep  = $k > 0 ? $this->GetStringWidth(', ') : 0;
+                $link = $this->AddLink();
+                $this->SetLink($link, 0, $pg);
+                $this->Link($nx + $sep, $y, $pw - $sep, $rh, $link);
+                $nx += $pw;
+            }
             $this->SetFont(self::FONT, '', self::FS_TABLE);
             $label = $this->fit((string) $ref, $cw - $nw - 1);   // fit() garde 2 mm de marge
             $this->Text($x, $base, $label);
