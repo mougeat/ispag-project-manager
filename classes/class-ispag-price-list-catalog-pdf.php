@@ -1304,7 +1304,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         return $min === $max ? sprintf($this->t('range_one'), $f($min)) : sprintf($this->t('range'), $f($min), $f($max));
     }
 
-    /** Titre du chapitre : nom en gros + plage de volume en rouge sur la même ligne si ça tient, sinon la plage dessous. */
+    /** Titre du chapitre : nom en gros + plage de volume en rouge sur la même ligne si ça tient, sinon la plage dessous (sobre : toujours dessous, en gris, plus petite). */
     protected function chapter_title($name, $range, $w) {
         $name_c  = $this->cleanStr($name);
         $range_c = $this->cleanStr($range);
@@ -1312,6 +1312,20 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $y = $this->GetY();
         // Taille fixe : nom et plage sur une ligne s'ils tiennent, sinon le nom passe à la ligne et la plage dessous
         $fs = self::FS_TITLE;
+        if ($this->clean) {
+            // Sobre : plage toujours sous le titre, en gris et plus petite, pour ne pas concurrencer le nom (décision de Cyril, 11.12.2026)
+            $this->SetFont(self::FONT, 'B', $fs);
+            $this->SetTextColor(...self::DARK);
+            $this->MultiCell($w, 9, $name_c, 0, 'L');
+            if ($range_c !== '') {
+                $this->SetFont(self::FONT, '', self::FS_BODY);
+                $this->SetTextColor(...self::MID);
+                $this->Cell($w, 5, $range_c, 0, 1, 'L');
+                $this->Ln(1);
+            }
+            $this->SetTextColor(0);
+            return;
+        }
         if ($range_c !== '') {
             $this->SetFont(self::FONT, '', self::FS_SUBTITLE);
             $rw = $this->GetStringWidth($range_c);
