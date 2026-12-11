@@ -213,8 +213,8 @@ class ISPAG_Standard_Article_Description {
     private static function connection_labels() {
         return [
             'cold_water_in_u_hot_out' => __('Cold water inlet / hot water outlet', 'creation-reservoir'),
-            'cold_water_in'           => __('Cold water inlet', 'creation-reservoir'),
-            'hot_water_out'           => __('Hot water outlet', 'creation-reservoir'),
+            'cold_water_in'           => __('Cold water', 'creation-reservoir'),
+            'hot_water_out'           => __('Hot water', 'creation-reservoir'),
             'recirculation'           => __('Recirculation', 'creation-reservoir'),
             'drain'                   => __('Drain', 'creation-reservoir'),
             'service'                 => __('Service connection', 'creation-reservoir'),

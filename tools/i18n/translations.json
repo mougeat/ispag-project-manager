@@ -51109,5 +51109,23 @@
       "%d pz ricevuto (data non registrata)",
       "%d pz ricevuti (data non registrata)"
     ]
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Cold water",
+    "msgid_plural": "",
+    "fr": "Eau froide",
+    "de": "Kaltwasser",
+    "it": "Acqua fredda"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Hot water",
+    "msgid_plural": "",
+    "fr": "Eau chaude",
+    "de": "Warmwasser",
+    "it": "Acqua calda"
   }
 ]

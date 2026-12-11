@@ -412,10 +412,8 @@ class ISPAG_Reference_Tables {
             ['bent_tube', 'accessory', 'Bent tube', ['fr' => 'Tube coudé', 'de' => 'Gebogenes Rohr', 'it' => 'Tubo curvo']],
             ['deflector_plate', 'accessory', 'Deflector plate', ['fr' => 'Tôle de déflexion', 'de' => 'Prallblech', 'it' => 'Lamiera deflettrice']],
             ['cold_water_in_u_hot_out', 'port', 'Cold water inlet / hot water outlet', ['fr' => 'Entrée eau froide / sortie ECS', 'de' => 'Kaltwassereintritt / Warmwasseraustritt', 'it' => 'Ingresso acqua fredda / uscita ACS']],
-            ['cold_water_in', 'port', 'Cold water inlet', ['fr' => 'Entrée eau froide', 'de' => 'Kaltwassereintritt', 'it' => 'Ingresso acqua fredda'],
-                'Cold water inlets', ['fr' => 'Entrées eau froide', 'de' => 'Kaltwassereintritte', 'it' => 'Ingressi acqua fredda']],
-            ['hot_water_out', 'port', 'Hot water outlet', ['fr' => 'Sortie eau chaude', 'de' => 'Warmwasseraustritt', 'it' => 'Uscita acqua calda'],
-                'Hot water outlets', ['fr' => 'Sorties eau chaude', 'de' => 'Warmwasseraustritte', 'it' => 'Uscite acqua calda']],
+            ['cold_water_in', 'port', 'Cold water', ['fr' => 'Eau froide', 'de' => 'Kaltwasser', 'it' => 'Acqua fredda']],
+            ['hot_water_out', 'port', 'Hot water', ['fr' => 'Eau chaude', 'de' => 'Warmwasser', 'it' => 'Acqua calda']],
             ['hp_exchanger', 'port', 'Heat pump exchanger', ['fr' => 'Échangeur PAC', 'de' => 'Wärmetauscher WP', 'it' => 'Scambiatore pompa di calore']],
             ['hp_and_solar_exchangers', 'port', 'Heat pump and solar exchangers', ['fr' => 'Échangeurs PAC et solaire', 'de' => 'Wärmetauscher WP und Solar', 'it' => 'Scambiatori pompa di calore e solare']],
             ['primary_exchanger', 'port', 'Primary exchanger', ['fr' => 'Échangeur primaire', 'de' => 'Primärwärmetauscher', 'it' => 'Scambiatore primario']],
@@ -433,6 +431,7 @@ class ISPAG_Reference_Tables {
     public static function ensure_connection_functions() {
         if (get_option('ispag_ref_conn_functions_table')) {
             self::add_missing_connection_functions();
+            self::rename_water_functions();
             return;
         }
         global $wpdb;
@@ -498,6 +497,27 @@ class ISPAG_Reference_Tables {
             ]);
         }
         update_option('ispag_ref_conn_functions_added', array_values(array_unique(array_merge($done, $todo))), true);
+        self::reset_connection_functions();
+    }
+
+    /**
+     * 11.12.2026 : « Entrée eau froide » / « Sortie eau chaude » renommées « Eau froide » / « Eau chaude » (demande de Cyril).
+     * Une seule fois, et seulement si le libellé n'a pas déjà été modifié à la main dans Reference tables.
+     */
+    private static function rename_water_functions() {
+        if (get_option('ispag_ref_conn_water_renamed')) return;
+        global $wpdb;
+        $table = $wpdb->prefix . 'achats_connection_functions';
+        $defs  = [];
+        foreach (self::default_connection_functions() as $r) $defs[$r[0]] = $r;
+        foreach (['cold_water_in' => 'Cold water inlet', 'hot_water_out' => 'Hot water outlet'] as $slug => $old) {
+            if (!isset($defs[$slug])) continue;
+            $wpdb->query($wpdb->prepare(
+                "UPDATE `{$table}` SET name = %s, name_i18n = %s, plural = '', plural_i18n = NULL WHERE slug = %s AND name = %s",
+                $defs[$slug][2], wp_json_encode($defs[$slug][3], JSON_UNESCAPED_UNICODE), $slug, $old
+            ));
+        }
+        update_option('ispag_ref_conn_water_renamed', 1, true);
         self::reset_connection_functions();
     }
 

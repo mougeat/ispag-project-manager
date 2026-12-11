@@ -4010,11 +4010,11 @@ msgstr "Deal-ID fehlt"
 msgid "Order generated"
 msgstr "Bestellung erstellt"
 
-#: classes/class-ispag-reference-tables.php:587
+#: classes/class-ispag-reference-tables.php:607
 msgid "Other"
 msgstr "Andere"
 
-#: classes/class-ispag-reference-tables.php:607
+#: classes/class-ispag-reference-tables.php:627
 msgid "Enamel"
 msgstr "Emaille"
 
@@ -4051,12 +4051,12 @@ msgid "Cold water inlet / hot water outlet"
 msgstr "Kaltwassereintritt / Warmwasseraustritt"
 
 #: classes/class-ispag-standard-article-description.php:216
-msgid "Cold water inlet"
-msgstr "Kaltwassereintritt"
+msgid "Cold water"
+msgstr "Kaltwasser"
 
 #: classes/class-ispag-standard-article-description.php:217
-msgid "Hot water outlet"
-msgstr "Warmwasserausgang"
+msgid "Hot water"
+msgstr "Warmwasser"
 
 #: classes/class-ispag-standard-article-description.php:218
 msgid "Recirculation"
