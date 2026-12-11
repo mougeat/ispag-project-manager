@@ -42,3 +42,7 @@ Voir aussi (documents du projet) : `backlog-commissions-commerciaux.md` (primes 
 - Mettre l'unité dans le libellé (« Bride de révision [mm] ») et ne garder que les chiffres dans les cellules.
 - Autoriser une cellule sur deux lignes (ligne plus haute) plutôt que la couper « ... ».
 - Passer à 8 articles par tableau quand une ligne ne tient pas.
+
+## Liste de prix : données techniques communes à deux types identiques
+
+**Idée (11 décembre 2026)** : les accumulateurs PF 4 bar et 6 bar ont les mêmes données techniques, seule la pression change (et le prix). Aujourd'hui deux chapitres de données techniques presque identiques (4 pages). Piste, rien n'est construit : quand deux sous-familles d'un même parent ont les mêmes articles (mêmes volumes) et les mêmes valeurs hormis la pression, n'imprimer qu'une seule fois les données techniques, titre du type parent, ligne « Pression nominale » écrite « 4 / 6 ». À confirmer par Cyril avant de coder (règle automatique ou case sur le type).
