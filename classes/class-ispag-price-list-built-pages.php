@@ -121,7 +121,7 @@ class ISPAG_Price_List_Built_Pages {
             wp_die(esc_html__('Access denied', 'creation-reservoir'), '', ['response' => 403]);
         }
         $lang   = (($_GET['lang'] ?? '') === 'de') ? 'de' : 'fr';
-        $layout = (($_GET['layout'] ?? '') === 'clean') ? 'clean' : 'classic';
+        $layout = 'clean';      // seule présentation gardée (11.12.2026)
         $pages  = [];
         if (isset($_GET['i'])) {
             $all = self::all();
@@ -193,8 +193,7 @@ class ISPAG_Price_List_Built_Pages {
         echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '"><input type="hidden" name="action" value="' . esc_attr(self::ACTION) . '">';
         wp_nonce_field(self::ACTION);
         echo '<p><a class="button" target="_blank" href="' . esc_url(self::preview_url(['tpl' => 'all'])) . '">Preview the 3 templates (sample text, FR)</a> '
-            . '<a class="button" target="_blank" href="' . esc_url(self::preview_url(['tpl' => 'all', 'lang' => 'de'])) . '">(DE)</a> '
-            . '<a class="button" target="_blank" href="' . esc_url(self::preview_url(['tpl' => 'all', 'layout' => 'clean'])) . '">New layout (FR)</a> <span class="description">Pages with placeholder text, as they will look in the PDF; the picture is not shown.</span></p>';
+            . '<a class="button" target="_blank" href="' . esc_url(self::preview_url(['tpl' => 'all', 'lang' => 'de'])) . '">(DE)</a> <span class="description">Pages with placeholder text, as they will look in the PDF; the picture is not shown.</span></p>';
         foreach ($pages as $i => $p) self::box($i, $p);
         self::box(count($pages), []);                                   // une page vierge pour en ajouter une
         echo '<p><button class="button button-primary">Save built pages</button></p></form></details>';
