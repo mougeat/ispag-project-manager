@@ -88,7 +88,7 @@ class ISPAG_Price_List_Check {
      * les piquages détaillés (`ports`) sont tous lus (et remplacent alors `connections` en entier), une fonction hors de cette liste s'affiche après.
      */
     const CONNECTION_KEYS = [
-        'cold_water_in_u_hot_out', 'hp_exchanger', 'hp_and_solar_exchangers', 'primary_exchanger', 'upper_exchanger', 'lower_solar_exchanger', 'exchangers',
+        'cold_water_in_u_hot_out', 'cold_water_in', 'hot_water_out', 'hp_exchanger', 'hp_and_solar_exchangers', 'primary_exchanger', 'upper_exchanger', 'lower_solar_exchanger', 'exchangers',
         'recirculation', 'drain', 'anode', 'sensor', 'thermometer', 'electric_heater', 'service', 'heating_and_service', 'system_in_out', 'vent_safety',
         'control_instruments', 'service_electric_heater',
     ];
