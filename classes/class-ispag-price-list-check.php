@@ -155,6 +155,8 @@ class ISPAG_Price_List_Check {
                 'volume'   => self::litres($c['effective_volume_l'] ?? null),
                 'pressure' => self::whole($c['max_pressure_bar'] ?? null),
                 'exchanger' => $cells['exchanger'],
+                'ex_upper' => self::num($c['exchanger_upper_m2'] ?? null),   // séparés : lignes « haut » / « bas » des données techniques
+                'ex_lower' => self::num($c['exchanger_lower_m2'] ?? null),
                 'erp'      => $cells['erp'],
                 'd_in'     => self::whole($c['diameter_mm'] ?? null),
                 'd_out'    => self::whole($c['ext_diameter_mm'] ?? null),
