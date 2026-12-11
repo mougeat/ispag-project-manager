@@ -205,43 +205,43 @@ msgstr "Restrizioni tecniche e materiali (file tank_data.json del configuratore 
 msgid "The article could not be moved."
 msgstr "Impossibile spostare l'articolo."
 
-#: classes/class-ispag-ajax-handler.php:1138
+#: classes/class-ispag-ajax-handler.php:1157
 msgid "Sub-families"
 msgstr "Sottofamiglie"
 
-#: classes/class-ispag-ajax-handler.php:1142
+#: classes/class-ispag-ajax-handler.php:1161
 msgid "Select article type to continue"
 msgstr "Selezionate il tipo di articolo per continuare"
 
-#: classes/class-ispag-ajax-handler.php:1145
+#: classes/class-ispag-ajax-handler.php:1164
 msgid "No article type has an active article. Reactivate an article in the standard articles list."
 msgstr "Nessun tipo di articolo ha un articolo attivo. Riattivate un articolo nell'elenco degli articoli standard."
 
-#: classes/class-ispag-ajax-handler.php:1146
+#: classes/class-ispag-ajax-handler.php:1165
 msgid "No service types defined (table achats_type_prestations is empty)."
 msgstr "Nessun tipo di prestazione definito (la tabella achats_type_prestations è vuota)."
 
-#: classes/class-ispag-ajax-handler.php:1163
+#: classes/class-ispag-ajax-handler.php:1182
 msgid "%s: select sub-family to continue"
 msgstr "%s: scegliete la sottofamiglia per continuare"
 
-#: classes/class-ispag-ajax-handler.php:1169
+#: classes/class-ispag-ajax-handler.php:1188
 msgid "%s (no sub-family)"
 msgstr "%s (senza sottofamiglia)"
 
-#: classes/class-ispag-ajax-handler.php:1254
+#: classes/class-ispag-ajax-handler.php:1273
 msgid "This article belongs to an order, not to an offer: it cannot be deleted because purchases, plans, deliveries and invoicing may rely on it. Only an administrator can delete it."
 msgstr "Questo articolo appartiene a un ordine e non a un'offerta: non può essere eliminato perché acquisti, disegni, consegne e fatturazione potrebbero dipenderne. Solo un amministratore può eliminarlo."
 
-#: classes/class-ispag-ajax-handler.php:1260
+#: classes/class-ispag-ajax-handler.php:1279
 msgid "This article belongs to an order, not to an offer. Deleting it may break purchases, plans, deliveries and invoicing that rely on it, and cannot be undone. Delete it anyway?"
 msgstr "Questo articolo appartiene a un ordine e non a un'offerta. Eliminarlo può compromettere gli acquisti, i disegni, le consegne e la fatturazione che ne dipendono, ed è irreversibile. Eliminarlo comunque?"
 
-#: classes/class-ispag-ajax-handler.php:1300
+#: classes/class-ispag-ajax-handler.php:1319
 msgid "Unauthorized or empty selection"
 msgstr "Selezione non autorizzata o vuota"
 
-#: classes/class-ispag-ajax-handler.php:1366
+#: classes/class-ispag-ajax-handler.php:1385
 msgid "%d article deleted"
 msgid_plural "%d articles deleted"
 msgstr[0] "%d articolo eliminato"
@@ -251,13 +251,13 @@ msgstr[1] "%d articoli eliminati"
 msgid "No article was found in this group, nothing was renamed."
 msgstr "Nessun articolo trovato in questo gruppo, nulla è stato rinominato."
 
-#: classes/class-ispag-ajax-handler.php:1409
+#: classes/class-ispag-ajax-handler.php:1428
 msgid "%d selected article is concerned."
 msgid_plural "%d selected articles are concerned."
 msgstr[0] "%d articolo selezionato è interessato."
 msgstr[1] "%d articoli selezionati sono interessati."
 
-#: classes/class-ispag-ajax-handler.php:1493
+#: classes/class-ispag-ajax-handler.php:1512
 msgid "Bulk update applied successfully"
 msgstr "Aggiornamento di gruppo applicato con successo"
 
@@ -285,39 +285,39 @@ msgstr "Parametri mancanti."
 msgid "Article not found"
 msgstr "Articolo non trovato"
 
-#: classes/class-ispag-ajax-handler.php:663
+#: classes/class-ispag-ajax-handler.php:681
 msgid "%s: choose how to add the article"
 msgstr "%s: scegli come aggiungere l'articolo"
 
-#: classes/class-ispag-ajax-handler.php:667
+#: classes/class-ispag-ajax-handler.php:685
 msgid "Title, description, price and supplier are filled in from the catalogue."
 msgstr "Titolo, descrizione, prezzo e fornitore vengono ripresi dal catalogo."
 
-#: classes/class-ispag-ajax-handler.php:668
+#: classes/class-ispag-ajax-handler.php:686
 msgid "Search a standard article…"
 msgstr "Cerca un articolo standard…"
-
-#: classes/class-ispag-ajax-handler.php:680
-msgid "No standard article matches your search."
-msgstr "Nessun articolo standard corrisponde alla ricerca."
-
-#: classes/class-ispag-ajax-handler.php:683
-msgid "Manual configuration"
-msgstr "Configurazione manuale"
-
-#: classes/class-ispag-ajax-handler.php:684
-msgid "Fill in the article yourself: title, description, price and supplier."
-msgstr "Inserisci tu stesso l'articolo: titolo, descrizione, prezzo e fornitore."
-
-#: classes/class-ispag-ajax-handler.php:685
-msgid "Configure manually"
-msgstr "Configura manualmente"
 
 #: classes/class-ispag-ajax-handler.php:69
 msgid "Only main articles can be moved to another group."
 msgstr "Solo gli articoli principali possono essere spostati in un altro gruppo."
 
-#: classes/class-ispag-ajax-handler.php:736
+#: classes/class-ispag-ajax-handler.php:699
+msgid "No standard article matches your search."
+msgstr "Nessun articolo standard corrisponde alla ricerca."
+
+#: classes/class-ispag-ajax-handler.php:702
+msgid "Manual configuration"
+msgstr "Configurazione manuale"
+
+#: classes/class-ispag-ajax-handler.php:703
+msgid "Fill in the article yourself: title, description, price and supplier."
+msgstr "Inserisci tu stesso l'articolo: titolo, descrizione, prezzo e fornitore."
+
+#: classes/class-ispag-ajax-handler.php:704
+msgid "Configure manually"
+msgstr "Configura manualmente"
+
+#: classes/class-ispag-ajax-handler.php:755
 msgid "The delivery date cannot be before the factory departure date."
 msgstr "La data di consegna non può essere precedente alla data di partenza dalla fabbrica."
 
@@ -349,15 +349,15 @@ msgstr "Non siete autorizzati a visualizzare questa riga"
 msgid "No deal ID defined"
 msgstr "Nessun ID trattativa definito"
 
-#: classes/class-ispag-article-repository.php:1176
+#: classes/class-ispag-article-repository.php:1188
 msgid "Article archived"
 msgstr "Articolo archiviato"
 
-#: classes/class-ispag-article-repository.php:1177
+#: classes/class-ispag-article-repository.php:1189
 msgid "Article unarchived"
 msgstr "Articolo ripristinato dall'archivio"
 
-#: classes/class-ispag-article-repository.php:308
+#: classes/class-ispag-article-repository.php:314
 msgid "General"
 msgstr "Generale"
 
@@ -949,31 +949,31 @@ msgstr "Non è stato possibile recuperare il tasso EUR/CHF del mese (%s). Il tas
 msgid "EUR/CHF 6-month average to %1$s: %2$s"
 msgstr "Media EUR/CHF su 6 mesi al %1$s: %2$s"
 
-#: classes/class-ispag-delivery-note-pdf.php:277
+#: classes/class-ispag-delivery-note-pdf.php:280
 msgid "Work completed"
 msgstr "Lavori terminati"
 
-#: classes/class-ispag-delivery-note-pdf.php:284
+#: classes/class-ispag-delivery-note-pdf.php:287
 msgid "Received by"
 msgstr "Ricevuto da"
 
-#: classes/class-ispag-delivery-note-pdf.php:284
+#: classes/class-ispag-delivery-note-pdf.php:287
 msgid "Work confirmed by"
 msgstr "Lavori confermati da"
 
-#: classes/class-ispag-delivery-note-pdf.php:298
+#: classes/class-ispag-delivery-note-pdf.php:301
 msgid "Signed electronically on the recipient's phone"
 msgstr "Firmato elettronicamente sul telefono del destinatario"
 
-#: classes/class-ispag-delivery-note-pdf.php:315
+#: classes/class-ispag-delivery-note-pdf.php:318
 msgid "Name"
 msgstr "Nome"
 
-#: classes/class-ispag-delivery-note-pdf.php:330
+#: classes/class-ispag-delivery-note-pdf.php:333
 msgid "Scan to confirm the work on your phone"
 msgstr "Scansionate per confermare i lavori sul vostro telefono"
 
-#: classes/class-ispag-delivery-note-pdf.php:330
+#: classes/class-ispag-delivery-note-pdf.php:333
 msgid "Scan to sign on your phone"
 msgstr "Scansionate per firmare sul vostro telefono"
 
@@ -3512,19 +3512,19 @@ msgstr "Notificherebbe"
 msgid "Access denied"
 msgstr "Accesso negato"
 
-#: classes/class-ispag-price-list-check.php:439
+#: classes/class-ispag-price-list-check.php:485
 msgid "Export PDF (screen, light)"
 msgstr "Esporta PDF (schermo, leggero)"
 
-#: classes/class-ispag-price-list-check.php:440
+#: classes/class-ispag-price-list-check.php:486
 msgid "Export PDF (print, HD)"
 msgstr "Esporta PDF (stampa, HD)"
 
-#: classes/class-ispag-price-list-check.php:441
+#: classes/class-ispag-price-list-check.php:487
 msgid "Export PDF (new layout, test)"
 msgstr "Esporta PDF (nuovo layout, test)"
 
-#: classes/class-ispag-price-list-check.php:687
+#: classes/class-ispag-price-list-check.php:736
 msgid "No type is included in the price list yet."
 msgstr "Nessun tipo è ancora incluso nel listino prezzi."
 
@@ -4010,11 +4010,11 @@ msgstr "ID della trattativa mancante"
 msgid "Order generated"
 msgstr "Ordine generato"
 
-#: classes/class-ispag-reference-tables.php:541
+#: classes/class-ispag-reference-tables.php:587
 msgid "Other"
 msgstr "Altro"
 
-#: classes/class-ispag-reference-tables.php:561
+#: classes/class-ispag-reference-tables.php:607
 msgid "Enamel"
 msgstr "Smalto"
 
@@ -4034,83 +4034,95 @@ msgstr "⚠️ Intervento tra %1$d giorni, serbatoio non consegnato: %2$s"
 msgid "Max. service"
 msgstr "Esercizio max."
 
-#: classes/class-ispag-standard-article-description.php:118
+#: classes/class-ispag-standard-article-description.php:120
 msgid "Inspection flange"
 msgstr "Flangia d'ispezione"
 
-#: classes/class-ispag-standard-article-description.php:132
+#: classes/class-ispag-standard-article-description.php:134
 msgid "Stainless steel"
 msgstr "Acciaio inox"
 
-#: classes/class-ispag-standard-article-description.php:144
+#: classes/class-ispag-standard-article-description.php:146
 msgid "Rigid polyurethane PU"
 msgstr "Poliuretano rigido PU"
 
-#: classes/class-ispag-standard-article-description.php:207
+#: classes/class-ispag-standard-article-description.php:215
 msgid "Cold water inlet / hot water outlet"
 msgstr "Ingresso acqua fredda / uscita ACS"
 
-#: classes/class-ispag-standard-article-description.php:208
+#: classes/class-ispag-standard-article-description.php:216
+msgid "Cold water inlet"
+msgstr "Ingresso acqua fredda"
+
+#: classes/class-ispag-standard-article-description.php:217
+msgid "Hot water outlet"
+msgstr "Uscita acqua calda"
+
+#: classes/class-ispag-standard-article-description.php:218
 msgid "Recirculation"
 msgstr "Ricircolo"
 
-#: classes/class-ispag-standard-article-description.php:209
+#: classes/class-ispag-standard-article-description.php:219
 msgid "Drain"
 msgstr "Scarico"
 
-#: classes/class-ispag-standard-article-description.php:210
+#: classes/class-ispag-standard-article-description.php:220
 msgid "Service connection"
 msgstr "Servizio"
 
-#: classes/class-ispag-standard-article-description.php:211
+#: classes/class-ispag-standard-article-description.php:221
 msgid "Anode"
 msgstr "Anodo"
 
-#: classes/class-ispag-standard-article-description.php:212
+#: classes/class-ispag-standard-article-description.php:222
 msgid "Sensor"
 msgstr "Sonda"
 
-#: classes/class-ispag-standard-article-description.php:213
+#: classes/class-ispag-standard-article-description.php:223
+msgid "Thermometer"
+msgstr "Termometro"
+
+#: classes/class-ispag-standard-article-description.php:224
 msgid "Electric heater"
 msgstr "Resistenza elettrica"
 
-#: classes/class-ispag-standard-article-description.php:214
+#: classes/class-ispag-standard-article-description.php:225
 msgid "Heat pump exchanger"
 msgstr "Scambiatore pompa di calore"
 
-#: classes/class-ispag-standard-article-description.php:215
+#: classes/class-ispag-standard-article-description.php:226
 msgid "Heat pump and solar exchangers"
 msgstr "Scambiatori pompa di calore e solare"
 
-#: classes/class-ispag-standard-article-description.php:216
+#: classes/class-ispag-standard-article-description.php:227
 msgid "Primary exchanger"
 msgstr "Scambiatore primario"
 
-#: classes/class-ispag-standard-article-description.php:218
+#: classes/class-ispag-standard-article-description.php:229
 msgid "Lower exchanger (solar)"
 msgstr "Scambiatore inferiore (solare)"
 
-#: classes/class-ispag-standard-article-description.php:219
+#: classes/class-ispag-standard-article-description.php:230
 msgid "Exchangers"
 msgstr "Scambiatori"
 
-#: classes/class-ispag-standard-article-description.php:220
+#: classes/class-ispag-standard-article-description.php:231
 msgid "Heating and service"
 msgstr "Riscaldamento e servizio"
 
-#: classes/class-ispag-standard-article-description.php:221
+#: classes/class-ispag-standard-article-description.php:232
 msgid "System flow / return"
 msgstr "Mandata / ritorno impianto"
 
-#: classes/class-ispag-standard-article-description.php:222
+#: classes/class-ispag-standard-article-description.php:233
 msgid "Vent / safety"
 msgstr "Sfiato / sicurezza"
 
-#: classes/class-ispag-standard-article-description.php:223
+#: classes/class-ispag-standard-article-description.php:234
 msgid "Control instruments"
 msgstr "Strumenti di controllo"
 
-#: classes/class-ispag-standard-article-description.php:224
+#: classes/class-ispag-standard-article-description.php:235
 msgid "Service / electric heater"
 msgstr "Servizio / resistenza elettrica"
 

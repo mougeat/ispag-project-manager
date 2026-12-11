@@ -412,6 +412,10 @@ class ISPAG_Reference_Tables {
             ['bent_tube', 'accessory', 'Bent tube', ['fr' => 'Tube coudé', 'de' => 'Gebogenes Rohr', 'it' => 'Tubo curvo']],
             ['deflector_plate', 'accessory', 'Deflector plate', ['fr' => 'Tôle de déflexion', 'de' => 'Prallblech', 'it' => 'Lamiera deflettrice']],
             ['cold_water_in_u_hot_out', 'port', 'Cold water inlet / hot water outlet', ['fr' => 'Entrée eau froide / sortie ECS', 'de' => 'Kaltwassereintritt / Warmwasseraustritt', 'it' => 'Ingresso acqua fredda / uscita ACS']],
+            ['cold_water_in', 'port', 'Cold water inlet', ['fr' => 'Entrée eau froide', 'de' => 'Kaltwassereintritt', 'it' => 'Ingresso acqua fredda'],
+                'Cold water inlets', ['fr' => 'Entrées eau froide', 'de' => 'Kaltwassereintritte', 'it' => 'Ingressi acqua fredda']],
+            ['hot_water_out', 'port', 'Hot water outlet', ['fr' => 'Sortie eau chaude', 'de' => 'Warmwasseraustritt', 'it' => 'Uscita acqua calda'],
+                'Hot water outlets', ['fr' => 'Sorties eau chaude', 'de' => 'Warmwasseraustritte', 'it' => 'Uscite acqua calda']],
             ['hp_exchanger', 'port', 'Heat pump exchanger', ['fr' => 'Échangeur PAC', 'de' => 'Wärmetauscher WP', 'it' => 'Scambiatore pompa di calore']],
             ['hp_and_solar_exchangers', 'port', 'Heat pump and solar exchangers', ['fr' => 'Échangeurs PAC et solaire', 'de' => 'Wärmetauscher WP und Solar', 'it' => 'Scambiatori pompa di calore e solare']],
             ['primary_exchanger', 'port', 'Primary exchanger', ['fr' => 'Échangeur primaire', 'de' => 'Primärwärmetauscher', 'it' => 'Scambiatore primario']],
@@ -465,7 +469,7 @@ class ISPAG_Reference_Tables {
     }
 
     /** Fonctions ajoutées après la création de la table : insérées une fois sur une table existante (jamais réinsérées si l'utilisateur les supprime). */
-    const ADDED_CONNECTION_FUNCTIONS = ['thermometer', 'inlet_outlet', 'inspection_flange'];
+    const ADDED_CONNECTION_FUNCTIONS = ['thermometer', 'inlet_outlet', 'inspection_flange', 'cold_water_in', 'hot_water_out'];
 
     private static function add_missing_connection_functions() {
         $done = (array) get_option('ispag_ref_conn_functions_added', []);
