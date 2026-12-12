@@ -40,6 +40,7 @@ class ISPAG_Price_List_Check {
         add_action('admin_post_' . self::ACTION_PDF, [self::class, 'handle_pdf']);
         add_action('admin_post_' . self::ACTION_FIXED, [self::class, 'handle_fixed_save']);
         ISPAG_Price_List_Built_Pages::init();
+        ISPAG_Price_List_Capacity::init();
     }
 
     public static function admin_menu() {
@@ -425,7 +426,8 @@ class ISPAG_Price_List_Check {
                     if (!is_array($map) || trim((string) ($map[$l] ?? '')) === '') $missing[] = strtoupper($l);
                 }
                 $warn = [];
-                if (!$rows) $warn[] = 'No active article in this type';
+                $capacity = ISPAG_Price_List_Capacity::for_type($id);          // réservoirs sur mesure : tableau des capacités à la place des articles
+                if (!$rows && !$capacity) $warn[] = 'No active article in this type';
                 if (trim((string) $r->description) === '' && count($missing) === 2) $warn[] = 'No description';
                 elseif ($missing && trim((string) $r->description) !== '') $warn[] = 'Description not translated: ' . implode(', ', $missing);
                 $m = (string) ($r->material ?? '');
@@ -433,7 +435,7 @@ class ISPAG_Price_List_Check {
                     'id' => (int) $id, 'name' => ISPAG_Reference_Tables::localize($r->type, $r->type_i18n ?? null, $lang),
                     'description' => ISPAG_Reference_Tables::localize_description($r->description, $r->description_i18n ?? null, $lang),
                     'columns' => $columns, 'rows' => $rows, 'tech' => self::tech($articles), 'warnings' => $warn, 'material' => $m, 'image_id' => (int) ($r->image ?? 0), 'sketch_id' => (int) ($r->sketch ?? 0), 'continuous' => !empty($r->pl_continuous), 'parent' => (int) ($r->parent_id ?? 0), 'in_toc' => !isset($r->pl_toc) || !empty($r->pl_toc),
-                    'accessories' => self::accessories_for($articles, $date, $lang),
+                    'accessories' => self::accessories_for($articles, $date, $lang), 'capacity' => $capacity,
                 ];
                 $gk = isset($in_family[$id]) ? 'family' : $m;           // une famille (type parent + sous-familles) sort de tous les matériaux
                 $groups[$gk]['material'] = $gk;
@@ -498,6 +500,7 @@ class ISPAG_Price_List_Check {
         ISPAG_Price_List_Online::render_publish_box($date);
         self::render_fixed();
         ISPAG_Price_List_Built_Pages::render();
+        ISPAG_Price_List_Capacity::render();
         if (!ISPAG_Reference_Tables::has_type_price_list()) {
             echo '<div class="notice notice-warning inline"><p>The « Include in price list » column does not exist yet: open Reference tables → Article types once to create it.</p></div></div>';
             return;
@@ -521,6 +524,10 @@ class ISPAG_Price_List_Check {
         echo '<h3 style="margin-bottom:2px">' . esc_html($ch['name']) . ' <span style="font-weight:normal;color:#646970">#' . (int) $ch['id'] . '</span></h3>';
         foreach ($ch['warnings'] as $w) echo '<p style="color:#b32d2e;margin:2px 0">⚠ ' . esc_html($w) . '</p>';
         if ($ch['description'] !== '') echo '<p style="max-width:900px;white-space:pre-line;margin:4px 0 8px">' . esc_html($ch['description']) . '</p>';
+        if (!empty($ch['capacity'])) {
+            printf('<p>' . esc_html__('Capacity table: %1$d diameter(s) × %2$d shell height(s), printed instead of a price table.', 'creation-reservoir') . '</p>',
+                count($ch['capacity']['rows']), count($ch['capacity']['hv']));
+        }
         if (!$ch['rows']) { self::render_accessories($ch); return; }
         echo '<table class="widefat striped" style="max-width:1100px"><thead><tr><th>Ref</th><th>Title</th>';
         foreach ($ch['columns'] as $c) echo '<th>' . esc_html($labels[$c]) . '</th>';

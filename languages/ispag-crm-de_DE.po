@@ -205,14 +205,14 @@ msgstr "Vorbereitung"
 msgid "Prepare meeting"
 msgstr "Besprechung vorbereiten"
 
-#: classes/class-ispag-settings.php:313
+#: classes/class-ispag-settings.php:315
 msgid "Save"
 msgstr "Speichern"
 
-#: ispag-project-manager.php:405
+#: ispag-project-manager.php:407
 msgid "AI Analysis..."
 msgstr "KI-Analyse..."
 
-#: ispag-project-manager.php:406
+#: ispag-project-manager.php:408
 msgid "Loading…"
 msgstr "Wird geladen…"
