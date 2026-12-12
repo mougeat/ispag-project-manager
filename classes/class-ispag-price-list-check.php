@@ -751,15 +751,16 @@ class ISPAG_Price_List_Check {
      * PDF de la liste (présentation sobre) à une date, dans une langue, ou null si aucun type n'est dans la liste.
      * Sert à l'export de cette page et à la publication en ligne (ISPAG_Price_List_Online).
      * @param int $dpi 0 = images d'origine ; 170 écran (léger) ; 350 imprimeur (HD)
+     * @param bool $print version imprimeur : fond perdu de 3 mm et traits de coupe
      */
-    public static function make_pdf($date, $lang, $dpi, $with_prices) {
+    public static function make_pdf($date, $lang, $dpi, $with_prices, $print = false) {
         // Textes traduits par __() (noms de types sans traduction saisie, etc.) dans la langue du PDF, pas dans celle de l'utilisateur
         $switched = function_exists('switch_to_locale') && switch_to_locale($lang === 'de' ? 'de_DE' : 'fr_FR');
         try {
             $data = self::build($date, $lang);
             if (!$data['groups']) return null;
             $layout = 'clean';      // présentation sobre seule gardée, en écran (léger) et imprimeur (HD) ; l'ancienne n'est plus proposée (décision de Cyril, 11.12.2026)
-            return ISPAG_Price_List_Catalog_PDF::generate($data, $date, $lang, self::fixed_files($lang), self::logo_id($lang), ['cover' => self::photo_id('cover'), 'end' => self::photo_id('end')], self::contact_links(), $dpi, $layout, self::built_pages($lang), $with_prices);
+            return ISPAG_Price_List_Catalog_PDF::generate($data, $date, $lang, self::fixed_files($lang), self::logo_id($lang), ['cover' => self::photo_id('cover'), 'end' => self::photo_id('end')], self::contact_links(), $dpi, $layout, self::built_pages($lang), $with_prices, $print);
         } finally {
             if ($switched) restore_previous_locale();
         }
@@ -775,7 +776,7 @@ class ISPAG_Price_List_Check {
         $quality = sanitize_key($_REQUEST['quality'] ?? '');
         $dpi     = $quality === 'web' ? 170 : ($quality === 'print' ? 350 : 0);
         $prices = self::request_prices();
-        $pdf = self::make_pdf($date, $lang, $dpi, $prices);
+        $pdf = self::make_pdf($date, $lang, $dpi, $prices, $quality === 'print');   // imprimeur : fond perdu 3 mm + traits de coupe
         if (!$pdf) {
             wp_die(esc_html__('No type is included in the price list yet.', 'creation-reservoir'), '', ['response' => 404]);
         }
