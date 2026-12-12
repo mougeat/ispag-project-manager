@@ -173,6 +173,10 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     protected $pending_tech = [];         // données techniques des chapitres « à la suite », imprimées après leurs tableaux de prix
     /** Sobre : nom du chapitre en cours, écrit dans l'en-tête (titre courant) ; '' = en-tête « Liste de prix / Prix valables dès… ». */
     protected $running_title = '';
+    /** Sobre : famille en cours (id du type parent, sinon du chapitre), son numéro (1, 2, …) et son nom, pour le bandeau d'ouverture et l'onglet. */
+    protected $family_key = -1;
+    protected $family_no = 0;
+    protected $family_name = '';
     /** Sobre : réf. du tableau de prix => [page => true], pour l'index des références en fin de livret. */
     protected $ref_pages = [];
 
@@ -440,6 +444,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $this->SetDrawColor(...self::LINE);
             $this->SetTextColor(0);
             $this->SetY(33);
+            if ($this->running_title !== '' && $this->family_no > 0) $this->family_tab();
             return;
         }
         parent::Header();
@@ -1066,7 +1071,16 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $free = empty($ch['rows']) && empty($ch['tech']) && (!empty($ch['capacity']) || !empty($ch['pages_before']) || !empty($ch['pages_after']));
         if ($main && !$free && ($this->PageNo() + 1) % 2 === 1) $this->notes_page();
         $this->running_title = (string) $ch['name'];
+        // Nouvelle famille (type parent, ou chapitre sans parent) : numéro suivant, bandeau d'ouverture sur sa première page (décision de Cyril, 12.12.2026)
+        $fam_key = (int) ($ch['parent'] ?? 0) ?: (int) ($ch['id'] ?? 0);
+        $opens_family = $this->clean && $fam_key !== $this->family_key;
+        if ($opens_family) {
+            $this->family_key  = $fam_key;
+            $this->family_no++;
+            $this->family_name = (int) ($ch['parent'] ?? 0) ? ($this->chapter_names[(int) $ch['parent']] ?? (string) $ch['name']) : (string) $ch['name'];
+        }
         $this->AddPage();
+        if ($opens_family) $this->family_band();
         $this->chapter_pages[$key] = $this->PageNo();
         if (isset($this->links[$key])) $this->SetLink($this->links[$key], 0, $this->PageNo());
         $this->resolve_pending();
@@ -1857,6 +1871,49 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $this->MultiCell($w, 3.8, $this->cleanStr($n), 0, 'L');
             $this->Ln(1.5);
         }
+        $this->SetTextColor(0);
+    }
+
+    /**
+     * Sobre : bandeau d'ouverture de famille, en haut de sa première page : carré rouge avec le numéro (comme les blocs rouges de la
+     * couverture), nom de la famille en capitales, filet gris. Ne coûte pas de page (environ 26 mm).
+     */
+    protected function family_band() {
+        $x = $this->lMargin;
+        $y = $this->GetY();
+        $w = $this->usable_width();
+        $n = sprintf('%02d', $this->family_no);
+        $this->SetFillColor(...$this->accent);
+        $this->Rect($x, $y, 16, 16, 'F');
+        $this->SetFont(self::FONT, 'B', self::FS_TITLE);
+        $this->SetTextColor(255);
+        $this->Text($x + 8 - $this->GetStringWidth($n) / 2, $y + 10.6, $n);
+        $this->SetTextColor(...self::DARK);
+        $name = $this->cleanStr(mb_strtoupper($this->family_name, 'UTF-8'));
+        while ($name !== '' && $this->GetStringWidth($name) > $w - 21) $name = substr($name, 0, -1);   // nom très long : coupé, la taille ne change pas
+        $this->Text($x + 21, $y + 10.6, $name);
+        $this->SetDrawColor(...self::LINE);
+        $this->Line($x, $y + 20, $x + $w, $y + 20);
+        $this->SetTextColor(0);
+        $this->SetY($y + 26);
+    }
+
+    /**
+     * Sobre : onglet rouge au bord extérieur (droite sur page impaire, gauche sur page paire) de toutes les pages de la famille, avec son
+     * numéro ; il descend de 24 mm à chaque famille (10 positions, puis on recommence en haut), pour repérer les familles sur la tranche.
+     * Il touche le bord de la page : pour l'impression, prévoir le fond perdu chez l'imprimeur.
+     */
+    protected function family_tab() {
+        $odd = $this->PageNo() % 2 === 1;
+        $ty  = 40 + (($this->family_no - 1) % 10) * 24;
+        $tw  = 6;
+        $tx  = $odd ? $this->GetPageWidth() - $tw : 0;
+        $this->SetFillColor(...$this->accent);
+        $this->Rect($tx, $ty, $tw, 20, 'F');
+        $this->SetFont(self::FONT, 'B', self::FS_SMALL);
+        $this->SetTextColor(255);
+        $n = sprintf('%02d', $this->family_no);
+        $this->Text($tx + $tw / 2 - $this->GetStringWidth($n) / 2, $ty + 11, $n);
         $this->SetTextColor(0);
     }
 
