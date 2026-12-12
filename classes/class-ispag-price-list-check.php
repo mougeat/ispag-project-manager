@@ -495,6 +495,7 @@ class ISPAG_Price_List_Check {
             . '<a class="button button-primary" target="_blank" href="' . esc_url(wp_nonce_url(add_query_arg($pdf_args + ['quality' => 'web'], admin_url('admin-post.php')), self::ACTION_PDF)) . '">' . esc_html__('Export PDF (screen, light)', 'creation-reservoir') . '</a> '
             . '<a class="button" target="_blank" href="' . esc_url(wp_nonce_url(add_query_arg($pdf_args + ['quality' => 'print'], admin_url('admin-post.php')), self::ACTION_PDF)) . '">' . esc_html__('Export PDF (print, HD)', 'creation-reservoir') . '</a></form>';
 
+        ISPAG_Price_List_Online::render_publish_box($date);
         self::render_fixed();
         ISPAG_Price_List_Built_Pages::render();
         if (!ISPAG_Reference_Tables::has_type_price_list()) {
@@ -731,26 +732,38 @@ class ISPAG_Price_List_Check {
         exit;
     }
 
+    /**
+     * PDF de la liste (présentation sobre) à une date, dans une langue, ou null si aucun type n'est dans la liste.
+     * Sert à l'export de cette page et à la publication en ligne (ISPAG_Price_List_Online).
+     * @param int $dpi 0 = images d'origine ; 170 écran (léger) ; 350 imprimeur (HD)
+     */
+    public static function make_pdf($date, $lang, $dpi, $with_prices) {
+        // Textes traduits par __() (noms de types sans traduction saisie, etc.) dans la langue du PDF, pas dans celle de l'utilisateur
+        $switched = function_exists('switch_to_locale') && switch_to_locale($lang === 'de' ? 'de_DE' : 'fr_FR');
+        try {
+            $data = self::build($date, $lang);
+            if (!$data['groups']) return null;
+            $layout = 'clean';      // présentation sobre seule gardée, en écran (léger) et imprimeur (HD) ; l'ancienne n'est plus proposée (décision de Cyril, 11.12.2026)
+            return ISPAG_Price_List_Catalog_PDF::generate($data, $date, $lang, self::fixed_files($lang), self::logo_id($lang), ['cover' => self::photo_id('cover'), 'end' => self::photo_id('end')], self::contact_links(), $dpi, $layout, self::built_pages($lang), $with_prices);
+        } finally {
+            if ($switched) restore_previous_locale();
+        }
+    }
+
     public static function handle_pdf() {
         if (!current_user_can('manage_options') || !wp_verify_nonce($_REQUEST['_wpnonce'] ?? '', self::ACTION_PDF)) {
             wp_die(esc_html__('Access denied', 'creation-reservoir'), '', ['response' => 403]);
         }
         $date = self::request_date();
         $lang = self::request_lang();
-        // Textes traduits par __() (noms de types sans traduction saisie, etc.) dans la langue du PDF, pas dans celle de l'utilisateur
-        $switched = function_exists('switch_to_locale') && switch_to_locale($lang === 'de' ? 'de_DE' : 'fr_FR');
-        $data = self::build($date, $lang);
-        if (!$data['groups']) {
-            if ($switched) restore_previous_locale();
-            wp_die(esc_html__('No type is included in the price list yet.', 'creation-reservoir'), '', ['response' => 404]);
-        }
         // Écran : images réduites à ≈170 dpi (fichier léger) ; imprimeur : 350 dpi. Sans paramètre (anciens liens) : images d'origine.
         $quality = sanitize_key($_REQUEST['quality'] ?? '');
         $dpi     = $quality === 'web' ? 170 : ($quality === 'print' ? 350 : 0);
-        $layout = 'clean';      // présentation sobre seule gardée, en écran (léger) et imprimeur (HD) ; l'ancienne n'est plus proposée (décision de Cyril, 11.12.2026)
         $prices = self::request_prices();
-        $pdf = ISPAG_Price_List_Catalog_PDF::generate($data, $date, $lang, self::fixed_files($lang), self::logo_id($lang), ['cover' => self::photo_id('cover'), 'end' => self::photo_id('end')], self::contact_links(), $dpi, $layout, self::built_pages($lang), $prices);
-        if ($switched) restore_previous_locale();
+        $pdf = self::make_pdf($date, $lang, $dpi, $prices);
+        if (!$pdf) {
+            wp_die(esc_html__('No type is included in the price list yet.', 'creation-reservoir'), '', ['response' => 404]);
+        }
         while (ob_get_level()) ob_end_clean();
         nocache_headers();
         $pdf->Output('I', ($prices ? 'ISPAG-Price-list-' : 'ISPAG-Catalogue-') . $date . '-' . $lang . ($quality === 'web' ? '-screen' : ($quality === 'print' ? '-print' : '')) . '.pdf');

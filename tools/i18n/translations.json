@@ -51397,5 +51397,131 @@
     "fr": "Avec prix",
     "de": "Mit Preisen",
     "it": "Con prezzi"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Previous page",
+    "msgid_plural": "",
+    "fr": "Page précédente",
+    "de": "Vorherige Seite",
+    "it": "Pagina precedente"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Next page",
+    "msgid_plural": "",
+    "fr": "Page suivante",
+    "de": "Nächste Seite",
+    "it": "Pagina successiva"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Page",
+    "msgid_plural": "",
+    "fr": "Page",
+    "de": "Seite",
+    "it": "Pagina"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "of",
+    "msgid_plural": "",
+    "fr": "sur",
+    "de": "von",
+    "it": "di"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Full screen",
+    "msgid_plural": "",
+    "fr": "Plein écran",
+    "de": "Vollbild",
+    "it": "Schermo intero"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Download PDF",
+    "msgid_plural": "",
+    "fr": "Télécharger le PDF",
+    "de": "PDF herunterladen",
+    "it": "Scarica il PDF"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Loading the price list…",
+    "msgid_plural": "",
+    "fr": "Chargement de la liste de prix…",
+    "de": "Preisliste wird geladen…",
+    "it": "Caricamento del listino prezzi…"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "The price list could not be displayed. Download the PDF instead.",
+    "msgid_plural": "",
+    "fr": "La liste de prix n’a pas pu être affichée. Téléchargez plutôt le PDF.",
+    "de": "Die Preisliste konnte nicht angezeigt werden. Bitte laden Sie das PDF herunter.",
+    "it": "Non è stato possibile visualizzare il listino prezzi. Scarichi invece il PDF."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "The price list is not available online.",
+    "msgid_plural": "",
+    "fr": "La liste de prix n’est pas disponible en ligne.",
+    "de": "Die Preisliste ist online nicht verfügbar.",
+    "it": "Il listino prezzi non è disponibile online."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Preview for administrators: the online price list is not published yet (ISPAG Settings).",
+    "msgid_plural": "",
+    "fr": "Aperçu réservé aux administrateurs : la liste de prix en ligne n’est pas encore publiée (ISPAG Settings).",
+    "de": "Vorschau für Administratoren: Die Online-Preisliste ist noch nicht veröffentlicht (ISPAG Settings).",
+    "it": "Anteprima per gli amministratori: il listino prezzi online non è ancora pubblicato (ISPAG Settings)."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Prices valid from %s",
+    "msgid_plural": "",
+    "fr": "Prix valables dès le %s",
+    "de": "Preise gültig ab %s",
+    "it": "Prezzi validi dal %s"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Status as of %s",
+    "msgid_plural": "",
+    "fr": "État au %s",
+    "de": "Stand %s",
+    "it": "Stato al %s"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Prices are shown to signed-in customers.",
+    "msgid_plural": "",
+    "fr": "Les prix sont affichés aux clients connectés.",
+    "de": "Die Preise werden angemeldeten Kunden angezeigt.",
+    "it": "I prezzi sono visibili ai clienti che hanno effettuato l’accesso."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Sign in",
+    "msgid_plural": "",
+    "fr": "Se connecter",
+    "de": "Anmelden",
+    "it": "Accedi"
   }
 ]
