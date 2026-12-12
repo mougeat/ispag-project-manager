@@ -1573,6 +1573,11 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $label = $this->fit((string) $ref, $cw - $nw - 1);   // fit() garde 2 mm de marge
             $this->Text($x, $base, $label);
             $this->dots($x + $this->GetStringWidth($label) + 1.5, $x + $cw - $nw - 1.5, $base - 0.3);
+            // La référence elle-même (et ses pointillés) mène à sa première page (décision de Cyril, 12.12.2026)
+            $first = (int) array_key_first($pages);
+            $link  = $this->AddLink();
+            $this->SetLink($link, 0, $first);
+            $this->Link($x, $y, $cw - $nw - 1, $rh, $link);
             $i++;
         }
         $this->SetTextColor(0);
