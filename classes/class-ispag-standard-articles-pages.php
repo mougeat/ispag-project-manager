@@ -364,6 +364,10 @@ class ISPAG_Standard_Articles_Pages {
         $outdated = self::can_purchase() && !empty($_GET['outdated']);
         $page     = isset($_GET['pg']) ? max(1, absint($_GET['pg'])) : 1;
         $status   = isset($_GET['status']) && in_array($_GET['status'], ['active', 'inactive'], true) ? $_GET['status'] : '';
+        // Tri par colonne (clic sur l'en-tête) : ?sort=ref&dir=desc
+        $sort     = isset($_GET['sort']) ? sanitize_key(wp_unslash($_GET['sort'])) : '';
+        $sort     = isset(ISPAG_Standard_Article_Service::SORTABLE[$sort]) ? $sort : '';
+        $dir      = $sort && isset($_GET['dir']) && $_GET['dir'] === 'desc' ? 'desc' : 'asc';
 
         $types     = ISPAG_Standard_Article_Service::types();
         // Type parent choisi : ses articles et ceux de ses sous-familles ; « own » = seulement ceux posés directement sur lui
@@ -384,6 +388,16 @@ class ISPAG_Standard_Articles_Pages {
         if (!$type && $family !== '') $args['types'] = ISPAG_Standard_Article_Service::type_ids_of_family($family);
         if ($children && !$own) $args = ['type' => 0, 'types' => array_merge([$type], $children)] + $args;
         if ($low) $args['ids'] = self::low_stock_ids();
+        if ((in_array($sort, ['stock', 'min', 'reorder'], true) && !$show_stock) || ($sort === 'suppliers' && !self::can_purchase())) $sort = '';
+        if ($sort) {
+            $args['sort'] = $sort;
+            $args['dir']  = $dir;
+            if (in_array($sort, ['stock', 'min', 'reorder'], true)) {
+                $key = $sort === 'stock' ? 'total' : $sort;
+                $args['sort_values'] = array_map(function ($st) use ($key) { return $st[$key]; }, self::stock_data());
+            }
+        }
+        if (!$sort) $dir = 'asc';
         $result    = ISPAG_Standard_Article_Service::search($args);
         $stock      = $show_stock ? self::stock_data(array_map(function ($r) { return (int) $r->Id; }, $result['rows'])) : [];
         $locations  = $show_stock ? ISPAG_Stock_Locations::all(true) : [];
@@ -394,11 +408,12 @@ class ISPAG_Standard_Articles_Pages {
         $can_edit  = self::can_edit_sales();
         $can_purch = self::can_purchase();
         $currency  = get_option('wpcb_currency', '€');
-        $filters   = compact('type', 'family', 'search', 'supplier', 'no_purch', 'outdated', 'status', 'low', 'own');
+        $filters   = compact('type', 'family', 'search', 'supplier', 'no_purch', 'outdated', 'status', 'low', 'own', 'sort', 'dir');
         $outdated_months = ISPAG_Standard_Article_Service::outdated_months();
         $export_url = add_query_arg(array_filter([
             'action' => 'ispag_std_export', 'nonce' => wp_create_nonce(self::NONCE),
             'type' => $type, 'own' => $own ? 1 : 0, 'family' => $family, 'q' => $search, 'supplier' => $supplier, 'no_purchase' => $no_purch ? 1 : 0, 'outdated' => $outdated ? 1 : 0,
+            'sort' => in_array($sort, ['stock', 'min', 'reorder'], true) ? '' : $sort, 'dir' => $sort && $dir === 'desc' ? 'desc' : '',
         ]), admin_url('admin-ajax.php'));
 
         ob_start();
@@ -680,6 +695,9 @@ class ISPAG_Standard_Articles_Pages {
             'supplier'    => $with_purchase ? absint($_GET['supplier'] ?? 0) : 0,
             'no_purchase' => $with_purchase && !empty($_GET['no_purchase']),
             'outdated'    => $with_purchase && !empty($_GET['outdated']),
+            // Même ordre que la liste (colonnes de stock exclues : elles ne sont pas dans le fichier)
+            'sort'        => in_array(sanitize_key(wp_unslash($_GET['sort'] ?? '')), ['type', 'ref', 'title', 'price', 'weight', 'delivery', 'suppliers'], true) && ($with_purchase || ($_GET['sort'] ?? '') !== 'suppliers') ? sanitize_key(wp_unslash($_GET['sort'])) : '',
+            'dir'         => ($_GET['dir'] ?? '') === 'desc' ? 'desc' : 'asc',
         ], $with_purchase);
 
         nocache_headers();
