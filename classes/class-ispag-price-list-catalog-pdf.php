@@ -160,7 +160,82 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     protected function flush_tech() {
         $list = $this->pending_tech;
         $this->pending_tech = [];
+        // Accessoires de la suite d'abord (après tous les tableaux de prix, ex. 4 bar puis 6 bar), puis les données techniques (Cyril, 12.12.2026)
+        foreach ($this->merge_pending_accessories($list) as $a) {
+            $flow  = false;
+            $first = true;
+            foreach ($a[1] as $g) {
+                if (!$g['rows']) continue;
+                $flow  = !$this->accessory_pages($a[0], $g, $flow, $first);
+                $first = false;
+            }
+        }
         foreach ($this->merge_same_tech($list) as $t) $this->tech_pages($t[0], $t[1], $t[2]);
+    }
+
+    /**
+     * Accessoires des chapitres en attente : les sous-familles d'un même type parent qui se suivent (PF 4 bar et 6 bar) n'ont qu'un seul bloc
+     * d'accessoires, sous le nom du parent. Une famille d'accessoires présente dans plusieurs sous-familles est fusionnée : un accessoire
+     * n'apparaît qu'une fois, sa colonne « Pour » réunit les pressions (« PF 300–1500 L, 4 / 6 bar »).
+     * @return array [[nom du chapitre, familles d'accessoires], …]
+     */
+    protected function merge_pending_accessories(array $list) {
+        $out = [];
+        $last_parent = 0;
+        foreach ($list as $t) {
+            $acc    = (array) ($t[4] ?? []);
+            $parent = (int) ($t[3] ?? 0);
+            $k = count($out) - 1;
+            if ($k >= 0 && $parent > 0 && $parent === $last_parent) {
+                $out[$k][0] = $this->chapter_names[$parent] ?? $out[$k][0];
+                foreach ($acc as $g) {
+                    $found = false;
+                    foreach ($out[$k][1] as $gi => $og) {
+                        if ($og['name'] !== $g['name'] || $og['columns'] !== $g['columns']) continue;
+                        $out[$k][1][$gi] = $this->merge_accessory_group($og, $g);
+                        $found = true;
+                        break;
+                    }
+                    if (!$found) $out[$k][1][] = $g;
+                }
+            } else {
+                $out[] = [$t[0], $acc];
+            }
+            $last_parent = $parent;
+        }
+        return array_values(array_filter($out, function ($a) { return (bool) $a[1]; }));
+    }
+
+    /** Fusion de deux familles d'accessoires identiques : lignes uniques (même titre et même prix), colonne « Pour » réunie. */
+    protected function merge_accessory_group(array $a, array $b) {
+        $key = function ($r) { return (string) $r['title'] . '|' . (string) $r['price']; };
+        $idx = [];
+        foreach ($a['rows'] as $i => $r) $idx[$key($r)] = $i;
+        foreach ($b['rows'] as $i => $r) {
+            $k = $key($r);
+            if (!isset($idx[$k])) {
+                $a['rows'][] = $r;
+                if (!empty($a['tech']) && isset($b['tech'][$i])) $a['tech'][] = $b['tech'][$i];
+                $idx[$k] = count($a['rows']) - 1;
+                continue;
+            }
+            $j = $idx[$k];
+            $a['rows'][$j]['cells']['for'] = self::merge_for((string) ($a['rows'][$j]['cells']['for'] ?? ''), (string) ($r['cells']['for'] ?? ''));
+        }
+        return $a;
+    }
+
+    /** « PF 300–1500 L, 4 bar » + « PF 300–1500 L, 6 bar » = « PF 300–1500 L, 4 / 6 bar » ; sinon les deux textes, sans doublon. */
+    public static function merge_for($x, $y) {
+        if ($x === $y || $y === '') return $x;
+        if ($x === '') return $y;
+        $re = '/^(.*), ([0-9.]+(?: \/ [0-9.]+)*) bar$/u';
+        if (preg_match($re, $x, $mx) && preg_match($re, $y, $my) && $mx[1] === $my[1]) {
+            $p = array_unique(array_merge(explode(' / ', $mx[2]), explode(' / ', $my[2])));
+            sort($p, SORT_NUMERIC);
+            return $mx[1] . ', ' . implode(' / ', $p) . ' bar';
+        }
+        return $x . ' / ' . $y;
     }
 
     protected $chapter_names = [];        // id du type => nom du chapitre (titre des données techniques fusionnées)
@@ -924,6 +999,9 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         // Il doit aussi appartenir au même type parent que le chapitre précédent (ou être sans parent comme lui) : les corps de chauffe (autre parent)
         // ne démarrent pas sur la page de l'accumulateur 6 bar (11.12.2026).
         $family = (int) ($ch['parent'] ?? 0);
+        // Changement de type parent : les accessoires et données techniques en attente de la suite précédente (PF 4 / 6 bar) sont imprimés
+        // avant, pour rester à côté de leurs tableaux de prix (Cyril, 12.12.2026)
+        if ($this->pending_tech && $family !== $this->prev_family) $this->flush_tech();
         if ($cont && $this->prev_continuous && $family === $this->prev_family && $this->PageNo() > 0 && $this->PageBreakTrigger - $this->GetY() >= max(60, $this->continuous_height($ch))) {
             $this->Ln(6);
             $this->running_title = (string) $ch['name'];     // pour les pages suivantes (l'en-tête de cette page est déjà écrit)
@@ -1050,15 +1128,17 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         }
         // Les familles d'accessoires s'enchaînent sur la même page tant qu'il y a de la place et pas de données techniques entre deux.
         // La première famille commence toujours sur une nouvelle page (décision de Cyril, 10.12.2026).
+        // Chapitre « à la suite » avec données techniques (PF 4 / 6 bar) : ses accessoires attendent aussi la fin des tableaux de prix (flush_tech)
+        $defer_acc = $defer_tech && !empty($ch['tech']);
         $flow  = false;
         $first = true;
-        foreach ($ch['accessories'] ?? [] as $g) {
+        foreach ($defer_acc ? [] : ($ch['accessories'] ?? []) as $g) {
             if (!$g['rows']) continue;
             $flow  = !$this->accessory_pages($ch['name'], $g, $flow, $first);
             $first = false;
         }
         if (!empty($ch['tech']) && $defer_tech) {
-            $this->pending_tech[] = [$ch['name'], $ch['tech'], (int) ($ch['sketch_id'] ?? 0), (int) ($ch['parent'] ?? 0)];   // chapitre « à la suite » : les tableaux de prix d'abord
+            $this->pending_tech[] = [$ch['name'], $ch['tech'], (int) ($ch['sketch_id'] ?? 0), (int) ($ch['parent'] ?? 0), (array) ($ch['accessories'] ?? [])];   // chapitre « à la suite » : les tableaux de prix d'abord
         } elseif (!empty($ch['tech'])) $this->tech_pages($ch['name'], $ch['tech'], (int) ($ch['sketch_id'] ?? 0));
     }
 
