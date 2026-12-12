@@ -51244,5 +51244,149 @@
     "fr": "%d contacts remis sur Auto.",
     "de": "%d Kontakte wieder auf Auto gesetzt.",
     "it": "%d contatti rimessi su Auto."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Duplicate mail attachments",
+    "msgid_plural": "",
+    "fr": "Pièces jointes de mails en double",
+    "de": "Doppelte Mail-Anhänge",
+    "it": "Allegati e-mail duplicati"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Files attached to notes (mails logged through Mailgun) that exist several times in the media library with exactly the same content. The oldest file is kept; notes are relinked to it, then the copies are deleted. Files used in project documents or elsewhere on the site are never deleted.",
+    "msgid_plural": "",
+    "fr": "Fichiers joints aux notes (mails enregistrés via Mailgun) présents plusieurs fois dans la médiathèque avec exactement le même contenu. Le fichier le plus ancien est gardé, les notes sont reliées à lui, puis les copies sont supprimées. Les fichiers utilisés dans les documents d'un projet ou ailleurs sur le site ne sont jamais supprimés.",
+    "de": "Dateien aus Notizen (über Mailgun erfasste Mails), die mit genau gleichem Inhalt mehrfach in der Mediathek vorhanden sind. Die älteste Datei wird behalten, die Notizen werden mit ihr verknüpft, danach werden die Kopien gelöscht. Dateien, die in Projektdokumenten oder anderswo auf der Website verwendet werden, werden nie gelöscht.",
+    "it": "File allegati alle note (e-mail registrate tramite Mailgun) presenti più volte nella libreria media con lo stesso identico contenuto. Il file più vecchio viene conservato, le note vengono collegate a esso, poi le copie vengono eliminate. I file usati nei documenti di un progetto o altrove sul sito non vengono mai eliminati."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Deletion cannot be undone: make a backup (UpdraftPlus) before cleaning.",
+    "msgid_plural": "",
+    "fr": "La suppression est définitive : faites une sauvegarde (UpdraftPlus) avant le nettoyage.",
+    "de": "Das Löschen kann nicht rückgängig gemacht werden: Erstellen Sie vor der Bereinigung eine Sicherung (UpdraftPlus).",
+    "it": "L'eliminazione è definitiva: fate un backup (UpdraftPlus) prima della pulizia."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "%d files analysed.",
+    "msgid_plural": "",
+    "fr": "%d fichiers analysés.",
+    "de": "%d Dateien analysiert.",
+    "it": "%d file analizzati."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "%1$d copies deleted (%2$s freed), %3$d kept for safety.",
+    "msgid_plural": "",
+    "fr": "%1$d copies supprimées (%2$s libérés), %3$d gardées par sécurité.",
+    "de": "%1$d Kopien gelöscht (%2$s freigegeben), %3$d aus Sicherheitsgründen behalten.",
+    "it": "%1$d copie eliminate (%2$s liberati), %3$d conservate per sicurezza."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Already cleaned: %1$d copies, %2$s.",
+    "msgid_plural": "",
+    "fr": "Déjà nettoyé : %1$d copies, %2$s.",
+    "de": "Bereits bereinigt: %1$d Kopien, %2$s.",
+    "it": "Già pulito: %1$d copie, %2$s."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "%d files still to analyse.",
+    "msgid_plural": "",
+    "fr": "%d fichiers restent à analyser.",
+    "de": "%d Dateien noch zu analysieren.",
+    "it": "%d file ancora da analizzare."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Analyse",
+    "msgid_plural": "",
+    "fr": "Analyser",
+    "de": "Analysieren",
+    "it": "Analizza"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "No duplicate found.",
+    "msgid_plural": "",
+    "fr": "Aucun doublon trouvé.",
+    "de": "Keine Duplikate gefunden.",
+    "it": "Nessun duplicato trovato."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "%1$d files have copies: %2$d copies, %3$s to free.",
+    "msgid_plural": "",
+    "fr": "%1$d fichiers ont des copies : %2$d copies, %3$s à libérer.",
+    "de": "%1$d Dateien haben Kopien: %2$d Kopien, %3$s freizugeben.",
+    "it": "%1$d file hanno copie: %2$d copie, %3$s da liberare."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "%d copies are used elsewhere on the site and will be kept.",
+    "msgid_plural": "",
+    "fr": "%d copies sont utilisées ailleurs sur le site et seront gardées.",
+    "de": "%d Kopien werden anderswo auf der Website verwendet und bleiben erhalten.",
+    "it": "%d copie sono usate altrove sul sito e saranno conservate."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Delete the copies? This cannot be undone.",
+    "msgid_plural": "",
+    "fr": "Supprimer les copies ? C'est définitif.",
+    "de": "Kopien löschen? Dies kann nicht rückgängig gemacht werden.",
+    "it": "Eliminare le copie? L'operazione è definitiva."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Delete the copies",
+    "msgid_plural": "",
+    "fr": "Supprimer les copies",
+    "de": "Kopien löschen",
+    "it": "Elimina le copie"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "File kept",
+    "msgid_plural": "",
+    "fr": "Fichier gardé",
+    "de": "Behaltene Datei",
+    "it": "File conservato"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Copies",
+    "msgid_plural": "",
+    "fr": "Copies",
+    "de": "Kopien",
+    "it": "Copie"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Next batch running…",
+    "msgid_plural": "",
+    "fr": "Lot suivant en cours…",
+    "de": "Nächster Durchgang läuft…",
+    "it": "Lotto successivo in corso…"
   }
 ]
