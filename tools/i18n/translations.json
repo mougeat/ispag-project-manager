@@ -52072,5 +52072,14 @@
     "fr": "Rien à prévisualiser.",
     "de": "Nichts in der Vorschau anzuzeigen.",
     "it": "Niente da visualizzare in anteprima."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Half width (two boxes side by side)",
+    "msgid_plural": "",
+    "fr": "Demi-largeur (deux encadrés côte à côte)",
+    "de": "Halbe Breite (zwei Kästen nebeneinander)",
+    "it": "Mezza larghezza (due riquadri affiancati)"
   }
 ]

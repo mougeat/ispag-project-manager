@@ -1110,7 +1110,8 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             }
         }
         $this->chapter_title($ch['name'], !empty($ch['capacity']) ? $this->capacity_range($ch['capacity']) : $this->volume_range($ch['tech'] ?? []), $text_w ?: $this->usable_width());
-        if ($ch['description'] !== '') {
+        // Description du type : pas répétée quand des pages de présentation ouvrent déjà le chapitre
+        if ($ch['description'] !== '' && empty($ch['pages_before'])) {
             $this->SetFont(self::FONT, '', self::FS_BODY);
             $this->SetTextColor(...self::MID);
             $this->MultiCell($text_w, 4.8, $this->cleanStr($ch['description']), 0, 'L');
