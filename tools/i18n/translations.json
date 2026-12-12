@@ -51127,5 +51127,122 @@
     "fr": "Eau chaude",
     "de": "Warmwasser",
     "it": "Acqua calda"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Civility from first name",
+    "msgid_plural": "",
+    "fr": "Civilité d'après le prénom",
+    "de": "Anrede nach Vorname",
+    "it": "Titolo in base al nome"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Sets the civility of the contacts still on « Auto » to Mr. or Mrs. when the first name is clearly male or female. Unknown or unisex first names stay on « Auto ». Contacts already set by hand are never changed. Untick the lines you do not want, then confirm.",
+    "msgid_plural": "",
+    "fr": "Règle sur M. ou Mme la civilité des contacts encore sur « Auto » lorsque le prénom est clairement masculin ou féminin. Les prénoms inconnus ou mixtes restent sur « Auto ». Les contacts déjà réglés à la main ne sont jamais modifiés. Décochez les lignes à ne pas modifier, puis confirmez.",
+    "de": "Setzt die Anrede der Kontakte, die noch auf « Auto » stehen, auf Herr oder Frau, wenn der Vorname eindeutig männlich oder weiblich ist. Unbekannte oder geschlechtsneutrale Vornamen bleiben auf « Auto ». Bereits von Hand gesetzte Kontakte werden nie geändert. Entfernen Sie das Häkchen bei Zeilen, die nicht geändert werden sollen, und bestätigen Sie.",
+    "it": "Imposta su Sig. o Sig.ra il titolo dei contatti ancora su « Auto » quando il nome è chiaramente maschile o femminile. I nomi sconosciuti o unisex restano su « Auto ». I contatti già impostati a mano non vengono mai modificati. Deselezioni le righe da non modificare, poi confermi."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "contacts to set",
+    "msgid_plural": "",
+    "fr": "contacts à régler",
+    "de": "Kontakte zu setzen",
+    "it": "contatti da impostare"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "first names not recognised (stay on Auto)",
+    "msgid_plural": "",
+    "fr": "prénoms non reconnus (restent sur Auto)",
+    "de": "Vornamen nicht erkannt (bleiben auf Auto)",
+    "it": "nomi non riconosciuti (restano su Auto)"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "without first name",
+    "msgid_plural": "",
+    "fr": "sans prénom",
+    "de": "ohne Vorname",
+    "it": "senza nome"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "already set by hand",
+    "msgid_plural": "",
+    "fr": "déjà réglés à la main",
+    "de": "bereits von Hand gesetzt",
+    "it": "già impostati a mano"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Only the first %1$d of %2$d contacts are shown: apply, then come back for the next ones.",
+    "msgid_plural": "",
+    "fr": "Seuls les %1$d premiers contacts sur %2$d sont affichés : appliquez, puis revenez pour les suivants.",
+    "de": "Nur die ersten %1$d von %2$d Kontakten werden angezeigt: anwenden und dann für die nächsten zurückkehren.",
+    "it": "Sono mostrati solo i primi %1$d di %2$d contatti: applichi, poi torni per i successivi."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Set the civility of the ticked contacts",
+    "msgid_plural": "",
+    "fr": "Régler la civilité des contacts cochés",
+    "de": "Anrede der markierten Kontakte setzen",
+    "it": "Imposta il titolo dei contatti selezionati"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Nothing to do: no contact on « Auto » has a clearly male or female first name.",
+    "msgid_plural": "",
+    "fr": "Rien à faire : aucun contact sur « Auto » n'a un prénom clairement masculin ou féminin.",
+    "de": "Nichts zu tun: Kein Kontakt auf « Auto » hat einen eindeutig männlichen oder weiblichen Vornamen.",
+    "it": "Niente da fare: nessun contatto su « Auto » ha un nome chiaramente maschile o femminile."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "%1$d contacts set by this tool, last time on %2$s.",
+    "msgid_plural": "",
+    "fr": "%1$d contacts réglés par cet outil, la dernière fois le %2$s.",
+    "de": "%1$d Kontakte mit diesem Werkzeug gesetzt, zuletzt am %2$s.",
+    "it": "%1$d contatti impostati con questo strumento, l'ultima volta il %2$s."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Set these contacts back to Auto",
+    "msgid_plural": "",
+    "fr": "Remettre ces contacts sur Auto",
+    "de": "Diese Kontakte wieder auf Auto setzen",
+    "it": "Rimetti questi contatti su Auto"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "A contact changed by hand since then is left as it is.",
+    "msgid_plural": "",
+    "fr": "Un contact modifié à la main depuis reste tel quel.",
+    "de": "Ein seither von Hand geänderter Kontakt bleibt unverändert.",
+    "it": "Un contatto modificato a mano nel frattempo resta invariato."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "%d contacts set back to Auto.",
+    "msgid_plural": "",
+    "fr": "%d contacts remis sur Auto.",
+    "de": "%d Kontakte wieder auf Auto gesetzt.",
+    "it": "%d contatti rimessi su Auto."
   }
 ]
