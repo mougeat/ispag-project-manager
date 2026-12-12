@@ -459,7 +459,9 @@ class ISPAG_Price_List_Check {
         if (ISPAG_Reference_Tables::has_type_price_list() && ISPAG_Reference_Tables::has_user_selectable()) {
             foreach ((array) $wpdb->get_results("SELECT Id, type FROM `{$t}` WHERE in_price_list = 1 AND user_selectable = 0 ORDER BY sort ASC, Id ASC") as $r) $ignored[] = (string) $r->type;
         }
-        return ['groups' => array_values($groups), 'ignored' => $ignored, 'articles' => $nb_articles, 'warnings' => $nb_warnings];
+        // Pages « fin de liste » (ex. formulaire de demande d'offre) : juste avant les CGV (3e de couverture)
+        $end_pages = ISPAG_Price_List_Chapter_Pages::for_type(ISPAG_Price_List_Chapter_Pages::END, $lang, 'before');
+        return ['groups' => array_values($groups), 'ignored' => $ignored, 'articles' => $nb_articles, 'warnings' => $nb_warnings, 'end_pages' => $end_pages];
     }
 
     // ------------------------------------------------------------------ Page

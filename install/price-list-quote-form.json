@@ -1,0 +1,194 @@
+[
+ {
+  "where": "before",
+  "order": 0,
+  "blocks": [
+   {
+    "kind": "heading",
+    "order": 10,
+    "txt": {
+     "fr": {
+      "title": "Formulaire de demande d'offre",
+      "text": "{mail} | {phone}"
+     },
+     "de": {
+      "title": "Formular für Angebotsanfrage",
+      "text": "{mail} | {phone}"
+     },
+     "it": {
+      "title": "Modulo di richiesta d'offerta",
+      "text": "{mail} | {phone}"
+     },
+     "en": {
+      "title": "Quotation request form",
+      "text": "{mail} | {phone}"
+     }
+    }
+   },
+   {
+    "kind": "fields",
+    "order": 20,
+    "txt": {
+     "fr": {
+      "title": "Client / entreprise",
+      "lines": "Nom du contact :\nSociété :\nE-mail / Tél. :"
+     },
+     "de": {
+      "title": "Kunde / Firma",
+      "lines": "Kontaktperson:\nFirma:\nE-Mail / Tel.:"
+     },
+     "it": {
+      "title": "Cliente / azienda",
+      "lines": "Nome del contatto:\nSocietà:\nE-mail / Tel.:"
+     },
+     "en": {
+      "title": "Customer / company",
+      "lines": "Contact name:\nCompany:\nE-mail / phone:"
+     }
+    },
+    "half": true,
+    "n": 1
+   },
+   {
+    "kind": "fields",
+    "order": 30,
+    "txt": {
+     "fr": {
+      "title": "Chantier / projet",
+      "lines": "Réf. du projet :\nLieu :\nDate souhaitée :"
+     },
+     "de": {
+      "title": "Baustelle / Projekt",
+      "lines": "Projekt-Ref.:\nOrt:\nGewünschter Termin:"
+     },
+     "it": {
+      "title": "Cantiere / progetto",
+      "lines": "Rif. progetto:\nLuogo:\nData desiderata:"
+     },
+     "en": {
+      "title": "Site / project",
+      "lines": "Project ref.:\nLocation:\nRequested date:"
+     }
+    },
+    "half": true,
+    "n": 1
+   },
+   {
+    "kind": "fields",
+    "order": 40,
+    "txt": {
+     "fr": {
+      "title": "Dimensions techniques",
+      "lines": "Diamètre :|mm\nHauteur :|mm\nVolume :|litres\nPression :|bar"
+     },
+     "de": {
+      "title": "Technische Abmessungen",
+      "lines": "Durchmesser:|mm\nHöhe:|mm\nVolumen:|Liter\nDruck:|bar"
+     },
+     "it": {
+      "title": "Dimensioni tecniche",
+      "lines": "Diametro:|mm\nAltezza:|mm\nVolume:|litri\nPressione:|bar"
+     },
+     "en": {
+      "title": "Technical dimensions",
+      "lines": "Diameter:|mm\nHeight:|mm\nVolume:|litres\nPressure:|bar"
+     }
+    },
+    "half": true,
+    "n": 2
+   },
+   {
+    "kind": "checks",
+    "order": 50,
+    "txt": {
+     "fr": {
+      "title": "Matière",
+      "lines": "Inox V4A (AISI 316L)\nInox V2A (AISI 304)\nAcier S235JR"
+     },
+     "de": {
+      "title": "Werkstoff",
+      "lines": "Edelstahl V4A (AISI 316L)\nEdelstahl V2A (AISI 304)\nStahl S235JR"
+     },
+     "it": {
+      "title": "Materiale",
+      "lines": "Inox V4A (AISI 316L)\nInox V2A (AISI 304)\nAcciaio S235JR"
+     },
+     "en": {
+      "title": "Material",
+      "lines": "Stainless steel V4A (AISI 316L)\nStainless steel V2A (AISI 304)\nSteel S235JR"
+     }
+    },
+    "half": true
+   },
+   {
+    "kind": "grid",
+    "order": 60,
+    "txt": {
+     "fr": {
+      "title": "Tableau des raccords",
+      "head": "Désignation|Quantité|Dimensions|Position / remarques",
+      "rows": "Entrée / eau froide\nSortie / eau chaude\nCirculation\nSondes / thermomètres\nBride de révision"
+     },
+     "de": {
+      "title": "Anschlusstabelle",
+      "head": "Bezeichnung|Anzahl|Abmessungen|Position / Bemerkungen",
+      "rows": "Eintritt / Kaltwasser\nAustritt / Warmwasser\nZirkulation\nFühler / Thermometer\nRevisionsflansch"
+     },
+     "it": {
+      "title": "Tabella degli attacchi",
+      "head": "Designazione|Quantità|Dimensioni|Posizione / osservazioni",
+      "rows": "Entrata / acqua fredda\nUscita / acqua calda\nRicircolo\nSonde / termometri\nFlangia d'ispezione"
+     },
+     "en": {
+      "title": "Connection table",
+      "head": "Description|Quantity|Size|Position / remarks",
+      "rows": "Inlet / cold water\nOutlet / hot water\nCirculation\nSensors / thermometers\nInspection flange"
+     }
+    },
+    "n": 2
+   },
+   {
+    "kind": "checks",
+    "order": 70,
+    "txt": {
+     "fr": {
+      "title": "Exécutions et accès",
+      "lines": "Soudure sur site : largeur de passage :|mm\nIsolation laine de roche / manteau Aluman\nIsolation Armaflex / manteau Aluman"
+     },
+     "de": {
+      "title": "Ausführungen und Zugang",
+      "lines": "Schweissen vor Ort: Durchgangsbreite:|mm\nIsolation Steinwolle / Aluman-Mantel\nIsolation Armaflex / Aluman-Mantel"
+     },
+     "it": {
+      "title": "Esecuzioni e accesso",
+      "lines": "Saldatura in loco: larghezza di passaggio:|mm\nIsolamento lana di roccia / mantello Aluman\nIsolamento Armaflex / mantello Aluman"
+     },
+     "en": {
+      "title": "Design and access",
+      "lines": "On-site welding: access width:|mm\nRock wool insulation / Aluman jacket\nArmaflex insulation / Aluman jacket"
+     }
+    },
+    "half": true
+   },
+   {
+    "kind": "qr",
+    "order": 80,
+    "txt": {
+     "fr": {
+      "subtitle": "Demande d'offre rapide"
+     },
+     "de": {
+      "subtitle": "Schnelle Angebotsanfrage"
+     },
+     "it": {
+      "subtitle": "Richiesta d'offerta rapida"
+     },
+     "en": {
+      "subtitle": "Quick quotation request"
+     }
+    },
+    "half": true
+   }
+  ]
+ }
+]
