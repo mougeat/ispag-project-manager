@@ -139,7 +139,7 @@ trait ISPAG_Price_List_Blocks_PDF {
     }
 
     protected function block_height(array $b) {
-        $w = $this->usable_width();
+        $w = $this->bw();
         $t = $b['t'];
         switch ($b['kind']) {
             case 'hero':
@@ -336,8 +336,8 @@ trait ISPAG_Price_List_Blocks_PDF {
 
     /** Encadré gris clair : titre rouge, texte (puces possibles), lien encadré cliquable si une adresse est saisie. */
     protected function block_box(array $t, $url, $x = null, $w = null, $h = null) {
-        $x = $x ?? $this->lMargin;
-        $w = $w ?? $this->usable_width();
+        $x = $x ?? $this->bx();
+        $w = $w ?? $this->bw();
         $y = $this->GetY();
         $h = $h ?? $this->box_height($t, $w);
         $this->SetFillColor(...self::HEAD);
