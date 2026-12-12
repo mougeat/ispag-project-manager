@@ -1124,7 +1124,8 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
                 // image illisible : le chapitre s'imprime sans photo
             }
         }
-        $this->chapter_title($ch['name'], !empty($ch['capacity']) ? $this->capacity_range($ch['capacity']) : $this->volume_range($ch['tech'] ?? []), $text_w ?: $this->usable_width());
+        // Tableau des capacités (sur mesure) : pas de fourchette de volumes à côté du titre, d'autres dimensions sont possibles (Cyril, 12.12.2026)
+        $this->chapter_title($ch['name'], !empty($ch['capacity']) ? '' : $this->volume_range($ch['tech'] ?? []), $text_w ?: $this->usable_width());
         // Description du type : pas répétée quand des pages de présentation ouvrent déjà le chapitre
         if ($ch['description'] !== '' && empty($ch['pages_before'])) {
             $this->SetFont(self::FONT, '', self::FS_BODY);
