@@ -29,7 +29,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             ],
             'range' => '%s à %s litres', 'range_one' => '%s litres',
             'cap_title' => 'Capacités : diamètre (Ø) et hauteur de virole (Hv)', 'cap_legend' => 'Ø : diamètre sans isolation · Hv : hauteur de virole · V : volume · Ht : hauteur totale',
-            'cap_other' => 'Autres dimensions et capacités sur demande.',
+            'cap_other' => 'Ce tableau donne les combinaisons les plus économiques. D\'autres dimensions et configurations sont disponibles sur demande.',
             'title' => 'Liste de prix', 'valid' => 'Prix valables dès le %s', 'excl' => 'Prix en %s, hors TVA', 'toc' => 'Sommaire', 'page' => 'Page',
             'article' => 'Article', 'short' => 'Réf.', 'price' => 'Prix [%s]', 'volume' => 'Volume [l]', 'erp' => 'ErP', 'exchanger' => 'Surface [m²]', 'pressure' => 'Pression [bar]',
             'power' => 'Puissance [kW]', 'immersion' => 'Immersion [mm]', 'exchanger_note' => 'Surface d\'échange : serpentin haut / serpentin bas.', 'accessories' => 'Accessoires', 'for' => 'Pour',
@@ -60,7 +60,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             ],
             'range' => '%s bis %s Liter', 'range_one' => '%s Liter',
             'cap_title' => 'Inhalte: Durchmesser (Ø) und Mantelhöhe (Hv)', 'cap_legend' => 'Ø: Durchmesser ohne Isolation · Hv: Mantelhöhe · V: Volumen · Ht: Gesamthöhe',
-            'cap_other' => 'Weitere Abmessungen und Inhalte auf Anfrage.',
+            'cap_other' => 'Diese Tabelle zeigt die wirtschaftlichsten Kombinationen. Weitere Abmessungen und Ausführungen sind auf Anfrage erhältlich.',
             'title' => 'Preisliste', 'valid' => 'Preise gültig ab %s', 'excl' => 'Preise in %s, exkl. MwSt.', 'toc' => 'Inhalt', 'page' => 'Seite',
             'article' => 'Artikel', 'short' => 'Ref.', 'price' => 'Preis [%s]', 'volume' => 'Volumen [l]', 'erp' => 'ErP', 'exchanger' => 'Fläche [m²]', 'pressure' => 'Druck [bar]',
             'power' => 'Leistung [kW]', 'immersion' => 'Eintauchtiefe [mm]', 'exchanger_note' => 'Wärmetauscherfläche: oberer / unterer Register.', 'accessories' => 'Zubehör', 'for' => 'Für',
@@ -1528,7 +1528,11 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->SetFont(self::FONT, '', self::FS_SMALL);
         $this->SetTextColor(...self::MID);
         $this->MultiCell(0, 4, $this->cleanStr($this->t('cap_legend')), 0, 'L');
-        $this->MultiCell(0, 4, $this->cleanStr($this->t('cap_other')), 0, 'L');
+        // Note bien visible sous le tableau : combinaisons économiques, le reste sur demande (Cyril, 12.12.2026)
+        $this->Ln(1.5);
+        $this->SetFont(self::FONT, 'B', self::FS_BODY);
+        $this->SetTextColor(...self::DARK);
+        $this->MultiCell(0, 4.8, $this->cleanStr($this->t('cap_other')), 0, 'L');
         $this->SetTextColor(0);
         $this->Ln(4);
         if ($sketch_id) $this->capacity_sketch($sketch_id);
