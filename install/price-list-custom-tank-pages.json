@@ -501,7 +501,8 @@
       "title": "Special designs",
       "text": "- Zeppelin or conical heads\n- Stainless steel jackets\n- Weatherproof designs for outdoor installation"
      }
-    }
+    },
+    "half": true
    },
    {
     "kind": "box",
@@ -530,7 +531,8 @@
       "text": "Generate your technical data sheets in 3 clicks with our application.",
       "link": "APP.ISPAG-ASP.CH"
      }
-    }
+    },
+    "half": true
    }
   ]
  }

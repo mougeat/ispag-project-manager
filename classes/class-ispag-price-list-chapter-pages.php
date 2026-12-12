@@ -94,11 +94,11 @@ class ISPAG_Price_List_Chapter_Pages {
             $kind = (string) ($b['kind'] ?? '');
             if (!isset(self::TEXT_KEYS[$kind])) continue;
             $t = [];
-            foreach (self::TEXT_KEYS[$kind] as $k) $t[$k] = trim((string) ($b['txt'][$lang][$k] ?? ''));
+            foreach (self::TEXT_KEYS[$kind] as $k) $t[$k] = trim(html_entity_decode((string) ($b['txt'][$lang][$k] ?? ''), ENT_QUOTES, 'UTF-8'));   // « &lt; 6 °C » déjà enregistré
             $img = (int) ($b['img'] ?? 0);
             $img2 = (int) ($b['img2'] ?? 0);
             if (!array_filter($t, 'strlen') && !$img && !$img2) continue;
-            $out[] = ['kind' => $kind, 'img' => $img, 'img2' => $img2, 'url' => (string) ($b['url'] ?? ''), 't' => $t];
+            $out[] = ['kind' => $kind, 'img' => $img, 'img2' => $img2, 'url' => (string) ($b['url'] ?? ''), 'half' => !empty($b['half']), 't' => $t];
         }
         return $out;
     }
@@ -122,10 +122,11 @@ class ISPAG_Price_List_Chapter_Pages {
         $kind = (string) ($in['kind'] ?? '');
         if (!isset(self::TEXT_KEYS[$kind])) return null;
         $b = ['kind' => $kind, 'order' => (int) ($in['order'] ?? 0), 'img' => absint($in['img'] ?? 0), 'img2' => absint($in['img2'] ?? 0),
-              'url' => esc_url_raw(trim((string) ($in['url'] ?? ''))), 'txt' => []];
+              'url' => esc_url_raw(trim((string) ($in['url'] ?? ''))), 'half' => !empty($in['half']), 'txt' => []];
         foreach (array_keys(self::LANGS) as $l) {
             foreach (self::TEXT_KEYS[$kind] as $k) {
-                $v = sanitize_textarea_field((string) ($in['txt'][$l][$k] ?? ''));
+                // sanitize_textarea_field écrit « < » en « &lt; » : on garde le caractère (le texte est toujours échappé à l'affichage)
+                $v = html_entity_decode(sanitize_textarea_field((string) ($in['txt'][$l][$k] ?? '')), ENT_QUOTES, 'UTF-8');
                 if ($v !== '') $b['txt'][$l][$k] = $v;
             }
         }
@@ -238,6 +239,7 @@ class ISPAG_Price_List_Chapter_Pages {
             . ' <input type="number" style="width:64px" name="' . esc_attr($name) . '[order]" value="' . esc_attr((string) (int) ($b['order'] ?? 0)) . '"> &nbsp; ';
         if ($def['img'] >= 1) echo self::img_field($name . '[img]', (int) ($b['img'] ?? 0), $def['img'] === 2 ? __('Photo 1', 'creation-reservoir') : __('Photo', 'creation-reservoir'));
         if ($def['img'] >= 2) echo self::img_field($name . '[img2]', (int) ($b['img2'] ?? 0), __('Photo 2', 'creation-reservoir'));
+        if ($kind === 'box') echo '<label><input type="checkbox" name="' . esc_attr($name) . '[half]" value="1"' . (!empty($b['half']) ? ' checked' : '') . '> ' . esc_html__('Half width (two boxes side by side)', 'creation-reservoir') . '</label> &nbsp; ';
         if ($def['url']) echo esc_html__('Link address', 'creation-reservoir') . ' <input type="url" class="regular-text" name="' . esc_attr($name) . '[url]" value="' . esc_attr((string) ($b['url'] ?? '')) . '" placeholder="https://"> ';
         echo '<label style="color:#b32d2e"><input type="checkbox" name="' . esc_attr($name) . '[delete]" value="1"> ' . esc_html__('Delete this block', 'creation-reservoir') . '</label></p>';
         if ($def['txt']) {
