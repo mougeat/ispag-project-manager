@@ -99,7 +99,13 @@ class ISPAG_Price_List_Chapter_Pages {
 
     public static function all() {
         $list = get_option(self::OPTION, []);
-        return is_array($list) ? array_values(array_filter($list, 'is_array')) : [];
+        $list = is_array($list) ? array_values(array_filter($list, 'is_array')) : [];
+        // Formulaire de demande d'offre présent par défaut (demande de Cyril, 12.12.2026) : tant qu'aucune page « fin de liste » n'est
+        // enregistrée, la page de départ est utilisée et affichée dans l'outil (enregistrer la garde ; décocher « Include » la retire du PDF).
+        $has_end = false;
+        foreach ($list as $p) if ((int) ($p['type'] ?? 0) === self::END) { $has_end = true; break; }
+        if (!$has_end) foreach (self::seed_quote_form() as $sp) $list[] = ['type' => self::END] + $sp;
+        return $list;
     }
 
     /**
