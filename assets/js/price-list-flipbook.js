@@ -1,7 +1,7 @@
 /**
  * Liste de prix en ligne : feuilletage du PDF publié (pdf.js).
  * Écran large : double page comme un livre (couverture seule à droite, puis 2-3, 4-5…, dernière page seule si le total est pair).
- * Écran étroit : une page à la fois. Flèches du clavier, boutons, clic sur la moitié gauche / droite, balayage sur mobile.
+ * Écran étroit : une page à la fois. Changement de page : la page tourne (feuillet en 3D). Flèches du clavier, boutons, clic sur la moitié gauche / droite, balayage sur mobile.
  */
 (function () {
     'use strict';
@@ -165,30 +165,123 @@
         });
     };
 
+    /** Pages d'une planche par emplacement : {left: n|null, right: n|null} (une page seule : à droite si impaire, à gauche si paire). */
+    Flipbook.prototype.slots = function (list) {
+        if (!this.double) return { left: null, right: list[0] };
+        if (list.length === 2) return { left: list[0], right: list[1] };
+        return list[0] % 2 === 1 ? { left: null, right: list[0] } : { left: list[0], right: null };
+    };
+
+    /** Livre vide aux dimensions d'une page (w × h px) : deux emplacements en double page, un seul sinon. */
+    Flipbook.prototype.book = function (w, h) {
+        var b = el('div', 'ispag-fb-book' + (this.double ? ' is-double' : ''));
+        b.style.width = (this.double ? 2 * w : w) + 'px';
+        b.style.height = h + 'px';
+        return b;
+    };
+
+    Flipbook.prototype.place = function (parent, canvas, side, w, h, cls) {
+        var s = el('div', 'ispag-fb-slot ' + (cls || ''));
+        s.style.width = w + 'px';
+        s.style.height = h + 'px';
+        s.style.left = (this.double && side === 'right' ? w : 0) + 'px';
+        if (canvas) s.appendChild(canvas);
+        parent.appendChild(s);
+        return s;
+    };
+
+    /** Feuillet qui tourne : recto / verso, pivot sur le dos du livre. */
+    Flipbook.prototype.leaf = function (book, side, front, back, w, h) {
+        var leaf = el('div', 'ispag-fb-leaf is-' + side);
+        leaf.style.width = w + 'px';
+        leaf.style.height = h + 'px';
+        leaf.style.left = (this.double && side === 'right' ? w : 0) + 'px';
+        var f = el('div', 'ispag-fb-face ispag-fb-front'), bk = el('div', 'ispag-fb-face ispag-fb-back');
+        if (front) f.appendChild(front);
+        if (back) bk.appendChild(back);
+        f.appendChild(el('div', 'ispag-fb-shade'));
+        bk.appendChild(el('div', 'ispag-fb-shade'));
+        leaf.appendChild(f);
+        leaf.appendChild(bk);
+        book.appendChild(leaf);
+        return leaf;
+    };
+
+    Flipbook.prototype.show = function (i, w, h) {
+        var sl = this.slots(this.spreads[i]), b = this.book(w, h);
+        if (this.double) {
+            this.place(b, sl.left ? this.cache[sl.left] : null, 'left', w, h, sl.left ? '' : 'is-empty');
+            this.place(b, sl.right ? this.cache[sl.right] : null, 'right', w, h, sl.right ? '' : 'is-empty');
+        } else {
+            this.place(b, this.cache[sl.right], 'right', w, h);
+        }
+        this.stage.innerHTML = '';
+        this.stage.appendChild(b);
+    };
+
+    /**
+     * Page qui tourne (Cyril, 12.12.2026). Double page, en avant : le feuillet de droite (recto = page de droite actuelle,
+     * verso = nouvelle page de gauche) pivote sur le dos et découvre la nouvelle page de droite. En arrière : l'inverse, côté gauche.
+     * Une page (mobile) : la page actuelle s'en va vers la gauche, ou la page précédente revient par-dessus.
+     */
+    Flipbook.prototype.turn = function (from, to, w, h, done) {
+        var self = this, next = to > from, a = this.slots(this.spreads[from]), z = this.slots(this.spreads[to]);
+        var c = function (n) { return n ? self.cache[n] : null; };
+        var b = this.book(w, h), leaf;
+        if (this.double) {
+            if (next) {
+                this.place(b, c(a.left), 'left', w, h, a.left ? '' : 'is-empty');
+                this.place(b, c(z.right), 'right', w, h, z.right ? '' : 'is-empty');
+                leaf = this.leaf(b, 'right', c(a.right), c(z.left), w, h);
+            } else {
+                this.place(b, c(z.left), 'left', w, h, z.left ? '' : 'is-empty');
+                this.place(b, c(a.right), 'right', w, h, a.right ? '' : 'is-empty');
+                leaf = this.leaf(b, 'left', c(a.left), c(z.right), w, h);
+            }
+        } else if (next) {
+            this.place(b, c(z.right), 'right', w, h);
+            leaf = this.leaf(b, 'right', c(a.right), null, w, h);
+        } else {
+            this.place(b, c(a.right), 'right', w, h);
+            leaf = this.leaf(b, 'single-back', c(z.right), null, w, h);
+        }
+        this.stage.innerHTML = '';
+        this.stage.appendChild(b);
+        var finished = false, end = function () { if (!finished) { finished = true; done(); } };
+        leaf.addEventListener('transitionend', end);
+        setTimeout(end, 1200);                     // sécurité si l'événement ne vient pas
+        leaf.getBoundingClientRect();              // position de départ appliquée avant la rotation
+        requestAnimationFrame(function () { leaf.classList.add('is-turned'); });
+    };
+
     Flipbook.prototype.go = function (i, instant) {
         var self = this;
         if (!this.doc || this.busy || i < 0 || i >= this.spreads.length) return;
-        var dir = i > this.index ? 'next' : 'prev';
-        var list = this.spreads[i];
+        if (i === this.index && !instant && this.stage.querySelector('.ispag-fb-book')) return;
+        var from = this.index;
         var full = !!document.fullscreenElement;
-        var maxH = full ? window.innerHeight - 70 : Math.min(window.innerHeight - 140, 1100);
+        var maxH = Math.max(full ? window.innerHeight - 126 : Math.min(window.innerHeight - 196, 1100), 320);
         var maxW = (this.root.clientWidth - 24) / (this.double ? 2 : 1);
+        var still = !this.stage.querySelector('.ispag-fb-book') || instant
+            || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        var need = this.spreads[i].concat(still ? [] : this.spreads[from]);
         this.busy = true;
-        Promise.all(list.map(function (n) { return self.render(n, maxW, Math.max(maxH, 320)); })).then(function (canvases) {
-            var spread = el('div', 'ispag-fb-spread' + (self.double && list.length === 1 ? (list[0] === 1 ? ' is-right' : ' is-left') : ''));
-            canvases.forEach(function (c) { spread.appendChild(c); });
-            self.stage.innerHTML = '';
-            if (!instant) spread.classList.add('ispag-fb-turn-' + dir);
-            self.stage.appendChild(spread);
-            self.index = i;
-            self.pageSel.value = String(list[0]);
-            self.btnPrev.disabled = i === 0;
-            self.btnNext.disabled = i === self.spreads.length - 1;
-            self.busy = false;
-            // Planches voisines préparées à l'avance (feuilletage sans attente)
-            [i + 1, i - 1].forEach(function (j) {
-                if (j >= 0 && j < self.spreads.length) self.spreads[j].forEach(function (n) { self.render(n, maxW, Math.max(maxH, 320)); });
-            });
+        Promise.all(need.map(function (n) { return self.render(n, maxW, maxH); })).then(function (canvases) {
+            var w = parseFloat(canvases[0].style.width), h = parseFloat(canvases[0].style.height);
+            var finish = function () {
+                self.show(i, w, h);
+                self.index = i;
+                self.pageSel.value = String(self.spreads[i][0]);
+                self.btnPrev.disabled = i === 0;
+                self.btnNext.disabled = i === self.spreads.length - 1;
+                self.busy = false;
+                // Planches voisines préparées à l'avance (feuilletage sans attente)
+                [i + 1, i - 1].forEach(function (j) {
+                    if (j >= 0 && j < self.spreads.length) self.spreads[j].forEach(function (n) { self.render(n, maxW, maxH); });
+                });
+            };
+            if (still || Math.abs(i - from) !== 1) finish();
+            else self.turn(from, i, w, h, finish);
         }).catch(function () { self.busy = false; self.fail(); });
     };
 
