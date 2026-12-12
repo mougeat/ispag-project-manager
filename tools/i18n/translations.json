@@ -51658,5 +51658,419 @@
     "fr": "Tableau des capacités : %1$d diamètre(s) × %2$d hauteur(s) de virole, imprimé à la place d'un tableau de prix.",
     "de": "Inhaltstabelle: %1$d Durchmesser × %2$d Mantelhöhe(n), anstelle einer Preistabelle gedruckt.",
     "it": "Tabella delle capacità: %1$d diametro/i × %2$d altezza/e del mantello, stampata al posto di una tabella dei prezzi."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Title, text and photo",
+    "msgid_plural": "",
+    "fr": "Titre, texte et photo",
+    "de": "Titel, Text und Foto",
+    "it": "Titolo, testo e foto"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Title (dark)",
+    "msgid_plural": "",
+    "fr": "Titre (foncé)",
+    "de": "Titel (dunkel)",
+    "it": "Titolo (scuro)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Title, end in red",
+    "msgid_plural": "",
+    "fr": "Titre, fin en rouge",
+    "de": "Titel, Ende in Rot",
+    "it": "Titolo, parte finale in rosso"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Three numbered cards",
+    "msgid_plural": "",
+    "fr": "Trois cartes numérotées",
+    "de": "Drei nummerierte Karten",
+    "it": "Tre schede numerate"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Card 1 title",
+    "msgid_plural": "",
+    "fr": "Titre carte 1",
+    "de": "Titel Karte 1",
+    "it": "Titolo scheda 1"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Card 1 text",
+    "msgid_plural": "",
+    "fr": "Texte carte 1",
+    "de": "Text Karte 1",
+    "it": "Testo scheda 1"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Card 2 title",
+    "msgid_plural": "",
+    "fr": "Titre carte 2",
+    "de": "Titel Karte 2",
+    "it": "Titolo scheda 2"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Card 2 text",
+    "msgid_plural": "",
+    "fr": "Texte carte 2",
+    "de": "Text Karte 2",
+    "it": "Testo scheda 2"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Card 3 title",
+    "msgid_plural": "",
+    "fr": "Titre carte 3",
+    "de": "Titel Karte 3",
+    "it": "Titolo scheda 3"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Card 3 text",
+    "msgid_plural": "",
+    "fr": "Texte carte 3",
+    "de": "Text Karte 3",
+    "it": "Testo scheda 3"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Box (title, text, link)",
+    "msgid_plural": "",
+    "fr": "Encadré (titre, texte, lien)",
+    "de": "Kasten (Titel, Text, Link)",
+    "it": "Riquadro (titolo, testo, link)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Link text (framed, needs the link address)",
+    "msgid_plural": "",
+    "fr": "Texte du lien (encadré, demande l'adresse du lien)",
+    "de": "Linktext (umrahmt, braucht die Linkadresse)",
+    "it": "Testo del link (incorniciato, richiede l'indirizzo del link)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Steps (one per line)",
+    "msgid_plural": "",
+    "fr": "Étapes (une par ligne)",
+    "de": "Schritte (einer pro Zeile)",
+    "it": "Passi (uno per riga)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Title (white on red)",
+    "msgid_plural": "",
+    "fr": "Titre (blanc sur rouge)",
+    "de": "Titel (weiss auf rot)",
+    "it": "Titolo (bianco su rosso)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Introduction",
+    "msgid_plural": "",
+    "fr": "Introduction",
+    "de": "Einleitung",
+    "it": "Introduzione"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Steps, one per line",
+    "msgid_plural": "",
+    "fr": "Étapes, une par ligne",
+    "de": "Schritte, einer pro Zeile",
+    "it": "Passi, uno per riga"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Simple table",
+    "msgid_plural": "",
+    "fr": "Tableau simple",
+    "de": "Einfache Tabelle",
+    "it": "Tabella semplice"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Column headings, separated by |",
+    "msgid_plural": "",
+    "fr": "Titres des colonnes, séparés par |",
+    "de": "Spaltentitel, getrennt durch |",
+    "it": "Titoli delle colonne, separati da |"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Rows, one per line, cells separated by |",
+    "msgid_plural": "",
+    "fr": "Lignes, une par ligne, cases séparées par |",
+    "de": "Zeilen, eine pro Zeile, Zellen getrennt durch |",
+    "it": "Righe, una per riga, celle separate da |"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "One or two photos",
+    "msgid_plural": "",
+    "fr": "Une ou deux photos",
+    "de": "Ein oder zwei Fotos",
+    "it": "Una o due foto"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "QR code with text",
+    "msgid_plural": "",
+    "fr": "QR code avec texte",
+    "de": "QR-Code mit Text",
+    "it": "Codice QR con testo"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Subtitle (red)",
+    "msgid_plural": "",
+    "fr": "Sous-titre (rouge)",
+    "de": "Untertitel (rot)",
+    "it": "Sottotitolo (rosso)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "No image",
+    "msgid_plural": "",
+    "fr": "Aucune image",
+    "de": "Kein Bild",
+    "it": "Nessuna immagine"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Choose image",
+    "msgid_plural": "",
+    "fr": "Choisir une image",
+    "de": "Bild wählen",
+    "it": "Scegli immagine"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Photo 1",
+    "msgid_plural": "",
+    "fr": "Photo 1",
+    "de": "Foto 1",
+    "it": "Foto 1"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Photo",
+    "msgid_plural": "",
+    "fr": "Photo",
+    "de": "Foto",
+    "it": "Foto"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Photo 2",
+    "msgid_plural": "",
+    "fr": "Photo 2",
+    "de": "Foto 2",
+    "it": "Foto 2"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Link address",
+    "msgid_plural": "",
+    "fr": "Adresse du lien",
+    "de": "Linkadresse",
+    "it": "Indirizzo del link"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Delete this block",
+    "msgid_plural": "",
+    "fr": "Supprimer ce bloc",
+    "de": "Diesen Block löschen",
+    "it": "Elimina questo blocco"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "New page",
+    "msgid_plural": "",
+    "fr": "Nouvelle page",
+    "de": "Neue Seite",
+    "it": "Nuova pagina"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Page %d",
+    "msgid_plural": "",
+    "fr": "Page %d",
+    "de": "Seite %d",
+    "it": "Pagina %d"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Include in the PDF",
+    "msgid_plural": "",
+    "fr": "Inclure dans le PDF",
+    "de": "Im PDF aufnehmen",
+    "it": "Includi nel PDF"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Chapter",
+    "msgid_plural": "",
+    "fr": "Chapitre",
+    "de": "Kapitel",
+    "it": "Capitolo"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "before the chapter content",
+    "msgid_plural": "",
+    "fr": "avant le contenu du chapitre",
+    "de": "vor dem Kapitelinhalt",
+    "it": "prima del contenuto del capitolo"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "after the chapter content",
+    "msgid_plural": "",
+    "fr": "après le contenu du chapitre",
+    "de": "nach dem Kapitelinhalt",
+    "it": "dopo il contenuto del capitolo"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Delete this page",
+    "msgid_plural": "",
+    "fr": "Supprimer cette page",
+    "de": "Diese Seite löschen",
+    "it": "Elimina questa pagina"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Start from",
+    "msgid_plural": "",
+    "fr": "Partir de",
+    "de": "Ausgehen von",
+    "it": "Partire da"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "an empty page",
+    "msgid_plural": "",
+    "fr": "une page vide",
+    "de": "einer leeren Seite",
+    "it": "una pagina vuota"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "the custom tank pages of the 2026 price list (6 pages, texts to check, no photos)",
+    "msgid_plural": "",
+    "fr": "les pages sur mesure de la liste de prix 2026 (6 pages, textes à vérifier, sans photos)",
+    "de": "den Sonderspeicher-Seiten der Preisliste 2026 (6 Seiten, Texte zu prüfen, ohne Fotos)",
+    "it": "le pagine su misura del listino 2026 (6 pagine, testi da verificare, senza foto)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Add a block",
+    "msgid_plural": "",
+    "fr": "Ajouter un bloc",
+    "de": "Block hinzufügen",
+    "it": "Aggiungi un blocco"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "The block is added at the end when you save.",
+    "msgid_plural": "",
+    "fr": "Le bloc est ajouté à la fin à l'enregistrement.",
+    "de": "Der Block wird beim Speichern am Ende hinzugefügt.",
+    "it": "Il blocco viene aggiunto in fondo al salvataggio."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Chapter pages (presentation pages built from blocks)",
+    "msgid_plural": "",
+    "fr": "Pages de chapitre (pages de présentation en blocs)",
+    "de": "Kapitelseiten (Präsentationsseiten aus Blöcken)",
+    "it": "Pagine di capitolo (pagine di presentazione a blocchi)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Pages printed in the chapter of an article type, before or after its content (price table, capacity table). Each page is a stack of blocks printed one under the other; a block that no longer fits goes to the next page. Texts are entered in French, German, Italian and English; the PDF uses the language of the price list, and an empty field is left out. A line starting with \"- \" becomes a bullet. Photos, links and QR codes are the same in every language.",
+    "msgid_plural": "",
+    "fr": "Pages imprimées dans le chapitre d'un type d'article, avant ou après son contenu (tableau de prix, tableau des capacités). Chaque page est une pile de blocs imprimés les uns sous les autres ; un bloc qui ne tient plus passe à la page suivante. Textes saisis en français, allemand, italien et anglais ; le PDF prend la langue de la liste de prix, et un champ vide n'est pas imprimé. Une ligne commençant par « - » devient une puce. Photos, liens et QR codes sont les mêmes dans toutes les langues.",
+    "de": "Seiten im Kapitel eines Artikeltyps, vor oder nach dessen Inhalt (Preistabelle, Inhaltstabelle). Jede Seite ist ein Stapel von Blöcken, die untereinander gedruckt werden; ein Block, der nicht mehr passt, kommt auf die nächste Seite. Texte auf Französisch, Deutsch, Italienisch und Englisch; das PDF verwendet die Sprache der Preisliste, ein leeres Feld wird nicht gedruckt. Eine Zeile, die mit « - » beginnt, wird zum Aufzählungspunkt. Fotos, Links und QR-Codes sind in allen Sprachen gleich.",
+    "it": "Pagine stampate nel capitolo di un tipo di articolo, prima o dopo il suo contenuto (tabella prezzi, tabella delle capacità). Ogni pagina è una pila di blocchi stampati uno sotto l'altro; un blocco che non ci sta più passa alla pagina successiva. Testi in francese, tedesco, italiano e inglese; il PDF usa la lingua del listino e un campo vuoto non viene stampato. Una riga che inizia con « - » diventa un punto elenco. Foto, link e codici QR sono uguali in tutte le lingue."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Chapter pages saved.",
+    "msgid_plural": "",
+    "fr": "Pages de chapitre enregistrées.",
+    "de": "Kapitelseiten gespeichert.",
+    "it": "Pagine di capitolo salvate."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Save chapter pages",
+    "msgid_plural": "",
+    "fr": "Enregistrer les pages de chapitre",
+    "de": "Kapitelseiten speichern",
+    "it": "Salva le pagine di capitolo"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Nothing to preview.",
+    "msgid_plural": "",
+    "fr": "Rien à prévisualiser.",
+    "de": "Nichts in der Vorschau anzuzeigen.",
+    "it": "Niente da visualizzare in anteprima."
   }
 ]
