@@ -1049,7 +1049,10 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         if ($main) $this->flush_tech();       // un chapitre principal ferme la suite : on imprime les données techniques en attente (page pleine : la suite continue sur la page suivante)
         $this->prev_continuous = $cont;
         // Un chapitre principal commence sur une page paire (recto-verso) : si la prochaine page est impaire, on insère une page de notes
-        if ($main && ($this->PageNo() + 1) % 2 === 1) $this->notes_page();
+        // Exception (décision de Cyril, 12.12.2026) : un chapitre sans article ni données techniques (réservoirs sur mesure : tableau de capacités
+        // et pages de présentation) n'est pas tenu à la page paire.
+        $free = empty($ch['rows']) && empty($ch['tech']) && (!empty($ch['capacity']) || !empty($ch['pages_before']) || !empty($ch['pages_after']));
+        if ($main && !$free && ($this->PageNo() + 1) % 2 === 1) $this->notes_page();
         $this->running_title = (string) $ch['name'];
         $this->AddPage();
         $this->chapter_pages[$key] = $this->PageNo();
