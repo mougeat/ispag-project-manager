@@ -488,6 +488,8 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
 
     /** Couverture : photo pleine page (si choisie), logo dans un cadre blanc, deux blocs rouges et cadre de validité, comme le V02. */
     protected function cover($date, $photo_id = 0) {
+        $square = $this->square;
+        $this->square = false;            // couverture : cadres blancs à coins arrondis (exception à « angles droits partout », Cyril 12.12.2026)
         $this->next_plain = true;
         $this->AddPage();
         $img = $this->photo_file($photo_id, 210);
@@ -538,6 +540,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->SetTextColor(...self::MID);
         if ($v2 !== '') $this->Text(20, $y + 19, $v2);
         $this->SetTextColor(0);
+        $this->square = $square;
     }
 
     /** Page de fin : photo (si choisie) en haut, puis logo et coordonnées de l'entreprise (réglages de l'entreprise) sur fond blanc. */
