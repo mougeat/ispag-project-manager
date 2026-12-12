@@ -119,7 +119,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
      * @param int $dpi 0 = images d'origine ; sinon résolution visée (ex. 170 écran, 350 imprimeur)
      * @param int $logo_id logo de la médiathèque pour cette langue ; 0 ou illisible = logo du site (comportement de ISPAG_PDF_Generator)
      */
-    public static function generate(array $data, $date, $lang, array $fixed = [], $logo_id = 0, array $photos = [], array $links = [], $dpi = 0, $layout = 'classic', array $built = [], $with_prices = true) {
+    public static function generate(array $data, $date, $lang, array $fixed = [], $logo_id = 0, array $photos = [], array $links = [], $dpi = 0, $layout = 'classic', array $built = [], $with_prices = true, $print = false) {
         $lang  = isset(self::STRINGS[$lang]) ? $lang : 'fr';
         $fixed = array_filter([
             'inside_front' => (string) ($fixed['inside_front'] ?? ''), 'front' => (string) ($fixed['front'] ?? ''),
@@ -135,8 +135,11 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         }
         $pages = [];
         $pdf   = null;
+        $fam_total = 0;
         for ($pass = 0; $pass < 2; $pass++) {
             $pdf = new $class('P', 'sales');
+            $pdf->print_marks  = (bool) $print;
+            $pdf->family_total = $fam_total;
             $pdf->image_dpi = max(0, (int) $dpi);
             $pdf->clean = $layout === 'clean';
             $pdf->built = $built;
@@ -162,6 +165,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $pdf->end_pages = (array) ($data['end_pages'] ?? []);
             $pdf->pad_booklet((int) ($photos['end'] ?? 0), (string) ($fixed['inside_back'] ?? ''));
             $pages = $pdf->chapter_pages;
+            $fam_total = $pdf->family_no;
         }
         return $pdf;
     }
@@ -177,6 +181,76 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     protected $family_key = -1;
     protected $family_no = 0;
     protected $family_name = '';
+    /** Nombre de familles (compté à la 1re passe) : règle l'espacement des onglets pour qu'ils tiennent tous sur la tranche. */
+    public $family_total = 0;
+
+    /**
+     * Version imprimeur : fond perdu de 3 mm et traits de coupe. La page reste dessinée en A4 (mêmes coordonnées) ; chaque page du PDF
+     * est agrandie de PRINT_SLUG mm de chaque côté (MediaBox), le dessin est décalé d'autant et rogné au fond perdu ; TrimBox (A4) et
+     * BleedBox sont écrites pour l'imprimeur. Les éléments qui touchent le bord (photo de couverture, onglets, aplats, filet de la page
+     * de fin) débordent de PRINT_BLEED mm. Les liens restent cliquables (décalés). Version écran : inchangée.
+     */
+    public $print_marks = false;
+    const PRINT_BLEED = 3;
+    const PRINT_SLUG  = 10;
+
+    /** Débordement à ajouter aux éléments qui touchent le bord : 3 mm en version imprimeur, 0 sinon. */
+    protected function bleed() {
+        return $this->print_marks ? self::PRINT_BLEED : 0;
+    }
+
+    protected function _beginpage($orientation, $size, $rotation) {
+        parent::_beginpage($orientation, $size, $rotation);
+        if (!$this->print_marks) return;
+        $k = $this->k;
+        $s = self::PRINT_SLUG;
+        $b = self::PRINT_BLEED;
+        $this->PageInfo[$this->page]['size'] = [($this->w + 2 * $s) * $k, ($this->h + 2 * $s) * $k];
+        $this->_out(sprintf('q 1 0 0 1 %.2F %.2F cm', $s * $k, $s * $k));
+        $this->_out(sprintf('%.2F %.2F %.2F %.2F re W n', -$b * $k, -$b * $k, ($this->w + 2 * $b) * $k, ($this->h + 2 * $b) * $k));
+    }
+
+    protected function _endpage() {
+        if ($this->print_marks && $this->state == 2) {
+            $this->_out('Q');
+            $k = $this->k;
+            $s = self::PRINT_SLUG;
+            $b = self::PRINT_BLEED;
+            // Liens : même décalage que le dessin
+            foreach ($this->PageLinks[$this->page] as &$pl) { $pl[0] += $s * $k; $pl[1] += $s * $k; }
+            unset($pl);
+            // Traits de coupe aux 4 coins, dans le prolongement des bords A4, de la fin du fond perdu jusqu'au bord de la feuille
+            $x0 = $s; $x1 = $s + $this->w; $y0 = $s; $y1 = $s + $this->h;
+            $W = $this->w + 2 * $s; $H = $this->h + 2 * $s;
+            $out = '0 G 0.25 w';
+            foreach ([$x0, $x1] as $x) {
+                foreach ([[0, $y0 - $b], [$y1 + $b, $H]] as [$ya, $yb]) $out .= sprintf(' %.2F %.2F m %.2F %.2F l S', $x * $k, $ya * $k, $x * $k, $yb * $k);
+            }
+            foreach ([$y0, $y1] as $y) {
+                foreach ([[0, $x0 - $b], [$x1 + $b, $W]] as [$xa, $xb]) $out .= sprintf(' %.2F %.2F m %.2F %.2F l S', $xa * $k, $y * $k, $xb * $k, $y * $k);
+            }
+            $this->_out($out);
+        }
+        parent::_endpage();
+    }
+
+    /** Imprimeur : ajoute TrimBox (A4) et BleedBox au dictionnaire de la page écrit par FPDF (les décalages des objets suivants sont corrigés). */
+    protected function _putpage($n) {
+        $start = strlen($this->buffer);
+        parent::_putpage($n);
+        if (!$this->print_marks) return;
+        $pos = strpos($this->buffer, '/Parent 1 0 R', $start);
+        if ($pos === false) return;
+        $pos += strlen('/Parent 1 0 R');
+        $k  = $this->k;
+        $sl = self::PRINT_SLUG;
+        $b  = self::PRINT_BLEED;
+        $ins = sprintf("\n/TrimBox [%.2F %.2F %.2F %.2F]", $sl * $k, $sl * $k, ($sl + $this->w) * $k, ($sl + $this->h) * $k)
+             . sprintf("\n/BleedBox [%.2F %.2F %.2F %.2F]", ($sl - $b) * $k, ($sl - $b) * $k, ($sl + $b + $this->w) * $k, ($sl + $b + $this->h) * $k);
+        $this->buffer = substr($this->buffer, 0, $pos) . $ins . substr($this->buffer, $pos);
+        foreach ($this->offsets as $i => $o) if ($o > $pos) $this->offsets[$i] = $o + strlen($ins);
+    }
+
     /** Sobre : réf. du tableau de prix => [page => true], pour l'index des références en fin de livret. */
     protected $ref_pages = [];
 
@@ -499,7 +573,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->AddPage();
         $img = $this->photo_file($photo_id, 210);
         if ($img) {
-            try { $this->image_cover($img, 0, 0, 210, 297); } catch (\Throwable $e) { /* photo illisible : page sans photo */ }
+            try { $e0 = $this->bleed(); $this->image_cover($img, -$e0, -$e0, 210 + 2 * $e0, 297 + 2 * $e0); } catch (\Throwable $e) { /* photo illisible : page sans photo */ }
             if (isset($img['tmp'])) @unlink($img['tmp']);
         }
         // Logo dans un cadre blanc arrondi (lisible sur n'importe quelle photo)
@@ -564,7 +638,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         }
         $this->SetDrawColor(...$this->accent);
         $this->SetLineWidth(1.2);
-        $this->Line(0, 190, 210, 190);
+        $this->Line(-$this->bleed(), 190, 210 + $this->bleed(), 190);
         $this->SetLineWidth(0.2);
         $this->drawLogo(14, 204, 70, 26);
         $lines = array_filter([
@@ -595,14 +669,15 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $img = $this->photo_file($photo_id, 210);
         if ($img) {
             try {
-                $d = $this->fit_image($img['file'], 210, 160);
-                $this->Image($img['file'], (210 - $d[0]) / 2, (160 - $d[1]) / 2, $d[0], $d[1], $img['type']);
+                $e0 = $this->bleed();                     // imprimeur : la photo déborde dans le fond perdu (haut et côtés)
+                $d = $this->fit_image($img['file'], 210 + 2 * $e0, 160 + $e0);
+                $this->Image($img['file'], (210 - $d[0]) / 2, (160 - $e0 - $d[1]) / 2, $d[0], $d[1], $img['type']);
             } catch (\Throwable $e) { /* photo illisible */ }
             if (isset($img['tmp'])) @unlink($img['tmp']);
         }
         $this->SetDrawColor(...$this->accent);
         $this->SetLineWidth(1.4);
-        $this->Line(0, 160, 210, 160);
+        $this->Line(-$this->bleed(), 160, 210 + $this->bleed(), 160);
         $this->SetLineWidth(0.2);
         $this->drawLogo(18, 176, 64, 22);
         $this->SetDrawColor(...self::LINE);
@@ -840,7 +915,8 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
 
     protected function built_banner(array $p) {
         $this->SetFillColor(...$this->accent);
-        $this->Rect(0, 0, 210, 297, 'F');
+        $e0 = $this->bleed();
+        $this->Rect(-$e0, -$e0, 210 + 2 * $e0, 297 + 2 * $e0, 'F');
         $x = 22;
         $w = 166;
         $title = $this->cleanStr($this->built_vars($p['title'] ?? ''));
@@ -1900,20 +1976,25 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
 
     /**
      * Sobre : onglet rouge au bord extérieur (droite sur page impaire, gauche sur page paire) de toutes les pages de la famille, avec son
-     * numéro ; il descend de 24 mm à chaque famille (10 positions, puis on recommence en haut), pour repérer les familles sur la tranche.
-     * Il touche le bord de la page : pour l'impression, prévoir le fond perdu chez l'imprimeur.
+     * numéro ; il descend à chaque famille (24 mm, plus serré au-delà de 9 familles pour que tous tiennent), pour repérer les familles sur la tranche.
+     * Il touche le bord de la page : en version imprimeur, il déborde dans le fond perdu.
      */
     protected function family_tab() {
         $odd = $this->PageNo() % 2 === 1;
-        $ty  = 40 + (($this->family_no - 1) % 10) * 24;
-        $tw  = 6;
-        $tx  = $odd ? $this->GetPageWidth() - $tw : 0;
+        // Tous les onglets tiennent entre 40 et 272 mm : 24 mm par famille jusqu'à 9 familles, plus serré au-delà (jamais deux au même endroit)
+        $total = max($this->family_total, $this->family_no, 1);
+        $step  = min(24, 232 / $total);
+        $th    = max(4, $step - 2);
+        $ty    = 40 + ($this->family_no - 1) * $step;
+        $tw    = 6;
+        $e     = $this->bleed();                              // imprimeur : l'onglet déborde dans le fond perdu
+        $tx    = $odd ? $this->GetPageWidth() - $tw : 0;
         $this->SetFillColor(...$this->accent);
-        $this->Rect($tx, $ty, $tw, 20, 'F');
+        $this->Rect($odd ? $tx : -$e, $ty, $tw + $e, $th, 'F');
         $this->SetFont(self::FONT, 'B', self::FS_SMALL);
         $this->SetTextColor(255);
         $n = sprintf('%02d', $this->family_no);
-        $this->Text($tx + $tw / 2 - $this->GetStringWidth($n) / 2, $ty + 11, $n);
+        $this->Text($tx + $tw / 2 - $this->GetStringWidth($n) / 2, $ty + $th / 2 + 1, $n);
         $this->SetTextColor(0);
     }
 
