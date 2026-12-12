@@ -103,6 +103,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     protected $lang = 'fr';
     protected $currency = 'CHF';
     protected $chapter_pages = [];
+    public $square = true;              // sobre : rectangles à angles droits (false = coins arrondis, ancienne présentation)
     public $end_pages = [];             // pages en blocs imprimées juste avant les CGV (formulaire de demande d'offre)
     protected $links = [];
 
@@ -1391,6 +1392,11 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
 
     /** Rectangle à coins arrondis ($style : 'F' remplissage, 'D' contour, 'FD' les deux). */
     protected function rrect($x, $y, $w, $h, $r, $style = 'F') {
+        // Sobre : angles droits partout, comme les tableaux de la liste (harmonisation, 12.12.2026) ; seuls les cercles restent ronds
+        if ($this->clean && $this->square && !(abs($w - $h) < 0.01 && $r >= $w / 2 - 0.01)) {
+            $this->Rect($x, $y, $w, $h, $style === 'F' ? 'F' : (($style === 'FD' || $style === 'DF') ? 'DF' : 'D'));
+            return;
+        }
         $k = $this->k;
         $hp = $this->h;
         $r = min($r, $w / 2, $h / 2);
