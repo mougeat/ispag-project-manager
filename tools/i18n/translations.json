@@ -51388,5 +51388,14 @@
     "fr": "Lot suivant en cours…",
     "de": "Nächster Durchgang läuft…",
     "it": "Lotto successivo in corso…"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "With prices",
+    "msgid_plural": "",
+    "fr": "Avec prix",
+    "de": "Mit Preisen",
+    "it": "Con prezzi"
   }
 ]
