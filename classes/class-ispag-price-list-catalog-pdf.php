@@ -154,7 +154,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
                 $pdf->end_run();                  // données techniques en attente, et fin de l'enchaînement à la fin du matériau
             }
             $pdf->running_title = '';             // pages après les chapitres : en-tête habituel
-            $pdf->ref_index();
+            // Index des références retiré de la liste (demande de Cyril, 12.12.2026) ; ref_index() reste disponible
             $pdf->guide_page();
             if (!empty($fixed['back'])) $pdf->import_fixed($fixed['back']);
             $pdf->render_built('back');
