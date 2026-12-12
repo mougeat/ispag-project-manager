@@ -3512,19 +3512,79 @@ msgstr "Notificherebbe"
 msgid "Access denied"
 msgstr "Accesso negato"
 
-#: classes/class-ispag-price-list-check.php:492
+#: classes/class-ispag-price-list-capacity.php:149
+msgid "(not in the price list)"
+msgstr "(non nel listino prezzi)"
+
+#: classes/class-ispag-price-list-capacity.php:168
+msgid "Capacity table (custom tanks, no price)"
+msgstr "Tabella delle capacità (serbatoi su misura, senza prezzi)"
+
+#: classes/class-ispag-price-list-capacity.php:169
+msgid "Grid of diameters Ø (rows) × shell heights Hv (columns), with the volume [l] and the total height Ht [mm] in each cell. It is printed in the chapter of the chosen article type, instead of a price table, with the sketch of the type below. Check « Include in price list » on that type. A cell without a volume is printed « - ». The numbers are the same in every language."
+msgstr "Griglia dei diametri Ø (righe) × altezze del mantello Hv (colonne), con il volume [l] e l'altezza totale Ht [mm] in ogni cella. Viene stampata nel capitolo del tipo di articolo scelto, al posto di una tabella dei prezzi, con lo schizzo del tipo sotto. Spuntate « Include in price list » su questo tipo. Una cella senza volume viene stampata « - ». I numeri sono uguali in tutte le lingue."
+
+#: classes/class-ispag-price-list-capacity.php:170
+msgid "Capacity table saved."
+msgstr "Tabella delle capacità salvata."
+
+#: classes/class-ispag-price-list-capacity.php:171
+msgid "No article type found."
+msgstr "Nessun tipo di articolo trovato."
+
+#: classes/class-ispag-price-list-capacity.php:175
+msgid "Article type"
+msgstr "Tipo di articolo"
+
+#: classes/class-ispag-price-list-capacity.php:180
+msgid "Show"
+msgstr "Mostra"
+
+#: classes/class-ispag-price-list-capacity.php:186
+msgid "Shell heights Hv [mm], separated by commas"
+msgstr "Altezze del mantello Hv [mm], separate da virgole"
+
+#: classes/class-ispag-price-list-capacity.php:187
+msgid "Change the list and save to add or remove a column; the cells keep their height."
+msgstr "Modificate l'elenco e salvate per aggiungere o togliere una colonna; le celle restano legate alla loro altezza."
+
+#: classes/class-ispag-price-list-capacity.php:210
+msgid "Empty rows at the bottom: type a diameter to add it (rows are sorted by diameter when saving). Empty the diameter to remove a row."
+msgstr "Righe vuote in fondo: inserite un diametro per aggiungerlo (le righe sono ordinate per diametro al salvataggio). Svuotate il diametro per togliere una riga."
+
+#: classes/class-ispag-price-list-capacity.php:212
+msgid "No column yet: enter the shell heights and save, or load the reference table."
+msgstr "Ancora nessuna colonna: inserite le altezze del mantello e salvate, oppure caricate la tabella di riferimento."
+
+#: classes/class-ispag-price-list-capacity.php:214
+msgid "Replace with the reference table (supplier capacity table, November 2026, to be checked)"
+msgstr "Sostituire con la tabella di riferimento (capacità del fornitore, novembre 2026, da verificare)"
+
+#: classes/class-ispag-price-list-capacity.php:215
+msgid "Delete the table of this type"
+msgstr "Eliminare la tabella di questo tipo"
+
+#: classes/class-ispag-price-list-capacity.php:216
+msgid "Save capacity table"
+msgstr "Salvare la tabella delle capacità"
+
+#: classes/class-ispag-price-list-check.php:494
 msgid "With prices"
 msgstr "Con prezzi"
 
-#: classes/class-ispag-price-list-check.php:495
+#: classes/class-ispag-price-list-check.php:497
 msgid "Export PDF (screen, light)"
 msgstr "Esporta PDF (schermo, leggero)"
 
-#: classes/class-ispag-price-list-check.php:496
+#: classes/class-ispag-price-list-check.php:498
 msgid "Export PDF (print, HD)"
 msgstr "Esporta PDF (stampa, HD)"
 
-#: classes/class-ispag-price-list-check.php:765
+#: classes/class-ispag-price-list-check.php:528
+msgid "Capacity table: %1$d diameter(s) × %2$d shell height(s), printed instead of a price table."
+msgstr "Tabella delle capacità: %1$d diametro/i × %2$d altezza/e del mantello, stampata al posto di una tabella dei prezzi."
+
+#: classes/class-ispag-price-list-check.php:772
 msgid "No type is included in the price list yet."
 msgstr "Nessun tipo è ancora incluso nel listino prezzi."
 

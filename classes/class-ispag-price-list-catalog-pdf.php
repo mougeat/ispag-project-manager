@@ -28,6 +28,8 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
                             'Extrait de la norme SIA 385/3 ; son application suppose la connaissance de l\'ensemble de la norme. Le dimensionnement définitif relève du planificateur.'],
             ],
             'range' => '%s à %s litres', 'range_one' => '%s litres',
+            'cap_title' => 'Capacités : diamètre (Ø) et hauteur de virole (Hv)', 'cap_legend' => 'Ø : diamètre sans isolation · Hv : hauteur de virole · V : volume · Ht : hauteur totale',
+            'cap_other' => 'Autres dimensions et capacités sur demande.',
             'title' => 'Liste de prix', 'valid' => 'Prix valables dès le %s', 'excl' => 'Prix en %s, hors TVA', 'toc' => 'Sommaire', 'page' => 'Page',
             'article' => 'Article', 'short' => 'Réf.', 'price' => 'Prix [%s]', 'volume' => 'Volume [l]', 'erp' => 'ErP', 'exchanger' => 'Surface [m²]', 'pressure' => 'Pression [bar]',
             'power' => 'Puissance [kW]', 'immersion' => 'Immersion [mm]', 'exchanger_note' => 'Surface d\'échange : serpentin haut / serpentin bas.', 'accessories' => 'Accessoires', 'for' => 'Pour',
@@ -57,6 +59,8 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
                             'Auszug aus der Norm SIA 385/3; ihre Anwendung setzt die Kenntnis der gesamten Norm voraus. Die definitive Bemessung ist Sache des Planers.'],
             ],
             'range' => '%s bis %s Liter', 'range_one' => '%s Liter',
+            'cap_title' => 'Inhalte: Durchmesser (Ø) und Mantelhöhe (Hv)', 'cap_legend' => 'Ø: Durchmesser ohne Isolation · Hv: Mantelhöhe · V: Volumen · Ht: Gesamthöhe',
+            'cap_other' => 'Weitere Abmessungen und Inhalte auf Anfrage.',
             'title' => 'Preisliste', 'valid' => 'Preise gültig ab %s', 'excl' => 'Preise in %s, exkl. MwSt.', 'toc' => 'Inhalt', 'page' => 'Seite',
             'article' => 'Artikel', 'short' => 'Ref.', 'price' => 'Preis [%s]', 'volume' => 'Volumen [l]', 'erp' => 'ErP', 'exchanger' => 'Fläche [m²]', 'pressure' => 'Druck [bar]',
             'power' => 'Leistung [kW]', 'immersion' => 'Eintauchtiefe [mm]', 'exchanger_note' => 'Wärmetauscherfläche: oberer / unterer Register.', 'accessories' => 'Zubehör', 'for' => 'Für',
@@ -1002,7 +1006,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->chapter_names[(int) ($ch['id'] ?? 0)] = (string) $ch['name'];
         $cont = !empty($ch['continuous']);
         // Type parent sans article, sans données techniques ni accessoires, coché « à la suite » : pas de page à lui ; le sommaire renvoie à la page suivante
-        if ($cont && empty($ch['rows']) && empty($ch['tech']) && empty($ch['accessories'])) {
+        if ($cont && empty($ch['rows']) && empty($ch['tech']) && empty($ch['accessories']) && empty($ch['capacity'])) {
             $this->pending_keys[] = $key;
             return;
         }
@@ -1098,7 +1102,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
                 // image illisible : le chapitre s'imprime sans photo
             }
         }
-        $this->chapter_title($ch['name'], $this->volume_range($ch['tech'] ?? []), $text_w ?: $this->usable_width());
+        $this->chapter_title($ch['name'], !empty($ch['capacity']) ? $this->capacity_range($ch['capacity']) : $this->volume_range($ch['tech'] ?? []), $text_w ?: $this->usable_width());
         if ($ch['description'] !== '') {
             $this->SetFont(self::FONT, '', self::FS_BODY);
             $this->SetTextColor(...self::MID);
@@ -1135,6 +1139,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
 
     /** Tableau de prix du chapitre, accessoires liés, puis données techniques. */
     protected function chapter_body(array $ch, $defer_tech = false, $side_photo = false) {
+        if (!empty($ch['capacity'])) $this->capacity_table($ch['capacity'], (int) ($ch['sketch_id'] ?? 0));
         if ($ch['rows']) {
             if ($side_photo) $this->table_with_photo($ch);
             else $this->article_table($ch['columns'], $ch['rows'], 0, $ch['tech'] ?? []);
@@ -1431,6 +1436,125 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     }
 
     /** « 200 à 2000 litres » d'après les volumes nominaux des articles ; '' sans volume. */
+    /** Plage de volumes d'un tableau des capacités (« 225 à 18260 litres »). */
+    protected function capacity_range(array $grid) {
+        $b = ISPAG_Price_List_Capacity::volume_bounds($grid);
+        if (!$b) return '';
+        return $b[0] === $b[1] ? sprintf($this->t('range_one'), (string) $b[0]) : sprintf($this->t('range'), (string) $b[0], (string) $b[1]);
+    }
+
+    /**
+     * Tableau des capacités (réservoirs sur mesure, sans prix) : Ø en lignes, hauteurs de virole Hv en colonnes, volume [l] et hauteur totale Ht [mm]
+     * par case ; légende, puis croquis du type dessous (format voulu par Cyril, 12.12.2026). En-tête répété si le tableau passe sur une autre page.
+     * Le croquis va sur la page suivante s'il reste moins de 35 mm.
+     */
+    protected function capacity_table(array $grid, $sketch_id = 0) {
+        $hv = array_values((array) ($grid['hv'] ?? []));
+        if (!$hv) return;
+        $w   = $this->usable_width();
+        $x0  = $this->lMargin;
+        $dw  = 15;                                         // colonne Ø
+        $cw  = ($w - $dw) / (2 * count($hv));              // volume et Ht : même largeur
+        $rh  = 5.2;
+        $h1  = 6;
+        $h2  = 4.6;
+        $this->Ln(2);
+        $this->SetFont(self::FONT, 'B', self::FS_SUBTITLE);
+        $this->SetTextColor(...self::DARK);
+        $this->MultiCell(0, 6, $this->cleanStr($this->t('cap_title')), 0, 'L');
+        $this->Ln(2);
+        $head = function () use ($hv, $x0, $w, $dw, $cw, $h1, $h2) {
+            $y = $this->GetY();
+            $this->SetFillColor(238, 238, 238);
+            $this->Rect($x0, $y, $w, $h1 + $h2, 'F');
+            $this->SetTextColor(...self::DARK);
+            $this->SetFont(self::FONT, 'B', self::FS_TABLE);
+            $this->SetXY($x0, $y);
+            $this->Cell($dw, $h1 + $h2, $this->cleanStr('Ø'), 0, 0, 'C');
+            foreach ($hv as $h) $this->Cell(2 * $cw, $h1, $this->cleanStr('Hv ' . (int) $h), 0, 0, 'C');
+            $this->SetXY($x0 + $dw, $y + $h1);
+            $this->SetFont(self::FONT, '', self::FS_SMALL);
+            $this->SetTextColor(...self::MID);
+            foreach ($hv as $h) { $this->Cell($cw, $h2, 'V [l]', 0, 0, 'C'); $this->Cell($cw, $h2, 'Ht [mm]', 0, 0, 'C'); }
+            $this->SetY($y + $h1 + $h2);
+            $this->SetDrawColor(...self::DARK);
+            $this->SetLineWidth(0.35);
+            $this->Line($x0, $this->GetY(), $x0 + $w, $this->GetY());
+            $this->SetLineWidth(0.2);
+            $this->SetDrawColor(...self::LINE);
+        };
+        $head();
+        $top = $this->GetY();
+        $rows = array_values((array) ($grid['rows'] ?? []));
+        $n = count($rows);
+        $seps = function ($from, $to) use ($hv, $x0, $dw, $cw) {
+            // filets verticaux légers entre les groupes Hv (lecture des colonnes)
+            $this->SetDrawColor(214, 217, 222);
+            for ($j = 0; $j < count($hv); $j++) {
+                $x = $x0 + $dw + 2 * $cw * $j;
+                $this->Line($x, $from, $x, $to);
+            }
+            $this->SetDrawColor(...self::LINE);
+        };
+        foreach ($rows as $k => $r) {
+            if ($this->GetY() + $rh > $this->PageBreakTrigger) {
+                $seps($top, $this->GetY());
+                $this->AddPage();
+                $this->SetY(33);
+                $head();
+                $top = $this->GetY();
+            }
+            $y = $this->GetY();
+            $this->SetX($x0);
+            $this->SetFont(self::FONT, 'B', self::FS_TABLE);
+            $this->SetTextColor(...self::DARK);
+            $this->Cell($dw, $rh, (string) (int) $r['d'], 0, 0, 'C');
+            foreach ($hv as $j => $h) {
+                $c = $r['c'][$j] ?? null;
+                $ok = is_array($c) && (int) ($c[0] ?? 0) > 0;
+                $this->SetFont(self::FONT, '', self::FS_TABLE);
+                $this->SetTextColor(...self::DARK);
+                $this->Cell($cw, $rh, $ok ? (string) (int) $c[0] : '-', 0, 0, 'C');
+                $this->SetTextColor(...self::MID);
+                $this->Cell($cw, $rh, ($ok && (int) ($c[1] ?? 0) > 0) ? (string) (int) $c[1] : '-', 0, 0, 'C');
+            }
+            $this->SetY($y + $rh);
+            $this->SetDrawColor(...($k === $n - 1 ? self::MID : [226, 228, 232]));
+            $this->Line($x0, $this->GetY(), $x0 + $w, $this->GetY());
+            $this->SetDrawColor(...self::LINE);
+        }
+        $seps($top, $this->GetY());
+        $this->Ln(1.5);
+        $this->SetFont(self::FONT, '', self::FS_SMALL);
+        $this->SetTextColor(...self::MID);
+        $this->MultiCell(0, 4, $this->cleanStr($this->t('cap_legend')), 0, 'L');
+        $this->MultiCell(0, 4, $this->cleanStr($this->t('cap_other')), 0, 'L');
+        $this->SetTextColor(0);
+        $this->Ln(4);
+        if ($sketch_id) $this->capacity_sketch($sketch_id);
+    }
+
+    /** Croquis du type centré sous le tableau des capacités (au plus 80 × 75 mm, réduit à la place restante ; sur la page suivante sous 35 mm). */
+    protected function capacity_sketch($attachment_id) {
+        $img = $this->photo_file($attachment_id, 120);
+        if (!$img) return;
+        try {
+            $room = $this->PageBreakTrigger - $this->GetY() - 2;
+            if ($room < 35) {
+                $this->AddPage();
+                $this->SetY(33);
+                $room = $this->PageBreakTrigger - $this->GetY() - 2;
+            }
+            $dims = $this->fit_image($img['file'], 80, min(75, $room));
+            $x = $this->lMargin + ($this->usable_width() - $dims[0]) / 2;
+            $this->Image($img['file'], $x, $this->GetY(), $dims[0], $dims[1], $img['type']);
+            $this->SetY($this->GetY() + $dims[1] + 4);
+        } catch (Exception $e) {
+            // croquis illisible : rien
+        }
+        if (isset($img['tmp'])) @unlink($img['tmp']);
+    }
+
     protected function volume_range(array $tech) {
         $vols = [];
         foreach ($tech as $c) {

@@ -3512,19 +3512,79 @@ msgstr "Würde benachrichtigen"
 msgid "Access denied"
 msgstr "Zugriff verweigert"
 
-#: classes/class-ispag-price-list-check.php:492
+#: classes/class-ispag-price-list-capacity.php:149
+msgid "(not in the price list)"
+msgstr "(nicht in der Preisliste)"
+
+#: classes/class-ispag-price-list-capacity.php:168
+msgid "Capacity table (custom tanks, no price)"
+msgstr "Inhaltstabelle (Sonderspeicher, ohne Preise)"
+
+#: classes/class-ispag-price-list-capacity.php:169
+msgid "Grid of diameters Ø (rows) × shell heights Hv (columns), with the volume [l] and the total height Ht [mm] in each cell. It is printed in the chapter of the chosen article type, instead of a price table, with the sketch of the type below. Check « Include in price list » on that type. A cell without a volume is printed « - ». The numbers are the same in every language."
+msgstr "Raster aus Durchmessern Ø (Zeilen) × Mantelhöhen Hv (Spalten), mit Volumen [l] und Gesamthöhe Ht [mm] in jedem Feld. Es wird im Kapitel des gewählten Artikeltyps anstelle einer Preistabelle gedruckt, mit der Skizze des Typs darunter. Aktivieren Sie « Include in price list » bei diesem Typ. Ein Feld ohne Volumen wird als « - » gedruckt. Die Zahlen sind in allen Sprachen gleich."
+
+#: classes/class-ispag-price-list-capacity.php:170
+msgid "Capacity table saved."
+msgstr "Inhaltstabelle gespeichert."
+
+#: classes/class-ispag-price-list-capacity.php:171
+msgid "No article type found."
+msgstr "Kein Artikeltyp gefunden."
+
+#: classes/class-ispag-price-list-capacity.php:175
+msgid "Article type"
+msgstr "Artikeltyp"
+
+#: classes/class-ispag-price-list-capacity.php:180
+msgid "Show"
+msgstr "Anzeigen"
+
+#: classes/class-ispag-price-list-capacity.php:186
+msgid "Shell heights Hv [mm], separated by commas"
+msgstr "Mantelhöhen Hv [mm], durch Kommas getrennt"
+
+#: classes/class-ispag-price-list-capacity.php:187
+msgid "Change the list and save to add or remove a column; the cells keep their height."
+msgstr "Ändern Sie die Liste und speichern Sie, um eine Spalte hinzuzufügen oder zu entfernen; die Felder bleiben ihrer Höhe zugeordnet."
+
+#: classes/class-ispag-price-list-capacity.php:210
+msgid "Empty rows at the bottom: type a diameter to add it (rows are sorted by diameter when saving). Empty the diameter to remove a row."
+msgstr "Leere Zeilen unten: Durchmesser eingeben, um ihn hinzuzufügen (die Zeilen werden beim Speichern nach Durchmesser sortiert). Durchmesser leeren, um eine Zeile zu entfernen."
+
+#: classes/class-ispag-price-list-capacity.php:212
+msgid "No column yet: enter the shell heights and save, or load the reference table."
+msgstr "Noch keine Spalte: Mantelhöhen eingeben und speichern oder die Referenztabelle laden."
+
+#: classes/class-ispag-price-list-capacity.php:214
+msgid "Replace with the reference table (supplier capacity table, November 2026, to be checked)"
+msgstr "Durch die Referenztabelle ersetzen (Inhalte des Lieferanten, November 2026, zu prüfen)"
+
+#: classes/class-ispag-price-list-capacity.php:215
+msgid "Delete the table of this type"
+msgstr "Tabelle dieses Typs löschen"
+
+#: classes/class-ispag-price-list-capacity.php:216
+msgid "Save capacity table"
+msgstr "Inhaltstabelle speichern"
+
+#: classes/class-ispag-price-list-check.php:494
 msgid "With prices"
 msgstr "Mit Preisen"
 
-#: classes/class-ispag-price-list-check.php:495
+#: classes/class-ispag-price-list-check.php:497
 msgid "Export PDF (screen, light)"
 msgstr "PDF-Export (Bildschirm, leicht)"
 
-#: classes/class-ispag-price-list-check.php:496
+#: classes/class-ispag-price-list-check.php:498
 msgid "Export PDF (print, HD)"
 msgstr "PDF-Export (Druck, HD)"
 
-#: classes/class-ispag-price-list-check.php:765
+#: classes/class-ispag-price-list-check.php:528
+msgid "Capacity table: %1$d diameter(s) × %2$d shell height(s), printed instead of a price table."
+msgstr "Inhaltstabelle: %1$d Durchmesser × %2$d Mantelhöhe(n), anstelle einer Preistabelle gedruckt."
+
+#: classes/class-ispag-price-list-check.php:772
 msgid "No type is included in the price list yet."
 msgstr "Es ist noch kein Typ in der Preisliste enthalten."
 
