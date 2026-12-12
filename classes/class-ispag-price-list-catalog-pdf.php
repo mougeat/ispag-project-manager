@@ -12,6 +12,8 @@ defined('ABSPATH') || exit;
  */
 class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
 
+    use ISPAG_Price_List_Blocks_PDF;     // pages de chapitre en blocs empilés (réservoirs sur mesure…)
+
     const STRINGS = [
         'fr' => [
             'footer' => 'Modifications réservées, prix sans TVA, valable dès %s', 'quick_offer' => 'Demande d\'offre rapide', 'support' => 'SUPPORT', 'configurator' => 'CONFIGURATEUR APP',
@@ -1006,7 +1008,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->chapter_names[(int) ($ch['id'] ?? 0)] = (string) $ch['name'];
         $cont = !empty($ch['continuous']);
         // Type parent sans article, sans données techniques ni accessoires, coché « à la suite » : pas de page à lui ; le sommaire renvoie à la page suivante
-        if ($cont && empty($ch['rows']) && empty($ch['tech']) && empty($ch['accessories']) && empty($ch['capacity'])) {
+        if ($cont && empty($ch['rows']) && empty($ch['tech']) && empty($ch['accessories']) && empty($ch['capacity']) && empty($ch['pages_before']) && empty($ch['pages_after'])) {
             $this->pending_keys[] = $key;
             return;
         }
@@ -1053,6 +1055,11 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->chapter_pages[$key] = $this->PageNo();
         if (isset($this->links[$key])) $this->SetLink($this->links[$key], 0, $this->PageNo());
         $this->resolve_pending();
+        // Pages de présentation « avant » (blocs empilés) : elles ouvrent le chapitre, le sommaire y renvoie ; le contenu suit sur une nouvelle page
+        if (!empty($ch['pages_before'])) {
+            $this->render_chapter_pages($ch['pages_before'], true);
+            $this->AddPage();
+        }
         // Chapitre d'une famille : matériau propre au type (le type parent n'en a pas : ni onglet ni pastille)
         $mat = $group['material'] === 'family' ? (string) ($ch['material'] ?? '') : $group['material'];
         if ($this->clean && ($group['material'] !== 'family' || $mat !== '')) {
@@ -1114,6 +1121,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->SetTextColor(0);
         $this->chapter_body($ch, $cont, $side);
         if (isset($photo['tmp'])) @unlink($photo['tmp']);
+        if (!empty($ch['pages_after'])) $this->render_chapter_pages($ch['pages_after']);   // pages de présentation « après » le contenu
     }
 
     /**

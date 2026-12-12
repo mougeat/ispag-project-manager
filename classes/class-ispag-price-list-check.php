@@ -41,6 +41,7 @@ class ISPAG_Price_List_Check {
         add_action('admin_post_' . self::ACTION_FIXED, [self::class, 'handle_fixed_save']);
         ISPAG_Price_List_Built_Pages::init();
         ISPAG_Price_List_Capacity::init();
+        ISPAG_Price_List_Chapter_Pages::init();
     }
 
     public static function admin_menu() {
@@ -427,7 +428,9 @@ class ISPAG_Price_List_Check {
                 }
                 $warn = [];
                 $capacity = ISPAG_Price_List_Capacity::for_type($id);          // réservoirs sur mesure : tableau des capacités à la place des articles
-                if (!$rows && !$capacity) $warn[] = 'No active article in this type';
+                $pages_before = ISPAG_Price_List_Chapter_Pages::for_type($id, $lang, 'before');   // pages de présentation en blocs
+                $pages_after  = ISPAG_Price_List_Chapter_Pages::for_type($id, $lang, 'after');
+                if (!$rows && !$capacity && !$pages_before && !$pages_after) $warn[] = 'No active article in this type';
                 if (trim((string) $r->description) === '' && count($missing) === 2) $warn[] = 'No description';
                 elseif ($missing && trim((string) $r->description) !== '') $warn[] = 'Description not translated: ' . implode(', ', $missing);
                 $m = (string) ($r->material ?? '');
@@ -435,7 +438,7 @@ class ISPAG_Price_List_Check {
                     'id' => (int) $id, 'name' => ISPAG_Reference_Tables::localize($r->type, $r->type_i18n ?? null, $lang),
                     'description' => ISPAG_Reference_Tables::localize_description($r->description, $r->description_i18n ?? null, $lang),
                     'columns' => $columns, 'rows' => $rows, 'tech' => self::tech($articles), 'warnings' => $warn, 'material' => $m, 'image_id' => (int) ($r->image ?? 0), 'sketch_id' => (int) ($r->sketch ?? 0), 'continuous' => !empty($r->pl_continuous), 'parent' => (int) ($r->parent_id ?? 0), 'in_toc' => !isset($r->pl_toc) || !empty($r->pl_toc),
-                    'accessories' => self::accessories_for($articles, $date, $lang), 'capacity' => $capacity,
+                    'accessories' => self::accessories_for($articles, $date, $lang), 'capacity' => $capacity, 'pages_before' => $pages_before, 'pages_after' => $pages_after,
                 ];
                 // Une famille (type parent + sous-familles) sort de tous les matériaux. Un type sans matériau (ex. réservoirs sur mesure) aussi :
                 // il garde sa place dans l'ordre des types au lieu de partir en fin de liste sous « Autres » (Cyril, 12.12.2026)
@@ -503,6 +506,7 @@ class ISPAG_Price_List_Check {
         self::render_fixed();
         ISPAG_Price_List_Built_Pages::render();
         ISPAG_Price_List_Capacity::render();
+        ISPAG_Price_List_Chapter_Pages::render();
         if (!ISPAG_Reference_Tables::has_type_price_list()) {
             echo '<div class="notice notice-warning inline"><p>The « Include in price list » column does not exist yet: open Reference tables → Article types once to create it.</p></div></div>';
             return;

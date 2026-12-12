@@ -1,0 +1,537 @@
+[
+ {
+  "where": "before",
+  "order": 10,
+  "on": true,
+  "blocks": [
+   {
+    "kind": "hero",
+    "order": 10,
+    "img": 0,
+    "img2": 0,
+    "url": "",
+    "txt": {
+     "fr": {
+      "title": "Le spécialiste des",
+      "accent": "réservoirs sur mesure",
+      "text": "Compétitivité, qualité du service et des produits, sont les valeurs fondamentales sur lesquelles nous nous engageons.\n\nISPAG met tout en œuvre pour permettre à ses produits d'atteindre les plus hauts niveaux de performance."
+     },
+     "de": {
+      "title": "Der Spezialist für",
+      "accent": "Sonderspeicher nach Mass",
+      "text": "Wettbewerbsfähigkeit sowie die Qualität von Service und Produkten sind die Grundwerte, für die wir uns einsetzen.\n\nISPAG setzt alles daran, dass ihre Produkte höchste Leistung erreichen."
+     },
+     "it": {
+      "title": "Lo specialista dei",
+      "accent": "serbatoi su misura",
+      "text": "Competitività, qualità del servizio e dei prodotti sono i valori fondamentali su cui ci impegniamo.\n\nISPAG fa di tutto per permettere ai suoi prodotti di raggiungere i più alti livelli di prestazione."
+     },
+     "en": {
+      "title": "The specialist in",
+      "accent": "custom-made tanks",
+      "text": "Competitiveness and the quality of our service and products are the core values we are committed to.\n\nISPAG does everything to enable its products to reach the highest levels of performance."
+     }
+    }
+   },
+   {
+    "kind": "cards",
+    "order": 20,
+    "img": 0,
+    "img2": 0,
+    "url": "",
+    "txt": {
+     "fr": {
+      "c1_title": "À vos côtés",
+      "c1_text": "En tant que partenaire à votre écoute, nous vous accompagnons pour proposer une solution optimale et personnalisée à chaque nouvelle commande.",
+      "c2_title": "Étude technique",
+      "c2_text": "Chaque réservoir fait l'objet d'une étude de dimensionnement tenant compte des paramètres thermiques, physiques et environnementaux du site d'installation.",
+      "c3_title": "Qualité inégalée",
+      "c3_text": "De la conception au développement interne jusqu'à l'installation, nous assurons une qualité de finition supérieure, reconnue sur le marché suisse."
+     },
+     "de": {
+      "c1_title": "An Ihrer Seite",
+      "c1_text": "Als Partner, der Ihnen zuhört, begleiten wir Sie bei jeder neuen Bestellung zu einer optimalen und massgeschneiderten Lösung.",
+      "c2_title": "Technische Studie",
+      "c2_text": "Jeder Speicher wird nach den thermischen, physikalischen und örtlichen Gegebenheiten des Aufstellungsorts dimensioniert.",
+      "c3_title": "Unübertroffene Qualität",
+      "c3_text": "Von der Planung über die eigene Entwicklung bis zur Montage sichern wir eine hochwertige Verarbeitung, die auf dem Schweizer Markt anerkannt ist."
+     },
+     "it": {
+      "c1_title": "Al vostro fianco",
+      "c1_text": "Come partner attento alle vostre esigenze, vi accompagniamo per proporre una soluzione ottimale e personalizzata a ogni nuovo ordine.",
+      "c2_title": "Studio tecnico",
+      "c2_text": "Ogni serbatoio è oggetto di uno studio di dimensionamento che tiene conto dei parametri termici, fisici e ambientali del luogo d'installazione.",
+      "c3_title": "Qualità senza pari",
+      "c3_text": "Dalla progettazione allo sviluppo interno fino all'installazione, garantiamo una qualità di finitura superiore, riconosciuta sul mercato svizzero."
+     },
+     "en": {
+      "c1_title": "By your side",
+      "c1_text": "As a partner who listens, we support you to offer an optimal, tailored solution for every new order.",
+      "c2_title": "Technical study",
+      "c2_text": "Each tank is sized in a study that takes into account the thermal, physical and environmental conditions of the installation site.",
+      "c3_title": "Unrivalled quality",
+      "c3_text": "From design and in-house development to installation, we ensure a superior finish, recognised on the Swiss market."
+     }
+    }
+   },
+   {
+    "kind": "box",
+    "order": 30,
+    "img": 0,
+    "img2": 0,
+    "url": "https://app.ispag-asp.ch",
+    "txt": {
+     "fr": {
+      "title": "Suivi de vos projets en temps réel",
+      "text": "Suivez l'avancement de votre fabrication sur notre plateforme dédiée.",
+      "link": "APP.ISPAG-ASP.CH"
+     },
+     "de": {
+      "title": "Ihre Projekte in Echtzeit verfolgen",
+      "text": "Verfolgen Sie den Fortschritt Ihrer Fertigung auf unserer eigenen Plattform.",
+      "link": "APP.ISPAG-ASP.CH"
+     },
+     "it": {
+      "title": "Seguite i vostri progetti in tempo reale",
+      "text": "Seguite l'avanzamento della vostra fabbricazione sulla nostra piattaforma dedicata.",
+      "link": "APP.ISPAG-ASP.CH"
+     },
+     "en": {
+      "title": "Follow your projects in real time",
+      "text": "Follow the progress of your production on our dedicated platform.",
+      "link": "APP.ISPAG-ASP.CH"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "where": "before",
+  "order": 20,
+  "on": true,
+  "blocks": [
+   {
+    "kind": "steps",
+    "order": 10,
+    "img": 0,
+    "img2": 0,
+    "url": "",
+    "txt": {
+     "fr": {
+      "title": "L'accompagnement ISPAG",
+      "intro": "ISPAG a développé une offre globale pour vous accompagner de manière efficace tout au long de votre projet.",
+      "steps": "Analyse du besoin & co-ingénierie\nRédaction de l'offre technique\nAdaptation des plans (si besoin)\nLogistique et livraison\nSoudure sur site (si besoin)\nIsolation thermique\nSatisfaction client"
+     },
+     "de": {
+      "title": "Die Begleitung durch ISPAG",
+      "intro": "ISPAG hat ein Gesamtangebot entwickelt, um Sie während Ihres ganzen Projekts wirksam zu begleiten.",
+      "steps": "Bedarfsanalyse & gemeinsame Planung\nTechnisches Angebot\nAnpassung der Pläne (falls nötig)\nLogistik und Lieferung\nSchweissen vor Ort (falls nötig)\nWärmedämmung\nKundenzufriedenheit"
+     },
+     "it": {
+      "title": "L'accompagnamento ISPAG",
+      "intro": "ISPAG ha sviluppato un'offerta globale per accompagnarvi in modo efficace durante tutto il vostro progetto.",
+      "steps": "Analisi del fabbisogno & co-ingegneria\nRedazione dell'offerta tecnica\nAdattamento dei piani (se necessario)\nLogistica e consegna\nSaldatura in loco (se necessario)\nIsolamento termico\nSoddisfazione del cliente"
+     },
+     "en": {
+      "title": "ISPAG support",
+      "intro": "ISPAG has developed a complete offer to support you efficiently throughout your project.",
+      "steps": "Needs analysis & co-engineering\nTechnical offer\nAdaptation of the drawings (if needed)\nLogistics and delivery\nOn-site welding (if needed)\nThermal insulation\nCustomer satisfaction"
+     }
+    }
+   },
+   {
+    "kind": "box",
+    "order": 20,
+    "img": 0,
+    "img2": 0,
+    "url": "https://app.ispag-asp.ch",
+    "txt": {
+     "fr": {
+      "text": "Suivi du process sur notre plateforme en ligne.",
+      "link": "APP.ISPAG-ASP.CH"
+     },
+     "de": {
+      "text": "Verfolgung des Ablaufs auf unserer Online-Plattform.",
+      "link": "APP.ISPAG-ASP.CH"
+     },
+     "it": {
+      "text": "Monitoraggio del processo sulla nostra piattaforma online.",
+      "link": "APP.ISPAG-ASP.CH"
+     },
+     "en": {
+      "text": "Follow the process on our online platform.",
+      "link": "APP.ISPAG-ASP.CH"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "where": "before",
+  "order": 30,
+  "on": true,
+  "blocks": [
+   {
+    "kind": "text",
+    "order": 10,
+    "img": 0,
+    "img2": 0,
+    "url": "",
+    "txt": {
+     "fr": {
+      "title": "Inox 316L",
+      "text": "L'inox 316L est suggéré pour les installations de haute qualité, notamment dans les milieux à haut risque de corrosion ou les milieux hospitaliers et alimentaires. Cet alliage garantit une durée de vie quasi éternelle et une totale hygiène. En outre, il est totalement atoxique et entièrement recyclable.\n\nØd : diamètre sans isolation · H : hauteur sans isolation · K : cote de basculement\nAutres dimensions et capacités supérieures sur demande."
+     },
+     "de": {
+      "title": "Edelstahl 316L",
+      "text": "Edelstahl 316L empfiehlt sich für hochwertige Anlagen, besonders bei hohem Korrosionsrisiko sowie in Spitälern und in der Lebensmittelbranche. Diese Legierung garantiert eine nahezu unbegrenzte Lebensdauer und vollständige Hygiene. Zudem ist sie völlig ungiftig und vollständig rezyklierbar.\n\nØd: Durchmesser ohne Isolation · H: Höhe ohne Isolation · K: Kippmass\nAndere Abmessungen und grössere Inhalte auf Anfrage."
+     },
+     "it": {
+      "title": "Inox 316L",
+      "text": "L'inox 316L è consigliato per gli impianti di alta qualità, in particolare negli ambienti ad alto rischio di corrosione, ospedalieri e alimentari. Questa lega garantisce una durata quasi illimitata e un'igiene totale. Inoltre è del tutto atossica e interamente riciclabile.\n\nØd: diametro senza isolamento · H: altezza senza isolamento · K: quota di ribaltamento\nAltre dimensioni e capacità maggiori su richiesta."
+     },
+     "en": {
+      "title": "Stainless steel 316L",
+      "text": "316L stainless steel is recommended for high-quality installations, especially where the risk of corrosion is high, and in hospitals and the food industry. This alloy guarantees an almost unlimited service life and complete hygiene. It is also completely non-toxic and fully recyclable.\n\nØd: diameter without insulation · H: height without insulation · K: tilting height\nOther dimensions and larger capacities on request."
+     }
+    }
+   },
+   {
+    "kind": "table",
+    "order": 20,
+    "img": 0,
+    "img2": 0,
+    "url": "",
+    "txt": {
+     "fr": {
+      "title": "Dimensions standards – Inox 316L",
+      "head": "Capacité [l] | Ød [mm] | H [mm] | K [mm]",
+      "rows": "300 | 500 | 1750 | 1770\n400 | 600 | 1750 | 1780\n500 | 600 | 2000 | 2020\n500 | 650 | 1770 | 1800\n600 | 650 | 2020 | 2050\n750 | 750 | 2100 | 2130\n1000 | 850 | 2100 | 2140\n1000 | 900 | 1870 | 1920\n1250 | 900 | 2270 | 2310\n1250 | 950 | 2170 | 2220\n1250 | 1000 | 1940 | 2000\n1500 | 1000 | 2240 | 2300\n1500 | 1100 | 2240 | 2300\n1750 | 1100 | 1990 | 2060\n2000 | 1100 | 2490 | 2550\n2000 | 1200 | 2270 | 2350\n2250 | 1100 | 2740 | 2790\n2250 | 1250 | 2270 | 2350\n2500 | 1200 | 2670 | 2740\n2500 | 1300 | 2310 | 2400\n3000 | 1300 | 2860 | 2930\n3000 | 1400 | 2330 | 2430\n3500 | 1300 | 3110 | 3180\n3500 | 1400 | 2730 | 2820\n4000 | 1300 | 3610 | 3670\n4000 | 1400 | 3080 | 3160\n4000 | 1500 | 2810 | 2910\n5000 | 1500 | 3310 | 3390\n6000 | 1600 | 3610 | 3700"
+     },
+     "de": {
+      "title": "Standardabmessungen – Edelstahl 316L",
+      "head": "Inhalt [l] | Ød [mm] | H [mm] | K [mm]",
+      "rows": "300 | 500 | 1750 | 1770\n400 | 600 | 1750 | 1780\n500 | 600 | 2000 | 2020\n500 | 650 | 1770 | 1800\n600 | 650 | 2020 | 2050\n750 | 750 | 2100 | 2130\n1000 | 850 | 2100 | 2140\n1000 | 900 | 1870 | 1920\n1250 | 900 | 2270 | 2310\n1250 | 950 | 2170 | 2220\n1250 | 1000 | 1940 | 2000\n1500 | 1000 | 2240 | 2300\n1500 | 1100 | 2240 | 2300\n1750 | 1100 | 1990 | 2060\n2000 | 1100 | 2490 | 2550\n2000 | 1200 | 2270 | 2350\n2250 | 1100 | 2740 | 2790\n2250 | 1250 | 2270 | 2350\n2500 | 1200 | 2670 | 2740\n2500 | 1300 | 2310 | 2400\n3000 | 1300 | 2860 | 2930\n3000 | 1400 | 2330 | 2430\n3500 | 1300 | 3110 | 3180\n3500 | 1400 | 2730 | 2820\n4000 | 1300 | 3610 | 3670\n4000 | 1400 | 3080 | 3160\n4000 | 1500 | 2810 | 2910\n5000 | 1500 | 3310 | 3390\n6000 | 1600 | 3610 | 3700"
+     },
+     "it": {
+      "title": "Dimensioni standard – Inox 316L",
+      "head": "Capacità [l] | Ød [mm] | H [mm] | K [mm]",
+      "rows": "300 | 500 | 1750 | 1770\n400 | 600 | 1750 | 1780\n500 | 600 | 2000 | 2020\n500 | 650 | 1770 | 1800\n600 | 650 | 2020 | 2050\n750 | 750 | 2100 | 2130\n1000 | 850 | 2100 | 2140\n1000 | 900 | 1870 | 1920\n1250 | 900 | 2270 | 2310\n1250 | 950 | 2170 | 2220\n1250 | 1000 | 1940 | 2000\n1500 | 1000 | 2240 | 2300\n1500 | 1100 | 2240 | 2300\n1750 | 1100 | 1990 | 2060\n2000 | 1100 | 2490 | 2550\n2000 | 1200 | 2270 | 2350\n2250 | 1100 | 2740 | 2790\n2250 | 1250 | 2270 | 2350\n2500 | 1200 | 2670 | 2740\n2500 | 1300 | 2310 | 2400\n3000 | 1300 | 2860 | 2930\n3000 | 1400 | 2330 | 2430\n3500 | 1300 | 3110 | 3180\n3500 | 1400 | 2730 | 2820\n4000 | 1300 | 3610 | 3670\n4000 | 1400 | 3080 | 3160\n4000 | 1500 | 2810 | 2910\n5000 | 1500 | 3310 | 3390\n6000 | 1600 | 3610 | 3700"
+     },
+     "en": {
+      "title": "Standard dimensions – Stainless steel 316L",
+      "head": "Capacity [l] | Ød [mm] | H [mm] | K [mm]",
+      "rows": "300 | 500 | 1750 | 1770\n400 | 600 | 1750 | 1780\n500 | 600 | 2000 | 2020\n500 | 650 | 1770 | 1800\n600 | 650 | 2020 | 2050\n750 | 750 | 2100 | 2130\n1000 | 850 | 2100 | 2140\n1000 | 900 | 1870 | 1920\n1250 | 900 | 2270 | 2310\n1250 | 950 | 2170 | 2220\n1250 | 1000 | 1940 | 2000\n1500 | 1000 | 2240 | 2300\n1500 | 1100 | 2240 | 2300\n1750 | 1100 | 1990 | 2060\n2000 | 1100 | 2490 | 2550\n2000 | 1200 | 2270 | 2350\n2250 | 1100 | 2740 | 2790\n2250 | 1250 | 2270 | 2350\n2500 | 1200 | 2670 | 2740\n2500 | 1300 | 2310 | 2400\n3000 | 1300 | 2860 | 2930\n3000 | 1400 | 2330 | 2430\n3500 | 1300 | 3110 | 3180\n3500 | 1400 | 2730 | 2820\n4000 | 1300 | 3610 | 3670\n4000 | 1400 | 3080 | 3160\n4000 | 1500 | 2810 | 2910\n5000 | 1500 | 3310 | 3390\n6000 | 1600 | 3610 | 3700"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "where": "before",
+  "order": 40,
+  "on": true,
+  "blocks": [
+   {
+    "kind": "text",
+    "order": 10,
+    "img": 0,
+    "img2": 0,
+    "url": "",
+    "txt": {
+     "fr": {
+      "title": "Acier S235JR",
+      "text": "L'acier S235JR est préconisé pour les cuves d'accumulation d'énergie et d'eau glacée en circuit fermé. Cet acier robuste et économique garantit une excellente soudabilité et une parfaite tenue sous pression. Idéal pour recevoir une isolation ou un revêtement de protection, il est entièrement recyclable.\n\nØd : diamètre sans isolation · H : hauteur sans isolation · K : cote de basculement\nAutres dimensions et capacités supérieures sur demande."
+     },
+     "de": {
+      "title": "Stahl S235JR",
+      "text": "Stahl S235JR wird für Energie- und Kaltwasserspeicher in geschlossenen Kreisläufen empfohlen. Dieser robuste und wirtschaftliche Stahl garantiert eine ausgezeichnete Schweissbarkeit und eine einwandfreie Druckfestigkeit. Er eignet sich ideal für eine Isolation oder eine Schutzbeschichtung und ist vollständig rezyklierbar.\n\nØd: Durchmesser ohne Isolation · H: Höhe ohne Isolation · K: Kippmass\nAndere Abmessungen und grössere Inhalte auf Anfrage."
+     },
+     "it": {
+      "title": "Acciaio S235JR",
+      "text": "L'acciaio S235JR è raccomandato per gli accumulatori di energia e di acqua refrigerata in circuito chiuso. Questo acciaio robusto ed economico garantisce un'ottima saldabilità e una perfetta tenuta alla pressione. Ideale per ricevere un isolamento o un rivestimento protettivo, è interamente riciclabile.\n\nØd: diametro senza isolamento · H: altezza senza isolamento · K: quota di ribaltamento\nAltre dimensioni e capacità maggiori su richiesta."
+     },
+     "en": {
+      "title": "Steel S235JR",
+      "text": "S235JR steel is recommended for energy storage and chilled water tanks in closed circuits. This robust, economical steel guarantees excellent weldability and perfect pressure resistance. Ideal for insulation or a protective coating, it is fully recyclable.\n\nØd: diameter without insulation · H: height without insulation · K: tilting height\nOther dimensions and larger capacities on request."
+     }
+    }
+   },
+   {
+    "kind": "table",
+    "order": 20,
+    "img": 0,
+    "img2": 0,
+    "url": "",
+    "txt": {
+     "fr": {
+      "title": "Dimensions standards – Acier S235JR",
+      "head": "Capacité [l] | Ød [mm] | H [mm] | K [mm]",
+      "rows": "300 | 500 | 1800 | 1819\n400 | 500 | 2300 | 2313\n500 | 500 | 2800 | 2810\n500 | 650 | 1850 | 1922\n600 | 650 | 1950 | 2021\n750 | 750 | 1890 | 1968\n1000 | 850 | 1930 | 2019\n1000 | 900 | 1940 | 2041\n1250 | 900 | 2240 | 2324\n1250 | 950 | 1980 | 2062\n1250 | 1000 | 1840 | 1900\n1500 | 950 | 2280 | 2344\n1500 | 1000 | 2020 | 2140\n1750 | 1100 | 2050 | 2196\n2000 | 1100 | 2550 | 2653\n2000 | 1200 | 2010 | 2193\n2250 | 1100 | 2550 | 2653\n2250 | 1250 | 2020 | 2190\n2500 | 1200 | 2610 | 2733\n2500 | 1300 | 2250 | 2437\n3000 | 1300 | 2650 | 2795\n3000 | 1400 | 2210 | 2437\n3500 | 1250 | 3120 | 3199\n3500 | 1400 | 2510 | 2699\n4000 | 1300 | 3150 | 3257\n4000 | 1400 | 2710 | 2878\n4000 | 1500 | 2530 | 2750\n5000 | 1500 | 3230 | 3378\n6000 | 1600 | 3270 | 3441"
+     },
+     "de": {
+      "title": "Standardabmessungen – Stahl S235JR",
+      "head": "Inhalt [l] | Ød [mm] | H [mm] | K [mm]",
+      "rows": "300 | 500 | 1800 | 1819\n400 | 500 | 2300 | 2313\n500 | 500 | 2800 | 2810\n500 | 650 | 1850 | 1922\n600 | 650 | 1950 | 2021\n750 | 750 | 1890 | 1968\n1000 | 850 | 1930 | 2019\n1000 | 900 | 1940 | 2041\n1250 | 900 | 2240 | 2324\n1250 | 950 | 1980 | 2062\n1250 | 1000 | 1840 | 1900\n1500 | 950 | 2280 | 2344\n1500 | 1000 | 2020 | 2140\n1750 | 1100 | 2050 | 2196\n2000 | 1100 | 2550 | 2653\n2000 | 1200 | 2010 | 2193\n2250 | 1100 | 2550 | 2653\n2250 | 1250 | 2020 | 2190\n2500 | 1200 | 2610 | 2733\n2500 | 1300 | 2250 | 2437\n3000 | 1300 | 2650 | 2795\n3000 | 1400 | 2210 | 2437\n3500 | 1250 | 3120 | 3199\n3500 | 1400 | 2510 | 2699\n4000 | 1300 | 3150 | 3257\n4000 | 1400 | 2710 | 2878\n4000 | 1500 | 2530 | 2750\n5000 | 1500 | 3230 | 3378\n6000 | 1600 | 3270 | 3441"
+     },
+     "it": {
+      "title": "Dimensioni standard – Acciaio S235JR",
+      "head": "Capacità [l] | Ød [mm] | H [mm] | K [mm]",
+      "rows": "300 | 500 | 1800 | 1819\n400 | 500 | 2300 | 2313\n500 | 500 | 2800 | 2810\n500 | 650 | 1850 | 1922\n600 | 650 | 1950 | 2021\n750 | 750 | 1890 | 1968\n1000 | 850 | 1930 | 2019\n1000 | 900 | 1940 | 2041\n1250 | 900 | 2240 | 2324\n1250 | 950 | 1980 | 2062\n1250 | 1000 | 1840 | 1900\n1500 | 950 | 2280 | 2344\n1500 | 1000 | 2020 | 2140\n1750 | 1100 | 2050 | 2196\n2000 | 1100 | 2550 | 2653\n2000 | 1200 | 2010 | 2193\n2250 | 1100 | 2550 | 2653\n2250 | 1250 | 2020 | 2190\n2500 | 1200 | 2610 | 2733\n2500 | 1300 | 2250 | 2437\n3000 | 1300 | 2650 | 2795\n3000 | 1400 | 2210 | 2437\n3500 | 1250 | 3120 | 3199\n3500 | 1400 | 2510 | 2699\n4000 | 1300 | 3150 | 3257\n4000 | 1400 | 2710 | 2878\n4000 | 1500 | 2530 | 2750\n5000 | 1500 | 3230 | 3378\n6000 | 1600 | 3270 | 3441"
+     },
+     "en": {
+      "title": "Standard dimensions – Steel S235JR",
+      "head": "Capacity [l] | Ød [mm] | H [mm] | K [mm]",
+      "rows": "300 | 500 | 1800 | 1819\n400 | 500 | 2300 | 2313\n500 | 500 | 2800 | 2810\n500 | 650 | 1850 | 1922\n600 | 650 | 1950 | 2021\n750 | 750 | 1890 | 1968\n1000 | 850 | 1930 | 2019\n1000 | 900 | 1940 | 2041\n1250 | 900 | 2240 | 2324\n1250 | 950 | 1980 | 2062\n1250 | 1000 | 1840 | 1900\n1500 | 950 | 2280 | 2344\n1500 | 1000 | 2020 | 2140\n1750 | 1100 | 2050 | 2196\n2000 | 1100 | 2550 | 2653\n2000 | 1200 | 2010 | 2193\n2250 | 1100 | 2550 | 2653\n2250 | 1250 | 2020 | 2190\n2500 | 1200 | 2610 | 2733\n2500 | 1300 | 2250 | 2437\n3000 | 1300 | 2650 | 2795\n3000 | 1400 | 2210 | 2437\n3500 | 1250 | 3120 | 3199\n3500 | 1400 | 2510 | 2699\n4000 | 1300 | 3150 | 3257\n4000 | 1400 | 2710 | 2878\n4000 | 1500 | 2530 | 2750\n5000 | 1500 | 3230 | 3378\n6000 | 1600 | 3270 | 3441"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "where": "before",
+  "order": 50,
+  "on": true,
+  "blocks": [
+   {
+    "kind": "hero",
+    "order": 10,
+    "img": 0,
+    "img2": 0,
+    "url": "",
+    "txt": {
+     "fr": {
+      "title": "Soudure",
+      "accent": "sur site",
+      "text": "Une introduction impossible ?\nNous avons la solution !\n\nUn passage trop étroit ou un accès restreint pour l'installation de votre réservoir : nous livrons votre réservoir en plusieurs segments et réalisons son assemblage final directement dans votre local technique."
+     },
+     "de": {
+      "title": "Schweissen",
+      "accent": "vor Ort",
+      "text": "Einbringung unmöglich?\nWir haben die Lösung!\n\nZu enger Durchgang oder eingeschränkter Zugang für die Aufstellung Ihres Speichers: Wir liefern Ihren Speicher in mehreren Teilen und schweissen ihn direkt in Ihrem Technikraum zusammen."
+     },
+     "it": {
+      "title": "Saldatura",
+      "accent": "in loco",
+      "text": "Un'introduzione impossibile?\nAbbiamo la soluzione!\n\nUn passaggio troppo stretto o un accesso limitato per l'installazione del vostro serbatoio: lo consegniamo in più segmenti e ne realizziamo l'assemblaggio finale direttamente nel vostro locale tecnico."
+     },
+     "en": {
+      "title": "On-site",
+      "accent": "welding",
+      "text": "Impossible to bring the tank in?\nWe have the solution!\n\nA passage too narrow or restricted access for installing your tank: we deliver your tank in several sections and carry out the final assembly directly in your plant room."
+     }
+    }
+   },
+   {
+    "kind": "box",
+    "order": 20,
+    "img": 0,
+    "img2": 0,
+    "url": "",
+    "txt": {
+     "fr": {
+      "title": "Matériel nécessaire sur place",
+      "text": "- Alimentation électrique : poste à souder 230 V - 16 A\n- Manutention : engin de levage adapté au site, possibilité d'ancrer un palan au plafond\n- Emplacement : cuve à proximité immédiate du lieu de soudure"
+     },
+     "de": {
+      "title": "Benötigtes Material vor Ort",
+      "text": "- Stromversorgung: Schweissgerät 230 V - 16 A\n- Handling: dem Standort angepasstes Hebegerät, Möglichkeit, einen Flaschenzug an der Decke zu befestigen\n- Standort: Speicher in unmittelbarer Nähe des Schweissplatzes"
+     },
+     "it": {
+      "title": "Materiale necessario in loco",
+      "text": "- Alimentazione elettrica: saldatrice 230 V - 16 A\n- Movimentazione: mezzo di sollevamento adatto al sito, possibilità di ancorare un paranco al soffitto\n- Ubicazione: serbatoio nelle immediate vicinanze del luogo di saldatura"
+     },
+     "en": {
+      "title": "Equipment needed on site",
+      "text": "- Power supply: welding unit 230 V - 16 A\n- Handling: lifting equipment suited to the site, possibility of anchoring a hoist to the ceiling\n- Location: tank close to the welding area"
+     }
+    }
+   },
+   {
+    "kind": "qr",
+    "order": 30,
+    "img": 0,
+    "img2": 0,
+    "url": "https://app.ispag-asp.ch",
+    "txt": {
+     "fr": {
+      "title": "Dimensionnement de réservoir",
+      "subtitle": "Accès gratuit et instantané"
+     },
+     "de": {
+      "title": "Speicherdimensionierung",
+      "subtitle": "Kostenloser und sofortiger Zugang"
+     },
+     "it": {
+      "title": "Dimensionamento del serbatoio",
+      "subtitle": "Accesso gratuito e immediato"
+     },
+     "en": {
+      "title": "Tank sizing",
+      "subtitle": "Free and instant access"
+     }
+    }
+   },
+   {
+    "kind": "cards",
+    "order": 40,
+    "img": 0,
+    "img2": 0,
+    "url": "",
+    "txt": {
+     "fr": {
+      "c1_title": "Navigation",
+      "c1_text": "Une interface pensée pour les professionnels : rapide, simple et efficace.",
+      "c2_title": "En ligne",
+      "c2_text": "Disponible à tout moment sur ordinateur, tablette ou mobile.",
+      "c3_title": "3 étapes",
+      "c3_text": "Définissez vos besoins et obtenez votre configuration en quelques clics."
+     },
+     "de": {
+      "c1_title": "Navigation",
+      "c1_text": "Eine Oberfläche für Fachleute: schnell, einfach und effizient.",
+      "c2_title": "Online",
+      "c2_text": "Jederzeit verfügbar auf Computer, Tablet oder Handy.",
+      "c3_title": "3 Schritte",
+      "c3_text": "Bedarf festlegen und Ihre Konfiguration mit wenigen Klicks erhalten."
+     },
+     "it": {
+      "c1_title": "Navigazione",
+      "c1_text": "Un'interfaccia pensata per i professionisti: rapida, semplice ed efficace.",
+      "c2_title": "Online",
+      "c2_text": "Disponibile in ogni momento su computer, tablet o cellulare.",
+      "c3_title": "3 passi",
+      "c3_text": "Definite le vostre esigenze e ottenete la vostra configurazione in pochi clic."
+     },
+     "en": {
+      "c1_title": "Navigation",
+      "c1_text": "An interface designed for professionals: fast, simple and efficient.",
+      "c2_title": "Online",
+      "c2_text": "Available at any time on computer, tablet or mobile.",
+      "c3_title": "3 steps",
+      "c3_text": "Define your needs and get your configuration in a few clicks."
+     }
+    }
+   }
+  ]
+ },
+ {
+  "where": "before",
+  "order": 60,
+  "on": true,
+  "blocks": [
+   {
+    "kind": "hero",
+    "order": 10,
+    "img": 0,
+    "img2": 0,
+    "url": "",
+    "txt": {
+     "fr": {
+      "title": "Solutions",
+      "accent": "thermiques",
+      "text": "Une isolation performante est le garant de l'efficience de votre installation. ISPAG propose une isolation adaptée à chaque régime de température.\n\n- Laine minérale sous manteau Aluman : pour réservoirs d'eau sanitaire ou de chauffage\n- Armaflex collé sous manteau Aluman : pour réservoirs d'eau froide ou glacée"
+     },
+     "de": {
+      "title": "Wärmetechnische",
+      "accent": "Lösungen",
+      "text": "Eine leistungsfähige Isolation garantiert die Effizienz Ihrer Anlage. ISPAG bietet für jedes Temperaturniveau die passende Isolation.\n\n- Mineralwolle unter Aluman-Mantel: für Brauchwasser- oder Heizungsspeicher\n- Verklebtes Armaflex unter Aluman-Mantel: für Kalt- oder Eiswasserspeicher"
+     },
+     "it": {
+      "title": "Soluzioni",
+      "accent": "termiche",
+      "text": "Un isolamento performante è la garanzia dell'efficienza del vostro impianto. ISPAG propone un isolamento adatto a ogni regime di temperatura.\n\n- Lana minerale sotto mantello Aluman: per serbatoi di acqua sanitaria o di riscaldamento\n- Armaflex incollato sotto mantello Aluman: per serbatoi di acqua fredda o refrigerata"
+     },
+     "en": {
+      "title": "Thermal",
+      "accent": "solutions",
+      "text": "High-performance insulation guarantees the efficiency of your installation. ISPAG offers insulation suited to every temperature range.\n\n- Mineral wool under Aluman jacket: for domestic hot water or heating tanks\n- Bonded Armaflex under Aluman jacket: for cold or chilled water tanks"
+     }
+    }
+   },
+   {
+    "kind": "table",
+    "order": 20,
+    "img": 0,
+    "img2": 0,
+    "url": "",
+    "txt": {
+     "fr": {
+      "title": "Prescriptions d'épaisseurs [mm]",
+      "head": "Volume | Chauffage / sanitaire | Eau froide (6 / 12 °C) | Eau glacée (< 6 °C)",
+      "rows": "Jusqu'à 400 l | 110 | 19 | 50\nDe 401 à 2000 l | 130 | 25 | 50\nÀ partir de 2001 l | 160 | 32 | 50"
+     },
+     "de": {
+      "title": "Vorgeschriebene Dicken [mm]",
+      "head": "Volumen | Heizung / Brauchwasser | Kaltwasser (6 / 12 °C) | Eiswasser (< 6 °C)",
+      "rows": "Bis 400 l | 110 | 19 | 50\n401 bis 2000 l | 130 | 25 | 50\nAb 2001 l | 160 | 32 | 50"
+     },
+     "it": {
+      "title": "Spessori prescritti [mm]",
+      "head": "Volume | Riscaldamento / sanitario | Acqua fredda (6 / 12 °C) | Acqua refrigerata (< 6 °C)",
+      "rows": "Fino a 400 l | 110 | 19 | 50\nDa 401 a 2000 l | 130 | 25 | 50\nDa 2001 l | 160 | 32 | 50"
+     },
+     "en": {
+      "title": "Required thicknesses [mm]",
+      "head": "Volume | Heating / domestic hot water | Cold water (6 / 12 °C) | Chilled water (< 6 °C)",
+      "rows": "Up to 400 l | 110 | 19 | 50\n401 to 2000 l | 130 | 25 | 50\nFrom 2001 l | 160 | 32 | 50"
+     }
+    }
+   },
+   {
+    "kind": "box",
+    "order": 30,
+    "img": 0,
+    "img2": 0,
+    "url": "",
+    "txt": {
+     "fr": {
+      "title": "Exécutions spéciales",
+      "text": "- Fonds Zeppelin ou coniques\n- Manteaux inox\n- Exécutions étanches pour pose en extérieur"
+     },
+     "de": {
+      "title": "Sonderausführungen",
+      "text": "- Zeppelin- oder Kegelböden\n- Edelstahlmäntel\n- Dichte Ausführungen für die Aufstellung im Freien"
+     },
+     "it": {
+      "title": "Esecuzioni speciali",
+      "text": "- Fondi Zeppelin o conici\n- Mantelli in inox\n- Esecuzioni stagne per posa all'esterno"
+     },
+     "en": {
+      "title": "Special designs",
+      "text": "- Zeppelin or conical heads\n- Stainless steel jackets\n- Weatherproof designs for outdoor installation"
+     }
+    }
+   },
+   {
+    "kind": "box",
+    "order": 40,
+    "img": 0,
+    "img2": 0,
+    "url": "https://app.ispag-asp.ch",
+    "txt": {
+     "fr": {
+      "title": "Conseil dimensionnement",
+      "text": "Générez vos fiches techniques en 3 clics sur notre application.",
+      "link": "APP.ISPAG-ASP.CH"
+     },
+     "de": {
+      "title": "Dimensionierungshilfe",
+      "text": "Erstellen Sie Ihre technischen Datenblätter mit 3 Klicks in unserer Anwendung.",
+      "link": "APP.ISPAG-ASP.CH"
+     },
+     "it": {
+      "title": "Consiglio di dimensionamento",
+      "text": "Generate le vostre schede tecniche in 3 clic con la nostra applicazione.",
+      "link": "APP.ISPAG-ASP.CH"
+     },
+     "en": {
+      "title": "Sizing advice",
+      "text": "Generate your technical data sheets in 3 clicks with our application.",
+      "link": "APP.ISPAG-ASP.CH"
+     }
+    }
+   }
+  ]
+ }
+]
