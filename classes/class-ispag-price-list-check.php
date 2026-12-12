@@ -467,11 +467,18 @@ class ISPAG_Price_List_Check {
         return in_array($l, ['fr', 'de'], true) ? $l : 'fr';
     }
 
+    /** Avec prix sauf « prices=0 » (case « With prices » décochée) ; sans paramètre (anciens liens) : avec prix. */
+    private static function request_prices() {
+        return (string) wp_unslash($_REQUEST['prices'] ?? '1') !== '0';
+    }
+
     public static function render() {
         if (!current_user_can('manage_options')) wp_die(esc_html__('Access denied', 'creation-reservoir'), '', ['response' => 403]);
         $date = self::request_date();
         $lang = self::request_lang();
         $data = self::build($date, $lang);
+        $prices = self::request_prices();
+        $pdf_args = ['action' => self::ACTION_PDF, 'date' => $date, 'lang' => $lang] + ($prices ? [] : ['prices' => '0']);
 
         echo '<div class="wrap"><h1>Price list check</h1>';
         echo '<p class="description" style="max-width:900px">What the sales price list will contain, with warnings. Types appear here when « Include in price list » <strong>and</strong> « Selectable by all users » are checked in Reference tables → Article types. '
@@ -480,10 +487,13 @@ class ISPAG_Price_List_Check {
         echo '<form method="get" style="margin:12px 0"><input type="hidden" name="page" value="' . esc_attr(self::PAGE) . '">';
         echo '<label>Prices valid on <input type="date" name="date" value="' . esc_attr($date) . '"></label> ';
         echo '<label>Language <select name="lang" onchange="this.form.submit()"><option value="fr"' . selected($lang, 'fr', false) . '>FR</option><option value="de"' . selected($lang, 'de', false) . '>DE</option></select></label> ';
+        // Version sans prix (pour internet) : case cochée par défaut, décochée = PDF sans colonne prix (Cyril, 12.12.2026)
+        echo '<input type="hidden" name="prices" value="0"><label><input type="checkbox" name="prices" value="1"' . checked($prices, true, false) . ' onchange="this.form.submit()"> '
+            . esc_html__('With prices', 'creation-reservoir') . '</label> ';
         echo '<button class="button">Refresh</button> ';
         echo '<a class="button" href="' . esc_url(wp_nonce_url(add_query_arg(['action' => self::ACTION, 'date' => $date, 'lang' => $lang], admin_url('admin-post.php')), self::ACTION)) . '">Export CSV</a> '
-            . '<a class="button button-primary" target="_blank" href="' . esc_url(wp_nonce_url(add_query_arg(['action' => self::ACTION_PDF, 'date' => $date, 'lang' => $lang, 'quality' => 'web'], admin_url('admin-post.php')), self::ACTION_PDF)) . '">' . esc_html__('Export PDF (screen, light)', 'creation-reservoir') . '</a> '
-            . '<a class="button" target="_blank" href="' . esc_url(wp_nonce_url(add_query_arg(['action' => self::ACTION_PDF, 'date' => $date, 'lang' => $lang, 'quality' => 'print'], admin_url('admin-post.php')), self::ACTION_PDF)) . '">' . esc_html__('Export PDF (print, HD)', 'creation-reservoir') . '</a></form>';
+            . '<a class="button button-primary" target="_blank" href="' . esc_url(wp_nonce_url(add_query_arg($pdf_args + ['quality' => 'web'], admin_url('admin-post.php')), self::ACTION_PDF)) . '">' . esc_html__('Export PDF (screen, light)', 'creation-reservoir') . '</a> '
+            . '<a class="button" target="_blank" href="' . esc_url(wp_nonce_url(add_query_arg($pdf_args + ['quality' => 'print'], admin_url('admin-post.php')), self::ACTION_PDF)) . '">' . esc_html__('Export PDF (print, HD)', 'creation-reservoir') . '</a></form>';
 
         self::render_fixed();
         ISPAG_Price_List_Built_Pages::render();
@@ -738,11 +748,12 @@ class ISPAG_Price_List_Check {
         $quality = sanitize_key($_REQUEST['quality'] ?? '');
         $dpi     = $quality === 'web' ? 170 : ($quality === 'print' ? 350 : 0);
         $layout = 'clean';      // présentation sobre seule gardée, en écran (léger) et imprimeur (HD) ; l'ancienne n'est plus proposée (décision de Cyril, 11.12.2026)
-        $pdf = ISPAG_Price_List_Catalog_PDF::generate($data, $date, $lang, self::fixed_files($lang), self::logo_id($lang), ['cover' => self::photo_id('cover'), 'end' => self::photo_id('end')], self::contact_links(), $dpi, $layout, self::built_pages($lang));
+        $prices = self::request_prices();
+        $pdf = ISPAG_Price_List_Catalog_PDF::generate($data, $date, $lang, self::fixed_files($lang), self::logo_id($lang), ['cover' => self::photo_id('cover'), 'end' => self::photo_id('end')], self::contact_links(), $dpi, $layout, self::built_pages($lang), $prices);
         if ($switched) restore_previous_locale();
         while (ob_get_level()) ob_end_clean();
         nocache_headers();
-        $pdf->Output('I', 'ISPAG-Price-list-' . $date . '-' . $lang . ($quality === 'web' ? '-screen' : ($quality === 'print' ? '-print' : '')) . '.pdf');
+        $pdf->Output('I', ($prices ? 'ISPAG-Price-list-' : 'ISPAG-Catalogue-') . $date . '-' . $lang . ($quality === 'web' ? '-screen' : ($quality === 'print' ? '-print' : '')) . '.pdf');
         exit;
     }
 }

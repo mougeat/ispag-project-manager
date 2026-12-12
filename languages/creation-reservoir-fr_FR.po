@@ -3512,19 +3512,19 @@ msgstr "Notifierait"
 msgid "Access denied"
 msgstr "Accès refusé"
 
-#: classes/class-ispag-price-list-check.php:485
+#: classes/class-ispag-price-list-check.php:492
+msgid "With prices"
+msgstr "Avec prix"
+
+#: classes/class-ispag-price-list-check.php:495
 msgid "Export PDF (screen, light)"
 msgstr "Export PDF (écran, léger)"
 
-#: classes/class-ispag-price-list-check.php:486
+#: classes/class-ispag-price-list-check.php:496
 msgid "Export PDF (print, HD)"
 msgstr "Export PDF (imprimeur, HD)"
 
-#: classes/class-ispag-price-list-check.php:487
-msgid "Export PDF (new layout, test)"
-msgstr "Export PDF (nouvelle présentation, test)"
-
-#: classes/class-ispag-price-list-check.php:736
+#: classes/class-ispag-price-list-check.php:745
 msgid "No type is included in the price list yet."
 msgstr "Aucun type n'est encore inclus dans la liste de prix."
 

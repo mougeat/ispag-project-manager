@@ -73,6 +73,15 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         ],
     ];
 
+    /**
+     * Version sans prix (publication sur internet, demande de Cyril, 12.12.2026) : ces textes remplacent ceux de STRINGS,
+     * la colonne prix disparaît des tableaux. Les pages fixes (PDF fournis) et construites restent telles quelles.
+     */
+    const STRINGS_NO_PRICES = [
+        'fr' => ['title' => 'Catalogue', 'valid' => 'État au %s', 'excl' => '', 'footer' => 'Modifications réservées, état au %s'],
+        'de' => ['title' => 'Katalog', 'valid' => 'Stand %s', 'excl' => '', 'footer' => 'Änderungen vorbehalten, Stand %s'],
+    ];
+
     /** Largeur (mm) des colonnes techniques ; la colonne « Article » prend le reste. */
     const COL_W = ['volume' => 22, 'erp' => 14, 'exchanger' => 26, 'pressure' => 22, 'power' => 24, 'immersion' => 26, 'for' => 44];
     const PRICE_W = 26;
@@ -101,7 +110,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
      * @param int $dpi 0 = images d'origine ; sinon résolution visée (ex. 170 écran, 350 imprimeur)
      * @param int $logo_id logo de la médiathèque pour cette langue ; 0 ou illisible = logo du site (comportement de ISPAG_PDF_Generator)
      */
-    public static function generate(array $data, $date, $lang, array $fixed = [], $logo_id = 0, array $photos = [], array $links = [], $dpi = 0, $layout = 'classic', array $built = []) {
+    public static function generate(array $data, $date, $lang, array $fixed = [], $logo_id = 0, array $photos = [], array $links = [], $dpi = 0, $layout = 'classic', array $built = [], $with_prices = true) {
         $lang  = isset(self::STRINGS[$lang]) ? $lang : 'fr';
         $fixed = array_filter([
             'inside_front' => (string) ($fixed['inside_front'] ?? ''), 'front' => (string) ($fixed['front'] ?? ''),
@@ -122,6 +131,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $pdf->image_dpi = max(0, (int) $dpi);
             $pdf->clean = $layout === 'clean';
             $pdf->built = $built;
+            $pdf->no_prices = !$with_prices;
             $pdf->setup($lang, $date);
             $pdf->use_logo($logo_id);
             $pdf->links_info = $links;
@@ -294,6 +304,8 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     public $clean = false;
     /** Pages construites (formulaire) par position : ['front' => [['tpl' => …, 'title' => …], …], …] */
     public $built = [];
+    /** true = version sans prix (voir STRINGS_NO_PRICES). */
+    public $no_prices = false;
     protected static $photo_cache = [];
 
     /** Liens du bloc de contact du sommaire : ['quote' => URL du QR code, 'configurator' => adresse affichée]. */
@@ -367,6 +379,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     }
 
     protected function t($key) {
+        if ($this->no_prices && isset(self::STRINGS_NO_PRICES[$this->lang][$key])) return self::STRINGS_NO_PRICES[$this->lang][$key];
         return self::STRINGS[$this->lang][$key] ?? '';
     }
 
@@ -502,13 +515,13 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->SetFont(self::FONT, '', self::FS_BODY);
         $bw = max($bw, $this->GetStringWidth($v2) + 12);
         $this->SetFillColor(255, 255, 255);
-        $this->rrect(14, $y + 4, $bw, 20, 2.5, 'F');
+        $this->rrect(14, $y + 4, $bw, $v2 === '' ? 13 : 20, 2.5, 'F');   // sans prix : une seule ligne (« État au … »)
         $this->SetTextColor(...self::DARK);
         $this->SetFont(self::FONT, 'B', self::FS_SUBTITLE);
         $this->Text(20, $y + 12.5, $v1);
         $this->SetFont(self::FONT, '', self::FS_BODY);
         $this->SetTextColor(...self::MID);
-        $this->Text(20, $y + 19, $v2);
+        if ($v2 !== '') $this->Text(20, $y + 19, $v2);
         $this->SetTextColor(0);
     }
 
@@ -1894,7 +1907,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         foreach ($columns as $c) $widths[$c] = self::COL_W[$c];
         $ref_w = $has_ref ? 24 : 0;
         $dim_w = 19;
-        $price_w = 25;
+        $price_w = $this->no_prices ? 0 : 25;                                         // sans prix : pas de colonne, la place va aux autres
         $show_title = !$has_ref;                                                       // sans réf., le titre reste le seul repère de la ligne
         $min_title = $show_title ? 52 : 0;
         while (true) {
@@ -1939,7 +1952,8 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             if ($show_title) $this->Cell($title_w, $hh, $cap($this->t('article')), 0, 0, 'L');
             foreach ($columns as $c) $this->Cell($widths[$c], $hh, $cap($this->t($c)), 0, 0, $c === 'for' ? 'L' : 'C');
             foreach ($dims as $k) $this->Cell($dim_w, $hh, $cap($labels[$k]), 0, 0, 'C');
-            $this->Cell($price_w, $hh, $cap(sprintf($this->t('price'), $this->currency)), 0, 1, 'R');
+            if ($price_w > 0) $this->Cell($price_w, $hh, $cap(sprintf($this->t('price'), $this->currency)), 0, 1, 'R');
+            else $this->Ln($hh);
             $this->SetDrawColor(...self::DARK);
             $this->SetLineWidth(0.35);
             $this->Line($x0, $this->GetY(), $x0 + $tw, $this->GetY());
@@ -1983,9 +1997,13 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
                 $this->Cell($dim_w, $rh, $this->cleanStr($v !== '' ? $v : '-'), 0, 0, 'C');
             }
             $this->SetTextColor(...self::DARK);
-            $ok = $r['price'] !== null && (float) $r['price'] > 0;
-            $this->SetFont(self::FONT, 'B', self::FS_TABLE);
-            $this->Cell($price_w, $rh, $ok ? $this->cleanStr(ISPAG_Price_List_Check::price_ch($r['price'])) : '-', 0, 1, 'R');
+            if ($price_w > 0) {
+                $ok = $r['price'] !== null && (float) $r['price'] > 0;
+                $this->SetFont(self::FONT, 'B', self::FS_TABLE);
+                $this->Cell($price_w, $rh, $ok ? $this->cleanStr(ISPAG_Price_List_Check::price_ch($r['price'])) : '-', 0, 1, 'R');
+            } else {
+                $this->Ln($rh);
+            }
             // filet fin sous chaque ligne (légèrement plus marqué sous la dernière)
             $this->SetDrawColor(...($last ? self::MID : [226, 228, 232]));
             $this->Line($x0, $this->GetY(), $x0 + $tw, $this->GetY());
