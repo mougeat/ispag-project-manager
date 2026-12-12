@@ -223,8 +223,8 @@ class ISPAG_Price_List_Online {
         foreach (array_keys($p['files']) as $l) {
             echo '<a class="ispag-pl-online-lang' . ($l === $lang ? ' is-active' : '') . '" href="' . esc_url(add_query_arg('pl_lang', $l, $permalink)) . '">' . esc_html(strtoupper($l)) . '</a>';
         }
-        $fmt = is_user_logged_in() ? __('Prices valid from %s', 'creation-reservoir') : __('Status as of %s', 'creation-reservoir');
-        echo '<span class="ispag-pl-online-date">' . esc_html(sprintf($fmt, wp_date('d.m.Y', strtotime($p['date'])))) . '</span>';
+        // Même mention avec ou sans connexion (demande de Cyril, 12.12.2026).
+        echo '<span class="ispag-pl-online-date">' . esc_html(sprintf(__('Prices valid from %s', 'creation-reservoir'), wp_date('d.m.Y', strtotime($p['date'])))) . '</span>';
         echo '</div>';
         if (!is_user_logged_in()) {
             echo '<p class="ispag-pl-online-note">' . esc_html__('Prices are shown to signed-in customers.', 'creation-reservoir')

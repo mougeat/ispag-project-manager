@@ -84,8 +84,9 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
      * la colonne prix disparaît des tableaux. Les pages fixes (PDF fournis) et construites restent telles quelles.
      */
     const STRINGS_NO_PRICES = [
-        'fr' => ['title' => 'Catalogue', 'valid' => 'État au %s', 'excl' => '', 'footer' => 'Modifications réservées, état au %s'],
-        'de' => ['title' => 'Katalog', 'valid' => 'Stand %s', 'excl' => '', 'footer' => 'Änderungen vorbehalten, Stand %s'],
+        // Date : même mention que la version avec prix (« Prix valables dès le … », demande de Cyril, 12.12.2026), pas « État au … ».
+        'fr' => ['title' => 'Catalogue', 'excl' => '', 'footer' => 'Modifications réservées, prix valables dès le %s'],
+        'de' => ['title' => 'Katalog', 'excl' => '', 'footer' => 'Änderungen vorbehalten, Preise gültig ab %s'],
     ];
 
     /** Largeur (mm) des colonnes techniques ; la colonne « Article » prend le reste. */
@@ -521,7 +522,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->SetFont(self::FONT, '', self::FS_BODY);
         $bw = max($bw, $this->GetStringWidth($v2) + 12);
         $this->SetFillColor(255, 255, 255);
-        $this->rrect(14, $y + 4, $bw, $v2 === '' ? 13 : 20, 2.5, 'F');   // sans prix : une seule ligne (« État au … »)
+        $this->rrect(14, $y + 4, $bw, $v2 === '' ? 13 : 20, 2.5, 'F');   // sans prix : une seule ligne (« Prix valables dès le … »)
         $this->SetTextColor(...self::DARK);
         $this->SetFont(self::FONT, 'B', self::FS_SUBTITLE);
         $this->Text(20, $y + 12.5, $v1);
