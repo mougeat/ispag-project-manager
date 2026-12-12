@@ -55,3 +55,13 @@ Rien n'est construit. Points connus :
 - Le sommaire sait déjà afficher ce niveau : c'est la rubrique de matériau (petites capitales grises et filet, version sobre). Il faudrait un groupe « section » choisi sur le type de prestation au lieu du matériau.
 - Place : le sommaire resserré (PR 601) laisse environ 15 mm libres. Environ 3 sections, 5 chapitres et 2 sous-chapitres de plus demandent environ 80 mm : le sommaire repasserait sur 2 pages. À décider : 2 pages assumées, ou sommaire sur deux colonnes.
 - Prix : un réservoir sur mesure n'a pas de prix catalogue. Il faudrait des pages de texte (pages construites) ou un barème, à définir avec Cyril.
+
+## Liste de prix en ligne : suites possibles
+
+**Contexte (12 décembre 2026)** : la liste de prix se feuillette en ligne (shortcode `[ispag_price_list_online]`, interrupteur dans ISPAG Settings, publication depuis Price list check). Idées notées, rien n'est construit :
+- Héberger pdf.js dans le plugin au lieu de le charger depuis cdnjs (pas de dépendance à un site externe, mais environ 1 Mo de plus dans le dépôt).
+- Rendre cliquables dans la visionneuse les liens du PDF (numéros de l'index, sommaire, QR / liens du configurateur) : aujourd'hui ils ne marchent que dans le PDF téléchargé.
+- Prix revendeur : un revendeur connecté voit aujourd'hui les prix de vente de la liste (décision de Cyril). Une version avec prix revendeur demanderait une troisième publication et un rôle « revendeur » reconnu.
+- Version italienne : la page italienne affiche la liste en français (pas de liste IT).
+- Statistiques de consultation (qui a ouvert la liste, combien de pages vues), utiles pour le suivi commercial.
+- Publication automatique à chaque changement de prix (aujourd'hui : bouton « Publish online » à relancer).

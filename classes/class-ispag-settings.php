@@ -234,6 +234,8 @@ class ISPAG_Settings {
         }
         echo '</table>';
 
+        ISPAG_Price_List_Online::render_settings();
+
         echo '<h2>Artificial intelligence (Mistral)</h2><table class="form-table"><tr><th scope="row"><label for="ispag_mistral_api_key">API key (CRM_MISTRAL_API_KEY)</label></th><td>';
         if (self::mistral_key_is_external()) {
             echo '<p><em>The key is defined by the server (environment variable or wp-config.php) and takes priority; it cannot be changed here.</em></p>';
@@ -355,6 +357,8 @@ class ISPAG_Settings {
             }
             update_option($key, $val);
         }
+
+        ISPAG_Price_List_Online::save_settings();
 
         if (!empty($_POST['ispag_mistral_remove'])) {
             delete_option(self::OPT_MISTRAL);

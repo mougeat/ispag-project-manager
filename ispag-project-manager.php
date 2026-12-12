@@ -57,6 +57,8 @@ ISPAG_Pricing_Files::init();
 ISPAG_Price_List_Export::init();
 // Contrôle de la liste de prix (aperçu des types cochés « Include in price list », avertissements, export CSV)
 ISPAG_Price_List_Check::init();
+// Liste de prix en ligne, feuilletée comme un livre : interrupteur dans ISPAG Settings, publication depuis Price list check
+ISPAG_Price_List_Online::init();
 ISPAG_Home_Page::init();
 
 // Édition des tables de référence (menu ISPAG Settings → Reference tables)
@@ -81,8 +83,8 @@ ISPAG_Access_Guard::init();
 require_once plugin_dir_path(__FILE__) . 'classes/class-ispag-page-installer.php';
 ISPAG_Page_Installer::register('ISPAG Project Manager', require plugin_dir_path(__FILE__) . 'install/pages.php');
 register_activation_hook(__FILE__, function () { ISPAG_Page_Installer::on_activation('ISPAG Project Manager'); });
-// Incrémenter le numéro quand install/pages.php reçoit de nouvelles pages (1 = liste + fiche des articles standard)
-add_action('init', function () { if (method_exists('ISPAG_Page_Installer', 'ensure_created')) { ISPAG_Page_Installer::ensure_created('ISPAG Project Manager', '4'); } }, 20);
+// Incrémenter le numéro quand install/pages.php reçoit de nouvelles pages (1 = liste + fiche des articles standard ; 5 = liste de prix en ligne)
+add_action('init', function () { if (method_exists('ISPAG_Page_Installer', 'ensure_created')) { ISPAG_Page_Installer::ensure_created('ISPAG Project Manager', '5'); } }, 20);
 
 
 
