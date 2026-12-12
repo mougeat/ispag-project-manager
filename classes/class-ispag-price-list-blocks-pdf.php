@@ -9,37 +9,90 @@ trait ISPAG_Price_List_Blocks_PDF {
 
     /** Hauteur (mm) des blocs qui suivent le bloc en cours sur la page. */
     protected $blocks_reserve = 0;
+    protected $blocks_full = false;     // block_height : hauteur complète du tableau (calcul de mise en page), pas seulement 4 lignes
+    protected $blocks_tight = false;    // page resserrée : écarts réduits de 4 mm, lignes de tableau 5.6 mm
+    protected $hero_img_h = 88;         // hauteur de la photo du bandeau titre (réduite si la page déborde)
+
+    /**
+     * Une page de présentation tient toujours sur une seule page (décision de Cyril, 12.12.2026). Si le contenu déborde, dans l'ordre :
+     * 1. encadrés pleine largeur consécutifs mis côte à côte (en partant du bas) ;
+     * 2. photo du bandeau titre raccourcie (jusqu'à 55 mm) ;
+     * 3. écarts entre blocs réduits et lignes de tableau resserrées.
+     * Renvoie la liste des éléments [blocs, côte à côte ?]. Si le contenu déborde encore (texte vraiment trop long), la page se coupe
+     * comme avant : $this->blocks_overflow le signale à l'aperçu.
+     */
+    protected function fit_page(array $blocks) {
+        $this->blocks_tight = false;
+        $this->hero_img_h = 88;
+        $items = [];
+        for ($i = 0; $i < count($blocks); $i++) {
+            $b = $blocks[$i];
+            $pair = $b['kind'] === 'box' && !empty($b['half']) && isset($blocks[$i + 1]) && $blocks[$i + 1]['kind'] === 'box' && !empty($blocks[$i + 1]['half']);
+            $items[] = $pair ? [$b, $blocks[++$i]] : [$b];
+        }
+        $avail = $this->PageBreakTrigger - 36;
+        if ($this->items_height($items) <= $avail) return $items;
+        // 1. encadrés côte à côte
+        for ($k = count($items) - 1; $k > 0 && $this->items_height($items) > $avail; $k--) {
+            if (count($items[$k]) === 1 && count($items[$k - 1]) === 1 && $items[$k][0]['kind'] === 'box' && $items[$k - 1][0]['kind'] === 'box') {
+                array_splice($items, $k - 1, 2, [[$items[$k - 1][0], $items[$k][0]]]);
+                $k--;
+            }
+        }
+        // 2. photo du bandeau plus basse
+        $over = $this->items_height($items) - $avail;
+        if ($over > 0) {
+            $this->hero_img_h = max(55, 88 - ceil($over));
+            $over = $this->items_height($items) - $avail;
+        }
+        // 3. page resserrée
+        if ($over > 0) $this->blocks_tight = true;
+        return $items;
+    }
+
+    protected function items_height(array $items) {
+        $this->blocks_full = true;
+        $h = 0;
+        foreach ($items as $it) $h += $this->item_height($it);
+        $this->blocks_full = false;
+        return $h;
+    }
+
+    protected function item_height(array $it) {
+        $h = count($it) === 2 ? $this->box_pair_height($it[0], $it[1]) : $this->block_height($it[0]);
+        return $h - ($this->blocks_tight ? 4 : 0);
+    }
 
     /** Pages de chapitre : chaque page commence sur une nouvelle page, sauf la première si $on_current (page déjà ouverte et vide). */
     public function render_chapter_pages(array $pages, $on_current = false) {
         foreach ($pages as $pi => $blocks) {
             if (!($on_current && $pi === 0)) $this->AddPage();
             $this->SetY(max($this->GetY(), 36));
-            $blocks = array_values($blocks);
-            for ($i = 0; $i < count($blocks); $i++) {
-                $b = $blocks[$i];
-                // Deux encadrés « demi-largeur » consécutifs : côte à côte, même hauteur
-                $pair = $b['kind'] === 'box' && !empty($b['half']) && isset($blocks[$i + 1]) && $blocks[$i + 1]['kind'] === 'box' && !empty($blocks[$i + 1]['half']);
-                $h = $pair ? $this->box_pair_height($b, $blocks[$i + 1]) : $this->block_height($b);
-                if ($this->GetY() + $h > $this->PageBreakTrigger && $this->GetY() > 40) {
+            // Deux encadrés « demi-largeur » consécutifs : côte à côte, même hauteur ; la page est ajustée pour tenir sur une seule page
+            $items = $this->fit_page(array_values($blocks));
+            foreach ($items as $i => $it) {
+                $h = $this->item_height($it);
+                if ($this->GetY() + $h > $this->PageBreakTrigger + 0.5 && $this->GetY() > 40) {
+                    $this->blocks_overflow = true;
                     $this->AddPage();
                     $this->SetY(36);
                 }
                 // Place gardée pour les blocs suivants (les étapes s'étirent dans le reste de la page)
                 $this->blocks_reserve = 0;
-                for ($j = $i + ($pair ? 2 : 1); $j < count($blocks); $j++) $this->blocks_reserve += $this->block_height($blocks[$j]);
-                if ($pair) {
-                    $this->draw_box_pair($b, $blocks[$i + 1]);
-                    $i++;
-                } else {
-                    $this->draw_block($b);
-                }
+                for ($j = $i + 1; $j < count($items); $j++) $this->blocks_reserve += $this->item_height($items[$j]);
+                if (count($it) === 2) $this->draw_box_pair($it[0], $it[1]);
+                else $this->draw_block($it[0]);
+                if ($this->blocks_tight) $this->SetY($this->GetY() - 4);
                 $this->SetTextColor(0);
                 $this->SetDrawColor(...self::LINE);
                 $this->SetLineWidth(0.2);
             }
+            $this->blocks_tight = false;
+            $this->hero_img_h = 88;
         }
     }
+
+    public $blocks_overflow = false;
 
     public static function preview_chapter_pages(array $pages, $lang) {
         $pdf = new self('P', 'sales');
@@ -56,7 +109,7 @@ trait ISPAG_Price_List_Blocks_PDF {
         switch ($b['kind']) {
             case 'hero':
                 $tw = $b['img'] ? $w - 78 : $w;
-                return max($this->hero_text_height($t, $tw), $b['img'] ? 88 : 0) + 10;
+                return max($this->hero_text_height($t, $tw), $b['img'] ? $this->hero_img_h : 0) + 10;
             case 'text':
                 $this->SetFont(self::FONT, '', self::FS_BODY);
                 return ($t['title'] !== '' ? 9 : 0) + $this->wrapped_height($t['text'], $w, 5.2) + 6;
@@ -70,7 +123,8 @@ trait ISPAG_Price_List_Blocks_PDF {
             case 'table':
                 $nr = count($this->lines_of($t['rows']));
                 $top = ($t['title'] !== '' ? 8 : 0) + ($t['head'] !== '' ? 10 : 0) + 10;
-                return $top + ($nr <= 8 ? 8 * $nr : 5.6 * 4);   // le tableau peut se couper : il démarre s'il reste la place de 4 lignes
+                if ($this->blocks_full) return $top + ($nr <= 8 && !$this->blocks_tight ? 8 : 5.6) * $nr;
+                return $top + ($nr <= 8 && !$this->blocks_tight ? 8 * $nr : 5.6 * min(4, $nr));   // le tableau peut se couper : il démarre s'il reste la place de 4 lignes
             case 'photos':
                 return 70;
             case 'qr':
@@ -139,8 +193,8 @@ trait ISPAG_Price_List_Blocks_PDF {
         $bottom = $y;
         if ($photo) {
             try {
-                $this->image_cover($photo, $x + $w - 70, $y0, 70, 88);
-                $bottom = max($bottom, $y0 + 88);
+                $this->image_cover($photo, $x + $w - 70, $y0, 70, $this->hero_img_h);
+                $bottom = max($bottom, $y0 + $this->hero_img_h);
             } catch (\Throwable $e) { /* photo illisible */ }
             if (isset($photo['tmp'])) @unlink($photo['tmp']);
         }
@@ -348,7 +402,7 @@ trait ISPAG_Price_List_Blocks_PDF {
         $rows = array_map($split, $this->lines_of($t['rows']));
         $n = max(count($head), $rows ? max(array_map('count', $rows)) : 0);
         if (!$n) { $this->SetY($y + 4); return; }
-        $rh = count($rows) <= 8 ? 8 : 5.6;
+        $rh = count($rows) <= 8 && !$this->blocks_tight ? 8 : 5.6;
         $first = min(55, $w / $n * 1.3);
         $cw = $n > 1 ? ($w - $first) / ($n - 1) : $w;
         $wid = function ($j) use ($first, $cw, $n) { return $n > 1 ? ($j === 0 ? $first : $cw) : $first; };
