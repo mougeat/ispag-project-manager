@@ -12,6 +12,36 @@ trait ISPAG_Price_List_Blocks_PDF {
     protected $blocks_full = false;     // block_height : hauteur complète du tableau (calcul de mise en page), pas seulement 4 lignes
     protected $blocks_tight = false;    // page resserrée : écarts réduits de 4 mm, lignes de tableau 5.6 mm
     protected $hero_img_h = 88;         // hauteur de la photo du bandeau titre (réduite si la page déborde)
+    protected $blk_x = null;            // zone d'un bloc mis côte à côte (null = pleine largeur)
+    protected $blk_w = null;
+
+    protected function bx() { return $this->blk_x ?? $this->lMargin; }
+    protected function bw() { return $this->blk_w ?? $this->usable_width(); }
+
+    /** Hauteur de deux blocs côte à côte (même hauteur pour deux encadrés). */
+    protected function pair_height(array $a, array $b) {
+        if ($a['kind'] === 'box' && $b['kind'] === 'box') return $this->box_pair_height($a, $b);
+        $this->blk_w = ($this->usable_width() - 8) / 2;
+        $h = max($this->block_height($a), $this->block_height($b));
+        $this->blk_w = null;
+        return $h;
+    }
+
+    protected function draw_pair(array $a, array $b) {
+        if ($a['kind'] === 'box' && $b['kind'] === 'box') { $this->draw_box_pair($a, $b); return; }
+        $hw = ($this->usable_width() - 8) / 2;
+        $y = $this->GetY();
+        $bottom = $y;
+        foreach ([[$a, $this->lMargin], [$b, $this->lMargin + $hw + 8]] as [$blk, $x]) {
+            $this->SetY($y);
+            $this->blk_x = $x;
+            $this->blk_w = $hw;
+            $this->draw_block($blk);
+            $bottom = max($bottom, $this->GetY());
+        }
+        $this->blk_x = $this->blk_w = null;
+        $this->SetY($bottom);
+    }
 
     /**
      * Une page de présentation tient toujours sur une seule page (décision de Cyril, 12.12.2026). Si le contenu déborde, dans l'ordre :
@@ -27,14 +57,15 @@ trait ISPAG_Price_List_Blocks_PDF {
         $items = [];
         for ($i = 0; $i < count($blocks); $i++) {
             $b = $blocks[$i];
-            $pair = $b['kind'] === 'box' && !empty($b['half']) && isset($blocks[$i + 1]) && $blocks[$i + 1]['kind'] === 'box' && !empty($blocks[$i + 1]['half']);
+            $pair = !empty($b['half']) && isset($blocks[$i + 1]) && !empty($blocks[$i + 1]['half'])
+                && in_array($b['kind'], self::HALF_KINDS, true) && in_array($blocks[$i + 1]['kind'], self::HALF_KINDS, true);
             $items[] = $pair ? [$b, $blocks[++$i]] : [$b];
         }
         $avail = $this->PageBreakTrigger - 36;
         if ($this->items_height($items) <= $avail) return $items;
         // 1. encadrés côte à côte
         for ($k = count($items) - 1; $k > 0 && $this->items_height($items) > $avail; $k--) {
-            if (count($items[$k]) === 1 && count($items[$k - 1]) === 1 && $items[$k][0]['kind'] === 'box' && $items[$k - 1][0]['kind'] === 'box') {
+            if (count($items[$k]) === 1 && count($items[$k - 1]) === 1 && in_array($items[$k][0]['kind'], self::HALF_KINDS, true) && in_array($items[$k - 1][0]['kind'], self::HALF_KINDS, true)) {
                 array_splice($items, $k - 1, 2, [[$items[$k - 1][0], $items[$k][0]]]);
                 $k--;
             }
@@ -58,8 +89,11 @@ trait ISPAG_Price_List_Blocks_PDF {
         return $h;
     }
 
+    /** Blocs qui peuvent se mettre côte à côte (case « demi-largeur »). */
+    const HALF_KINDS = ['box', 'fields', 'checks', 'qr'];
+
     protected function item_height(array $it) {
-        $h = count($it) === 2 ? $this->box_pair_height($it[0], $it[1]) : $this->block_height($it[0]);
+        $h = count($it) === 2 ? $this->pair_height($it[0], $it[1]) : $this->block_height($it[0]);
         return $h - ($this->blocks_tight ? 4 : 0);
     }
 
@@ -80,7 +114,7 @@ trait ISPAG_Price_List_Blocks_PDF {
                 // Place gardée pour les blocs suivants (les étapes s'étirent dans le reste de la page)
                 $this->blocks_reserve = 0;
                 for ($j = $i + 1; $j < count($items); $j++) $this->blocks_reserve += $this->item_height($items[$j]);
-                if (count($it) === 2) $this->draw_box_pair($it[0], $it[1]);
+                if (count($it) === 2) $this->draw_pair($it[0], $it[1]);
                 else $this->draw_block($it[0]);
                 if ($this->blocks_tight) $this->SetY($this->GetY() - 4);
                 $this->SetTextColor(0);
@@ -94,8 +128,9 @@ trait ISPAG_Price_List_Blocks_PDF {
 
     public $blocks_overflow = false;
 
-    public static function preview_chapter_pages(array $pages, $lang) {
+    public static function preview_chapter_pages(array $pages, $lang, array $links = []) {
         $pdf = new self('P', 'sales');
+        $pdf->links_info = $links;
         $pdf->clean = true;
         $pdf->setup(isset(self::STRINGS[$lang]) ? $lang : 'fr', date('Y-m-d'));
         $pdf->use_logo(0);
@@ -127,9 +162,20 @@ trait ISPAG_Price_List_Blocks_PDF {
                 return $top + ($nr <= 8 && !$this->blocks_tight ? 8 * $nr : 5.6 * min(4, $nr));   // le tableau peut se couper : il démarre s'il reste la place de 4 lignes
             case 'photos':
                 return 70;
+            case 'heading':
+                $this->SetFont(self::FONT, '', 20);
+                return 4 + 9 * count($this->wrap_plain($this->cleanStr(mb_strtoupper($this->built_vars($t['title']), 'UTF-8')), $this->bw() - 40)) + ($t['text'] !== '' ? 7 : 0) + 8;
+            case 'fields':
+                $cols = max(1, min(3, (int) ($b['n'] ?? 1) ?: 1));
+                return $this->section_h() + (int) ceil(count($this->lines_of($t['lines'])) / $cols) * ($this->blocks_tight ? 8 : 9) + 6;
+            case 'checks':
+                return $this->section_h() + count($this->lines_of($t['lines'])) * 6.5 + 6;
+            case 'grid':
+                $n = count($this->lines_of($t['rows'])) + max(0, (int) ($b['n'] ?? 0));
+                return ($t['title'] !== '' ? $this->section_h() : 0) + 9 + $n * ($this->blocks_tight ? 7.5 : 9) + 8;
             case 'qr':
                 $this->SetFont(self::FONT, '', self::FS_BODY);
-                return max(32, 10 + ($t['subtitle'] !== '' ? 7 : 0) + $this->wrapped_height($t['text'], $w - 40, 5)) + 8;
+                return max(32, 10 + ($t['subtitle'] !== '' ? 7 : 0) + $this->wrapped_height($t['text'], $this->bw() - 40, 5)) + 8;
         }
         return 0;
     }
@@ -143,7 +189,11 @@ trait ISPAG_Price_List_Blocks_PDF {
             case 'steps':  $this->block_steps($b['t']); break;
             case 'table':  $this->block_table($b['t']); break;
             case 'photos': $this->block_photos($b); break;
-            case 'qr':     $this->block_qr($b['t'], $b['url']); break;
+            case 'qr':     $this->block_qr($b['t'], $b['url'] !== '' ? $b['url'] : trim((string) ($this->links_info['quote'] ?? ''))); break;
+            case 'heading': $this->block_heading($b['t']); break;
+            case 'fields': $this->block_fields($b['t'], (int) ($b['n'] ?? 1)); break;
+            case 'checks': $this->block_checks($b['t']); break;
+            case 'grid':   $this->block_grid($b['t'], (int) ($b['n'] ?? 0)); break;
         }
     }
 
@@ -484,8 +534,8 @@ trait ISPAG_Price_List_Blocks_PDF {
 
     /** QR code à droite (lien saisi, cliquable), titre en capitales, sous-titre rouge et texte à gauche. Sans adresse : pas de QR code. */
     protected function block_qr(array $t, $url) {
-        $x = $this->lMargin;
-        $w = $this->usable_width();
+        $x = $this->bx();
+        $w = $this->bw();
         $y = $this->GetY();
         $size = 28;
         $tw = $url !== '' ? $w - $size - 8 : $w;
@@ -509,5 +559,144 @@ trait ISPAG_Price_List_Blocks_PDF {
             $this->Link($x + $w - $size, $y, $size, $size, $url);
         }
         $this->SetY(max($ty, $y + $size) + 8);
+    }
+
+    // ------------------------------------------------------------------ Formulaire (demande d'offre)
+
+    /** Hauteur d'un bandeau de rubrique (fond gris, filet rouge à gauche) et de l'espace qui le suit. */
+    protected function section_h() { return 10 + ($this->blocks_tight ? 3 : 5); }
+
+    /** Bandeau de rubrique : fond gris clair, filet rouge à gauche, titre en capitales. Renvoie le y sous le bandeau. */
+    protected function section_band($title, $x, $y, $w) {
+        $this->SetFillColor(226, 231, 239);
+        $this->Rect($x, $y, $w, 8, 'F');
+        $this->SetFillColor(...$this->accent);
+        $this->Rect($x, $y, 1.2, 8, 'F');
+        $this->SetFont(self::FONT, '', self::FS_SUBTITLE - 1.5);
+        $this->SetTextColor(...self::DARK);
+        $this->Text($x + 4, $y + 5.6, $this->fit(mb_strtoupper($this->built_vars($title), 'UTF-8'), $w - 6, self::FS_SUBTITLE - 1.5, ''));
+        return $y + $this->section_h();
+    }
+
+    /** Titre du formulaire (gros caractères, capitales) et ligne de contact ({mail}, {phone} remplacés). */
+    protected function block_heading(array $t) {
+        $x = $this->bx();
+        $y = $this->GetY();
+        $this->SetFont(self::FONT, '', 20);
+        $this->SetTextColor(...self::DARK);
+        foreach ($this->wrap_plain($this->cleanStr(mb_strtoupper($this->built_vars($t['title']), 'UTF-8')), $this->bw() - 40) as $l) { $this->Text($x, $y + 8, $l); $y += 9; }
+        if ($t['text'] !== '') {
+            $this->SetFont(self::FONT, '', self::FS_BODY + 1);
+            $this->Text($x, $y + 7, $this->cleanStr(trim($this->built_vars($t['text']), " |")));   // {mail} ou {phone} vides : pas de « | » isolé
+            $y += 7;
+        }
+        $this->SetY($y + 4 + 8 - ($this->blocks_tight ? 0 : 0));
+    }
+
+    /** Champs à remplir : « Libellé|unité » par ligne, libellé gris, pointillés, unité à droite ; $cols colonnes (1 à 3). */
+    protected function block_fields(array $t, $cols) {
+        $x = $this->bx();
+        $w = $this->bw();
+        $cols = max(1, min(3, $cols ?: 1));
+        $y = $t['title'] !== '' ? $this->section_band($t['title'], $x, $this->GetY(), $w) : $this->GetY();
+        $rh = $this->blocks_tight ? 8 : 9;
+        $gap = 8;
+        $cw = ($w - $gap * ($cols - 1)) / $cols;
+        foreach ($this->lines_of($t['lines']) as $k => $line) {
+            [$label, $unit] = array_pad(array_map('trim', explode('|', $line, 2)), 2, '');
+            $cx = $x + ($k % $cols) * ($cw + $gap);
+            $cy = $y + intdiv($k, $cols) * $rh;
+            $this->SetFont(self::FONT, '', self::FS_BODY);
+            $this->SetTextColor(...self::MID);
+            $this->Text($cx, $cy + 5, $this->fit($this->built_vars($label), $cw - 10, self::FS_BODY, ''));
+            if ($unit !== '') {
+                $uw = $this->GetStringWidth($this->cleanStr($unit));
+                $this->Text($cx + $cw - $uw, $cy + 5, $this->cleanStr($unit));
+            }
+            $this->dots($cx, $cx + $cw, $cy + 7.2);
+        }
+        $this->SetY($y + (int) ceil(count($this->lines_of($t['lines'])) / $cols) * $rh + 6);
+    }
+
+    /** Cases à cocher : une par ligne ; « Libellé|unité » ajoute des pointillés à remplir et l'unité au bout. */
+    protected function block_checks(array $t) {
+        $x = $this->bx();
+        $w = $this->bw();
+        $y = $t['title'] !== '' ? $this->section_band($t['title'], $x, $this->GetY(), $w) : $this->GetY();
+        foreach ($this->lines_of($t['lines']) as $line) {
+            [$label, $unit] = array_pad(array_map('trim', explode('|', $line, 2)), 2, '');
+            $this->SetDrawColor(...self::DARK);
+            $this->SetLineWidth(0.25);
+            $this->Rect($x + 0.5, $y + 1.2, 3.2, 3.2);
+            $this->SetLineWidth(0.2);
+            $this->SetFont(self::FONT, '', self::FS_BODY + 0.5);
+            $this->SetTextColor(...self::DARK);
+            $label = $this->fit($this->built_vars($label), $w - 7, self::FS_BODY + 0.5, '');
+            $this->Text($x + 6, $y + 4.3, $label);
+            if ($unit !== '') {
+                $uw = $this->GetStringWidth($this->cleanStr($unit));
+                $x1 = $x + 6 + $this->GetStringWidth($label) + 3;
+                $x2 = min($x + $w, $x1 + 70) - $uw - 2;
+                if ($x2 > $x1 + 10) {
+                    $this->dots($x1, $x2, $y + 4.6);
+                    $this->Text($x2 + 2, $y + 4.3, $this->cleanStr($unit));
+                }
+            }
+            $y += 6.5;
+        }
+        $this->SetDrawColor(...self::LINE);
+        $this->SetY($y + 6);
+    }
+
+    /** Tableau à remplir : en-tête (|), une ligne par libellé (1re colonne grisée) puis $blank lignes vides. */
+    protected function block_grid(array $t, $blank) {
+        $x = $this->bx();
+        $w = $this->bw();
+        $y = $t['title'] !== '' ? $this->section_band($t['title'], $x, $this->GetY(), $w) : $this->GetY();
+        $split = function ($l) { return array_map('trim', explode('|', $l)); };
+        $head = $t['head'] !== '' ? $split($t['head']) : [''];
+        $labels = $this->lines_of($t['rows']);
+        for ($i = 0; $i < max(0, $blank); $i++) $labels[] = '';
+        $n = max(1, count($head));
+        // 1re colonne : libellés ; dernière colonne (remarques) plus large ; les autres égales
+        $first = $w * ($n > 2 ? 0.27 : 0.4);
+        $last  = $n > 2 ? $w * 0.38 : $w - $first;
+        $mid   = $n > 2 ? ($w - $first - $last) / ($n - 2) : 0;
+        $wid = function ($j) use ($n, $first, $last, $mid) { return $j === 0 ? $first : ($j === $n - 1 ? $last : $mid); };
+        $hh = 9;
+        $rh = $this->blocks_tight ? 7.5 : 9;
+        $this->SetDrawColor(...self::FRAME);
+        $this->SetLineWidth(0.3);
+        $cx = $x;
+        for ($j = 0; $j < $n; $j++) {
+            $cw = $wid($j);
+            $this->SetFillColor(226, 231, 239);
+            $this->Rect($cx, $y, $cw, $hh, 'DF');
+            $this->SetFont(self::FONT, 'B', self::FS_TABLE);
+            $this->SetTextColor(...self::DARK);
+            $this->SetXY($cx, $y);
+            $this->Cell($cw, $hh, $this->fit(mb_strtoupper($this->built_vars($head[$j] ?? ''), 'UTF-8'), $cw - 2, self::FS_TABLE, 'B'), 0, 0, 'C');
+            $cx += $cw;
+        }
+        $y += $hh;
+        foreach ($labels as $label) {
+            $cx = $x;
+            for ($j = 0; $j < $n; $j++) {
+                $cw = $wid($j);
+                if ($j === 0) $this->SetFillColor(236, 240, 245); else $this->SetFillColor(255, 255, 255);
+                $this->Rect($cx, $y, $cw, $rh, 'DF');
+                if ($j === 0 && $label !== '') {
+                    $this->SetFont(self::FONT, '', self::FS_TABLE);
+                    $this->SetTextColor(...self::DARK);
+                    $this->SetXY($cx + 3, $y);
+                    $this->Cell($cw - 4, $rh, $this->fit(mb_strtoupper($this->built_vars($label), 'UTF-8'), $cw - 6, self::FS_TABLE, ''), 0, 0, 'L');
+                }
+                $cx += $cw;
+            }
+            $y += $rh;
+        }
+        $this->SetLineWidth(0.2);
+        $this->SetDrawColor(...self::LINE);
+        $this->SetY($y + 8);
     }
 }

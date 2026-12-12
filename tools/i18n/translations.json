@@ -52081,5 +52081,131 @@
     "fr": "Demi-largeur (deux encadrés côte à côte)",
     "de": "Halbe Breite (zwei Kästen nebeneinander)",
     "it": "Mezza larghezza (due riquadri affiancati)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Form title and contact line",
+    "msgid_plural": "",
+    "fr": "Titre du formulaire et ligne de contact",
+    "de": "Formulartitel und Kontaktzeile",
+    "it": "Titolo del modulo e riga di contatto"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Contact line ({mail}, {phone} allowed)",
+    "msgid_plural": "",
+    "fr": "Ligne de contact ({mail}, {phone} possibles)",
+    "de": "Kontaktzeile ({mail}, {phone} möglich)",
+    "it": "Riga di contatto ({mail}, {phone} ammessi)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Form: fields to fill in",
+    "msgid_plural": "",
+    "fr": "Formulaire : champs à remplir",
+    "de": "Formular: auszufüllende Felder",
+    "it": "Modulo: campi da compilare"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Columns (1 to 3)",
+    "msgid_plural": "",
+    "fr": "Colonnes (1 à 3)",
+    "de": "Spalten (1 bis 3)",
+    "it": "Colonne (da 1 a 3)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Section title",
+    "msgid_plural": "",
+    "fr": "Titre de rubrique",
+    "de": "Rubriktitel",
+    "it": "Titolo della sezione"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Fields, one per line: label|unit",
+    "msgid_plural": "",
+    "fr": "Champs, un par ligne : libellé|unité",
+    "de": "Felder, eines pro Zeile: Bezeichnung|Einheit",
+    "it": "Campi, uno per riga: etichetta|unità"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Form: tick boxes",
+    "msgid_plural": "",
+    "fr": "Formulaire : cases à cocher",
+    "de": "Formular: Ankreuzfelder",
+    "it": "Modulo: caselle da spuntare"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Boxes, one per line (label|unit adds a line to fill in)",
+    "msgid_plural": "",
+    "fr": "Cases, une par ligne (libellé|unité ajoute une ligne à remplir)",
+    "de": "Felder, eines pro Zeile (Bezeichnung|Einheit fügt eine Ausfüllzeile hinzu)",
+    "it": "Caselle, una per riga (etichetta|unità aggiunge una riga da compilare)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Form: table to fill in",
+    "msgid_plural": "",
+    "fr": "Formulaire : tableau à remplir",
+    "de": "Formular: auszufüllende Tabelle",
+    "it": "Modulo: tabella da compilare"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Empty rows added",
+    "msgid_plural": "",
+    "fr": "Lignes vides ajoutées",
+    "de": "Hinzugefügte leere Zeilen",
+    "it": "Righe vuote aggiunte"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Row labels, one per line",
+    "msgid_plural": "",
+    "fr": "Libellés des lignes, un par ligne",
+    "de": "Zeilenbezeichnungen, eine pro Zeile",
+    "it": "Etichette delle righe, una per riga"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Half width (two blocks side by side)",
+    "msgid_plural": "",
+    "fr": "Demi-largeur (deux blocs côte à côte)",
+    "de": "Halbe Breite (zwei Blöcke nebeneinander)",
+    "it": "Mezza larghezza (due blocchi affiancati)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "End of the list, just before the terms and conditions",
+    "msgid_plural": "",
+    "fr": "Fin de la liste, juste avant les CGV",
+    "de": "Ende der Liste, direkt vor den AGB",
+    "it": "Fine del listino, subito prima delle condizioni generali"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "the offer request form (1 page)",
+    "msgid_plural": "",
+    "fr": "le formulaire de demande d'offre (1 page)",
+    "de": "dem Formular für Angebotsanfragen (1 Seite)",
+    "it": "il modulo di richiesta d'offerta (1 pagina)"
   }
 ]

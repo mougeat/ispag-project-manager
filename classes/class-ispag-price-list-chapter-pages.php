@@ -20,6 +20,8 @@ class ISPAG_Price_List_Chapter_Pages {
     const ACTION = 'ispag_price_list_chapter_pages_save';
     const ACTION_PREVIEW = 'ispag_price_list_chapter_pages_preview';
     const LANGS = ['fr' => 'FR', 'de' => 'DE', 'it' => 'IT', 'en' => 'EN'];
+    const END = -1;                 // « chapitre » spécial : fin de la liste, juste avant les CGV (formulaire de demande d'offre)
+    const HALF_KINDS = ['box', 'fields', 'checks', 'qr'];
 
     /** Types de blocs : textes saisis par langue (clé => [libellé, lignes]), images, lien. */
     public static function kinds() {
@@ -59,6 +61,23 @@ class ISPAG_Price_List_Chapter_Pages {
                 'subtitle' => [__('Subtitle (red)', 'creation-reservoir'), 1],
                 'text'     => [__('Text', 'creation-reservoir'), 3],
             ]],
+            'heading' => ['label' => __('Form title and contact line', 'creation-reservoir'), 'img' => 0, 'url' => false, 'txt' => [
+                'title' => [__('Title', 'creation-reservoir'), 1],
+                'text'  => [__('Contact line ({mail}, {phone} allowed)', 'creation-reservoir'), 1],
+            ]],
+            'fields' => ['label' => __('Form: fields to fill in', 'creation-reservoir'), 'img' => 0, 'url' => false, 'n' => __('Columns (1 to 3)', 'creation-reservoir'), 'txt' => [
+                'title' => [__('Section title', 'creation-reservoir'), 1],
+                'lines' => [__('Fields, one per line: label|unit', 'creation-reservoir'), 4],
+            ]],
+            'checks' => ['label' => __('Form: tick boxes', 'creation-reservoir'), 'img' => 0, 'url' => false, 'txt' => [
+                'title' => [__('Section title', 'creation-reservoir'), 1],
+                'lines' => [__('Boxes, one per line (label|unit adds a line to fill in)', 'creation-reservoir'), 4],
+            ]],
+            'grid' => ['label' => __('Form: table to fill in', 'creation-reservoir'), 'img' => 0, 'url' => false, 'n' => __('Empty rows added', 'creation-reservoir'), 'txt' => [
+                'title' => [__('Section title', 'creation-reservoir'), 1],
+                'head'  => [__('Column headings, separated by |', 'creation-reservoir'), 1],
+                'rows'  => [__('Row labels, one per line', 'creation-reservoir'), 5],
+            ]],
         ];
     }
 
@@ -68,6 +87,7 @@ class ISPAG_Price_List_Chapter_Pages {
         'cards' => ['c1_title', 'c1_text', 'c2_title', 'c2_text', 'c3_title', 'c3_text'],
         'box' => ['title', 'text', 'link'], 'steps' => ['title', 'intro', 'steps'], 'table' => ['title', 'head', 'rows'],
         'photos' => [], 'qr' => ['title', 'subtitle', 'text'],
+        'heading' => ['title', 'text'], 'fields' => ['title', 'lines'], 'checks' => ['title', 'lines'], 'grid' => ['title', 'head', 'rows'],
     ];
 
     public static function init() {
@@ -98,7 +118,7 @@ class ISPAG_Price_List_Chapter_Pages {
             $img = (int) ($b['img'] ?? 0);
             $img2 = (int) ($b['img2'] ?? 0);
             if (!array_filter($t, 'strlen') && !$img && !$img2) continue;
-            $out[] = ['kind' => $kind, 'img' => $img, 'img2' => $img2, 'url' => (string) ($b['url'] ?? ''), 'half' => !empty($b['half']), 't' => $t];
+            $out[] = ['kind' => $kind, 'img' => $img, 'img2' => $img2, 'url' => (string) ($b['url'] ?? ''), 'half' => !empty($b['half']), 'n' => (int) ($b['n'] ?? 0), 't' => $t];
         }
         return $out;
     }
@@ -122,7 +142,7 @@ class ISPAG_Price_List_Chapter_Pages {
         $kind = (string) ($in['kind'] ?? '');
         if (!isset(self::TEXT_KEYS[$kind])) return null;
         $b = ['kind' => $kind, 'order' => (int) ($in['order'] ?? 0), 'img' => absint($in['img'] ?? 0), 'img2' => absint($in['img2'] ?? 0),
-              'url' => esc_url_raw(trim((string) ($in['url'] ?? ''))), 'half' => !empty($in['half']), 'txt' => []];
+              'url' => esc_url_raw(trim((string) ($in['url'] ?? ''))), 'half' => !empty($in['half']), 'n' => max(0, min(20, (int) ($in['n'] ?? 0))), 'txt' => []];
         foreach (array_keys(self::LANGS) as $l) {
             foreach (self::TEXT_KEYS[$kind] as $k) {
                 // sanitize_textarea_field écrit « < » en « &lt; » : on garde le caractère (le texte est toujours échappé à l'affichage)
@@ -138,7 +158,19 @@ class ISPAG_Price_List_Chapter_Pages {
      * (à relire), sans photos ; tableaux des dimensions standards inox 316L et acier S235JR recopiés du V02. Fichier install/price-list-custom-tank-pages.json.
      */
     public static function seed_custom_tanks() {
-        $file = dirname(__DIR__) . '/install/price-list-custom-tank-pages.json';
+        return self::seed_file('price-list-custom-tank-pages.json');
+    }
+
+    /**
+     * Page de départ « formulaire de demande d'offre » (modèle de Cyril, 12.12.2026), en FR, DE, IT et EN (traductions de Claude, à relire).
+     * Le QR code « Demande d'offre rapide » sans adresse prend le lien de demande d'offre rapide des réglages de la liste.
+     */
+    public static function seed_quote_form() {
+        return self::seed_file('price-list-quote-form.json');
+    }
+
+    private static function seed_file($name) {
+        $file = dirname(__DIR__) . '/install/' . $name;
         $list = is_readable($file) ? json_decode((string) file_get_contents($file), true) : null;
         if (!is_array($list)) return [];
         $out = [];
@@ -161,10 +193,15 @@ class ISPAG_Price_List_Chapter_Pages {
         $pages = [];
         foreach ($in as $p) {
             if (!is_array($p) || !empty($p['delete'])) continue;
-            $type = absint($p['type'] ?? 0);
+            $type = (int) ($p['type'] ?? 0);
+            if ($type !== self::END) $type = max(0, $type);
             if (!$type) continue;                                        // nouvelle page sans type : ignorée
             if (($p['seed'] ?? '') === 'custom_tanks') {                 // nouvelle page « à partir de » : les 6 pages du V02 pour ce type
                 foreach (self::seed_custom_tanks() as $sp) $pages[] = ['type' => $type] + $sp;
+                continue;
+            }
+            if (($p['seed'] ?? '') === 'quote_form') {                   // formulaire de demande d'offre
+                foreach (self::seed_quote_form() as $sp) $pages[] = ['type' => $type] + $sp;
                 continue;
             }
             $blocks = [];
@@ -177,7 +214,7 @@ class ISPAG_Price_List_Chapter_Pages {
             if (isset(self::TEXT_KEYS[$add])) {
                 $max = 0;
                 foreach ($blocks as $b) $max = max($max, (int) $b['order']);
-                $blocks[] = ['kind' => $add, 'order' => $max + 10, 'img' => 0, 'img2' => 0, 'url' => '', 'txt' => []];
+                $blocks[] = ['kind' => $add, 'order' => $max + 10, 'img' => 0, 'img2' => 0, 'url' => '', 'n' => 0, 'txt' => []];
             }
             usort($blocks, function ($a, $b) { return $a['order'] <=> $b['order']; });
             $pages[] = ['type' => $type, 'where' => (($p['where'] ?? '') === 'after') ? 'after' : 'before', 'order' => (int) ($p['order'] ?? 0),
@@ -203,7 +240,7 @@ class ISPAG_Price_List_Chapter_Pages {
         $i = (int) ($_GET['i'] ?? -1);
         $blocks = isset($all[$i]) ? self::resolve($all[$i], $lang) : [];
         if (!$blocks) wp_die(esc_html__('Nothing to preview.', 'creation-reservoir'), '', ['response' => 404]);
-        $pdf = ISPAG_Price_List_Catalog_PDF::preview_chapter_pages([$blocks], $lang);
+        $pdf = ISPAG_Price_List_Catalog_PDF::preview_chapter_pages([$blocks], $lang, ISPAG_Price_List_Check::contact_links());
         while (ob_get_level()) ob_end_clean();
         nocache_headers();
         $pdf->Output('I', 'ISPAG-chapter-page-preview-' . $lang . '.pdf');
@@ -239,7 +276,8 @@ class ISPAG_Price_List_Chapter_Pages {
             . ' <input type="number" style="width:64px" name="' . esc_attr($name) . '[order]" value="' . esc_attr((string) (int) ($b['order'] ?? 0)) . '"> &nbsp; ';
         if ($def['img'] >= 1) echo self::img_field($name . '[img]', (int) ($b['img'] ?? 0), $def['img'] === 2 ? __('Photo 1', 'creation-reservoir') : __('Photo', 'creation-reservoir'));
         if ($def['img'] >= 2) echo self::img_field($name . '[img2]', (int) ($b['img2'] ?? 0), __('Photo 2', 'creation-reservoir'));
-        if ($kind === 'box') echo '<label><input type="checkbox" name="' . esc_attr($name) . '[half]" value="1"' . (!empty($b['half']) ? ' checked' : '') . '> ' . esc_html__('Half width (two boxes side by side)', 'creation-reservoir') . '</label> &nbsp; ';
+        if (!empty($def['n'])) echo esc_html($def['n']) . ' <input type="number" min="0" max="20" style="width:56px" name="' . esc_attr($name) . '[n]" value="' . esc_attr((string) (int) ($b['n'] ?? 0)) . '"> &nbsp; ';
+        if (in_array($kind, self::HALF_KINDS, true)) echo '<label><input type="checkbox" name="' . esc_attr($name) . '[half]" value="1"' . (!empty($b['half']) ? ' checked' : '') . '> ' . esc_html__('Half width (two blocks side by side)', 'creation-reservoir') . '</label> &nbsp; ';
         if ($def['url']) echo esc_html__('Link address', 'creation-reservoir') . ' <input type="url" class="regular-text" name="' . esc_attr($name) . '[url]" value="' . esc_attr((string) ($b['url'] ?? '')) . '" placeholder="https://"> ';
         echo '<label style="color:#b32d2e"><input type="checkbox" name="' . esc_attr($name) . '[delete]" value="1"> ' . esc_html__('Delete this block', 'creation-reservoir') . '</label></p>';
         if ($def['txt']) {
@@ -264,7 +302,8 @@ class ISPAG_Price_List_Chapter_Pages {
         echo '<div style="border:1px solid #c3c4c7;background:#fff;padding:10px 14px;margin:10px 0">';
         echo '<p style="margin-top:0"><strong>' . ($new ? esc_html__('New page', 'creation-reservoir') : esc_html(sprintf(__('Page %d', 'creation-reservoir'), $pi + 1))) . '</strong> &nbsp; '
             . '<label><input type="checkbox" name="' . esc_attr($name) . '[on]" value="1"' . (($new || !empty($p['on'])) ? ' checked' : '') . '> ' . esc_html__('Include in the PDF', 'creation-reservoir') . '</label> &nbsp; '
-            . esc_html__('Chapter', 'creation-reservoir') . ' <select name="' . esc_attr($name) . '[type]"><option value="">—</option>';
+            . esc_html__('Chapter', 'creation-reservoir') . ' <select name="' . esc_attr($name) . '[type]"><option value="">—</option>'
+            . '<option value="' . self::END . '"' . selected((int) ($p['type'] ?? 0), self::END, false) . '>' . esc_html__('End of the list, just before the terms and conditions', 'creation-reservoir') . '</option>';
         foreach ($types as $id => $label) echo '<option value="' . (int) $id . '"' . selected((int) ($p['type'] ?? 0), $id, false) . '>' . esc_html($label) . '</option>';
         echo '</select> &nbsp; <select name="' . esc_attr($name) . '[where]">'
             . '<option value="before"' . selected($p['where'] ?? 'before', 'before', false) . '>' . esc_html__('before the chapter content', 'creation-reservoir') . '</option>'
@@ -278,7 +317,8 @@ class ISPAG_Price_List_Chapter_Pages {
         echo '</p>';
         if ($new) {
             echo '<p>' . esc_html__('Start from', 'creation-reservoir') . ' <select name="' . esc_attr($name) . '[seed]"><option value="">' . esc_html__('an empty page', 'creation-reservoir') . '</option>'
-                . '<option value="custom_tanks">' . esc_html__('the custom tank pages of the 2026 price list (6 pages, texts to check, no photos)', 'creation-reservoir') . '</option></select></p>';
+                . '<option value="custom_tanks">' . esc_html__('the custom tank pages of the 2026 price list (6 pages, texts to check, no photos)', 'creation-reservoir') . '</option>'
+                . '<option value="quote_form">' . esc_html__('the offer request form (1 page)', 'creation-reservoir') . '</option></select></p>';
         }
         foreach (array_values((array) ($p['blocks'] ?? [])) as $bi => $b) {
             if (is_array($b) && isset($kinds[(string) ($b['kind'] ?? '')])) self::block_box($pi, $bi, $b, $kinds);

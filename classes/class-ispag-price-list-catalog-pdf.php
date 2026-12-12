@@ -103,6 +103,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     protected $lang = 'fr';
     protected $currency = 'CHF';
     protected $chapter_pages = [];
+    public $end_pages = [];             // pages en blocs imprimées juste avant les CGV (formulaire de demande d'offre)
     protected $links = [];
 
     /**
@@ -157,6 +158,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $pdf->guide_page();
             if (!empty($fixed['back'])) $pdf->import_fixed($fixed['back']);
             $pdf->render_built('back');
+            $pdf->end_pages = (array) ($data['end_pages'] ?? []);
             $pdf->pad_booklet((int) ($photos['end'] ?? 0), (string) ($fixed['inside_back'] ?? ''));
             $pages = $pdf->chapter_pages;
         }
@@ -371,7 +373,12 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     protected function pad_booklet($end_photo_id = 0, $inside_back = '') {
         $n = $inside_back !== '' ? $this->fixed_page_count($inside_back) : 0;       // pages de la 3e de couverture, comptées avant de compléter
         $n += count($this->built['inside_back'] ?? []);
+        $n += count($this->end_pages);                                                // pages « fin de liste » (formulaire), juste avant les CGV
         while (($this->PageNo() + $n + 1) % 4 !== 0) $this->notes_page();
+        if ($this->end_pages) {
+            $this->running_title = '';
+            $this->render_chapter_pages($this->end_pages);
+        }
         if ($inside_back !== '' && $this->fixed_page_count($inside_back)) $this->import_fixed($inside_back, true);
         $this->render_built('inside_back');
         $this->end_page($end_photo_id);
