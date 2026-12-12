@@ -5,7 +5,7 @@
  */
 defined('ABSPATH') || exit;
 
-$base_url = remove_query_arg(['pg', 'type', 'own', 'family', 'q', 'supplier', 'no_purchase', 'outdated', 'status', 'low']);
+$base_url = remove_query_arg(['pg', 'type', 'own', 'family', 'q', 'supplier', 'no_purchase', 'outdated', 'status', 'low', 'sort', 'dir']);
 $link = function (array $extra) use ($base_url, $filters) {
     $args = array_filter([
         'type'        => $filters['type'],
@@ -17,6 +17,8 @@ $link = function (array $extra) use ($base_url, $filters) {
         'outdated'    => $filters['outdated'] ? 1 : 0,
         'status'      => $filters['status'],
         'low'         => !empty($filters['low']) ? 1 : 0,
+        'sort'        => $filters['sort'],
+        'dir'         => $filters['sort'] && $filters['dir'] === 'desc' ? 'desc' : '',
     ]);
     return esc_url(add_query_arg(array_filter(array_merge($args, $extra), function ($v) { return $v !== '' && $v !== 0 && $v !== null; }), $base_url));
 };
@@ -55,6 +57,21 @@ if ($filters['type']) {
 $sub_row = $sel_root ? ($subs_of[$sel_root] ?? []) : [];
 /** Nom d'un type dans une liste déroulante : « ↳ » devant une sous-famille. */
 $type_label = function ($t) { return (!empty($t->parent) ? '↳ ' : '') . $t->type; };
+
+/**
+ * En-tête de colonne cliquable : 1er clic = croissant, clic suivant = décroissant, puis de nouveau croissant. Retour à la page 1.
+ * Le tri garde les filtres en cours.
+ */
+$sort_th = function ($key, $label, $class = '', $title = '') use ($link, $filters) {
+    $on   = $filters['sort'] === $key;
+    $next = $on && $filters['dir'] === 'asc' ? 'desc' : 'asc';
+    $aria = $on ? ($filters['dir'] === 'desc' ? 'descending' : 'ascending') : 'none';
+    $icon = $on ? ($filters['dir'] === 'desc' ? '▼' : '▲') : '↕';
+    return '<th class="ispag-std-sortable' . ($on ? ' is-sorted' : '') . ($class ? ' ' . esc_attr($class) : '') . '" aria-sort="' . $aria . '"'
+         . ($title !== '' ? ' title="' . esc_attr($title) . '"' : '') . '>'
+         . '<a href="' . $link(['sort' => $key, 'dir' => $next === 'desc' ? 'desc' : '', 'pg' => 0]) . '">' . $label
+         . ' <span class="ispag-std-sort-icon" aria-hidden="true">' . $icon . '</span></a></th>';
+};
 
 /** Pastille de matériau (V4A, émail…) : distingue les types portant le même nom. */
 $mat_badge = function ($t) {
@@ -162,6 +179,7 @@ $mat_badge = function ($t) {
         <?php if ($filters['type']): ?><input type="hidden" name="type" value="<?php echo (int) $filters['type']; ?>"><?php endif; ?>
         <?php if (!empty($filters['own'])): ?><input type="hidden" name="own" value="1"><?php endif; ?>
         <?php if (!$filters['type'] && $filters['family'] !== ''): ?><input type="hidden" name="family" value="<?php echo esc_attr($filters['family']); ?>"><?php endif; ?>
+        <?php if ($filters['sort']): ?><input type="hidden" name="sort" value="<?php echo esc_attr($filters['sort']); ?>"><?php if ($filters['dir'] === 'desc'): ?><input type="hidden" name="dir" value="desc"><?php endif; ?><?php endif; ?>
         <input type="search" name="q" value="<?php echo esc_attr($filters['search']); ?>" placeholder="<?php esc_attr_e('Search by title or reference...', 'creation-reservoir'); ?>" class="ispag-search-field">
         <span class="ispag-kanban-filter-wrapper">
             <select name="status" aria-label="<?php esc_attr_e('Status', 'creation-reservoir'); ?>">
@@ -248,18 +266,20 @@ $mat_badge = function ($t) {
                 <tr>
                     <?php if ($bulk): ?><th class="ispag-std-sel-col"><input type="checkbox" id="ispag-std-sel-all" aria-label="<?php esc_attr_e('Select all', 'creation-reservoir'); ?>"></th><?php endif; ?>
                     <th></th>
-                    <th><?php esc_html_e('Type', 'creation-reservoir'); ?></th>
-                    <th><?php esc_html_e('ISPAG Reference', 'creation-reservoir'); ?></th>
-                    <th><?php esc_html_e('Title', 'creation-reservoir'); ?></th>
-                    <th class="num"><?php esc_html_e('Sales price', 'creation-reservoir'); ?> (<?php echo esc_html($currency); ?>)</th>
-                    <th class="num"><?php esc_html_e('Weight', 'creation-reservoir'); ?></th>
-                    <th class="num"><?php esc_html_e('Delivery Time', 'creation-reservoir'); ?></th>
-                    <?php if ($can_purch): ?><th class="num"><?php esc_html_e('Suppliers', 'creation-reservoir'); ?></th><?php endif; ?>
-                    <?php if (!empty($show_stock)): ?>
-                        <th class="num"><?php esc_html_e('Stock', 'creation-reservoir'); ?></th>
-                        <th class="num" title="<?php esc_attr_e('Minimum free stock: below it, a purchase request is created automatically (0 = none)', 'creation-reservoir'); ?>"><?php esc_html_e('Min. stock', 'creation-reservoir'); ?></th>
-                        <th class="num" title="<?php esc_attr_e('Quantity ordered when the minimum is reached', 'creation-reservoir'); ?>"><?php esc_html_e('Order qty', 'creation-reservoir'); ?></th>
-                    <?php endif; ?>
+                    <?php
+                    echo $sort_th('type', esc_html__('Type', 'creation-reservoir'));
+                    echo $sort_th('ref', esc_html__('ISPAG Reference', 'creation-reservoir'));
+                    echo $sort_th('title', esc_html__('Title', 'creation-reservoir'));
+                    echo $sort_th('price', esc_html__('Sales price', 'creation-reservoir') . ' (' . esc_html($currency) . ')', 'num');
+                    echo $sort_th('weight', esc_html__('Weight', 'creation-reservoir'), 'num');
+                    echo $sort_th('delivery', esc_html__('Delivery Time', 'creation-reservoir'), 'num');
+                    if ($can_purch) echo $sort_th('suppliers', esc_html__('Suppliers', 'creation-reservoir'), 'num');
+                    if (!empty($show_stock)) {
+                        echo $sort_th('stock', esc_html__('Stock', 'creation-reservoir'), 'num');
+                        echo $sort_th('min', esc_html__('Min. stock', 'creation-reservoir'), 'num', __('Minimum free stock: below it, a purchase request is created automatically (0 = none)', 'creation-reservoir'));
+                        echo $sort_th('reorder', esc_html__('Order qty', 'creation-reservoir'), 'num', __('Quantity ordered when the minimum is reached', 'creation-reservoir'));
+                    }
+                    ?>
                 </tr>
             </thead>
             <tbody>

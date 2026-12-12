@@ -148,7 +148,7 @@ class ISPAG_Standard_Article_Service {
     // ------------------------------------------------------------------ Liste
 
     /**
-     * @param array $args type (int), types (int[] : types d'une famille, ignoré si type est donné), search (string), supplier (int), no_purchase (bool), page (int), status ('active' | 'inactive' | '' = tous)
+     * @param array $args type (int), types (int[] : types d'une famille, ignoré si type est donné), search (string), supplier (int), no_purchase (bool), page (int), status ('active' | 'inactive' | '' = tous), sort (clé de SORTABLE), dir ('asc' | 'desc'), sort_values (colonnes de stock)
      * @return array ['rows' => [...], 'total' => int, 'pages' => int]
      */
     public static function search(array $args) {
@@ -203,18 +203,84 @@ class ISPAG_Standard_Article_Service {
         $count_sql = "SELECT COUNT(*) FROM {$a} a WHERE {$where_sql}";
         $total     = (int) ($params ? $wpdb->get_var($wpdb->prepare($count_sql, $params)) : $wpdb->get_var($count_sql));
 
-        $sql = "SELECT a.Id, a.is_active, a.TypeArticle, a.ref_article_ispag, a.TitreArticle, a.description_ispag, a.delivery_time, a.Poids, a.UnitePoids, a.image,
-                       COALESCE((SELECT hh.sales_price FROM {$h} hh WHERE hh.article_id = a.Id AND hh.valid_to IS NULL ORDER BY hh.valid_from DESC LIMIT 1), a.sales_price) AS current_price,
+        $price_sql = "COALESCE((SELECT hh.sales_price FROM {$h} hh WHERE hh.article_id = a.Id AND hh.valid_to IS NULL ORDER BY hh.valid_from DESC LIMIT 1), a.sales_price)";
+        $select = "SELECT a.Id, a.is_active, a.TypeArticle, a.ref_article_ispag, a.TitreArticle, a.description_ispag, a.delivery_time, a.Poids, a.UnitePoids, a.image,
+                       {$price_sql} AS current_price,
                        (SELECT COUNT(*) FROM {$p} pc WHERE pc.article_id = a.Id) AS nb_suppliers,
                        (SELECT COUNT(*) FROM {$p} pd LEFT JOIN {$ph} phd ON phd.purchase_id = pd.Id AND phd.valid_to IS NULL
                          WHERE pd.article_id = a.Id AND (phd.Id IS NULL OR phd.valid_from < %s)) AS nb_outdated
-                FROM {$a} a
-                WHERE {$where_sql}
-                ORDER BY a.TypeArticle ASC, a.TitreArticle ASC
-                LIMIT %d OFFSET %d";
-        $rows = (array) $wpdb->get_results($wpdb->prepare($sql, array_merge([$cutoff], $params, [$per_page, $offset])));
+                FROM {$a} a";
+
+        $order_ids = self::sorted_ids($args, $where_sql, $params, $price_sql);
+        if ($order_ids === null) {
+            // Ordre par défaut (aucune colonne choisie)
+            $sql  = "{$select} WHERE {$where_sql} ORDER BY a.TypeArticle ASC, a.TitreArticle ASC LIMIT %d OFFSET %d";
+            $rows = (array) $wpdb->get_results($wpdb->prepare($sql, array_merge([$cutoff], $params, [$per_page, $offset])));
+        } else {
+            // Tri sur une colonne : l'ordre complet est calculé en PHP (tri naturel : 300 avant 1000), puis seule la page demandée est lue
+            $page_ids = array_slice($order_ids, $offset, $per_page);
+            $rows     = [];
+            if ($page_ids) {
+                $by_id = [];
+                foreach ((array) $wpdb->get_results($wpdb->prepare("{$select} WHERE a.Id IN (" . implode(',', $page_ids) . ')', $cutoff)) as $r) {
+                    $by_id[(int) $r->Id] = $r;
+                }
+                foreach ($page_ids as $id) if (isset($by_id[$id])) $rows[] = $by_id[$id];
+            }
+        }
 
         return ['rows' => $rows, 'total' => $total, 'pages' => (int) max(1, ceil($total / $per_page)), 'page' => $page];
+    }
+
+    /** Colonnes de la liste qui peuvent servir au tri (clé de l'adresse => texte ou nombre). */
+    const SORTABLE = ['type' => 'text', 'ref' => 'text', 'title' => 'text', 'price' => 'num', 'weight' => 'num', 'delivery' => 'num', 'suppliers' => 'num', 'stock' => 'num', 'min' => 'num', 'reorder' => 'num'];
+
+    /**
+     * Ordre complet des articles filtrés pour la colonne demandée ($args['sort'], $args['dir'] = 'asc' | 'desc').
+     * Textes : tri naturel sans casse (TML-300 avant TML-1000). Nombres : les valeurs vides (0, « — ») restent en fin de liste dans les deux sens.
+     * Colonnes de stock : valeurs fournies par l'appelant dans $args['sort_values'] (article_id => nombre).
+     * Égalité : titre (tri naturel), puis Id.
+     * @return int[]|null null = pas de tri demandé (ordre par défaut)
+     */
+    private static function sorted_ids(array $args, $where_sql, array $params, $price_sql) {
+        global $wpdb;
+        $sort = (string) ($args['sort'] ?? '');
+        if (!isset(self::SORTABLE[$sort])) return null;
+        $desc = ($args['dir'] ?? 'asc') === 'desc';
+        $a    = self::t('achats_articles');
+        $p    = self::t('achats_articles_purchase');
+
+        $expr = [
+            'type' => 'a.TypeArticle', 'ref' => 'a.ref_article_ispag', 'title' => 'a.TitreArticle', 'price' => $price_sql,
+            'weight' => 'a.Poids', 'delivery' => 'a.delivery_time', 'suppliers' => "(SELECT COUNT(*) FROM {$p} pc WHERE pc.article_id = a.Id)",
+        ][$sort] ?? '0';
+        $sql  = "SELECT a.Id, a.TitreArticle AS t, {$expr} AS k FROM {$a} a WHERE {$where_sql}";
+        $list = (array) ($params ? $wpdb->get_results($wpdb->prepare($sql, $params)) : $wpdb->get_results($sql));
+
+        $names = $sort === 'type' ? self::type_names() : [];
+        $vals  = (array) ($args['sort_values'] ?? []);
+        $items = [];
+        foreach ($list as $r) {
+            $id = (int) $r->Id;
+            if ($sort === 'type')                          $k = (string) ($names[(int) $r->k] ?? '');
+            elseif (in_array($sort, ['stock', 'min', 'reorder'], true)) $k = (float) ($vals[$id] ?? 0);
+            elseif (self::SORTABLE[$sort] === 'num')       $k = (float) $r->k;
+            else                                           $k = trim((string) $r->k);
+            $items[] = ['id' => $id, 'k' => $k, 't' => (string) $r->t];
+        }
+        $is_num   = self::SORTABLE[$sort] === 'num';
+        // Vides en fin de liste : prix, poids, délai et seuils à 0 s'affichent « — ». Le stock et le nombre de fournisseurs à 0 sont de vraies valeurs.
+        $blank_last = in_array($sort, ['price', 'weight', 'delivery', 'min', 'reorder'], true);
+        usort($items, function ($x, $y) use ($is_num, $desc, $blank_last) {
+            $ex = $is_num ? ($blank_last && abs($x['k']) < 0.0001) : $x['k'] === '';
+            $ey = $is_num ? ($blank_last && abs($y['k']) < 0.0001) : $y['k'] === '';
+            if ($ex !== $ey) return $ex ? 1 : -1;
+            $c = $is_num ? ($x['k'] <=> $y['k']) : strnatcasecmp($x['k'], $y['k']);
+            if ($desc) $c = -$c;
+            if ($c === 0) $c = strnatcasecmp($x['t'], $y['t']);
+            return $c !== 0 ? $c : $x['id'] <=> $y['id'];
+        });
+        return array_map(function ($i) { return $i['id']; }, $items);
     }
 
     // ------------------------------------------------------------------ Fiche : ventes
