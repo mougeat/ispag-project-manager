@@ -437,7 +437,9 @@ class ISPAG_Price_List_Check {
                     'columns' => $columns, 'rows' => $rows, 'tech' => self::tech($articles), 'warnings' => $warn, 'material' => $m, 'image_id' => (int) ($r->image ?? 0), 'sketch_id' => (int) ($r->sketch ?? 0), 'continuous' => !empty($r->pl_continuous), 'parent' => (int) ($r->parent_id ?? 0), 'in_toc' => !isset($r->pl_toc) || !empty($r->pl_toc),
                     'accessories' => self::accessories_for($articles, $date, $lang), 'capacity' => $capacity,
                 ];
-                $gk = isset($in_family[$id]) ? 'family' : $m;           // une famille (type parent + sous-familles) sort de tous les matériaux
+                // Une famille (type parent + sous-familles) sort de tous les matériaux. Un type sans matériau (ex. réservoirs sur mesure) aussi :
+                // il garde sa place dans l'ordre des types au lieu de partir en fin de liste sous « Autres » (Cyril, 12.12.2026)
+                $gk = (isset($in_family[$id]) || $m === '') ? 'family' : $m;
                 $groups[$gk]['material'] = $gk;
                 $groups[$gk]['label'] = self::material_label($gk);
                 $groups[$gk]['chapters'][] = $chapter;
