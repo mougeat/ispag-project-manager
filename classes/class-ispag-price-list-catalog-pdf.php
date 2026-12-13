@@ -818,33 +818,16 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
 
     /**
      * Coupe un titre simple (sans puces) à la largeur $w pour la police courante. Un mot plus large que $w (mots composés allemands,
-     * « SPEICHERDIMENSIONIERUNG ») réduit d'abord la taille de la police courante (jusqu'à 70 %), puis est coupé avec un trait d'union :
-     * il n'est jamais rogné (Cyril, 13.12.2026). La taille réduite reste réglée pour le dessin du titre qui suit.
+     * « SPEICHERDIMENSIONIERUNG ») est coupé à la syllabe avec un trait d'union ; la taille de police ne change jamais (tailles fixes,
+     * décision de Cyril : pas de réduction, 13.12.2026).
      */
     protected function wrap_plain($text, $w) {
-        $this->shrink_for_words([$text], $w);
         return $this->wrap_words($text, $w);
     }
 
-    /** Réduit la police courante (pas de 0.5 pt, jusqu'à $min × la taille) tant qu'un mot de ces textes dépasse $w. */
-    protected function shrink_for_words(array $texts, $w, $min = 0.7) {
-        $size = $this->FontSizePt;
-        $floor = $size * $min;
-        $widest = function () use ($texts) {
-            $m = 0;
-            foreach ($texts as $t) foreach (explode(' ', (string) $t) as $word) $m = max($m, $this->GetStringWidth($word));
-            return $m;
-        };
-        while ($size - 0.5 >= $floor && $widest() > $w) { $size -= 0.5; $this->SetFontSize($size); }
-        return $size;
-    }
-
-    /** Une seule ligne (titre de cadre) : police courante réduite jusqu'à 65 % si le texte dépasse $w, puis texte raccourci. */
+    /** Une seule ligne (titre de cadre) : taille fixe ; un texte plus large que $w est raccourci pour ne pas sortir du cadre. */
     protected function one_line($text, $w) {
         $text = (string) $text;
-        $size = $this->FontSizePt;
-        $floor = $size * 0.65;
-        while ($size - 0.5 >= $floor && $this->GetStringWidth($text) > $w) { $size -= 0.5; $this->SetFontSize($size); }
         while ($text !== '' && $this->GetStringWidth($text) > $w) $text = substr($text, 0, -1);
         return $text;
     }
@@ -2054,7 +2037,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->Text($x + 8 - $this->GetStringWidth($n) / 2, $y + 10.6, $n);
         $this->SetTextColor(...self::DARK);
         $name = $this->cleanStr(mb_strtoupper($this->family_name, 'UTF-8'));
-        $name = $this->one_line($name, $w - 21);                     // nom très long (allemand) : police réduite, puis coupé
+        $name = $this->one_line($name, $w - 21);                     // nom très long : coupé, la taille ne change pas
         $this->Text($x + 21, $y + 10.6, $name);
         $this->SetDrawColor(...self::LINE);
         $this->Line($x, $y + 20, $x + $w, $y + 20);
