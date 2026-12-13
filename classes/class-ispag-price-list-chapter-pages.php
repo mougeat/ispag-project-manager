@@ -390,11 +390,66 @@ class ISPAG_Price_List_Chapter_Pages {
         if (!$blocks) {
             wp_die('<p style="font-family:sans-serif;color:#646970">' . esc_html__('Nothing to preview in this language yet.', 'creation-reservoir') . '</p>', '', ['response' => 200]);
         }
-        $pdf = ISPAG_Price_List_Catalog_PDF::preview_chapter_pages([$blocks], $lang, ISPAG_Price_List_Check::contact_links());
+        $pdf = ISPAG_Price_List_Catalog_PDF::preview_chapter_pages([$blocks], $lang, ISPAG_Price_List_Check::contact_links(), self::preview_band($all, $i, $lang));
         while (ob_get_level()) ob_end_clean();
         nocache_headers();
         $pdf->Output('I', 'ISPAG-chapter-page-preview-' . $lang . '.pdf');
         exit;
+    }
+
+    /**
+     * Bandeau d'ouverture de famille à montrer dans l'aperçu (comme dans la liste) : seulement pour la 1re page « avant » d'un chapitre
+     * qui ouvre sa famille ; numéro et nom de famille repris de la liste du jour. [] si la page n'a pas de bandeau.
+     */
+    private static function preview_band(array $all, $i, $lang) {
+        $page = $all[$i];
+        $type = (int) ($page['type'] ?? 0);
+        if ($type <= 0 || ($page['where'] ?? 'before') !== 'before') return [];
+        try {
+            $data = ISPAG_Price_List_Check::build(date('Y-m-d'), in_array($lang, ['fr', 'de'], true) ? $lang : 'fr');
+        } catch (\Throwable $e) {
+            return [];
+        }
+        $band = self::family_band_for((array) ($data['groups'] ?? []), $type);
+        if (!$band) return [];
+        if (!self::is_first_before($all, $i)) $band['opens'] = false;
+        return $band;
+    }
+
+    /** La page i est-elle la 1re page « avant » de son chapitre (ordre d'impression, pages incluses dans le PDF + elle-même) ? */
+    public static function is_first_before(array $all, $i) {
+        $type = (int) ($all[$i]['type'] ?? 0);
+        $first = null;
+        foreach ($all as $k => $p) {
+            if ((int) ($p['type'] ?? 0) !== $type || ($p['where'] ?? 'before') !== 'before' || (empty($p['on']) && $k !== $i)) continue;
+            if ($first === null || (int) ($p['order'] ?? 0) < (int) ($all[$first]['order'] ?? 0)) $first = $k;
+        }
+        return $first === $i;
+    }
+
+    /**
+     * Numéro et nom de la famille d'un type dans la liste (même règle que le PDF : une famille = un type parent, ou un chapitre sans parent,
+     * numérotées dans l'ordre d'apparition). 'opens' : ce chapitre est le premier de sa famille (le bandeau est sur sa page). [] si absent.
+     */
+    public static function family_band_for(array $groups, $type) {
+        $names = [];
+        foreach ($groups as $g) foreach ((array) ($g['chapters'] ?? []) as $ch) $names[(int) ($ch['id'] ?? 0)] = (string) ($ch['name'] ?? '');
+        $no = 0;
+        $key = null;
+        $out = [];
+        foreach ($groups as $g) {
+            foreach ((array) ($g['chapters'] ?? []) as $ch) {
+                $parent = (int) ($ch['parent'] ?? 0);
+                $k = $parent ?: (int) ($ch['id'] ?? 0);
+                $opens = $k !== $key;
+                if ($opens) { $key = $k; $no++; }
+                if ((int) ($ch['id'] ?? 0) === (int) $type && !$out) {
+                    $out = ['no' => $no, 'opens' => $opens, 'title' => (string) ($ch['name'] ?? ''), 'name' => $parent ? ($names[$parent] ?? (string) ($ch['name'] ?? '')) : (string) ($ch['name'] ?? '')];
+                }
+            }
+        }
+        if ($out) $out['total'] = $no;
+        return $out;
     }
 
     // ------------------------------------------------------------------ Résumés (logique pure)

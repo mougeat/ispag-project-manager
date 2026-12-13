@@ -91,7 +91,9 @@ trait ISPAG_Price_List_Blocks_PDF {
             $sum += $f;
         }
         if ($row) $items[] = $row;
-        $avail = $this->PageBreakTrigger - 36;
+        // Place réelle sous ce qui est déjà sur la page (bandeau numéroté d'ouverture de famille sur la 1re page : environ 26 mm,
+        // oublié jusqu'ici, d'où une page qui tenait dans l'aperçu et se coupait dans la liste, Cyril 13.12.2026)
+        $avail = $this->PageBreakTrigger - max(36, $this->GetY());
         if ($this->items_height($items) <= $avail) return $items;
         // 1. encadrés côte à côte
         for ($k = count($items) - 1; $k > 0 && $this->items_height($items) > $avail; $k--) {
@@ -161,13 +163,29 @@ trait ISPAG_Price_List_Blocks_PDF {
 
     public $blocks_overflow = false;
 
-    public static function preview_chapter_pages(array $pages, $lang, array $links = []) {
+    /**
+     * Aperçu de pages de chapitre. $band = ['no' => n, 'name' => famille, 'title' => chapitre] : la 1re page est montrée comme dans la liste,
+     * avec le bandeau numéroté d'ouverture de famille, le nom du chapitre dans l'en-tête et l'onglet ; la mise à l'échelle en tient compte.
+     */
+    public static function preview_chapter_pages(array $pages, $lang, array $links = [], array $band = []) {
         $pdf = new self('P', 'sales');
         $pdf->links_info = $links;
         $pdf->clean = true;
         $pdf->setup(isset(self::STRINGS[$lang]) ? $lang : 'fr', date('Y-m-d'));
         $pdf->use_logo(0);
-        $pdf->render_chapter_pages($pages);
+        if (!empty($band['title'])) {
+            $pdf->running_title = (string) $band['title'];
+            $pdf->family_no = max(1, (int) ($band['no'] ?? 1));
+            $pdf->family_total = max($pdf->family_no, (int) ($band['total'] ?? 0));
+            $pdf->family_name = (string) ($band['name'] ?? $band['title']);
+        }
+        if (!empty($band['opens'])) {
+            $pdf->AddPage();
+            $pdf->family_band();
+            $pdf->render_chapter_pages($pages, true);
+        } else {
+            $pdf->render_chapter_pages($pages);
+        }
         return $pdf;
     }
 
