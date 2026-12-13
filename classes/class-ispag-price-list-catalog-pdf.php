@@ -766,17 +766,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $bullet = strpos($raw, '- ') === 0;
             if ($bullet) $raw = substr($raw, 2);
             $avail = $bullet ? $w - 5 : $w;
-            $cur = '';
-            $first = true;
-            foreach (explode(' ', $this->cleanStr($raw)) as $word) {
-                $try = $cur === '' ? $word : $cur . ' ' . $word;
-                if ($cur !== '' && $this->GetStringWidth($try) > $avail) {
-                    $lines[] = ['t' => $cur, 'b' => $bullet, 'dot' => $bullet && $first];
-                    $first = false;
-                    $cur = $word;
-                } else $cur = $try;
-            }
-            if ($cur !== '') $lines[] = ['t' => $cur, 'b' => $bullet, 'dot' => $bullet && $first];
+            foreach ($this->wrap_words($this->cleanStr($raw), $avail) as $k => $l) $lines[] = ['t' => $l, 'b' => $bullet, 'dot' => $bullet && $k === 0];
         }
         $this->SetTextColor(...$color);
         foreach ($lines as $l) {
@@ -803,14 +793,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $bullet = strpos($raw, '- ') === 0;
             if ($bullet) $raw = substr($raw, 2);
             $avail = $bullet ? $w - 5 : $w;
-            $cur = '';
-            $n = 0;
-            foreach (explode(' ', $this->cleanStr($raw)) as $word) {
-                $try = $cur === '' ? $word : $cur . ' ' . $word;
-                if ($cur !== '' && $this->GetStringWidth($try) > $avail) { $n++; $cur = $word; } else $cur = $try;
-            }
-            if ($cur !== '') $n++;
-            $h += $n * $lh;
+            $h += count($this->wrap_words($this->cleanStr($raw), $avail)) * $lh;
         }
         return $h;
     }
@@ -833,16 +816,120 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         return $y + 3;
     }
 
-    /** Coupe un titre simple (sans puces) à la largeur $w pour la police courante. */
+    /**
+     * Coupe un titre simple (sans puces) à la largeur $w pour la police courante. Un mot plus large que $w (mots composés allemands,
+     * « SPEICHERDIMENSIONIERUNG ») réduit d'abord la taille de la police courante (jusqu'à 70 %), puis est coupé avec un trait d'union :
+     * il n'est jamais rogné (Cyril, 13.12.2026). La taille réduite reste réglée pour le dessin du titre qui suit.
+     */
     protected function wrap_plain($text, $w) {
+        $this->shrink_for_words([$text], $w);
+        return $this->wrap_words($text, $w);
+    }
+
+    /** Réduit la police courante (pas de 0.5 pt, jusqu'à $min × la taille) tant qu'un mot de ces textes dépasse $w. */
+    protected function shrink_for_words(array $texts, $w, $min = 0.7) {
+        $size = $this->FontSizePt;
+        $floor = $size * $min;
+        $widest = function () use ($texts) {
+            $m = 0;
+            foreach ($texts as $t) foreach (explode(' ', (string) $t) as $word) $m = max($m, $this->GetStringWidth($word));
+            return $m;
+        };
+        while ($size - 0.5 >= $floor && $widest() > $w) { $size -= 0.5; $this->SetFontSize($size); }
+        return $size;
+    }
+
+    /** Une seule ligne (titre de cadre) : police courante réduite jusqu'à 65 % si le texte dépasse $w, puis texte raccourci. */
+    protected function one_line($text, $w) {
+        $text = (string) $text;
+        $size = $this->FontSizePt;
+        $floor = $size * 0.65;
+        while ($size - 0.5 >= $floor && $this->GetStringWidth($text) > $w) { $size -= 0.5; $this->SetFontSize($size); }
+        while ($text !== '' && $this->GetStringWidth($text) > $w) $text = substr($text, 0, -1);
+        return $text;
+    }
+
+    /** Lignes d'un paragraphe à la largeur $avail ; un mot trop large est coupé (split_word), la suite passe à la ligne. */
+    protected function wrap_words($text, $avail) {
         $lines = [];
         $cur = '';
-        foreach (explode(' ', $text) as $word) {
-            $try = $cur === '' ? $word : $cur . ' ' . $word;
-            if ($cur !== '' && $this->GetStringWidth($try) > $w) { $lines[] = $cur; $cur = $word; } else $cur = $try;
+        foreach (explode(' ', (string) $text) as $word) {
+            $pieces = $this->split_word($word, $avail);
+            $last = count($pieces) - 1;
+            foreach ($pieces as $k => $piece) {
+                $try = $cur === '' ? $piece : $cur . ' ' . $piece;
+                if ($cur !== '' && $this->GetStringWidth($try) > $avail) { $lines[] = $cur; $cur = $piece; } else $cur = $try;
+                if ($k < $last) { $lines[] = $cur; $cur = ''; }
+            }
         }
         if ($cur !== '') $lines[] = $cur;
         return $lines;
+    }
+
+    /**
+     * Positions de coupe possibles d'un mot (windows-1252), de la plus à droite à la plus à gauche, au moins 3 lettres de chaque côté et une
+     * voyelle de chaque côté. Règle simple de l'allemand : la coupe passe avant la consonne qui précède une voyelle ; les groupes « ch », « ck »,
+     * « ph », « th », « sch » et les attaques « pl, pr, bl, br, kl, kr, gl, gr, fl, fr, dr, tr, st, sp » passent ensemble à la ligne.
+     */
+    public static function syllable_breaks($word) {
+        $v = "aeiouyAEIOUY\xE4\xF6\xFC\xC4\xD6\xDC\xE9\xE8\xEA\xC9\xC8\xCA\xE0\xC0\xEE\xCE\xF4\xD4\xFB\xDB";
+        $is_v = function ($c) use ($v) { return $c !== '' && strpos($v, $c) !== false; };
+        $is_l = function ($c) { return $c !== '' && (ctype_alpha($c) || ord($c) >= 0xC0); };
+        $groups = ['ch', 'ck', 'ph', 'th', 'pl', 'pr', 'bl', 'br', 'kl', 'kr', 'gl', 'gr', 'fl', 'fr', 'dr', 'tr', 'st', 'sp'];
+        $len = strlen($word);
+        $out = [];
+        for ($i = $len - 2; $i >= 1; $i--) {
+            $c = $word[$i];
+            if (!$is_l($c) || $is_v($c) || !$is_v($word[$i + 1] ?? '')) continue;      // consonne suivie d'une voyelle
+            $start = $i;
+            if ($start >= 1 && $is_l($word[$start - 1]) && !$is_v($word[$start - 1]) && in_array(strtolower($word[$start - 1] . $word[$start]), $groups, true)) $start--;
+            if ($start >= 1 && strtolower(substr($word, $start - 1, 3)) === 'sch') $start--;
+            if ($start < 3 || $len - $start < 3) continue;
+            $left = substr($word, 0, $start);
+            if (!preg_match('/[' . preg_quote($v, '/') . ']/', $left) || !$is_l($word[$start - 1])) continue;
+            $out[] = $start;
+        }
+        $out = array_values(array_unique($out));
+        rsort($out);
+        return $out;
+    }
+
+    /** Mots coupés faute de place (contrôle des pages, tests) : [mot, …]. */
+    public static $split_words = [];
+
+    /**
+     * Mot plus large que $avail : coupé en morceaux qui tiennent, d'abord sur un trait d'union existant, sinon avec un « - » ajouté
+     * (au moins 3 lettres de chaque côté quand c'est possible). Texte déjà en windows-1252 (un octet par lettre).
+     */
+    protected function split_word($word, $avail) {
+        if ($word === '' || $avail <= 0 || $this->GetStringWidth($word) <= $avail) return [$word];
+        self::$split_words[] = $word;
+        $out = [];
+        while ($word !== '' && $this->GetStringWidth($word) > $avail) {
+            $len = strlen($word);
+            $cut = 0;
+            for ($i = $len - 2; $i > 0; $i--) {
+                if ($word[$i] === '-' && $this->GetStringWidth(substr($word, 0, $i + 1)) <= $avail) { $cut = $i + 1; break; }
+            }
+            if ($cut) { $out[] = substr($word, 0, $cut); $word = substr($word, $cut); continue; }
+            // Coupe « à la syllabe » la plus à droite qui tient (règle simple de l'allemand : avant la consonne qui précède une voyelle,
+            // « ch », « ck », « sch », « ph » restent ensemble) : SPEICHERDIMENSIO-NIERUNG plutôt que SPEICHERDIMENSIONIER-UNG
+            $n = 0;
+            foreach (self::syllable_breaks($word) as $i) {
+                if ($this->GetStringWidth(substr($word, 0, $i) . '-') <= $avail) { $n = $i; break; }
+            }
+            if ($n) { $out[] = substr($word, 0, $n) . '-'; $word = substr($word, $n); continue; }
+            $n = $len - 3;
+            while ($n > 3 && $this->GetStringWidth(substr($word, 0, $n) . '-') > $avail) $n--;
+            if ($this->GetStringWidth(substr($word, 0, $n) . '-') > $avail) {   // place minuscule : lettre par lettre
+                $n = 1;
+                while ($n < $len - 1 && $this->GetStringWidth(substr($word, 0, $n + 1) . '-') <= $avail) $n++;
+            }
+            $out[] = substr($word, 0, $n) . '-';
+            $word = substr($word, $n);
+        }
+        if ($word !== '') $out[] = $word;
+        return $out;
     }
 
     protected function built_text_image(array $p, $plain) {
@@ -1967,7 +2054,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->Text($x + 8 - $this->GetStringWidth($n) / 2, $y + 10.6, $n);
         $this->SetTextColor(...self::DARK);
         $name = $this->cleanStr(mb_strtoupper($this->family_name, 'UTF-8'));
-        while ($name !== '' && $this->GetStringWidth($name) > $w - 21) $name = substr($name, 0, -1);   // nom très long : coupé, la taille ne change pas
+        $name = $this->one_line($name, $w - 21);                     // nom très long (allemand) : police réduite, puis coupé
         $this->Text($x + 21, $y + 10.6, $name);
         $this->SetDrawColor(...self::LINE);
         $this->Line($x, $y + 20, $x + $w, $y + 20);
