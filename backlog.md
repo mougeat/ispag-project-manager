@@ -73,3 +73,8 @@ Rien n'est construit. Points connus :
 - Bouton « copier le français » dans une langue vide, pour partir du texte FR avant de traduire.
 - Glisser-déposer des pages dans la liste (aujourd'hui : flèches monter / descendre dans un même chapitre).
 - Même éditeur pour les « pages construites » et les tableaux de capacités, qui restent sur la page de contrôle.
+
+**Idées (13 décembre 2026)**, après l'outil « Remove warranty mentions » (PR #644). Rien n'est construit.
+- Étendre la recherche aux pages en blocs de la liste de prix (textes de chapitre libres) et aux modèles de mails / paragraphes d'offre, toujours sans toucher aux CGV.
+- Outil générique « rechercher / remplacer dans les descriptions » (toutes langues, aperçu, annulation), réutilisant la même mécanique pour les corrections de la relecture (graphie des normes, matières).
+- Contrôle dans « Price list check » : avertissement si une description contient de nouveau une durée de garantie.
