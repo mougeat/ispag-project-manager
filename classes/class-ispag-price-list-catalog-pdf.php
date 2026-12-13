@@ -36,9 +36,11 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             'article' => 'Article', 'short' => 'Réf.', 'price' => 'Prix [%s]', 'volume' => 'Volume [l]', 'erp' => 'ErP', 'exchanger' => 'Surface [m²]', 'pressure' => 'Pression [bar]',
             'power' => 'Puissance [kW]', 'immersion' => 'Immersion [mm]', 'exchanger_note' => 'Surface d\'échange : serpentin haut / serpentin bas.', 'accessories' => 'Accessoires', 'for' => 'Pour',
             'material' => ['v4a' => 'Inox', 'v2a' => 'Inox 304', 'enamel' => 'Émaillé', 's235jr' => 'Acier', '' => 'Autres'],
+            // Ligne « Matériau » des données techniques (désignation complète, d'après le badge matière du type)
+            'material_full' => ['v4a' => 'Inox AISI 316L (1.4404)', 'v2a' => 'Inox AISI 304 (1.4301)', 'enamel' => 'Acier émaillé', 's235jr' => 'Acier S235JR'],
             'notes_title' => ['NOTES', 'TECHNIQUES'], 'notes_online' => 'CONFIGURATEUR EN LIGNE', 'notes_text' => 'Plans et fiches techniques sur',
             'tech_title' => 'Données techniques', 'tech_dim' => 'Dimensions', 'tech_conn' => 'Raccords',
-            'tech' => ['volume' => 'Volume [l]', 'pressure' => 'Pression nominale [bar]', 'exchanger' => 'Surface d\'échange [m²]', 'ex_upper' => 'Surface d\'échange haut [m²]', 'ex_lower' => 'Surface d\'échange bas [m²]', 'erp' => 'Classe ErP',
+            'tech' => ['material' => 'Matériau', 'volume' => 'Volume [l]', 'pressure' => 'Pression nominale [bar]', 'exchanger' => 'Surface d\'échange [m²]', 'ex_upper' => 'Surface d\'échange haut [m²]', 'ex_lower' => 'Surface d\'échange bas [m²]', 'erp' => 'Classe ErP',
                        'd_in' => 'Ød [mm]', 'd_out' => 'ØD [mm]', 'height' => 'Hauteur [mm]', 'tilt' => 'Côte de basculement [mm]', 'weight' => 'Poids à vide [kg]', 'flange' => 'Bride de révision'],
             'conn' => ['cold_water_in_u_hot_out' => 'Eau froide / eau chaude', 'cold_water_in' => 'Eau froide', 'hot_water_out' => 'Eau chaude', 'hp_exchanger' => 'Échangeur PAC', 'hp_and_solar_exchangers' => 'Échangeurs PAC et solaire',
                        'primary_exchanger' => 'Échangeur primaire', 'upper_exchanger' => 'Échangeur haut', 'lower_solar_exchanger' => 'Échangeur bas (solaire)', 'exchangers' => 'Échangeurs',
@@ -67,9 +69,10 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             'article' => 'Artikel', 'short' => 'Ref.', 'price' => 'Preis [%s]', 'volume' => 'Volumen [l]', 'erp' => 'ErP', 'exchanger' => 'Fläche [m²]', 'pressure' => 'Druck [bar]',
             'power' => 'Leistung [kW]', 'immersion' => 'Eintauchtiefe [mm]', 'exchanger_note' => 'Wärmetauscherfläche: oberer / unterer Register.', 'accessories' => 'Zubehör', 'for' => 'Für',
             'material' => ['v4a' => 'Edelstahl', 'v2a' => 'Edelstahl 304', 'enamel' => 'Emailliert', 's235jr' => 'Stahl', '' => 'Andere'],
+            'material_full' => ['v4a' => 'Edelstahl AISI 316L (1.4404)', 'v2a' => 'Edelstahl AISI 304 (1.4301)', 'enamel' => 'Stahl emailliert', 's235jr' => 'Stahl S235JR'],
             'notes_title' => ['TECHNISCHE', 'NOTIZEN'], 'notes_online' => 'ONLINE-KONFIGURATOR', 'notes_text' => 'Pläne und technische Datenblätter auf',
             'tech_title' => 'Technische Daten', 'tech_dim' => 'Abmessungen', 'tech_conn' => 'Anschlüsse',
-            'tech' => ['volume' => 'Volumen [l]', 'pressure' => 'Nenndruck [bar]', 'exchanger' => 'Wärmetauscherfläche [m²]', 'ex_upper' => 'Wärmetauscherfläche oben [m²]', 'ex_lower' => 'Wärmetauscherfläche unten [m²]', 'erp' => 'ErP-Klasse',
+            'tech' => ['material' => 'Werkstoff', 'volume' => 'Volumen [l]', 'pressure' => 'Nenndruck [bar]', 'exchanger' => 'Wärmetauscherfläche [m²]', 'ex_upper' => 'Wärmetauscherfläche oben [m²]', 'ex_lower' => 'Wärmetauscherfläche unten [m²]', 'erp' => 'ErP-Klasse',
                        'd_in' => 'Ød [mm]', 'd_out' => 'ØD [mm]', 'height' => 'Höhe [mm]', 'tilt' => 'Kippmass [mm]', 'weight' => 'Leergewicht [kg]', 'flange' => 'Revisionsflansch'],
             'conn' => ['cold_water_in_u_hot_out' => 'Kaltwasser / Warmwasser', 'cold_water_in' => 'Kaltwasser', 'hot_water_out' => 'Warmwasser', 'hp_exchanger' => 'Wärmetauscher WP', 'hp_and_solar_exchangers' => 'Wärmetauscher WP und Solar',
                        'primary_exchanger' => 'Primärwärmetauscher', 'upper_exchanger' => 'Oberer Wärmetauscher', 'lower_solar_exchanger' => 'Unterer Wärmetauscher (Solar)', 'exchangers' => 'Wärmetauscher',
@@ -2500,7 +2503,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->SetFont(self::FONT, '', self::FS_TABLE);
         $w = $this->GetStringWidth($this->cleanStr('  ' . $this->t('article')));
         foreach ($this->tech_lines($cols) as $l) {
-            if ($l['type'] === 'row') $w = max($w, $this->GetStringWidth($this->cleanStr('  ' . $l['label'])));
+            if ($l['type'] === 'row' || $l['type'] === 'span') $w = max($w, $this->GetStringWidth($this->cleanStr('  ' . $l['label'])));
         }
         return min(self::TECH_LABEL_W, max(40, ceil($w + 3)));
     }
@@ -2578,6 +2581,13 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             return array_filter($vals, function ($v) { return $v !== ''; }) ? ['type' => 'row', 'label' => $label, 'vals' => $vals] : null;
         };
         $out = [];
+        // Matériau (badge du type) en première ligne. Même matériau pour tout le bloc : une seule cellule sur toute la largeur (ne réduit pas
+        // le nombre d'articles par tableau) ; sinon (chapitres fusionnés) une valeur par colonne.
+        $full = self::STRINGS[$this->lang]['material_full'];
+        $mats = array_map(function ($c) use ($full) { $m = (string) ($c['v']['material'] ?? ''); return $full[$m] ?? ''; }, $cols);
+        if (array_filter($mats, function ($v) { return $v !== ''; })) {
+            $out[] = count(array_unique($mats)) === 1 ? ['type' => 'span', 'label' => $labels['material'], 'value' => $mats[0]] : ['type' => 'row', 'label' => $labels['material'], 'vals' => $mats];
+        }
         // Surface d'échange : dès qu'un article du tableau a deux serpentins, deux lignes « haut » et « bas » (un « 1.0 / 2.4 » ne dit pas lequel est
         // lequel) ; un article à un seul serpentin met sa valeur sur la ligne saisie. Sinon une seule ligne.
         $both = false;
@@ -2685,6 +2695,11 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
                 }
                 $this->SetFont(self::FONT, '', self::FS_TABLE);
                 $this->Cell($lw, $rh, $this->fit('  ' . $l['label'], $lw, self::FS_TABLE), $bd, 0, 'L');
+                if ($l['type'] === 'span') {        // une valeur pour tout le bloc (matériau) : centrée sur la largeur des colonnes d'articles
+                    $this->Cell($this->usable_width() - $lw, $rh, $this->fit($l['value'], $this->usable_width() - $lw, self::FS_TABLE), $bd, 0, 'C');
+                    $this->Ln($rh);
+                    continue;
+                }
                 $this->SetFont(self::FONT, '', self::FS_TABLE);
                 $vals = $this->tech_row_values($l['vals'], $cw);
                 foreach ($vals as $v) $this->Cell($cw, $rh, $this->fit($v !== '' ? $v : '-', $cw + ($this->clean ? 0.5 : 0), self::FS_TABLE), $bd, 0, 'C');   // sobre : valeur centrée, 0.75 mm d'air de chaque côté suffit
