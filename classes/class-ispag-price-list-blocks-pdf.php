@@ -553,14 +553,11 @@ trait ISPAG_Price_List_Blocks_PDF {
         foreach ([['title', self::DARK], ['accent', $this->accent]] as [$k, $color]) {
             if ($t[$k] !== '') $parts[] = [$this->cleanStr(mb_strtoupper($this->built_vars($t[$k]), 'UTF-8')), $color];
         }
-        // Mot trop long (allemand) : les deux parties du titre sont réduites ensemble, à la même taille
-        $this->hero_fs = $this->shrink_for_words(array_column($parts, 0), $w);
         $out = [];
         foreach ($parts as [$txt, $color]) foreach ($this->wrap_words($txt, $w) as $l) $out[] = [$l, $color];
         return $out;
     }
 
-    protected $hero_fs = 22;
 
     protected function hero_text_height(array $t, $tw) {
         $h = 8 + count($this->hero_title_lines($t, $tw)) * 9.5;
@@ -580,7 +577,7 @@ trait ISPAG_Price_List_Blocks_PDF {
         $this->Rect($x, $y0, 30, 1.2, 'F');
         $y = $y0 + 8;
         foreach ($this->hero_title_lines($t, $tw) as [$l, $color]) {
-            $this->SetFont(self::FONT, 'B', $this->hero_fs);
+            $this->SetFont(self::FONT, 'B', 22);
             $this->SetTextColor(...$color);
             $this->Text($x, $y + 7, $l);
             $y += 9.5;
