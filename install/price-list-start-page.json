@@ -1,0 +1,157 @@
+[
+ {
+  "where": "before",
+  "order": 0,
+  "blocks": [
+   {
+    "kind": "hero",
+    "order": 10,
+    "txt": {
+     "fr": {
+      "title": "À vos côtés, pour",
+      "accent": "dynamiser votre activité.",
+      "text": "Chez ISPAG, nous développons des partenariats durables. Notre force : une double proximité, humaine et géographique."
+     },
+     "de": {
+      "title": "An Ihrer Seite, um",
+      "accent": "Ihr Geschäft voranzubringen.",
+      "text": "Bei ISPAG setzen wir auf langfristige Partnerschaften. Unsere Stärke: doppelte Nähe, persönlich und geografisch."
+     },
+     "it": {
+      "title": "Al vostro fianco, per",
+      "accent": "dare slancio alla vostra attività.",
+      "text": "In ISPAG sviluppiamo partnership durature. La nostra forza: una doppia vicinanza, umana e geografica."
+     },
+     "en": {
+      "title": "By your side,",
+      "accent": "to boost your business.",
+      "text": "At ISPAG, we build lasting partnerships. Our strength: being close to you, both personally and geographically."
+     }
+    }
+   },
+   {
+    "kind": "box",
+    "order": 20,
+    "half": true,
+    "txt": {
+     "fr": {
+      "title": "Relationnel",
+      "text": "Des conseillers dédiés qui connaissent les réalités des chantiers et vos impératifs."
+     },
+     "de": {
+      "title": "Persönlich",
+      "text": "Engagierte Berater, die den Baustellenalltag und Ihre Anforderungen kennen."
+     },
+     "it": {
+      "title": "Relazione",
+      "text": "Consulenti dedicati che conoscono la realtà dei cantieri e le vostre esigenze."
+     },
+     "en": {
+      "title": "People",
+      "text": "Dedicated advisers who know the reality of building sites and your requirements."
+     }
+    }
+   },
+   {
+    "kind": "box",
+    "order": 30,
+    "half": true,
+    "txt": {
+     "fr": {
+      "title": "Logistique",
+      "text": "La puissance du Groupe Roth, avec ses filiales locales au cœur de chaque région."
+     },
+     "de": {
+      "title": "Logistik",
+      "text": "Die Stärke der Roth-Gruppe, mit lokalen Niederlassungen in jeder Region."
+     },
+     "it": {
+      "title": "Logistica",
+      "text": "La forza del Gruppo Roth, con filiali locali nel cuore di ogni regione."
+     },
+     "en": {
+      "title": "Logistics",
+      "text": "The strength of the Roth Group, with local branches at the heart of every region."
+     }
+    }
+   },
+   {
+    "kind": "map",
+    "order": 40,
+    "txt": {
+     "fr": {
+      "title": "Maillage national",
+      "text": "",
+      "sites": "Vaulruz|46.621|6.989\nGenève|46.204|6.143\nLausanne|46.520|6.633\nSion|46.233|7.360\nDelémont|47.365|7.344\nGerlafingen|47.171|7.574\nLausen|47.471|7.761\nMalters|47.036|8.182\nZürich|47.377|8.540"
+     },
+     "de": {
+      "title": "Landesweites Netz",
+      "text": "",
+      "sites": "Vaulruz|46.621|6.989\nGenf|46.204|6.143\nLausanne|46.520|6.633\nSitten|46.233|7.360\nDelsberg|47.365|7.344\nGerlafingen|47.171|7.574\nLausen|47.471|7.761\nMalters|47.036|8.182\nZürich|47.377|8.540"
+     },
+     "it": {
+      "title": "Rete nazionale",
+      "text": "",
+      "sites": "Vaulruz|46.621|6.989\nGinevra|46.204|6.143\nLausanne|46.520|6.633\nSion|46.233|7.360\nDelémont|47.365|7.344\nGerlafingen|47.171|7.574\nLausen|47.471|7.761\nMalters|47.036|8.182\nZurigo|47.377|8.540"
+     },
+     "en": {
+      "title": "Nationwide network",
+      "text": "",
+      "sites": "Vaulruz|46.621|6.989\nGeneva|46.204|6.143\nLausanne|46.520|6.633\nSion|46.233|7.360\nDelémont|47.365|7.344\nGerlafingen|47.171|7.574\nLausen|47.471|7.761\nMalters|47.036|8.182\nZurich|47.377|8.540"
+     }
+    }
+   },
+   {
+    "kind": "box",
+    "order": 50,
+    "half": true,
+    "txt": {
+     "fr": {
+      "title": "Pour vos demandes",
+      "text": "{mail}\n{phone}\n{web}"
+     },
+     "de": {
+      "title": "Für Ihre Anfragen",
+      "text": "{mail}\n{phone}\n{web}"
+     },
+     "it": {
+      "title": "Per le vostre richieste",
+      "text": "{mail}\n{phone}\n{web}"
+     },
+     "en": {
+      "title": "Your enquiries",
+      "text": "{mail}\n{phone}\n{web}"
+     }
+    }
+   },
+   {
+    "kind": "box",
+    "order": 60,
+    "half": true,
+    "url": "https://app.ispag-asp.ch",
+    "txt": {
+     "fr": {
+      "title": "Configurateur en ligne",
+      "text": "Plans et fiches techniques de vos réservoirs.",
+      "link": "APP.ISPAG-ASP.CH"
+     },
+     "de": {
+      "title": "Online-Konfigurator",
+      "text": "Pläne und technische Datenblätter Ihrer Speicher.",
+      "link": "APP.ISPAG-ASP.CH"
+     },
+     "it": {
+      "title": "Configuratore online",
+      "text": "Piani e schede tecniche dei vostri serbatoi.",
+      "link": "APP.ISPAG-ASP.CH"
+     },
+     "en": {
+      "title": "Online configurator",
+      "text": "Drawings and data sheets for your tanks.",
+      "link": "APP.ISPAG-ASP.CH"
+     }
+    }
+   }
+  ]
+ }
+]

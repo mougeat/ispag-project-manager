@@ -151,6 +151,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             if (!empty($fixed['inside_front'])) $pdf->import_fixed($fixed['inside_front'], true);
             $pdf->render_built('inside_front');
             $pdf->toc($data, $pages);
+            if (!empty($data['start_pages'])) $pdf->render_chapter_pages((array) $data['start_pages']);   // pages en blocs « début de liste » (« À vos côtés »)
             if (!empty($fixed['front'])) $pdf->import_fixed($fixed['front']);
             $pdf->render_built('front');
             foreach ($data['groups'] as $gi => $g) {

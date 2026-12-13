@@ -461,7 +461,9 @@ class ISPAG_Price_List_Check {
         }
         // Pages « fin de liste » (ex. formulaire de demande d'offre) : juste avant les CGV (3e de couverture)
         $end_pages = ISPAG_Price_List_Chapter_Pages::for_type(ISPAG_Price_List_Chapter_Pages::END, $lang, 'before');
-        return ['groups' => array_values($groups), 'ignored' => $ignored, 'articles' => $nb_articles, 'warnings' => $nb_warnings, 'end_pages' => $end_pages];
+        // Pages « début de liste » (ex. « À vos côtés », carte des sites) : juste après le sommaire
+        $start_pages = ISPAG_Price_List_Chapter_Pages::for_type(ISPAG_Price_List_Chapter_Pages::START, $lang, 'before');
+        return ['groups' => array_values($groups), 'ignored' => $ignored, 'articles' => $nb_articles, 'warnings' => $nb_warnings, 'end_pages' => $end_pages, 'start_pages' => $start_pages];
     }
 
     // ------------------------------------------------------------------ Page
