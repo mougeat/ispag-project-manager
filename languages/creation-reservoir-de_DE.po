@@ -869,10 +869,6 @@ msgstr[1] "%d Zeilen gefunden"
 msgid "the first %d are shown"
 msgstr "die ersten %d werden angezeigt"
 
-#: classes/class-ispag-cleanup-orphans-cron.php:397
-msgid "Select all"
-msgstr "Alle auswählen"
-
 #: classes/class-ispag-cleanup-orphans-cron.php:412
 msgid "Delete the selected rows"
 msgstr "Ausgewählte Zeilen löschen"
@@ -4252,10 +4248,6 @@ msgstr "Projekt-ID fehlt in der AJAX-Anfrage."
 msgid "The project dashboard could not be calculated."
 msgstr "Das Projekt-Dashboard konnte nicht berechnet werden."
 
-#: classes/class-ispag-project-details-repository.php:249
-msgid "Project Dashboard"
-msgstr "Projekt-Dashboard"
-
 #: classes/class-ispag-project-details-repository.php:274
 msgid "Discount"
 msgstr "Rabatt"
@@ -4345,10 +4337,6 @@ msgstr "Wird geladen"
 #: classes/class-ispag-project-manager.php:75
 msgid "All projects are loaded"
 msgstr "Alle Projekte sind geladen"
-
-#: classes/class-ispag-project-manager.php:920
-msgid "Completed"
-msgstr "Abgeschlossen"
 
 #: classes/class-ispag-project-manager.php:949
 msgid "Project manager"
@@ -4597,10 +4585,6 @@ msgstr "Keine Deal-ID angegeben."
 #: classes/class-ispag-projet-repository.php:199
 msgid "User not allowed to manage order."
 msgstr "Benutzer nicht berechtigt, Bestellungen zu verwalten."
-
-#: classes/class-ispag-projet-repository.php:267
-msgid "version"
-msgstr "Version"
 
 #: classes/class-ispag-projet-suivi.php:166
 msgid "Closed"
@@ -6471,3 +6455,19 @@ msgstr "Unbekannter Fehler"
 #: includes/js-strings.php:83
 msgid "❌ Network error"
 msgstr "❌ Netzwerkfehler"
+
+#: page-templates/page-project-detail-viewer.php:207
+msgid "version"
+msgstr "Version"
+
+#: page-templates/page-project-detail-viewer.php:251
+msgid "Completed"
+msgstr "Abgeschlossen"
+
+#: page-templates/page-project-detail-viewer.php:340
+msgid "Project Dashboard"
+msgstr "Projekt-Dashboard"
+
+#: page-templates/page-project-detail-viewer.php:387
+msgid "Select all"
+msgstr "Alle auswählen"

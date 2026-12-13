@@ -3,7 +3,7 @@
 Plugin Name: ISPAG, project manager
 Description: Gestion des projets et offres pour ISPAG. Liste l'ensemble des projets / offres en cours
 Plugin URI: https://github.com/mougeat/creation-reservoir
-Version: 1.1.0
+Version: 1.2.0
 Author: Cyril Barthel
 Author URI: https://cyrilbarthel.com/
 Text Domain: creation-reservoir
@@ -86,8 +86,8 @@ ISPAG_Access_Guard::init();
 require_once plugin_dir_path(__FILE__) . 'classes/class-ispag-page-installer.php';
 ISPAG_Page_Installer::register('ISPAG Project Manager', require plugin_dir_path(__FILE__) . 'install/pages.php');
 register_activation_hook(__FILE__, function () { ISPAG_Page_Installer::on_activation('ISPAG Project Manager'); });
-// Incrémenter le numéro quand install/pages.php reçoit de nouvelles pages (1 = liste + fiche des articles standard ; 5 = liste de prix en ligne)
-add_action('init', function () { if (method_exists('ISPAG_Page_Installer', 'ensure_created')) { ISPAG_Page_Installer::ensure_created('ISPAG Project Manager', '5'); } }, 20);
+// Incrémenter le numéro quand install/pages.php reçoit de nouvelles pages (1 = liste + fiche des articles standard ; 5 = liste de prix en ligne ; 6 = page projet, modèle venu du thème)
+add_action('init', function () { if (method_exists('ISPAG_Page_Installer', 'ensure_created')) { ISPAG_Page_Installer::ensure_created('ISPAG Project Manager', '6'); } }, 20);
 
 
 
@@ -446,3 +446,22 @@ add_action('admin_head-plugins.php', function () {
     $row  = esc_attr(plugin_basename(__FILE__));
     echo '<style>tr[data-plugin="' . $row . '"] .plugin-title strong::before{content:"";display:inline-block;width:20px;height:20px;margin-right:8px;vertical-align:middle;border-radius:4px;background:url(' . $icon . ') center/cover no-repeat}</style>';
 });
+
+
+/* Page projet « 3 colonnes » : modèle de page du plugin (autrefois page-project-detail-viewer.php du thème).
+   Déclaré au socle d'ISPAG CRM (filtre ispag_page_templates), qui l'affiche pour les pages qui utilisent ce modèle. */
+add_filter('ispag_page_templates', function ($templates) {
+    $templates['page-project-detail-viewer.php'] = ISPAG_PROJECT_MANAGER_DIR . 'page-templates/page-project-detail-viewer.php';
+    return $templates;
+});
+
+/* Les pages « details-du-projet » (FR) et « projektdetails » (DE) affichaient l'ancienne vue (shortcode [ispag_detail]).
+   Elles utilisent la vue 3 colonnes, quel que soit le chemin d'accès. Pour revenir à l'ancienne vue :
+   add_filter( 'ispag_project_detail_three_columns', '__return_false' ); */
+add_filter('template_include', function ($template) {
+    if (!function_exists('ispag_get_template')) return $template; // socle absent : la vue 3 colonnes ne peut pas s'afficher
+    if (!is_page(['details-du-projet', 'projektdetails'])) return $template;
+    if (!apply_filters('ispag_project_detail_three_columns', true)) return $template;
+    $three_columns = ISPAG_PROJECT_MANAGER_DIR . 'page-templates/page-project-detail-viewer.php';
+    return is_readable($three_columns) ? $three_columns : $template;
+}, 20);
