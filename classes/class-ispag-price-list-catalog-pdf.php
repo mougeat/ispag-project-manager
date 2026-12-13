@@ -35,7 +35,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             'title' => 'Liste de prix', 'valid' => 'Prix valables dès le %s', 'excl' => 'Prix en %s, hors TVA', 'toc' => 'Sommaire', 'page' => 'Page',
             'article' => 'Article', 'short' => 'Réf.', 'price' => 'Prix [%s]', 'volume' => 'Volume [l]', 'erp' => 'ErP', 'exchanger' => 'Surface [m²]', 'pressure' => 'Pression [bar]',
             'power' => 'Puissance [kW]', 'immersion' => 'Immersion [mm]', 'exchanger_note' => 'Surface d\'échange : serpentin haut / serpentin bas.', 'accessories' => 'Accessoires', 'for' => 'Pour',
-            'material' => ['v4a' => 'Inox', 'enamel' => 'Émaillé', 's235jr' => 'Acier', '' => 'Autres'],
+            'material' => ['v4a' => 'Inox', 'v2a' => 'Inox 304', 'enamel' => 'Émaillé', 's235jr' => 'Acier', '' => 'Autres'],
             'notes_title' => ['NOTES', 'TECHNIQUES'], 'notes_online' => 'CONFIGURATEUR EN LIGNE', 'notes_text' => 'Plans et fiches techniques sur',
             'tech_title' => 'Données techniques', 'tech_dim' => 'Dimensions', 'tech_conn' => 'Raccords',
             'tech' => ['volume' => 'Volume [l]', 'pressure' => 'Pression nominale [bar]', 'exchanger' => 'Surface d\'échange [m²]', 'ex_upper' => 'Surface d\'échange haut [m²]', 'ex_lower' => 'Surface d\'échange bas [m²]', 'erp' => 'Classe ErP',
@@ -66,7 +66,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             'title' => 'Preisliste', 'valid' => 'Preise gültig ab %s', 'excl' => 'Preise in %s, exkl. MwSt.', 'toc' => 'Inhalt', 'page' => 'Seite',
             'article' => 'Artikel', 'short' => 'Ref.', 'price' => 'Preis [%s]', 'volume' => 'Volumen [l]', 'erp' => 'ErP', 'exchanger' => 'Fläche [m²]', 'pressure' => 'Druck [bar]',
             'power' => 'Leistung [kW]', 'immersion' => 'Eintauchtiefe [mm]', 'exchanger_note' => 'Wärmetauscherfläche: oberer / unterer Register.', 'accessories' => 'Zubehör', 'for' => 'Für',
-            'material' => ['v4a' => 'Edelstahl', 'enamel' => 'Emailliert', 's235jr' => 'Stahl', '' => 'Andere'],
+            'material' => ['v4a' => 'Edelstahl', 'v2a' => 'Edelstahl 304', 'enamel' => 'Emailliert', 's235jr' => 'Stahl', '' => 'Andere'],
             'notes_title' => ['TECHNISCHE', 'NOTIZEN'], 'notes_online' => 'ONLINE-KONFIGURATOR', 'notes_text' => 'Pläne und technische Datenblätter auf',
             'tech_title' => 'Technische Daten', 'tech_dim' => 'Abmessungen', 'tech_conn' => 'Anschlüsse',
             'tech' => ['volume' => 'Volumen [l]', 'pressure' => 'Nenndruck [bar]', 'exchanger' => 'Wärmetauscherfläche [m²]', 'ex_upper' => 'Wärmetauscherfläche oben [m²]', 'ex_lower' => 'Wärmetauscherfläche unten [m²]', 'erp' => 'ErP-Klasse',
@@ -1256,8 +1256,10 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $this->render_chapter_pages($ch['pages_before'], true);
             $this->AddPage();
         }
-        // Chapitre d'une famille : matériau propre au type (le type parent n'en a pas : ni onglet ni pastille)
-        $mat = $group['material'] === 'family' ? (string) ($ch['material'] ?? '') : $group['material'];
+        // Chapitre d'une famille : matériau propre au type (le type parent n'en a pas : ni onglet ni pastille).
+        // Hors famille : matériau du type s'il est connu, sinon celui de la rubrique (un type V2A est rangé sous Inox mais affiche « Inox 304 »)
+        $own = (string) ($ch['material'] ?? '');
+        $mat = $group['material'] === 'family' ? $own : ($own !== '' ? $own : $group['material']);
         if ($this->clean && ($group['material'] !== 'family' || $mat !== '')) {
             // Présentation sobre : matériau en petites capitales grises, court filet rouge, pas d'onglet ni de pastille
             $this->SetFont(self::FONT, 'B', self::FS_SMALL);
