@@ -1316,8 +1316,9 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         }
         $n = count($ch['rows'] ?? []);
         if ($n) {
-            $table = $this->clean ? 7 + 0.6 + $n * 7.4 + 1.5 + 5 + 5 : 7.5 + $n * 6.6 + 1.5 + 5 + 3;   // en-tête, lignes, note éventuelle, espace
-            $photo = (int) ($ch['image_id'] ?? 0) ? 34 + 5 + 4 : 0;                                 // cadre photo de table_with_photo (au plus)
+            // Sobre : tableau compact comme les accessoires (lignes de 4.8 mm, photo 28 × 22 mm au plus), voir table_with_photo
+            $table = $this->clean ? 5.2 + 0.6 + $n * 4.8 + 1.5 + 5 + 5 : 7.5 + $n * 6.6 + 1.5 + 5 + 3;   // en-tête, lignes, note éventuelle, espace
+            $photo = (int) ($ch['image_id'] ?? 0) ? ($this->clean ? self::ACC_PHOTO_H + 0.5 + 3 : 34 + 5 + 4) : 0;   // photo de table_with_photo (au plus)
             $h += max($table, $photo);
         }
         return $h;
@@ -1348,6 +1349,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
 
     /** Tableau de prix avec la photo du type à sa gauche (chapitres « à la suite » : corps de chauffe, accessoires). Sans photo : tableau pleine largeur. */
     protected function table_with_photo(array $ch, $box = 34) {
+        if ($this->clean) { $this->table_with_photo_compact($ch); return; }
         $photo = $this->photo_file($ch['image_id'] ?? 0, 39);
         if (!$photo) { $this->article_table($ch['columns'], $ch['rows'], 0, $ch['tech'] ?? []); return; }
         $dims = $this->fit_image($photo['file'], $box, $box);
@@ -1366,6 +1368,34 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->article_table($ch['columns'], $ch['rows'], $fw + 6, $ch['tech'] ?? []);
         if ($this->PageNo() === $page && $this->GetY() < $top + $fh + 4) $this->SetY($top + $fh + 4);   // l'image est plus haute que le tableau
         if (isset($photo['tmp'])) @unlink($photo['tmp']);
+    }
+
+    /**
+     * Sobre : petits chapitres « à la suite » (corps de chauffe, etc.) présentés comme les familles d'accessoires (Cyril, 13.12.2026) :
+     * photo dans une colonne de 28 mm à gauche (22 mm de haut au plus), tableau compact (lignes de 4.8 mm), police inchangée.
+     * Les trois corps de chauffe (à visser, bride Ø120/180, bride Ø200/280) tiennent ainsi sur une page au lieu de deux.
+     */
+    protected function table_with_photo_compact(array $ch) {
+        $photo  = $this->photo_file($ch['image_id'] ?? 0, 31);
+        $top    = $this->GetY();
+        $page   = $this->PageNo();
+        $indent = 0;
+        $ph_bottom = $top;
+        if ($photo) {
+            $dims = $this->fit_image($photo['file'], self::ACC_PHOTO_W, self::ACC_PHOTO_H);
+            try {
+                $this->Image($photo['file'], $this->lMargin + (self::ACC_PHOTO_W - $dims[0]) / 2, $top + 0.5, $dims[0], $dims[1], $photo['type']);
+                $indent = self::ACC_PHOTO_W + 4;
+                $ph_bottom = $top + 0.5 + $dims[1] + 3;
+            } catch (Exception $e) {
+                // image illisible : tableau pleine largeur
+            }
+            if (isset($photo['tmp'])) @unlink($photo['tmp']);
+        }
+        $this->compact_table = true;
+        $this->article_table($ch['columns'], $ch['rows'], $indent, $ch['tech'] ?? []);
+        $this->compact_table = false;
+        if ($this->PageNo() === $page && $this->GetY() < $ph_bottom) $this->SetY($ph_bottom);   // photo plus haute que le tableau
     }
 
     /** Pages d'un groupe d'accessoires liés au chapitre : tableau de prix (colonne « Pour »), puis données techniques des accessoires. */
