@@ -52261,5 +52261,104 @@
     "fr": "la page « À vos côtés » avec la carte des sites (1 page)",
     "de": "die Seite «An Ihrer Seite» mit der Standortkarte (1 Seite)",
     "it": "la pagina «Al vostro fianco» con la mappa delle sedi (1 pagina)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Text with the map",
+    "msgid_plural": "",
+    "fr": "Texte avec la carte",
+    "de": "Text zur Karte",
+    "it": "Testo con la mappa"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Contact (phone icon, two cards)",
+    "msgid_plural": "",
+    "fr": "Contact (icône téléphone, deux cartes)",
+    "de": "Kontakt (Telefonsymbol, zwei Karten)",
+    "it": "Contatto (icona telefono, due schede)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Left card title",
+    "msgid_plural": "",
+    "fr": "Titre de la carte de gauche",
+    "de": "Titel der linken Karte",
+    "it": "Titolo della scheda a sinistra"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Left card text ({mail}, {phone}, {web} allowed)",
+    "msgid_plural": "",
+    "fr": "Texte de la carte de gauche ({mail}, {phone}, {web} possibles)",
+    "de": "Text der linken Karte ({mail}, {phone}, {web} möglich)",
+    "it": "Testo della scheda a sinistra ({mail}, {phone}, {web} ammessi)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Right card title",
+    "msgid_plural": "",
+    "fr": "Titre de la carte de droite",
+    "de": "Titel der rechten Karte",
+    "it": "Titolo della scheda a destra"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Right card text",
+    "msgid_plural": "",
+    "fr": "Texte de la carte de droite",
+    "de": "Text der rechten Karte",
+    "it": "Testo della scheda a destra"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Link text (needs the link address)",
+    "msgid_plural": "",
+    "fr": "Texte du lien (nécessite l'adresse du lien)",
+    "de": "Linktext (benötigt die Linkadresse)",
+    "it": "Testo del link (serve l'indirizzo del link)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Icon (0 none, 1 people, 2 pin, 3 phone; a photo replaces it)",
+    "msgid_plural": "",
+    "fr": "Icône (0 aucune, 1 personnes, 2 lieu, 3 téléphone ; une photo la remplace)",
+    "de": "Symbol (0 keins, 1 Personen, 2 Ort, 3 Telefon; ein Foto ersetzt es)",
+    "it": "Icona (0 nessuna, 1 persone, 2 luogo, 3 telefono; una foto la sostituisce)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Width",
+    "msgid_plural": "",
+    "fr": "Largeur",
+    "de": "Breite",
+    "it": "Larghezza"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "full",
+    "msgid_plural": "",
+    "fr": "pleine",
+    "de": "voll",
+    "it": "intera"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "(consecutive blocks side by side)",
+    "msgid_plural": "",
+    "fr": "(blocs consécutifs côte à côte)",
+    "de": "(aufeinanderfolgende Blöcke nebeneinander)",
+    "it": "(blocchi consecutivi affiancati)"
   }
 ]
