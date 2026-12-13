@@ -71,6 +71,7 @@ ISPAG_Change_Notifier::init();
 
 // Demande d'offre d'un ingénieur à l'owner ISPAG (bouton sur la page d'une offre)
 ISPAG_Offer_Request::init();
+ISPAG_Public_Quote_Request::init();
 
 // Droits et rôles ISPAG (page « ISPAG Rights »)
 ISPAG_Capabilities::init();
