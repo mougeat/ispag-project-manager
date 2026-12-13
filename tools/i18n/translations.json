@@ -52207,5 +52207,59 @@
     "fr": "le formulaire de demande d'offre (1 page)",
     "de": "dem Formular für Angebotsanfragen (1 Seite)",
     "it": "il modulo di richiesta d'offerta (1 pagina)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Map of Switzerland with sites",
+    "msgid_plural": "",
+    "fr": "Carte de la Suisse avec les sites",
+    "de": "Schweizer Karte mit Standorten",
+    "it": "Mappa della Svizzera con le sedi"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Title (red)",
+    "msgid_plural": "",
+    "fr": "Titre (rouge)",
+    "de": "Titel (rot)",
+    "it": "Titolo (rosso)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Text beside the map",
+    "msgid_plural": "",
+    "fr": "Texte à côté de la carte",
+    "de": "Text neben der Karte",
+    "it": "Testo accanto alla mappa"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Sites, one per line: name|latitude|longitude (first line = head office, bigger dot)",
+    "msgid_plural": "",
+    "fr": "Sites, un par ligne : nom|latitude|longitude (1re ligne = siège, point plus gros)",
+    "de": "Standorte, einer pro Zeile: Name|Breitengrad|Längengrad (1. Zeile = Hauptsitz, grösserer Punkt)",
+    "it": "Sedi, una per riga: nome|latitudine|longitudine (1a riga = sede principale, punto più grande)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Start of the list, just after the table of contents",
+    "msgid_plural": "",
+    "fr": "Début de la liste, juste après le sommaire",
+    "de": "Anfang der Liste, direkt nach dem Inhaltsverzeichnis",
+    "it": "Inizio della lista, subito dopo il sommario"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "the \"By your side\" page with the map of sites (1 page)",
+    "msgid_plural": "",
+    "fr": "la page « À vos côtés » avec la carte des sites (1 page)",
+    "de": "die Seite «An Ihrer Seite» mit der Standortkarte (1 Seite)",
+    "it": "la pagina «Al vostro fianco» con la mappa delle sedi (1 pagina)"
   }
 ]

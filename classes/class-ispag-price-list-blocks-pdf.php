@@ -173,6 +173,8 @@ trait ISPAG_Price_List_Blocks_PDF {
             case 'grid':
                 $n = count($this->lines_of($t['rows'])) + max(0, (int) ($b['n'] ?? 0));
                 return ($t['title'] !== '' ? $this->section_h() : 0) + 9 + $n * ($this->blocks_tight ? 7.5 : 9) + 8;
+            case 'map':
+                return $this->map_height($t, $w) + 8;
             case 'qr':
                 $this->SetFont(self::FONT, '', self::FS_BODY);
                 return max(32, 10 + ($t['subtitle'] !== '' ? 7 : 0) + $this->wrapped_height($t['text'], $this->bw() - 40, 5)) + 8;
@@ -194,7 +196,128 @@ trait ISPAG_Price_List_Blocks_PDF {
             case 'fields': $this->block_fields($b['t'], (int) ($b['n'] ?? 1)); break;
             case 'checks': $this->block_checks($b['t']); break;
             case 'grid':   $this->block_grid($b['t'], (int) ($b['n'] ?? 0)); break;
+            case 'map':    $this->block_map($b['t']); break;
         }
+    }
+
+    /**
+     * Contour de la Suisse (longitude, latitude), Natural Earth 1:50m (domaine public), 186 points : assez fin pour une carte de 100 mm.
+     */
+    const SWISS_OUTLINE = '9.524,47.524,9.554,47.511,9.626,47.467,9.609,47.392,9.528,47.271,9.484,47.173,9.479,47.098,9.488,47.062,9.502,47.063,9.580,47.057,9.620,47.057,9.745,47.037,9.845,47.007,9.865,46.976,9.878,46.938,9.997,46.885,10.133,46.852,10.180,46.862,10.349,46.985,10.415,46.964,10.455,46.899,10.453,46.865,10.406,46.735,10.398,46.665,10.438,46.619,10.442,46.583,10.431,46.550,10.363,46.547,10.272,46.565,10.196,46.621,10.137,46.614,10.087,46.600,10.061,46.547,10.038,46.483,10.046,46.448,10.082,46.421,10.110,46.363,10.130,46.288,10.145,46.254,10.128,46.238,10.081,46.228,10.041,46.238,9.972,46.328,9.939,46.362,9.884,46.368,9.788,46.346,9.639,46.296,9.580,46.296,9.529,46.306,9.481,46.349,9.441,46.431,9.428,46.482,9.399,46.481,9.304,46.496,9.260,46.475,9.260,46.391,9.251,46.287,9.203,46.219,9.071,46.102,9.022,46.051,9.003,46.015,8.999,45.983,9.019,45.928,9.047,45.876,9.024,45.846,8.954,45.830,8.904,45.862,8.885,45.919,8.778,45.996,8.827,46.061,8.819,46.077,8.642,46.111,8.565,46.160,8.458,46.246,8.438,46.283,8.443,46.403,8.437,46.432,8.423,46.446,8.371,46.445,8.299,46.403,8.232,46.341,8.096,46.271,8.082,46.256,8.127,46.188,8.125,46.161,8.014,46.052,7.993,46.016,7.852,45.947,7.788,45.922,7.593,45.972,7.539,45.978,7.452,45.944,7.328,45.912,7.129,45.880,7.056,45.904,7.021,45.926,7.004,45.959,6.954,46.017,6.897,46.052,6.858,46.089,6.806,46.131,6.772,46.165,6.817,46.275,6.784,46.314,6.767,46.369,6.776,46.407,6.758,46.416,6.578,46.437,6.429,46.431,6.322,46.394,6.235,46.333,6.224,46.319,6.230,46.308,6.273,46.252,6.199,46.193,6.087,46.147,6.007,46.142,5.971,46.151,5.970,46.215,6.036,46.238,6.096,46.279,6.116,46.338,6.123,46.379,6.060,46.428,6.068,46.459,6.107,46.516,6.130,46.567,6.161,46.611,6.285,46.683,6.410,46.755,6.429,46.832,6.439,46.926,6.456,46.948,6.625,47.004,6.667,47.027,6.688,47.058,6.821,47.163,6.952,47.267,6.979,47.302,7.001,47.323,7.001,47.339,6.984,47.353,6.921,47.361,6.900,47.394,6.968,47.453,7.053,47.489,7.136,47.490,7.169,47.473,7.167,47.454,7.203,47.433,7.266,47.426,7.343,47.433,7.420,47.455,7.467,47.508,7.495,47.547,7.616,47.593,7.698,47.570,7.927,47.564,8.094,47.576,8.198,47.607,8.328,47.607,8.415,47.590,8.430,47.592,8.454,47.596,8.478,47.613,8.559,47.624,8.571,47.638,8.567,47.652,8.552,47.659,8.452,47.652,8.413,47.663,8.403,47.688,8.436,47.731,8.510,47.767,8.573,47.776,8.618,47.766,8.728,47.700,8.755,47.698,8.770,47.710,8.793,47.717,8.831,47.704,8.874,47.663,8.881,47.656,9.128,47.671,9.183,47.671,9.350,47.599';
+    const SWISS_BOX = [5.970, 10.455, 45.830, 47.776];      // lon min, lon max, lat min, lat max
+    const SWISS_KX  = 0.6845;                                // cos(46.8°) : une minute de longitude est plus courte qu'une minute de latitude
+
+    /** Sites saisis « nom|latitude|longitude » (lignes illisibles ou hors de la Suisse ignorées) : [[nom, lat, lon], …]. */
+    protected function map_sites($text) {
+        $out = [];
+        foreach ($this->lines_of($text) as $l) {
+            $c = array_map('trim', explode('|', $l));
+            if (count($c) < 3) continue;
+            $lat = (float) str_replace(',', '.', $c[1]);
+            $lon = (float) str_replace(',', '.', $c[2]);
+            [$x0, $x1, $y0, $y1] = self::SWISS_BOX;
+            if ($c[0] === '' || $lon < $x0 - 0.2 || $lon > $x1 + 0.2 || $lat < $y0 - 0.2 || $lat > $y1 + 0.2) continue;
+            $out[] = [$c[0], $lat, $lon];
+        }
+        return $out;
+    }
+
+    /** Carte : largeur de la carte dans un bloc de largeur $w, et largeur de la colonne de texte à droite. */
+    protected function map_dims($w) {
+        $mw = round(($w - 16) * 0.6, 1);
+        $mh = $mw * (self::SWISS_BOX[3] - self::SWISS_BOX[2]) / ((self::SWISS_BOX[1] - self::SWISS_BOX[0]) * self::SWISS_KX);
+        return [$mw, $mh, $w - 16 - $mw - 10];
+    }
+
+    /** Noms des sites en capitales, séparés par des points, découpés à la largeur $w. */
+    protected function map_site_lines(array $sites, $w) {
+        $this->SetFont(self::FONT, 'B', self::FS_SMALL);
+        $names = array_map(function ($s) { return $this->cleanStr(mb_strtoupper($s[0], 'UTF-8')); }, $sites);
+        $lines = [];
+        $cur = '';
+        foreach ($names as $n) {
+            $try = $cur === '' ? $n : $cur . ' ' . chr(149) . ' ' . $n;
+            if ($cur !== '' && $this->GetStringWidth($try) > $w) { $lines[] = $cur; $cur = $n; } else $cur = $try;
+        }
+        if ($cur !== '') $lines[] = $cur;
+        return $lines;
+    }
+
+    protected function map_height(array $t, $w) {
+        [$mw, $mh, $cw] = $this->map_dims($w);
+        $h = ($t['title'] !== '' ? 9 : 0);
+        $this->SetFont(self::FONT, '', self::FS_BODY);
+        if ($t['text'] !== '') $h += $this->wrapped_height($t['text'], $cw, 5) + 4;
+        $h += 4.4 * count($this->map_site_lines($this->map_sites($t['sites']), $cw));
+        return 16 + max($mh, $h);
+    }
+
+    /**
+     * Carte de la Suisse (sobre, angles droits) : encadré gris clair, contour du pays en blanc, un point rouge par site (le premier, le siège,
+     * plus gros) ; à droite, titre rouge en capitales, texte, puis les noms des sites. Les positions viennent des coordonnées saisies.
+     */
+    protected function block_map(array $t) {
+        $x = $this->bx();
+        $w = $this->bw();
+        $y = $this->GetY();
+        $h = $this->map_height($t, $w);
+        [$mw, $mh, $cw] = $this->map_dims($w);
+        $this->SetFillColor(...self::HEAD);
+        $this->SetDrawColor(...self::FRAME);
+        $this->SetLineWidth(0.4);
+        $this->rrect($x, $y, $w, $h, 3, 'FD');
+        // Carte, centrée verticalement dans l'encadré
+        [$lo0, $lo1, $la0, $la1] = self::SWISS_BOX;
+        $mx = $x + 8;
+        $my = $y + ($h - $mh) / 2;
+        $sc = $mw / (($lo1 - $lo0) * self::SWISS_KX);
+        $proj = function ($lon, $lat) use ($mx, $my, $sc, $lo0, $la1) { return [$mx + ($lon - $lo0) * self::SWISS_KX * $sc, $my + ($la1 - $lat) * $sc]; };
+        $k = $this->k;
+        $pts = array_chunk(array_map('floatval', explode(',', self::SWISS_OUTLINE)), 2);
+        $path = '';
+        foreach ($pts as $i => [$lon, $lat]) {
+            [$px, $py] = $proj($lon, $lat);
+            $path .= sprintf('%.2F %.2F %s ', $px * $k, ($this->h - $py) * $k, $i ? 'l' : 'm');
+        }
+        $this->SetFillColor(255, 255, 255);
+        $this->SetDrawColor(...self::FRAME);
+        $this->SetLineWidth(0.5);
+        $this->_out($path . 'h B');
+        $this->SetLineWidth(0.2);
+        $sites = $this->map_sites($t['sites']);
+        foreach (array_reverse($sites, true) as $i => [$name, $lat, $lon]) {       // le siège dessiné en dernier, au-dessus
+            [$px, $py] = $proj($lon, $lat);
+            $r = $i === 0 ? 1.9 : 1.2;
+            if ($i === 0) { $this->SetFillColor(255, 255, 255); $this->rrect($px - $r - 0.6, $py - $r - 0.6, 2 * $r + 1.2, 2 * $r + 1.2, $r + 0.6, 'F'); }
+            $this->SetFillColor(...$this->accent);
+            $this->rrect($px - $r, $py - $r, 2 * $r, 2 * $r, $r, 'F');
+        }
+        // Colonne de texte
+        $tx = $x + 8 + $mw + 10;
+        $ty = $y + 8;
+        if ($t['title'] !== '') {
+            $this->SetFont(self::FONT, 'B', self::FS_BODY);
+            $this->SetTextColor(...$this->accent);
+            $this->Text($tx, $ty + 3.6, $this->cleanStr(mb_strtoupper($this->built_vars($t['title']), 'UTF-8')));
+            $ty += 9;
+        }
+        if ($t['text'] !== '') {
+            $this->SetFont(self::FONT, '', self::FS_BODY);
+            $ty = $this->draw_wrapped($t['text'], $tx, $ty, $cw, 5, $y + $h, self::DARK) + 4;
+        }
+        if ($sites) {
+            $this->SetDrawColor(...self::DARK);
+            $this->SetLineWidth(0.5);
+            $lines = $this->map_site_lines($sites, $cw - 4);
+            $this->Line($tx, $ty, $tx, $ty + 4.4 * count($lines) - 1);
+            $this->SetLineWidth(0.2);
+            $this->SetFont(self::FONT, 'B', self::FS_SMALL);
+            $this->SetTextColor(...self::DARK);
+            foreach ($lines as $l) { $this->Text($tx + 3, $ty + 3, $l); $ty += 4.4; }
+        }
+        $this->SetTextColor(0);
+        $this->SetDrawColor(...self::LINE);
+        $this->SetY($y + $h + 8);
     }
 
     /** Lignes non vides d'un texte. */
