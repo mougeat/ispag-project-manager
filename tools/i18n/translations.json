@@ -52360,5 +52360,482 @@
     "fr": "(blocs consécutifs côte à côte)",
     "de": "(aufeinanderfolgende Blöcke nebeneinander)",
     "it": "(blocchi consecutivi affiancati)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Price list check",
+    "msgid_plural": "",
+    "fr": "Contrôle de la liste de prix",
+    "de": "Preisliste prüfen",
+    "it": "Controllo del listino prezzi"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Icon (a photo replaces it)",
+    "msgid_plural": "",
+    "fr": "Icône (une photo la remplace)",
+    "de": "Symbol (ein Foto ersetzt es)",
+    "it": "Icona (una foto la sostituisce)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "people",
+    "msgid_plural": "",
+    "fr": "personnes",
+    "de": "Personen",
+    "it": "persone"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "pin",
+    "msgid_plural": "",
+    "fr": "lieu",
+    "de": "Ort",
+    "it": "luogo"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "phone",
+    "msgid_plural": "",
+    "fr": "téléphone",
+    "de": "Telefon",
+    "it": "telefono"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Columns",
+    "msgid_plural": "",
+    "fr": "Colonnes",
+    "de": "Spalten",
+    "it": "Colonne"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Price list pages",
+    "msgid_plural": "",
+    "fr": "Pages de la liste de prix",
+    "de": "Seiten der Preisliste",
+    "it": "Pagine del listino prezzi"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Nothing to preview in this language yet.",
+    "msgid_plural": "",
+    "fr": "Rien à prévisualiser dans cette langue pour l'instant.",
+    "de": "In dieser Sprache gibt es noch nichts zur Vorschau.",
+    "it": "Ancora niente da visualizzare in questa lingua."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Start of the list",
+    "msgid_plural": "",
+    "fr": "Début de la liste",
+    "de": "Anfang der Liste",
+    "it": "Inizio del listino"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "End of the list",
+    "msgid_plural": "",
+    "fr": "Fin de la liste",
+    "de": "Ende der Liste",
+    "it": "Fine del listino"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Type %d (missing)",
+    "msgid_plural": "",
+    "fr": "Type %d (introuvable)",
+    "de": "Typ %d (nicht gefunden)",
+    "it": "Tipo %d (non trovato)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "(empty)",
+    "msgid_plural": "",
+    "fr": "(vide)",
+    "de": "(leer)",
+    "it": "(vuoto)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Unsaved changes",
+    "msgid_plural": "",
+    "fr": "Modifications non enregistrées",
+    "de": "Nicht gespeicherte Änderungen",
+    "it": "Modifiche non salvate"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "All changes saved",
+    "msgid_plural": "",
+    "fr": "Modifications enregistrées",
+    "de": "Änderungen gespeichert",
+    "it": "Modifiche salvate"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Delete this block?",
+    "msgid_plural": "",
+    "fr": "Supprimer ce bloc ?",
+    "de": "Diesen Block löschen?",
+    "it": "Eliminare questo blocco?"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Delete this page?",
+    "msgid_plural": "",
+    "fr": "Supprimer cette page ?",
+    "de": "Diese Seite löschen?",
+    "it": "Eliminare questa pagina?"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Missing in",
+    "msgid_plural": "",
+    "fr": "Manque en",
+    "de": "Fehlt auf",
+    "it": "Manca in"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "%1$d page(s), %2$d included in the PDF",
+    "msgid_plural": "",
+    "fr": "%1$d page(s), dont %2$d dans le PDF",
+    "de": "%1$d Seite(n), davon %2$d im PDF",
+    "it": "%1$d pagina/e, di cui %2$d nel PDF"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Edit chapter pages",
+    "msgid_plural": "",
+    "fr": "Modifier les pages de chapitre",
+    "de": "Kapitelseiten bearbeiten",
+    "it": "Modifica le pagine dei capitoli"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "complete",
+    "msgid_plural": "",
+    "fr": "complet",
+    "de": "vollständig",
+    "it": "completo"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "incomplete",
+    "msgid_plural": "",
+    "fr": "incomplet",
+    "de": "unvollständig",
+    "it": "incompleto"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "empty",
+    "msgid_plural": "",
+    "fr": "vide",
+    "de": "leer",
+    "it": "vuoto"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Add a page",
+    "msgid_plural": "",
+    "fr": "Ajouter une page",
+    "de": "Seite hinzufügen",
+    "it": "Aggiungi una pagina"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Presentation pages printed in a chapter of the price list, before or after its content, or at the start / end of the list. Click a page to edit it. Each page is a stack of blocks; a block that no longer fits goes to the next page.",
+    "msgid_plural": "",
+    "fr": "Pages de présentation imprimées dans un chapitre de la liste de prix, avant ou après son contenu, ou au début / à la fin de la liste. Cliquez sur une page pour la modifier. Chaque page est une suite de blocs ; un bloc qui ne tient plus passe à la page suivante.",
+    "de": "Präsentationsseiten, die in einem Kapitel der Preisliste vor oder nach dessen Inhalt oder am Anfang / Ende der Liste gedruckt werden. Klicken Sie auf eine Seite, um sie zu bearbeiten. Jede Seite ist eine Folge von Blöcken; ein Block, der nicht mehr passt, kommt auf die nächste Seite.",
+    "it": "Pagine di presentazione stampate in un capitolo del listino, prima o dopo il suo contenuto, oppure all'inizio / alla fine del listino. Fate clic su una pagina per modificarla. Ogni pagina è una sequenza di blocchi; un blocco che non ci sta più passa alla pagina successiva."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Done.",
+    "msgid_plural": "",
+    "fr": "C'est fait.",
+    "de": "Erledigt.",
+    "it": "Fatto."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Choose a chapter for the new page.",
+    "msgid_plural": "",
+    "fr": "Choisissez un chapitre pour la nouvelle page.",
+    "de": "Wählen Sie ein Kapitel für die neue Seite.",
+    "it": "Scegliete un capitolo per la nuova pagina."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Place",
+    "msgid_plural": "",
+    "fr": "Place",
+    "de": "Platzierung",
+    "it": "Posizione"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Blocks",
+    "msgid_plural": "",
+    "fr": "Blocs",
+    "de": "Blöcke",
+    "it": "Blocchi"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Languages",
+    "msgid_plural": "",
+    "fr": "Langues",
+    "de": "Sprachen",
+    "it": "Lingue"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "In the PDF",
+    "msgid_plural": "",
+    "fr": "Dans le PDF",
+    "de": "Im PDF",
+    "it": "Nel PDF"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "No page yet.",
+    "msgid_plural": "",
+    "fr": "Aucune page pour l'instant.",
+    "de": "Noch keine Seite.",
+    "it": "Ancora nessuna pagina."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "after the content",
+    "msgid_plural": "",
+    "fr": "après le contenu",
+    "de": "nach dem Inhalt",
+    "it": "dopo il contenuto"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "before the content",
+    "msgid_plural": "",
+    "fr": "avant le contenu",
+    "de": "vor dem Inhalt",
+    "it": "prima del contenuto"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Click to change",
+    "msgid_plural": "",
+    "fr": "Cliquer pour changer",
+    "de": "Zum Ändern klicken",
+    "it": "Fare clic per cambiare"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Print earlier in the chapter",
+    "msgid_plural": "",
+    "fr": "Imprimer plus tôt dans le chapitre",
+    "de": "Früher im Kapitel drucken",
+    "it": "Stampa prima nel capitolo"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Print later in the chapter",
+    "msgid_plural": "",
+    "fr": "Imprimer plus loin dans le chapitre",
+    "de": "Später im Kapitel drucken",
+    "it": "Stampa dopo nel capitolo"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Languages: green = complete, orange = some texts missing, grey = empty. The start and end pages come back by default: to remove one, set « In the PDF » to No.",
+    "msgid_plural": "",
+    "fr": "Langues : vert = complet, orange = textes manquants, gris = vide. Les pages de début et de fin reviennent par défaut : pour en retirer une, mettez « Dans le PDF » sur Non.",
+    "de": "Sprachen: grün = vollständig, orange = Texte fehlen, grau = leer. Die Anfangs- und Endseiten kommen standardmässig zurück: Um eine zu entfernen, setzen Sie « Im PDF » auf Nein.",
+    "it": "Lingue: verde = completo, arancione = testi mancanti, grigio = vuoto. Le pagine di inizio e fine ritornano per impostazione predefinita: per toglierne una, impostate « Nel PDF » su No."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Create and edit",
+    "msgid_plural": "",
+    "fr": "Créer et modifier",
+    "de": "Erstellen und bearbeiten",
+    "it": "Crea e modifica"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Drag to move",
+    "msgid_plural": "",
+    "fr": "Glisser pour déplacer",
+    "de": "Zum Verschieben ziehen",
+    "it": "Trascina per spostare"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Width (consecutive blocks side by side)",
+    "msgid_plural": "",
+    "fr": "Largeur (blocs qui se suivent côte à côte)",
+    "de": "Breite (aufeinanderfolgende Blöcke nebeneinander)",
+    "it": "Larghezza (blocchi consecutivi affiancati)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Move up",
+    "msgid_plural": "",
+    "fr": "Monter",
+    "de": "Nach oben",
+    "it": "Sposta su"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Move down",
+    "msgid_plural": "",
+    "fr": "Descendre",
+    "de": "Nach unten",
+    "it": "Sposta giù"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Nothing to fill in.",
+    "msgid_plural": "",
+    "fr": "Rien à remplir.",
+    "de": "Nichts auszufüllen.",
+    "it": "Niente da compilare."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "All price list pages",
+    "msgid_plural": "",
+    "fr": "Toutes les pages de la liste de prix",
+    "de": "Alle Seiten der Preisliste",
+    "it": "Tutte le pagine del listino"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Pages created. This is the first one; the others are in the list of pages.",
+    "msgid_plural": "",
+    "fr": "Pages créées. Voici la première ; les autres sont dans la liste des pages.",
+    "de": "Seiten erstellt. Dies ist die erste; die anderen stehen in der Seitenliste.",
+    "it": "Pagine create. Questa è la prima; le altre sono nell'elenco delle pagine."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Show French alongside",
+    "msgid_plural": "",
+    "fr": "Afficher le français à côté",
+    "de": "Französisch daneben anzeigen",
+    "it": "Mostra il francese accanto"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Open all",
+    "msgid_plural": "",
+    "fr": "Tout ouvrir",
+    "de": "Alle öffnen",
+    "it": "Apri tutto"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Close all",
+    "msgid_plural": "",
+    "fr": "Tout fermer",
+    "de": "Alle schliessen",
+    "it": "Chiudi tutto"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "No block yet: add one below.",
+    "msgid_plural": "",
+    "fr": "Aucun bloc pour l'instant : ajoutez-en un ci-dessous.",
+    "de": "Noch kein Block: Fügen Sie unten einen hinzu.",
+    "it": "Ancora nessun blocco: aggiungetene uno qui sotto."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "A line starting with \"- \" becomes a bullet. An empty field is not printed. Photos, links and QR codes are the same in every language.",
+    "msgid_plural": "",
+    "fr": "Une ligne qui commence par « - » devient une puce. Un champ vide n'est pas imprimé. Photos, liens et QR codes sont les mêmes dans toutes les langues.",
+    "de": "Eine Zeile, die mit « - » beginnt, wird zum Aufzählungspunkt. Ein leeres Feld wird nicht gedruckt. Fotos, Links und QR-Codes sind in allen Sprachen gleich.",
+    "it": "Una riga che inizia con « - » diventa un punto elenco. Un campo vuoto non viene stampato. Foto, link e codici QR sono gli stessi in tutte le lingue."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "(saved version)",
+    "msgid_plural": "",
+    "fr": "(version enregistrée)",
+    "de": "(gespeicherte Version)",
+    "it": "(versione salvata)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Hide",
+    "msgid_plural": "",
+    "fr": "Masquer",
+    "de": "Ausblenden",
+    "it": "Nascondi"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Show preview",
+    "msgid_plural": "",
+    "fr": "Afficher l'aperçu",
+    "de": "Vorschau anzeigen",
+    "it": "Mostra anteprima"
   }
 ]

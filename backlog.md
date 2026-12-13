@@ -65,3 +65,11 @@ Rien n'est construit. Points connus :
 - Version italienne : la page italienne affiche la liste en français (pas de liste IT).
 - Statistiques de consultation (qui a ouvert la liste, combien de pages vues), utiles pour le suivi commercial.
 - Publication automatique à chaque changement de prix (aujourd'hui : bouton « Publish online » à relancer).
+
+## Éditeur des pages de la liste de prix : suites possibles
+
+**Idées (13 décembre 2026)**, après la refonte de l'éditeur (page « Pages de la liste de prix », une page à la fois, blocs repliés, une langue à la fois). Rien n'est construit.
+- Aperçu PDF mis à jour sans enregistrer (aperçu du brouillon envoyé en AJAX), ou enregistrement automatique.
+- Bouton « copier le français » dans une langue vide, pour partir du texte FR avant de traduire.
+- Glisser-déposer des pages dans la liste (aujourd'hui : flèches monter / descendre dans un même chapitre).
+- Même éditeur pour les « pages construites » et les tableaux de capacités, qui restent sur la page de contrôle.
