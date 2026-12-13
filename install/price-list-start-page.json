@@ -32,7 +32,6 @@
    {
     "kind": "box",
     "order": 20,
-    "half": true,
     "txt": {
      "fr": {
       "title": "Relationnel",
@@ -50,12 +49,13 @@
       "title": "People",
       "text": "Dedicated advisers who know the reality of building sites and your requirements."
      }
-    }
+    },
+    "w": 4,
+    "n": 1
    },
    {
     "kind": "box",
     "order": 30,
-    "half": true,
     "txt": {
      "fr": {
       "title": "Logistique",
@@ -73,7 +73,9 @@
       "title": "Logistics",
       "text": "The strength of the Roth Group, with local branches at the heart of every region."
      }
-    }
+    },
+    "w": 4,
+    "n": 2
    },
    {
     "kind": "map",
@@ -99,56 +101,45 @@
       "text": "",
       "sites": "Vaulruz|46.621|6.989\nGeneva|46.204|6.143\nLausanne|46.520|6.633\nSion|46.233|7.360\nDelémont|47.365|7.344\nGerlafingen|47.171|7.574\nLausen|47.471|7.761\nMalters|47.036|8.182\nZurich|47.377|8.540"
      }
-    }
+    },
+    "w": 2
    },
    {
-    "kind": "box",
+    "kind": "contact",
     "order": 50,
-    "half": true,
-    "txt": {
-     "fr": {
-      "title": "Pour vos demandes",
-      "text": "{mail}\n{phone}\n{web}"
-     },
-     "de": {
-      "title": "Für Ihre Anfragen",
-      "text": "{mail}\n{phone}\n{web}"
-     },
-     "it": {
-      "title": "Per le vostre richieste",
-      "text": "{mail}\n{phone}\n{web}"
-     },
-     "en": {
-      "title": "Your enquiries",
-      "text": "{mail}\n{phone}\n{web}"
-     }
-    }
-   },
-   {
-    "kind": "box",
-    "order": 60,
-    "half": true,
     "url": "https://app.ispag-asp.ch",
     "txt": {
      "fr": {
-      "title": "Configurateur en ligne",
-      "text": "Plans et fiches techniques de vos réservoirs.",
-      "link": "APP.ISPAG-ASP.CH"
+      "title": "Pour vos demandes",
+      "s_title": "Support",
+      "s_text": "{mail}\n{phone}\n{web}",
+      "c_title": "Configurateur app",
+      "c_text": "Plans et fiches techniques en ligne",
+      "link": "app.ispag-asp.ch"
      },
      "de": {
-      "title": "Online-Konfigurator",
-      "text": "Pläne und technische Datenblätter Ihrer Speicher.",
-      "link": "APP.ISPAG-ASP.CH"
+      "title": "Für Ihre Anfragen",
+      "s_title": "Support",
+      "s_text": "{mail}\n{phone}\n{web}",
+      "c_title": "Konfigurator-App",
+      "c_text": "Pläne und technische Datenblätter online",
+      "link": "app.ispag-asp.ch"
      },
      "it": {
-      "title": "Configuratore online",
-      "text": "Piani e schede tecniche dei vostri serbatoi.",
-      "link": "APP.ISPAG-ASP.CH"
+      "title": "Per le vostre richieste",
+      "s_title": "Assistenza",
+      "s_text": "{mail}\n{phone}\n{web}",
+      "c_title": "App configuratore",
+      "c_text": "Piani e schede tecniche online",
+      "link": "app.ispag-asp.ch"
      },
      "en": {
-      "title": "Online configurator",
-      "text": "Drawings and data sheets for your tanks.",
-      "link": "APP.ISPAG-ASP.CH"
+      "title": "Your enquiries",
+      "s_title": "Support",
+      "s_text": "{mail}\n{phone}\n{web}",
+      "c_title": "Configurator app",
+      "c_text": "Drawings and data sheets online",
+      "link": "app.ispag-asp.ch"
      }
     }
    }

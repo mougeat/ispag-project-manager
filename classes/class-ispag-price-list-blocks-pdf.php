@@ -18,29 +18,50 @@ trait ISPAG_Price_List_Blocks_PDF {
     protected function bx() { return $this->blk_x ?? $this->lMargin; }
     protected function bw() { return $this->blk_w ?? $this->usable_width(); }
 
-    /** Hauteur de deux blocs côte à côte (même hauteur pour deux encadrés). */
-    protected function pair_height(array $a, array $b) {
-        if ($a['kind'] === 'box' && $b['kind'] === 'box') return $this->box_pair_height($a, $b);
-        $this->blk_w = ($this->usable_width() - 8) / 2;
-        $h = max($this->block_height($a), $this->block_height($b));
+    /** Fraction de largeur d'un bloc : 1 (pleine), 1/2, 1/3 ou 1/4 ; seuls les blocs de PART_KINDS peuvent être partiels. */
+    protected function block_frac(array $b) {
+        $w = (int) ($b['w'] ?? 0) ?: (!empty($b['half']) ? 2 : 1);
+        return in_array($b['kind'], self::PART_KINDS, true) && in_array($w, [2, 3, 4], true) ? 1 / $w : 1.0;
+    }
+
+    /** Largeurs (mm) des blocs d'une rangée, écart de 6 mm entre eux ; une rangée incomplète s'élargit à la pleine largeur. */
+    protected function row_widths(array $row) {
+        $W = $this->usable_width();
+        $fr = array_map([$this, 'block_frac'], $row);
+        $sum = array_sum($fr);
+        $out = [];
+        foreach ($fr as $f) $out[] = ($W - 6 * (count($row) - 1)) * $f / $sum;
+        return $out;
+    }
+
+    /** Hauteur d'une rangée de blocs côte à côte : la plus haute (encadrés, cartes et contacts de la rangée prennent tous cette hauteur). */
+    protected function row_height(array $row) {
+        $h = 0;
+        foreach ($this->row_widths($row) as $i => $w) {
+            $this->blk_w = $w;
+            $h = max($h, $this->block_height($row[$i]));
+        }
         $this->blk_w = null;
         return $h;
     }
 
-    protected function draw_pair(array $a, array $b) {
-        if ($a['kind'] === 'box' && $b['kind'] === 'box') { $this->draw_box_pair($a, $b); return; }
-        $hw = ($this->usable_width() - 8) / 2;
+    /** Hauteur imposée pendant le dessin d'une rangée (null hors rangée). */
+    protected $row_h = null;
+
+    protected function draw_row(array $row) {
+        $h = $this->row_height($row);
         $y = $this->GetY();
-        $bottom = $y;
-        foreach ([[$a, $this->lMargin], [$b, $this->lMargin + $hw + 8]] as [$blk, $x]) {
+        $x = $this->lMargin;
+        foreach ($this->row_widths($row) as $i => $w) {
             $this->SetY($y);
             $this->blk_x = $x;
-            $this->blk_w = $hw;
-            $this->draw_block($blk);
-            $bottom = max($bottom, $this->GetY());
+            $this->blk_w = $w;
+            $this->row_h = $h;
+            $this->draw_block($row[$i]);
+            $x += $w + 6;
         }
-        $this->blk_x = $this->blk_w = null;
-        $this->SetY($bottom);
+        $this->blk_x = $this->blk_w = $this->row_h = null;
+        $this->SetY($y + $h);
     }
 
     /**
@@ -54,19 +75,29 @@ trait ISPAG_Price_List_Blocks_PDF {
     protected function fit_page(array $blocks) {
         $this->blocks_tight = false;
         $this->hero_img_h = 88;
+        // Rangées : blocs partiels consécutifs (1/2, 1/3, 1/4) côte à côte tant que leur total ne dépasse pas la pleine largeur
         $items = [];
-        for ($i = 0; $i < count($blocks); $i++) {
-            $b = $blocks[$i];
-            $pair = !empty($b['half']) && isset($blocks[$i + 1]) && !empty($blocks[$i + 1]['half'])
-                && in_array($b['kind'], self::HALF_KINDS, true) && in_array($blocks[$i + 1]['kind'], self::HALF_KINDS, true);
-            $items[] = $pair ? [$b, $blocks[++$i]] : [$b];
+        $row = [];
+        $sum = 0;
+        foreach ($blocks as $b) {
+            $f = $this->block_frac($b);
+            if ($f >= 1) {
+                if ($row) { $items[] = $row; $row = []; $sum = 0; }
+                $items[] = [$b];
+                continue;
+            }
+            if ($row && $sum + $f > 1.001) { $items[] = $row; $row = []; $sum = 0; }
+            $row[] = $b;
+            $sum += $f;
         }
+        if ($row) $items[] = $row;
         $avail = $this->PageBreakTrigger - 36;
         if ($this->items_height($items) <= $avail) return $items;
         // 1. encadrés côte à côte
         for ($k = count($items) - 1; $k > 0 && $this->items_height($items) > $avail; $k--) {
-            if (count($items[$k]) === 1 && count($items[$k - 1]) === 1 && in_array($items[$k][0]['kind'], self::HALF_KINDS, true) && in_array($items[$k - 1][0]['kind'], self::HALF_KINDS, true)) {
-                array_splice($items, $k - 1, 2, [[$items[$k - 1][0], $items[$k][0]]]);
+            if (count($items[$k]) === 1 && count($items[$k - 1]) === 1 && in_array($items[$k][0]['kind'], self::HALF_KINDS, true) && in_array($items[$k - 1][0]['kind'], self::HALF_KINDS, true)
+                && $this->block_frac($items[$k][0]) >= 1 && $this->block_frac($items[$k - 1][0]) >= 1) {
+                array_splice($items, $k - 1, 2, [[['w' => 2] + $items[$k - 1][0], ['w' => 2] + $items[$k][0]]]);
                 $k--;
             }
         }
@@ -89,11 +120,13 @@ trait ISPAG_Price_List_Blocks_PDF {
         return $h;
     }
 
-    /** Blocs qui peuvent se mettre côte à côte (case « demi-largeur »). */
+    /** Blocs mis côte à côte automatiquement quand la page déborde. */
     const HALF_KINDS = ['box', 'fields', 'checks', 'qr'];
+    /** Blocs qui peuvent prendre 1/2, 1/3 ou 1/4 de la largeur (choix « Largeur »). */
+    const PART_KINDS = ['box', 'fields', 'checks', 'qr', 'map', 'text', 'contact'];
 
     protected function item_height(array $it) {
-        $h = count($it) === 2 ? $this->pair_height($it[0], $it[1]) : $this->block_height($it[0]);
+        $h = count($it) > 1 || $this->block_frac($it[0]) < 1 ? $this->row_height($it) : $this->block_height($it[0]);
         return $h - ($this->blocks_tight ? 4 : 0);
     }
 
@@ -114,7 +147,7 @@ trait ISPAG_Price_List_Blocks_PDF {
                 // Place gardée pour les blocs suivants (les étapes s'étirent dans le reste de la page)
                 $this->blocks_reserve = 0;
                 for ($j = $i + 1; $j < count($items); $j++) $this->blocks_reserve += $this->item_height($items[$j]);
-                if (count($it) === 2) $this->draw_pair($it[0], $it[1]);
+                if (count($it) > 1 || $this->block_frac($it[0]) < 1) $this->draw_row($it);
                 else $this->draw_block($it[0]);
                 if ($this->blocks_tight) $this->SetY($this->GetY() - 4);
                 $this->SetTextColor(0);
@@ -151,7 +184,7 @@ trait ISPAG_Price_List_Blocks_PDF {
             case 'cards':
                 return $this->cards_height($t, ($w - 12) / 3) + 8;
             case 'box':
-                return $this->box_height($t, $w) + 8;
+                return $this->box_height($t, $w, (int) ($b['n'] ?? 0) > 0 || (int) ($b['img'] ?? 0) > 0) + 8;
             case 'steps':
                 $this->SetFont(self::FONT, '', self::FS_BODY);
                 return ($t['title'] !== '' ? 14 : 0) + ($t['intro'] !== '' ? $this->wrapped_height($t['intro'], $w * 0.6, 5.2) + 6 : 0) + 12 * count($this->lines_of($t['steps'])) + 6;
@@ -175,6 +208,8 @@ trait ISPAG_Price_List_Blocks_PDF {
                 return ($t['title'] !== '' ? $this->section_h() : 0) + 9 + $n * ($this->blocks_tight ? 7.5 : 9) + 8;
             case 'map':
                 return $this->map_height($t, $w) + 8;
+            case 'contact':
+                return $this->contact_height($t, $w) + 8;
             case 'qr':
                 $this->SetFont(self::FONT, '', self::FS_BODY);
                 return max(32, 10 + ($t['subtitle'] !== '' ? 7 : 0) + $this->wrapped_height($t['text'], $this->bw() - 40, 5)) + 8;
@@ -187,7 +222,7 @@ trait ISPAG_Price_List_Blocks_PDF {
             case 'hero':   $this->block_hero($b); break;
             case 'text':   $this->block_text($b['t']); break;
             case 'cards':  $this->block_cards($b['t']); break;
-            case 'box':    $this->block_box($b['t'], $b['url']); break;
+            case 'box':    $this->block_box($b['t'], $b['url'], null, null, null, (int) ($b['n'] ?? 0), (int) ($b['img'] ?? 0)); break;
             case 'steps':  $this->block_steps($b['t']); break;
             case 'table':  $this->block_table($b['t']); break;
             case 'photos': $this->block_photos($b); break;
@@ -196,7 +231,8 @@ trait ISPAG_Price_List_Blocks_PDF {
             case 'fields': $this->block_fields($b['t'], (int) ($b['n'] ?? 1)); break;
             case 'checks': $this->block_checks($b['t']); break;
             case 'grid':   $this->block_grid($b['t'], (int) ($b['n'] ?? 0)); break;
-            case 'map':    $this->block_map($b['t']); break;
+            case 'map':    $this->block_map($b); break;
+            case 'contact': $this->block_contact($b['t'], $b['url']); break;
         }
     }
 
@@ -225,8 +261,12 @@ trait ISPAG_Price_List_Blocks_PDF {
     /** Carte : largeur de la carte dans un bloc de largeur $w, et largeur de la colonne de texte à droite. */
     protected function map_dims($w) {
         $mw = round(($w - 16) * 0.6, 1);
-        $mh = $mw * (self::SWISS_BOX[3] - self::SWISS_BOX[2]) / ((self::SWISS_BOX[1] - self::SWISS_BOX[0]) * self::SWISS_KX);
-        return [$mw, $mh, $w - 16 - $mw - 10];
+        return [$mw, $this->map_h($mw), $w - 16 - $mw - 10];
+    }
+
+    /** Hauteur de la carte pour une largeur $mw. */
+    protected function map_h($mw) {
+        return $mw * (self::SWISS_BOX[3] - self::SWISS_BOX[2]) / ((self::SWISS_BOX[1] - self::SWISS_BOX[0]) * self::SWISS_KX);
     }
 
     /** Noms des sites en capitales, séparés par des points, découpés à la largeur $w. */
@@ -243,7 +283,16 @@ trait ISPAG_Price_List_Blocks_PDF {
         return $lines;
     }
 
+    /** Hauteur du panneau carte en colonne (titre, carte, sites dessous) de largeur $pw. */
+    protected function map_panel_height(array $t, $pw) {
+        $h = 7 + ($t['title'] !== '' ? 8 : 0) + $this->map_h($pw - 12) + 5;
+        $this->SetFont(self::FONT, '', self::FS_TABLE);
+        if ($t['text'] !== '') $h += $this->wrapped_height($t['text'], $pw - 12, 4.4) + 2;
+        return $h + 4.4 * count($this->map_site_lines($this->map_sites($t['sites']), $pw - 16)) + 6;
+    }
+
     protected function map_height(array $t, $w) {
+        if ($w < 120) return $this->map_panel_height($t, $w);           // bloc partiel : titre, carte et sites l'un sous l'autre
         [$mw, $mh, $cw] = $this->map_dims($w);
         $h = ($t['title'] !== '' ? 9 : 0);
         $this->SetFont(self::FONT, '', self::FS_BODY);
@@ -252,30 +301,14 @@ trait ISPAG_Price_List_Blocks_PDF {
         return 16 + max($mh, $h);
     }
 
-    /**
-     * Carte de la Suisse (sobre, angles droits) : encadré gris clair, contour du pays en blanc, un point rouge par site (le premier, le siège,
-     * plus gros) ; à droite, titre rouge en capitales, texte, puis les noms des sites. Les positions viennent des coordonnées saisies.
-     */
-    protected function block_map(array $t) {
-        $x = $this->bx();
-        $w = $this->bw();
-        $y = $this->GetY();
-        $h = $this->map_height($t, $w);
-        [$mw, $mh, $cw] = $this->map_dims($w);
-        $this->SetFillColor(...self::HEAD);
-        $this->SetDrawColor(...self::FRAME);
-        $this->SetLineWidth(0.4);
-        $this->rrect($x, $y, $w, $h, 3, 'FD');
-        // Carte, centrée verticalement dans l'encadré
+    /** Contour de la Suisse (blanc, filet clair) et points des sites (rouge ; le premier, le siège, plus gros et cerclé de blanc). */
+    protected function draw_swiss_map(array $sites, $mx, $my, $mw) {
         [$lo0, $lo1, $la0, $la1] = self::SWISS_BOX;
-        $mx = $x + 8;
-        $my = $y + ($h - $mh) / 2;
         $sc = $mw / (($lo1 - $lo0) * self::SWISS_KX);
         $proj = function ($lon, $lat) use ($mx, $my, $sc, $lo0, $la1) { return [$mx + ($lon - $lo0) * self::SWISS_KX * $sc, $my + ($la1 - $lat) * $sc]; };
         $k = $this->k;
-        $pts = array_chunk(array_map('floatval', explode(',', self::SWISS_OUTLINE)), 2);
         $path = '';
-        foreach ($pts as $i => [$lon, $lat]) {
+        foreach (array_chunk(array_map('floatval', explode(',', self::SWISS_OUTLINE)), 2) as $i => [$lon, $lat]) {
             [$px, $py] = $proj($lon, $lat);
             $path .= sprintf('%.2F %.2F %s ', $px * $k, ($this->h - $py) * $k, $i ? 'l' : 'm');
         }
@@ -284,37 +317,207 @@ trait ISPAG_Price_List_Blocks_PDF {
         $this->SetLineWidth(0.5);
         $this->_out($path . 'h B');
         $this->SetLineWidth(0.2);
-        $sites = $this->map_sites($t['sites']);
+        $big = max(1.4, $mw / 55);
         foreach (array_reverse($sites, true) as $i => [$name, $lat, $lon]) {       // le siège dessiné en dernier, au-dessus
             [$px, $py] = $proj($lon, $lat);
-            $r = $i === 0 ? 1.9 : 1.2;
+            $r = $i === 0 ? $big : $big * 0.63;
             if ($i === 0) { $this->SetFillColor(255, 255, 255); $this->rrect($px - $r - 0.6, $py - $r - 0.6, 2 * $r + 1.2, 2 * $r + 1.2, $r + 0.6, 'F'); }
             $this->SetFillColor(...$this->accent);
             $this->rrect($px - $r, $py - $r, 2 * $r, 2 * $r, $r, 'F');
         }
-        // Colonne de texte
-        $tx = $x + 8 + $mw + 10;
+    }
+
+    /** Combiné téléphonique (icône « call » de Material Icons, licence Apache 2.0), dans une grille de 24 unités. */
+    const PHONE_PATH = [['m', 6.62, 10.79], ['c', 8.06, 13.62, 10.38, 15.93, 13.21, 17.38], ['l', 15.41, 15.18], ['c', 15.68, 14.91, 16.08, 14.82, 16.43, 14.94], ['c', 17.55, 15.31, 18.76, 15.51, 20.00, 15.51], ['c', 20.55, 15.51, 21.00, 15.96, 21.00, 16.51], ['l', 21.00, 20.00], ['c', 21.00, 20.55, 20.55, 21.00, 20.00, 21.00], ['c', 10.61, 21.00, 3.00, 13.39, 3.00, 4.00], ['c', 3.00, 3.45, 3.45, 3.00, 4.00, 3.00], ['l', 7.50, 3.00], ['c', 8.05, 3.00, 8.50, 3.45, 8.50, 4.00], ['c', 8.50, 5.25, 8.70, 6.45, 9.07, 7.57], ['c', 9.18, 7.92, 9.10, 8.31, 8.82, 8.59], ['l', 6.62, 10.79]];
+
+    /** Dessine le combiné plein, de côté $size mm, coin haut gauche ($x, $y), dans la couleur de remplissage en cours. */
+    protected function draw_phone($x, $y, $size) {
+        $k = $this->k;
+        $u = $size / 24;
+        $P = function ($px, $py) use ($x, $y, $u, $k) { return sprintf('%.2F %.2F', ($x + $px * $u) * $k, ($this->h - ($y + $py * $u)) * $k); };
+        $op = '';
+        foreach (self::PHONE_PATH as $sg) {
+            if ($sg[0] === 'c') $op .= $P($sg[1], $sg[2]) . ' ' . $P($sg[3], $sg[4]) . ' ' . $P($sg[5], $sg[6]) . ' c ';
+            else $op .= $P($sg[1], $sg[2]) . ' ' . $sg[0] . ' ';
+        }
+        $this->_out($op . 'h f');
+    }
+
+    /** Noms des sites, filet foncé à gauche ; renvoie le y après. */
+    protected function draw_site_names(array $sites, $x, $y, $w) {
+        if (!$sites) return $y;
+        $lines = $this->map_site_lines($sites, $w - 4);
+        $this->SetDrawColor(...self::DARK);
+        $this->SetLineWidth(0.5);
+        $this->Line($x, $y, $x, $y + 4.4 * count($lines) - 1);
+        $this->SetLineWidth(0.2);
+        $this->SetFont(self::FONT, 'B', self::FS_SMALL);
+        $this->SetTextColor(...self::DARK);
+        foreach ($lines as $l) { $this->Text($x + 3, $y + 3, $l); $y += 4.4; }
+        return $y;
+    }
+
+    /** Icône rouge (sur un carré gris-bleu de 11 mm) : 'people' (personnes), 'pin' (lieu) ou 'phone' (téléphone) ; une image saisie la remplace. */
+    protected function draw_icon($kind, $x, $y, $img = 0) {
+        $this->SetFillColor(232, 236, 244);
+        $this->Rect($x, $y, 11, 11, 'F');
+        $photo = $img ? $this->photo_file($img, 11) : null;
+        if ($photo) {
+            try {
+                $d = $this->fit_image($photo['file'], 8, 8);
+                $this->Image($photo['file'], $x + (11 - $d[0]) / 2, $y + (11 - $d[1]) / 2, $d[0], $d[1], $photo['type']);
+            } catch (\Throwable $e) { /* image illisible */ }
+            if (isset($photo['tmp'])) @unlink($photo['tmp']);
+            return;
+        }
+        $k = $this->k;
+        $P = function ($px, $py) use ($x, $y, $k) { return sprintf('%.2F %.2F', ($x + $px) * $k, ($this->h - ($y + $py)) * $k); };
+        $this->SetDrawColor(...$this->accent);
+        $this->SetLineWidth(0.45);
+        if ($kind === 'phone') {
+            $this->SetFillColor(...$this->accent);
+            $this->draw_phone($x + 1.5, $y + 1.5, 8);
+        } elseif ($kind === 'pin') {
+            $this->_out($P(5.5, 9.3) . ' m ' . $P(3.8, 7.4) . ' ' . $P(3, 6.1) . ' ' . $P(3, 4.6) . ' c ' . $P(3, 3.1) . ' ' . $P(4.1, 2) . ' ' . $P(5.5, 2) . ' c '
+                . $P(6.9, 2) . ' ' . $P(8, 3.1) . ' ' . $P(8, 4.6) . ' c ' . $P(8, 6.1) . ' ' . $P(7.2, 7.4) . ' ' . $P(5.5, 9.3) . ' c h S');
+            $this->rrect($x + 4.5, $y + 3.6, 2, 2, 1, 'D');
+        } else {
+            foreach ([[3.7, 0], [7.3, 0], [5.5, 1]] as [$cx, $front]) {
+                $hy = $front ? 4.6 : 3.4;
+                $this->rrect($x + $cx - 1.1, $y + $hy - 1.1, 2.2, 2.2, 1.1, $front ? 'FD' : 'D');
+                $this->SetFillColor(232, 236, 244);
+                $by = $front ? 9.2 : 8;
+                $this->_out($P($cx - 1.9, $by) . ' m ' . $P($cx - 1.9, $hy + 1.6) . ' ' . $P($cx + 1.9, $hy + 1.6) . ' ' . $P($cx + 1.9, $by) . ' c ' . ($front ? 'h B' : 'S'));
+            }
+        }
+        $this->SetLineWidth(0.2);
+    }
+
+    /**
+     * Carte de la Suisse (sobre, angles droits). Pleine largeur : carte à gauche, titre, texte et sites à droite. Bloc partiel (1/2, 1/3) :
+     * titre, carte, texte et sites l'un sous l'autre. Les positions des points viennent des coordonnées saisies.
+     */
+    protected function block_map(array $b) {
+        $t = $b['t'];
+        $x = $this->bx();
+        $w = $this->bw();
+        $y = $this->GetY();
+        $h = $this->row_h !== null ? $this->row_h - 8 : $this->map_height($t, $w);
+        $sites = $this->map_sites($t['sites']);
+        if ($w < 120) {
+            $px = $x;
+            $pw = $w;
+            $this->SetFillColor(...self::HEAD);
+            $this->SetDrawColor(...self::FRAME);
+            $this->SetLineWidth(0.4);
+            $this->rrect($px, $y, $pw, $h, 3, 'FD');
+            $this->SetLineWidth(0.2);
+            $ty = $y + 7;
+            if ($t['title'] !== '') {
+                $this->SetFont(self::FONT, 'B', self::FS_TABLE);
+                $this->SetTextColor(...$this->accent);
+                $this->Text($px + 6, $ty + 3, $this->cleanStr(mb_strtoupper($this->built_vars($t['title']), 'UTF-8')));
+                $ty += 8;
+            }
+            $this->draw_swiss_map($sites, $px + 6, $ty, $pw - 12);
+            $ty += $this->map_h($pw - 12) + 5;
+            if ($t['text'] !== '') {
+                $this->SetFont(self::FONT, '', self::FS_TABLE);
+                $ty = $this->draw_wrapped($t['text'], $px + 6, $ty, $pw - 12, 4.4, $y + $h, self::DARK) + 2;
+            }
+            $this->draw_site_names($sites, $px + 6, $ty, $pw - 12);
+        } else {
+            [$mw, $mh, $cw] = $this->map_dims($w);
+            $this->SetFillColor(...self::HEAD);
+            $this->SetDrawColor(...self::FRAME);
+            $this->SetLineWidth(0.4);
+            $this->rrect($x, $y, $w, $h, 3, 'FD');
+            $this->draw_swiss_map($sites, $x + 8, $y + ($h - $mh) / 2, $mw);
+            $tx = $x + 8 + $mw + 10;
+            $ty = $y + 8;
+            if ($t['title'] !== '') {
+                $this->SetFont(self::FONT, 'B', self::FS_BODY);
+                $this->SetTextColor(...$this->accent);
+                $this->Text($tx, $ty + 3.6, $this->cleanStr(mb_strtoupper($this->built_vars($t['title']), 'UTF-8')));
+                $ty += 9;
+            }
+            if ($t['text'] !== '') {
+                $this->SetFont(self::FONT, '', self::FS_BODY);
+                $ty = $this->draw_wrapped($t['text'], $tx, $ty, $cw, 5, $y + $h, self::DARK) + 4;
+            }
+            $this->draw_site_names($sites, $tx, $ty, $cw);
+        }
+        $this->SetTextColor(0);
+        $this->SetDrawColor(...self::LINE);
+        $this->SetY($y + $h + 8);
+    }
+
+    /** Contact : icône de téléphone (cercle gris) à gauche, encadré à droite avec son titre et deux cartes (support, configurateur). */
+    protected function contact_height(array $t, $w) {
+        $cw = ($w - 40 - 16 - 6) / 2;
+        $this->SetFont(self::FONT, '', self::FS_BODY);
+        $inner = 0;
+        foreach ([['s_title', 's_text', ''], ['c_title', 'c_text', 'link']] as [$kt, $kx, $kl]) {
+            $hh = 6 + ($t[$kt] !== '' ? 7 : 0) + $this->wrapped_height($t[$kx], $cw - 10, 5) + ($kl !== '' && $t[$kl] !== '' ? 7 : 0) + 4;
+            $inner = max($inner, $hh);
+        }
+        return max(34, 8 + ($t['title'] !== '' ? 10 : 0) + $inner + 8);
+    }
+
+    protected function block_contact(array $t, $url) {
+        $x = $this->bx();
+        $w = $this->bw();
+        $y = $this->GetY();
+        $h = $this->row_h !== null ? $this->row_h - 8 : $this->contact_height($t, $w);
+        // Icône : cercle gris et combiné téléphonique
+        $r = 14;
+        $cx = $x + 16;
+        $cy = $y + $h / 2;
+        $this->SetDrawColor(...self::MID);
+        $this->SetLineWidth(0.9);
+        $this->rrect($cx - $r, $cy - $r, 2 * $r, 2 * $r, $r, 'D');
+        $this->SetLineWidth(0.2);
+        $this->SetFillColor(...self::MID);
+        $this->draw_phone($cx - 8, $cy - 8, 16);
+        // Encadré
+        $bx = $x + 40;
+        $bw = $w - 40;
+        $this->SetFillColor(...self::HEAD);
+        $this->SetDrawColor(...self::FRAME);
+        $this->SetLineWidth(0.4);
+        $this->rrect($bx, $y, $bw, $h, 3, 'FD');
         $ty = $y + 8;
         if ($t['title'] !== '') {
-            $this->SetFont(self::FONT, 'B', self::FS_BODY);
-            $this->SetTextColor(...$this->accent);
-            $this->Text($tx, $ty + 3.6, $this->cleanStr(mb_strtoupper($this->built_vars($t['title']), 'UTF-8')));
-            $ty += 9;
-        }
-        if ($t['text'] !== '') {
-            $this->SetFont(self::FONT, '', self::FS_BODY);
-            $ty = $this->draw_wrapped($t['text'], $tx, $ty, $cw, 5, $y + $h, self::DARK) + 4;
-        }
-        if ($sites) {
-            $this->SetDrawColor(...self::DARK);
-            $this->SetLineWidth(0.5);
-            $lines = $this->map_site_lines($sites, $cw - 4);
-            $this->Line($tx, $ty, $tx, $ty + 4.4 * count($lines) - 1);
-            $this->SetLineWidth(0.2);
-            $this->SetFont(self::FONT, 'B', self::FS_SMALL);
+            $this->SetFont(self::FONT, 'B', self::FS_SUBTITLE);
             $this->SetTextColor(...self::DARK);
-            foreach ($lines as $l) { $this->Text($tx + 3, $ty + 3, $l); $ty += 4.4; }
+            $this->Text($bx + 8, $ty + 3, $this->cleanStr(mb_strtoupper($this->built_vars($t['title']), 'UTF-8')));
+            $ty += 10;
         }
+        $cw = ($bw - 16 - 6) / 2;
+        $ch = $y + $h - 8 - $ty;
+        foreach ([['s_title', 's_text', '', $bx + 8], ['c_title', 'c_text', 'link', $bx + 8 + $cw + 6]] as [$kt, $kx, $kl, $cx0]) {
+            $this->SetFillColor(255, 255, 255);
+            $this->SetDrawColor(...self::FRAME);
+            $this->SetLineWidth(0.3);
+            $this->rrect($cx0, $ty, $cw, $ch, 2, 'FD');
+            $yy = $ty + 6;
+            if ($t[$kt] !== '') {
+                $this->SetFont(self::FONT, 'B', self::FS_SMALL);
+                $this->SetTextColor(...self::MID);
+                $this->Text($cx0 + 5, $yy + 2, $this->cleanStr(mb_strtoupper($this->built_vars($t[$kt]), 'UTF-8')));
+                $yy += 7;
+            }
+            $this->SetFont(self::FONT, 'B', self::FS_BODY);
+            $yy = $this->draw_wrapped($t[$kx], $cx0 + 5, $yy, $cw - 10, 5, $ty + $ch, self::DARK);
+            if ($kl !== '' && $t[$kl] !== '') {
+                $this->SetFont(self::FONT, 'B', self::FS_BODY);
+                $this->SetTextColor(...self::DARK);
+                $label = $this->cleanStr($this->built_vars($t[$kl]));
+                $this->Text($cx0 + 5, $yy + 4, $label);
+                if ($url !== '') $this->Link($cx0 + 5, $yy, $this->GetStringWidth($label), 5, $url);
+            }
+        }
+        $this->SetLineWidth(0.2);
         $this->SetTextColor(0);
         $this->SetDrawColor(...self::LINE);
         $this->SetY($y + $h + 8);
@@ -436,39 +639,29 @@ trait ISPAG_Price_List_Blocks_PDF {
     }
 
     /** Hauteur d'un encadré de largeur $w. */
-    protected function box_height(array $t, $w) {
+    protected function box_height(array $t, $w, $icon = false) {
         $this->SetFont(self::FONT, 'B', self::FS_SUBTITLE);
         $th = $t['title'] !== '' ? 3 + 5.6 * count($this->wrap_plain($this->cleanStr($this->built_vars($t['title'])), $w - 16)) : 0;
         $this->SetFont(self::FONT, '', self::FS_BODY);
-        return 8 + $th + $this->wrapped_height($t['text'], $w - 16, 5) + (($t['link'] !== '') ? 12 : 0) + 6;
-    }
-
-    protected function box_pair_height(array $a, array $b) {
-        $hw = ($this->usable_width() - 6) / 2;
-        return max($this->box_height($a['t'], $hw), $this->box_height($b['t'], $hw)) + 8;
-    }
-
-    protected function draw_box_pair(array $a, array $b) {
-        $hw = ($this->usable_width() - 6) / 2;
-        $y = $this->GetY();
-        $h = $this->box_pair_height($a, $b) - 8;
-        $this->block_box($a['t'], $a['url'], $this->lMargin, $hw, $h);
-        $this->SetY($y);
-        $this->block_box($b['t'], $b['url'], $this->lMargin + $hw + 6, $hw, $h);
+        return 8 + ($icon ? 15 : 0) + $th + $this->wrapped_height($t['text'], $w - 16, 5) + (($t['link'] !== '') ? 12 : 0) + 6;
     }
 
     /** Encadré gris clair : titre rouge, texte (puces possibles), lien encadré cliquable si une adresse est saisie. */
-    protected function block_box(array $t, $url, $x = null, $w = null, $h = null) {
+    protected function block_box(array $t, $url, $x = null, $w = null, $h = null, $icon = 0, $img = 0) {
         $x = $x ?? $this->bx();
         $w = $w ?? $this->bw();
         $y = $this->GetY();
-        $h = $h ?? $this->box_height($t, $w);
+        $h = $h ?? ($this->row_h !== null ? $this->row_h - 8 : $this->box_height($t, $w, $icon > 0 || $img > 0));
         $this->SetFillColor(...self::HEAD);
         $this->SetDrawColor(...self::FRAME);
         $this->SetLineWidth(0.4);
         $this->rrect($x, $y, $w, $h, 3, 'FD');
         $this->SetLineWidth(0.2);
         $ty = $y + 8;
+        if ($icon > 0 || $img > 0) {                                       // icône (personnes, lieu, téléphone) ou image saisie
+            $this->draw_icon([1 => 'people', 2 => 'pin', 3 => 'phone'][$icon] ?? 'people', $x + 8, $y + 6, $img);
+            $ty += 15;
+        }
         if ($t['title'] !== '') {
             $this->SetFont(self::FONT, 'B', self::FS_SUBTITLE);
             $this->SetTextColor(...$this->accent);

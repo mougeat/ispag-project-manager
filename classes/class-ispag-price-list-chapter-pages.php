@@ -23,6 +23,9 @@ class ISPAG_Price_List_Chapter_Pages {
     const END = -1;                 // « chapitre » spécial : fin de la liste, juste avant les CGV (formulaire de demande d'offre)
     const START = -2;               // « chapitre » spécial : début de la liste, juste après le sommaire (page « À vos côtés »)
     const HALF_KINDS = ['box', 'fields', 'checks', 'qr'];
+    /** Blocs qui peuvent prendre une partie de la largeur (1/2, 1/3, 1/4) : mêmes que ISPAG_Price_List_Blocks_PDF::PART_KINDS. */
+    const PART_KINDS = ['box', 'fields', 'checks', 'qr', 'map', 'text', 'contact'];
+    const WIDTHS = [1 => '1', 2 => '1/2', 3 => '1/3', 4 => '1/4'];
 
     /** Types de blocs : textes saisis par langue (clé => [libellé, lignes]), images, lien. */
     public static function kinds() {
@@ -41,7 +44,7 @@ class ISPAG_Price_List_Chapter_Pages {
                 'c2_title' => [__('Card 2 title', 'creation-reservoir'), 1], 'c2_text' => [__('Card 2 text', 'creation-reservoir'), 3],
                 'c3_title' => [__('Card 3 title', 'creation-reservoir'), 1], 'c3_text' => [__('Card 3 text', 'creation-reservoir'), 3],
             ]],
-            'box' => ['label' => __('Box (title, text, link)', 'creation-reservoir'), 'img' => 0, 'url' => true, 'txt' => [
+            'box' => ['label' => __('Box (title, text, link)', 'creation-reservoir'), 'img' => 1, 'url' => true, 'n' => __('Icon (0 none, 1 people, 2 pin, 3 phone; a photo replaces it)', 'creation-reservoir'), 'txt' => [
                 'title' => [__('Title', 'creation-reservoir'), 1],
                 'text'  => [__('Text', 'creation-reservoir'), 4],
                 'link'  => [__('Link text (framed, needs the link address)', 'creation-reservoir'), 1],
@@ -76,8 +79,16 @@ class ISPAG_Price_List_Chapter_Pages {
             ]],
             'map' => ['label' => __('Map of Switzerland with sites', 'creation-reservoir'), 'img' => 0, 'url' => false, 'txt' => [
                 'title' => [__('Title (red)', 'creation-reservoir'), 1],
-                'text'  => [__('Text beside the map', 'creation-reservoir'), 3],
+                'text'  => [__('Text with the map', 'creation-reservoir'), 3],
                 'sites' => [__('Sites, one per line: name|latitude|longitude (first line = head office, bigger dot)', 'creation-reservoir'), 6],
+            ]],
+            'contact' => ['label' => __('Contact (phone icon, two cards)', 'creation-reservoir'), 'img' => 0, 'url' => true, 'txt' => [
+                'title'   => [__('Title', 'creation-reservoir'), 1],
+                's_title' => [__('Left card title', 'creation-reservoir'), 1],
+                's_text'  => [__('Left card text ({mail}, {phone}, {web} allowed)', 'creation-reservoir'), 3],
+                'c_title' => [__('Right card title', 'creation-reservoir'), 1],
+                'c_text'  => [__('Right card text', 'creation-reservoir'), 2],
+                'link'    => [__('Link text (needs the link address)', 'creation-reservoir'), 1],
             ]],
             'grid' => ['label' => __('Form: table to fill in', 'creation-reservoir'), 'img' => 0, 'url' => false, 'n' => __('Empty rows added', 'creation-reservoir'), 'txt' => [
                 'title' => [__('Section title', 'creation-reservoir'), 1],
@@ -95,6 +106,7 @@ class ISPAG_Price_List_Chapter_Pages {
         'photos' => [], 'qr' => ['title', 'subtitle', 'text'],
         'heading' => ['title', 'text'], 'fields' => ['title', 'lines'], 'checks' => ['title', 'lines'], 'grid' => ['title', 'head', 'rows'],
         'map' => ['title', 'text', 'sites'],
+        'contact' => ['title', 's_title', 's_text', 'c_title', 'c_text', 'link'],
     ];
 
     public static function init() {
@@ -136,7 +148,7 @@ class ISPAG_Price_List_Chapter_Pages {
             $img = (int) ($b['img'] ?? 0);
             $img2 = (int) ($b['img2'] ?? 0);
             if (!array_filter($t, 'strlen') && !$img && !$img2) continue;
-            $out[] = ['kind' => $kind, 'img' => $img, 'img2' => $img2, 'url' => (string) ($b['url'] ?? ''), 'half' => !empty($b['half']), 'n' => (int) ($b['n'] ?? 0), 't' => $t];
+            $out[] = ['kind' => $kind, 'img' => $img, 'img2' => $img2, 'url' => (string) ($b['url'] ?? ''), 'half' => !empty($b['half']), 'w' => self::width_of($b), 'n' => (int) ($b['n'] ?? 0), 't' => $t];
         }
         return $out;
     }
@@ -155,12 +167,18 @@ class ISPAG_Price_List_Chapter_Pages {
         return $out;
     }
 
+    /** Largeur d'un bloc : 1 (pleine), 2 (1/2), 3 (1/3) ou 4 (1/4) ; l'ancienne case « demi-largeur » vaut 1/2. */
+    public static function width_of(array $b) {
+        $w = (int) ($b['w'] ?? 0) ?: (!empty($b['half']) ? 2 : 1);
+        return in_array((string) ($b['kind'] ?? ''), self::PART_KINDS, true) && isset(self::WIDTHS[$w]) ? $w : 1;
+    }
+
     /** Bloc propre à partir du formulaire ; null si le type est inconnu. */
     public static function sanitize_block(array $in) {
         $kind = (string) ($in['kind'] ?? '');
         if (!isset(self::TEXT_KEYS[$kind])) return null;
         $b = ['kind' => $kind, 'order' => (int) ($in['order'] ?? 0), 'img' => absint($in['img'] ?? 0), 'img2' => absint($in['img2'] ?? 0),
-              'url' => esc_url_raw(trim((string) ($in['url'] ?? ''))), 'half' => !empty($in['half']), 'n' => max(0, min(20, (int) ($in['n'] ?? 0))), 'txt' => []];
+              'url' => esc_url_raw(trim((string) ($in['url'] ?? ''))), 'half' => false, 'w' => self::width_of($in), 'n' => max(0, min(20, (int) ($in['n'] ?? 0))), 'txt' => []];
         foreach (array_keys(self::LANGS) as $l) {
             foreach (self::TEXT_KEYS[$kind] as $k) {
                 // sanitize_textarea_field écrit « < » en « &lt; » : on garde le caractère (le texte est toujours échappé à l'affichage)
@@ -307,7 +325,12 @@ class ISPAG_Price_List_Chapter_Pages {
         if ($def['img'] >= 1) echo self::img_field($name . '[img]', (int) ($b['img'] ?? 0), $def['img'] === 2 ? __('Photo 1', 'creation-reservoir') : __('Photo', 'creation-reservoir'));
         if ($def['img'] >= 2) echo self::img_field($name . '[img2]', (int) ($b['img2'] ?? 0), __('Photo 2', 'creation-reservoir'));
         if (!empty($def['n'])) echo esc_html($def['n']) . ' <input type="number" min="0" max="20" style="width:56px" name="' . esc_attr($name) . '[n]" value="' . esc_attr((string) (int) ($b['n'] ?? 0)) . '"> &nbsp; ';
-        if (in_array($kind, self::HALF_KINDS, true)) echo '<label><input type="checkbox" name="' . esc_attr($name) . '[half]" value="1"' . (!empty($b['half']) ? ' checked' : '') . '> ' . esc_html__('Half width (two blocks side by side)', 'creation-reservoir') . '</label> &nbsp; ';
+        if (in_array($kind, self::PART_KINDS, true)) {           // largeur : blocs partiels consécutifs imprimés côte à côte
+            $cur = self::width_of($b);
+            echo esc_html__('Width', 'creation-reservoir') . ' <select name="' . esc_attr($name) . '[w]">';
+            foreach (self::WIDTHS as $wv => $wl) echo '<option value="' . $wv . '"' . selected($cur, $wv, false) . '>' . esc_html($wv === 1 ? __('full', 'creation-reservoir') : $wl) . '</option>';
+            echo '</select> <span class="description">' . esc_html__('(consecutive blocks side by side)', 'creation-reservoir') . '</span> &nbsp; ';
+        }
         if ($def['url']) echo esc_html__('Link address', 'creation-reservoir') . ' <input type="url" class="regular-text" name="' . esc_attr($name) . '[url]" value="' . esc_attr((string) ($b['url'] ?? '')) . '" placeholder="https://"> ';
         echo '<label style="color:#b32d2e"><input type="checkbox" name="' . esc_attr($name) . '[delete]" value="1"> ' . esc_html__('Delete this block', 'creation-reservoir') . '</label></p>';
         if ($def['txt']) {
