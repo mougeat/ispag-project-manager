@@ -44,7 +44,8 @@ class ISPAG_Price_List_Chapter_Pages {
                 'c2_title' => [__('Card 2 title', 'creation-reservoir'), 1], 'c2_text' => [__('Card 2 text', 'creation-reservoir'), 3],
                 'c3_title' => [__('Card 3 title', 'creation-reservoir'), 1], 'c3_text' => [__('Card 3 text', 'creation-reservoir'), 3],
             ]],
-            'box' => ['label' => __('Box (title, text, link)', 'creation-reservoir'), 'img' => 1, 'url' => true, 'n' => __('Icon (0 none, 1 people, 2 pin, 3 phone; a photo replaces it)', 'creation-reservoir'), 'txt' => [
+            'box' => ['label' => __('Box (title, text, link)', 'creation-reservoir'), 'img' => 1, 'url' => true, 'n' => __('Icon (a photo replaces it)', 'creation-reservoir'),
+                'n_opts' => [0 => __('none', 'creation-reservoir'), 1 => __('people', 'creation-reservoir'), 2 => __('pin', 'creation-reservoir'), 3 => __('phone', 'creation-reservoir')], 'txt' => [
                 'title' => [__('Title', 'creation-reservoir'), 1],
                 'text'  => [__('Text', 'creation-reservoir'), 4],
                 'link'  => [__('Link text (framed, needs the link address)', 'creation-reservoir'), 1],
@@ -69,7 +70,7 @@ class ISPAG_Price_List_Chapter_Pages {
                 'title' => [__('Title', 'creation-reservoir'), 1],
                 'text'  => [__('Contact line ({mail}, {phone} allowed)', 'creation-reservoir'), 1],
             ]],
-            'fields' => ['label' => __('Form: fields to fill in', 'creation-reservoir'), 'img' => 0, 'url' => false, 'n' => __('Columns (1 to 3)', 'creation-reservoir'), 'txt' => [
+            'fields' => ['label' => __('Form: fields to fill in', 'creation-reservoir'), 'img' => 0, 'url' => false, 'n' => __('Columns', 'creation-reservoir'), 'n_opts' => [1 => '1', 2 => '2', 3 => '3'], 'txt' => [
                 'title' => [__('Section title', 'creation-reservoir'), 1],
                 'lines' => [__('Fields, one per line: label|unit', 'creation-reservoir'), 4],
             ]],
@@ -112,6 +113,9 @@ class ISPAG_Price_List_Chapter_Pages {
     public static function init() {
         add_action('admin_post_' . self::ACTION, [self::class, 'handle_save']);
         add_action('admin_post_' . self::ACTION_PREVIEW, [self::class, 'handle_preview']);
+        add_action('admin_post_' . self::ACTION_OP, [self::class, 'handle_op']);
+        add_action('admin_menu', [self::class, 'admin_menu'], 21);
+        add_action('admin_enqueue_scripts', [self::class, 'enqueue']);
     }
 
     // ------------------------------------------------------------------ Données
@@ -227,50 +231,148 @@ class ISPAG_Price_List_Chapter_Pages {
         return $out;
     }
 
-    // ------------------------------------------------------------------ Enregistrement et aperçu
+    // ------------------------------------------------------------------ Enregistrement, actions et aperçu
+
+    /**
+     * Éditeur repensé (demande de Cyril, 13.12.2026 : blocs énormes, page très longue, navigation pénible) : page d'administration à part
+     * « Price list pages » = liste des pages (une ligne par page), puis édition d'UNE page à la fois ; blocs repliés sur une ligne, déplacés
+     * par glisser-déposer, une langue affichée à la fois (français à côté en option), ajout de bloc immédiat, aperçu PDF à droite.
+     */
+    const PAGE = 'ispag-price-list-pages';
+    const ACTION_OP = 'ispag_price_list_chapter_pages_op';
+
+    public static function admin_menu() {
+        $title = __('Price list pages', 'creation-reservoir');
+        add_submenu_page(ISPAG_Settings::PAGE, $title, $title, 'manage_options', self::PAGE, [self::class, 'render_page']);
+    }
+
+    public static function list_url(array $args = []) {
+        return add_query_arg(['page' => self::PAGE] + $args, admin_url('admin.php'));
+    }
+
+    public static function edit_url($i, array $args = []) {
+        return self::list_url(['edit' => (int) $i] + $args);
+    }
+
+    private static function deny() {
+        wp_die(esc_html__('Access denied', 'creation-reservoir'), '', ['response' => 403]);
+    }
+
+    private static function clean_type($v) {
+        $t = (int) $v;
+        return ($t === self::END || $t === self::START) ? $t : max(0, $t);
+    }
+
+    private static function store(array $pages) {
+        update_option(self::OPTION, array_values($pages), false);
+    }
+
+    /** Une page à partir du formulaire d'édition ; l'ordre des blocs est celui de l'écran (glisser-déposer). */
+    public static function page_from_form(array $p, array $old = []) {
+        $type = self::clean_type($p['type'] ?? ($old['type'] ?? 0)) ?: (int) ($old['type'] ?? 0);
+        $blocks = [];
+        foreach ((array) ($p['blocks'] ?? []) as $b) {
+            if (!is_array($b)) continue;
+            $clean = self::sanitize_block($b);
+            if (!$clean) continue;
+            $clean['order'] = (count($blocks) + 1) * 10;
+            $blocks[] = $clean;
+        }
+        return ['type' => $type, 'where' => (($p['where'] ?? '') === 'after') ? 'after' : 'before',
+                'order' => (int) ($p['order'] ?? ($old['order'] ?? 0)), 'on' => !empty($p['on']), 'blocks' => $blocks];
+    }
+
+    /** Pages de départ proposées à la création (« Start from »). */
+    private static function seeds() {
+        return [
+            'custom_tanks' => [__('the custom tank pages of the 2026 price list (6 pages, texts to check, no photos)', 'creation-reservoir'), 'seed_custom_tanks'],
+            'quote_form'   => [__('the offer request form (1 page)', 'creation-reservoir'), 'seed_quote_form'],
+            'start_page'   => [__('the "By your side" page with the map of sites (1 page)', 'creation-reservoir'), 'seed_start_page'],
+        ];
+    }
 
     public static function handle_save() {
-        if (!current_user_can('manage_options') || !wp_verify_nonce($_POST['_wpnonce'] ?? '', self::ACTION)) {
-            wp_die(esc_html__('Access denied', 'creation-reservoir'), '', ['response' => 403]);
-        }
-        $in = isset($_POST['cp']) && is_array($_POST['cp']) ? wp_unslash($_POST['cp']) : [];
-        $pages = [];
-        foreach ($in as $p) {
-            if (!is_array($p) || !empty($p['delete'])) continue;
-            $type = (int) ($p['type'] ?? 0);
-            if ($type !== self::END && $type !== self::START) $type = max(0, $type);
-            if (!$type) continue;                                        // nouvelle page sans type : ignorée
-            if (($p['seed'] ?? '') === 'custom_tanks') {                 // nouvelle page « à partir de » : les 6 pages du V02 pour ce type
-                foreach (self::seed_custom_tanks() as $sp) $pages[] = ['type' => $type] + $sp;
-                continue;
+        if (!current_user_can('manage_options') || !wp_verify_nonce($_POST['_wpnonce'] ?? '', self::ACTION)) self::deny();
+        $all = self::all();
+        $lang = sanitize_key($_POST['lang'] ?? 'fr');
+        if (!isset(self::LANGS[$lang])) $lang = 'fr';
+
+        if (($_POST['mode'] ?? '') === 'create') {                    // nouvelle page (vide ou « à partir de ») : ajoutée puis ouverte
+            $type = self::clean_type($_POST['type'] ?? 0);
+            if (!$type) { wp_safe_redirect(self::list_url(['cp_err' => 'type'])); exit; }
+            $seed = (string) ($_POST['seed'] ?? '');
+            $seeds = self::seeds();
+            $new = [];
+            if (isset($seeds[$seed])) {
+                foreach (call_user_func([self::class, $seeds[$seed][1]]) as $sp) $new[] = ['type' => $type] + $sp;
             }
-            if (($p['seed'] ?? '') === 'quote_form') {                   // formulaire de demande d'offre
-                foreach (self::seed_quote_form() as $sp) $pages[] = ['type' => $type] + $sp;
-                continue;
-            }
-            if (($p['seed'] ?? '') === 'start_page') {                   // page « À vos côtés »
-                foreach (self::seed_start_page() as $sp) $pages[] = ['type' => $type] + $sp;
-                continue;
-            }
-            $blocks = [];
-            foreach ((array) ($p['blocks'] ?? []) as $b) {
-                if (!is_array($b) || !empty($b['delete'])) continue;
-                $clean = self::sanitize_block($b);
-                if ($clean) $blocks[] = $clean;
-            }
-            $add = (string) ($p['add'] ?? '');                          // « Add a block » : bloc vide ajouté à la fin
-            if (isset(self::TEXT_KEYS[$add])) {
+            if (!$new) {
                 $max = 0;
-                foreach ($blocks as $b) $max = max($max, (int) $b['order']);
-                $blocks[] = ['kind' => $add, 'order' => $max + 10, 'img' => 0, 'img2' => 0, 'url' => '', 'n' => 0, 'txt' => []];
+                foreach ($all as $p) if ((int) ($p['type'] ?? 0) === $type) $max = max($max, (int) ($p['order'] ?? 0));
+                $new[] = ['type' => $type, 'where' => (($_POST['where'] ?? '') === 'after') ? 'after' : 'before', 'order' => $max + 10, 'on' => true, 'blocks' => []];
             }
-            usort($blocks, function ($a, $b) { return $a['order'] <=> $b['order']; });
-            $pages[] = ['type' => $type, 'where' => (($p['where'] ?? '') === 'after') ? 'after' : 'before', 'order' => (int) ($p['order'] ?? 0),
-                        'on' => !empty($p['on']), 'blocks' => $blocks];
+            $first = count($all);
+            self::store(array_merge($all, $new));
+            wp_safe_redirect(self::edit_url($first, ['cp_saved' => count($new) > 1 ? 'many' : 'new']));
+            exit;
         }
-        update_option(self::OPTION, $pages, false);
-        wp_safe_redirect(add_query_arg(['page' => ISPAG_Price_List_Check::PAGE, 'cp_saved' => 1], admin_url('admin.php')) . '#ispag-cp');
+
+        $i = (int) ($_POST['i'] ?? -1);
+        if (!isset($all[$i])) { wp_safe_redirect(self::list_url()); exit; }
+        $in = isset($_POST['cp']) && is_array($_POST['cp']) ? wp_unslash($_POST['cp']) : [];
+        $all[$i] = self::page_from_form($in, $all[$i]);
+        self::store($all);
+        wp_safe_redirect(self::edit_url($i, ['cp_saved' => 1, 'lang' => $lang]));
         exit;
+    }
+
+    public static function op_url($op, $i) {
+        return wp_nonce_url(add_query_arg(['action' => self::ACTION_OP, 'op' => $op, 'i' => (int) $i], admin_url('admin-post.php')), self::ACTION_OP);
+    }
+
+    /** Actions de la liste : inclure / exclure, monter, descendre, dupliquer, supprimer. */
+    public static function handle_op() {
+        if (!current_user_can('manage_options') || !wp_verify_nonce($_GET['_wpnonce'] ?? '', self::ACTION_OP)) self::deny();
+        $all = self::apply_op(self::all(), sanitize_key($_GET['op'] ?? ''), (int) ($_GET['i'] ?? -1));
+        if ($all !== null) self::store($all);
+        wp_safe_redirect(self::list_url($all !== null ? ['cp_done' => sanitize_key($_GET['op'] ?? '')] : []));
+        exit;
+    }
+
+    /** Logique pure des actions de la liste (testable sans WordPress) ; null si rien à faire. */
+    public static function apply_op(array $all, $op, $i) {
+        if (!isset($all[$i])) return null;
+        $type = (int) ($all[$i]['type'] ?? 0);
+        switch ($op) {
+            case 'toggle':
+                $all[$i]['on'] = empty($all[$i]['on']);
+                return $all;
+            case 'duplicate':
+                array_splice($all, $i + 1, 0, [$all[$i]]);
+                return $all;
+            case 'delete':
+                // Début / fin de liste : la page de départ revient d'elle-même s'il n'en reste aucune, donc on l'exclut au lieu de la supprimer
+                if ($type === self::START || $type === self::END) {
+                    $same = 0;
+                    foreach ($all as $p) if ((int) ($p['type'] ?? 0) === $type) $same++;
+                    if ($same <= 1) { $all[$i]['on'] = false; return $all; }
+                }
+                array_splice($all, $i, 1);
+                return $all;
+            case 'up':
+            case 'down':
+                $where = (string) ($all[$i]['where'] ?? 'before');
+                $group = [];                                             // pages du même chapitre à la même place, dans l'ordre d'impression
+                foreach ($all as $k => $p) if ((int) ($p['type'] ?? 0) === $type && (string) ($p['where'] ?? 'before') === $where) $group[] = $k;
+                usort($group, function ($a, $b) use ($all) { return [(int) ($all[$a]['order'] ?? 0), $a] <=> [(int) ($all[$b]['order'] ?? 0), $b]; });
+                $pos = array_search($i, $group, true);
+                $to = $op === 'up' ? $pos - 1 : $pos + 1;
+                if (!isset($group[$to])) return null;
+                [$group[$pos], $group[$to]] = [$group[$to], $group[$pos]];
+                foreach ($group as $n => $k) $all[$k]['order'] = ($n + 1) * 10;
+                return $all;
+        }
+        return null;
     }
 
     public static function preview_url($i, $lang) {
@@ -279,15 +381,15 @@ class ISPAG_Price_List_Chapter_Pages {
 
     /** Aperçu PDF d'une page enregistrée (i), dans une des quatre langues de saisie. */
     public static function handle_preview() {
-        if (!current_user_can('manage_options') || !wp_verify_nonce($_GET['_wpnonce'] ?? '', self::ACTION_PREVIEW)) {
-            wp_die(esc_html__('Access denied', 'creation-reservoir'), '', ['response' => 403]);
-        }
+        if (!current_user_can('manage_options') || !wp_verify_nonce($_GET['_wpnonce'] ?? '', self::ACTION_PREVIEW)) self::deny();
         $lang = sanitize_key($_GET['lang'] ?? 'fr');
         if (!isset(self::LANGS[$lang])) $lang = 'fr';
         $all = self::all();
         $i = (int) ($_GET['i'] ?? -1);
         $blocks = isset($all[$i]) ? self::resolve($all[$i], $lang) : [];
-        if (!$blocks) wp_die(esc_html__('Nothing to preview.', 'creation-reservoir'), '', ['response' => 404]);
+        if (!$blocks) {
+            wp_die('<p style="font-family:sans-serif;color:#646970">' . esc_html__('Nothing to preview in this language yet.', 'creation-reservoir') . '</p>', '', ['response' => 200]);
+        }
         $pdf = ISPAG_Price_List_Catalog_PDF::preview_chapter_pages([$blocks], $lang, ISPAG_Price_List_Check::contact_links());
         while (ob_get_level()) ob_end_clean();
         nocache_headers();
@@ -295,7 +397,48 @@ class ISPAG_Price_List_Chapter_Pages {
         exit;
     }
 
-    // ------------------------------------------------------------------ Formulaire
+    // ------------------------------------------------------------------ Résumés (logique pure)
+
+    /** État des traductions d'une page : [lang => 'full'|'part'|'empty'] ; un champ rempli dans une langue est attendu dans toutes. */
+    public static function lang_status(array $page) {
+        $expected = 0;
+        $filled = array_fill_keys(array_keys(self::LANGS), 0);
+        foreach ((array) ($page['blocks'] ?? []) as $b) {
+            if (!is_array($b)) continue;
+            foreach (self::TEXT_KEYS[(string) ($b['kind'] ?? '')] ?? [] as $k) {
+                $has = [];
+                foreach (array_keys(self::LANGS) as $l) $has[$l] = trim((string) ($b['txt'][$l][$k] ?? '')) !== '';
+                if (!array_filter($has)) continue;
+                $expected++;
+                foreach ($has as $l => $h) if ($h) $filled[$l]++;
+            }
+        }
+        $out = [];
+        foreach ($filled as $l => $n) $out[$l] = !$expected ? 'empty' : ($n >= $expected ? 'full' : ($n ? 'part' : 'empty'));
+        return $out;
+    }
+
+    /** Titre court d'un bloc (premier titre rempli, en $lang sinon en français), pour la ligne repliée et la liste. */
+    public static function block_summary(array $b, $lang) {
+        foreach ([$lang, 'fr', 'de', 'en', 'it'] as $l) {
+            $t = (array) ($b['txt'][$l] ?? []);
+            foreach (['title', 'c1_title', 's_title', 'text', 'lines', 'steps', 'rows'] as $k) {
+                $v = (string) ($t[$k] ?? '');
+                if ($k === 'title' && trim((string) ($t['accent'] ?? '')) !== '') $v .= ' ' . $t['accent'];   // titre en deux parties (noir + rouge)
+                $v = trim(preg_replace('/\s+/u', ' ', $v));
+                if ($v !== '') return function_exists('mb_strimwidth') ? mb_strimwidth($v, 0, 70, '…', 'UTF-8') : substr($v, 0, 70);
+            }
+        }
+        return '';
+    }
+
+    /** Titre d'une page dans la liste : titre du premier bloc qui en a un. */
+    public static function page_summary(array $page) {
+        foreach ((array) ($page['blocks'] ?? []) as $b) if (is_array($b) && ($s = self::block_summary($b, 'fr')) !== '') return $s;
+        return '';
+    }
+
+    // ------------------------------------------------------------------ Écrans
 
     private static function types() {
         global $wpdb;
@@ -305,104 +448,258 @@ class ISPAG_Price_List_Chapter_Pages {
         return $out;
     }
 
+    private static function chapter_label($type, array $types) {
+        if ((int) $type === self::START) return __('Start of the list', 'creation-reservoir');
+        if ((int) $type === self::END) return __('End of the list', 'creation-reservoir');
+        return $types[(int) $type] ?? sprintf(__('Type %d (missing)', 'creation-reservoir'), (int) $type);
+    }
+
+    private static function chapter_select($name, $cur, array $types) {
+        $h = '<select name="' . esc_attr($name) . '" required><option value="">—</option>'
+            . '<option value="' . self::START . '"' . selected((int) $cur, self::START, false) . '>' . esc_html__('Start of the list, just after the table of contents', 'creation-reservoir') . '</option>'
+            . '<option value="' . self::END . '"' . selected((int) $cur, self::END, false) . '>' . esc_html__('End of the list, just before the terms and conditions', 'creation-reservoir') . '</option>';
+        foreach ($types as $id => $label) $h .= '<option value="' . (int) $id . '"' . selected((int) $cur, $id, false) . '>' . esc_html($label) . '</option>';
+        return $h . '</select>';
+    }
+
+    private static function where_select($name, $cur) {
+        return '<select name="' . esc_attr($name) . '">'
+            . '<option value="before"' . selected($cur, 'before', false) . '>' . esc_html__('before the chapter content', 'creation-reservoir') . '</option>'
+            . '<option value="after"' . selected($cur, 'after', false) . '>' . esc_html__('after the chapter content', 'creation-reservoir') . '</option></select>';
+    }
+
+    public static function enqueue($hook) {
+        if (strpos((string) $hook, self::PAGE) === false) return;
+        wp_enqueue_media();
+        $base = plugin_dir_url(__FILE__) . '../assets/';
+        $dir  = plugin_dir_path(__FILE__) . '../assets/';
+        wp_enqueue_style('ispag-chapter-pages-editor', $base . 'css/chapter-pages-editor.css', ['dashicons'], @filemtime($dir . 'css/chapter-pages-editor.css') ?: false);
+        wp_enqueue_script('ispag-chapter-pages-editor', $base . 'js/chapter-pages-editor.js', ['jquery', 'jquery-ui-sortable'], @filemtime($dir . 'js/chapter-pages-editor.js') ?: false, true);
+        wp_localize_script('ispag-chapter-pages-editor', 'ispagCpe', [
+            'chooseImage' => __('Choose image', 'creation-reservoir'),
+            'noImage'     => __('No image', 'creation-reservoir'),
+            'untitled'    => __('(empty)', 'creation-reservoir'),
+            'unsaved'     => __('Unsaved changes', 'creation-reservoir'),
+            'saved'       => __('All changes saved', 'creation-reservoir'),
+            'confirmBlock'=> __('Delete this block?', 'creation-reservoir'),
+            'confirmPage' => __('Delete this page?', 'creation-reservoir'),
+            'missing'     => __('Missing in', 'creation-reservoir'),
+        ]);
+    }
+
+    /** Ancien emplacement (page « Price list check ») : un simple lien vers l'éditeur. */
+    public static function render() {
+        $all = self::all();
+        $on = count(array_filter($all, function ($p) { return !empty($p['on']); }));
+        echo '<div id="ispag-cp" style="margin:12px 0;padding:8px 12px;background:#fff;border:1px solid #c3c4c7;display:flex;gap:12px;align-items:center">'
+            . '<strong>' . esc_html__('Chapter pages (presentation pages built from blocks)', 'creation-reservoir') . '</strong>'
+            . '<span class="description">' . esc_html(sprintf(__('%1$d page(s), %2$d included in the PDF', 'creation-reservoir'), count($all), $on)) . '</span>'
+            . '<a class="button" href="' . esc_url(self::list_url()) . '">' . esc_html__('Edit chapter pages', 'creation-reservoir') . '</a></div>';
+    }
+
+    public static function render_page() {
+        if (!current_user_can('manage_options')) self::deny();
+        $all = self::all();
+        if (isset($_GET['edit']) && isset($all[(int) $_GET['edit']])) self::render_edit((int) $_GET['edit'], $all);
+        else self::render_list($all);
+    }
+
+    /** Ordre d'affichage de la liste : début de liste, chapitres dans l'ordre des types, fin de liste ; avant puis après ; ordre. */
+    private static function sorted_indexes(array $all, array $types) {
+        $rank = [self::START => -1, self::END => PHP_INT_MAX];
+        $n = 0;
+        foreach (array_keys($types) as $id) $rank[$id] = $n++;
+        $idx = array_keys($all);
+        usort($idx, function ($a, $b) use ($all, $rank) {
+            $ka = [$rank[(int) ($all[$a]['type'] ?? 0)] ?? PHP_INT_MAX - 1, ($all[$a]['where'] ?? 'before') === 'after' ? 1 : 0, (int) ($all[$a]['order'] ?? 0), $a];
+            $kb = [$rank[(int) ($all[$b]['type'] ?? 0)] ?? PHP_INT_MAX - 1, ($all[$b]['where'] ?? 'before') === 'after' ? 1 : 0, (int) ($all[$b]['order'] ?? 0), $b];
+            return $ka <=> $kb;
+        });
+        return $idx;
+    }
+
+    private static function lang_badges(array $page) {
+        $labels = ['full' => __('complete', 'creation-reservoir'), 'part' => __('incomplete', 'creation-reservoir'), 'empty' => __('empty', 'creation-reservoir')];
+        $h = '';
+        foreach (self::lang_status($page) as $l => $st) $h .= '<span class="cpe-lb cpe-lb-' . $st . '" title="' . esc_attr($labels[$st]) . '">' . esc_html(self::LANGS[$l]) . '</span>';
+        return $h;
+    }
+
+    private static function render_list(array $all) {
+        $types = self::types();
+        echo '<div class="wrap ispag-cpe"><h1 class="wp-heading-inline">' . esc_html__('Price list pages', 'creation-reservoir') . '</h1> '
+            . '<a href="#cpe-new" class="page-title-action">' . esc_html__('Add a page', 'creation-reservoir') . '</a>'
+            . ' <a href="' . esc_url(add_query_arg(['page' => ISPAG_Price_List_Check::PAGE], admin_url('admin.php'))) . '" class="page-title-action">' . esc_html__('Price list check', 'creation-reservoir') . '</a><hr class="wp-header-end">';
+        echo '<p class="description" style="max-width:900px">' . esc_html__('Presentation pages printed in a chapter of the price list, before or after its content, or at the start / end of the list. Click a page to edit it. Each page is a stack of blocks; a block that no longer fits goes to the next page.', 'creation-reservoir') . '</p>';
+        if (isset($_GET['cp_done'])) echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__('Done.', 'creation-reservoir') . '</p></div>';
+        if (($_GET['cp_err'] ?? '') === 'type') echo '<div class="notice notice-error"><p>' . esc_html__('Choose a chapter for the new page.', 'creation-reservoir') . '</p></div>';
+
+        echo '<table class="widefat striped cpe-list"><thead><tr><th>' . esc_html__('Chapter', 'creation-reservoir') . '</th><th>' . esc_html__('Place', 'creation-reservoir') . '</th><th>'
+            . esc_html__('Blocks', 'creation-reservoir') . '</th><th>' . esc_html__('Languages', 'creation-reservoir') . '</th><th>' . esc_html__('In the PDF', 'creation-reservoir') . '</th><th>'
+            . esc_html__('Preview', 'creation-reservoir') . '</th><th></th></tr></thead><tbody>';
+        if (!$all) echo '<tr><td colspan="7"><em>' . esc_html__('No page yet.', 'creation-reservoir') . '</em></td></tr>';
+        $prev = null;
+        foreach (self::sorted_indexes($all, $types) as $i) {
+            $p = $all[$i];
+            $type = (int) ($p['type'] ?? 0);
+            $special = $type === self::START || $type === self::END;
+            $sum = self::page_summary($p);
+            $same = $prev === $type;
+            $prev = $type;
+            echo '<tr class="' . (empty($p['on']) ? 'cpe-off' : '') . ($same ? ' cpe-same' : '') . '"><td><a class="row-title" href="' . esc_url(self::edit_url($i)) . '">' . esc_html(self::chapter_label($type, $types)) . '</a>'
+                . ($sum !== '' ? '<div class="cpe-sub">' . esc_html($sum) . '</div>' : '') . '</td>';
+            echo '<td>' . ($special ? '—' : esc_html(($p['where'] ?? 'before') === 'after' ? __('after the content', 'creation-reservoir') : __('before the content', 'creation-reservoir'))) . '</td>';
+            echo '<td>' . count((array) ($p['blocks'] ?? [])) . '</td><td>' . self::lang_badges($p) . '</td>';
+            echo '<td><a href="' . esc_url(self::op_url('toggle', $i)) . '" class="cpe-switch' . (empty($p['on']) ? '' : ' is-on') . '" title="' . esc_attr__('Click to change', 'creation-reservoir') . '">'
+                . esc_html(empty($p['on']) ? __('No', 'creation-reservoir') : __('Yes', 'creation-reservoir')) . '</a></td><td>';
+            foreach (self::LANGS as $l => $L) echo '<a target="_blank" href="' . esc_url(self::preview_url($i, $l)) . '">' . esc_html($L) . '</a> ';
+            echo '</td><td class="cpe-acts"><a class="button button-small" href="' . esc_url(self::edit_url($i)) . '">' . esc_html__('Edit', 'creation-reservoir') . '</a> '
+                . '<a class="button button-small" href="' . esc_url(self::op_url('up', $i)) . '" title="' . esc_attr__('Print earlier in the chapter', 'creation-reservoir') . '"><span class="dashicons dashicons-arrow-up-alt2"></span></a>'
+                . '<a class="button button-small" href="' . esc_url(self::op_url('down', $i)) . '" title="' . esc_attr__('Print later in the chapter', 'creation-reservoir') . '"><span class="dashicons dashicons-arrow-down-alt2"></span></a> '
+                . '<a class="button button-small" href="' . esc_url(self::op_url('duplicate', $i)) . '" title="' . esc_attr__('Duplicate', 'creation-reservoir') . '"><span class="dashicons dashicons-admin-page"></span></a> '
+                . '<a class="button button-small cpe-del" data-confirm="page" href="' . esc_url(self::op_url('delete', $i)) . '" title="' . esc_attr__('Delete', 'creation-reservoir') . '"><span class="dashicons dashicons-trash"></span></a></td></tr>';
+        }
+        echo '</tbody></table>';
+        echo '<p class="description">' . esc_html__('Languages: green = complete, orange = some texts missing, grey = empty. The start and end pages come back by default: to remove one, set « In the PDF » to No.', 'creation-reservoir') . '</p>';
+
+        echo '<h2 id="cpe-new" style="margin-top:28px">' . esc_html__('Add a page', 'creation-reservoir') . '</h2>';
+        echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '" class="cpe-new"><input type="hidden" name="action" value="' . esc_attr(self::ACTION) . '"><input type="hidden" name="mode" value="create">';
+        wp_nonce_field(self::ACTION);
+        echo '<label>' . esc_html__('Chapter', 'creation-reservoir') . ' ' . self::chapter_select('type', 0, $types) . '</label> ';
+        echo '<label>' . esc_html__('Place', 'creation-reservoir') . ' ' . self::where_select('where', 'before') . '</label> ';
+        echo '<label>' . esc_html__('Start from', 'creation-reservoir') . ' <select name="seed"><option value="">' . esc_html__('an empty page', 'creation-reservoir') . '</option>';
+        foreach (self::seeds() as $k => [$label]) echo '<option value="' . esc_attr($k) . '">' . esc_html($label) . '</option>';
+        echo '</select></label> <button class="button button-primary">' . esc_html__('Create and edit', 'creation-reservoir') . '</button></form></div>';
+    }
+
     private static function img_field($name, $id, $label) {
         $url = ($id && function_exists('wp_get_attachment_image_url')) ? wp_get_attachment_image_url($id, 'thumbnail') : '';
-        $empty = __('No image', 'creation-reservoir');
-        return '<span class="ispag-cp-img" data-empty="' . esc_attr($empty) . '">' . esc_html($label) . ' <input type="hidden" name="' . esc_attr($name) . '" value="' . esc_attr((string) (int) $id) . '"> '
-            . '<span class="ispag-cp-prev">' . ($url ? '<img src="' . esc_url($url) . '" alt="" style="height:36px;width:auto;vertical-align:middle">' : '<em>' . esc_html($empty) . '</em>') . '</span> '
-            . '<button type="button" class="button ispag-cp-pick">' . esc_html__('Choose image', 'creation-reservoir') . '</button> '
-            . '<button type="button" class="button-link ispag-cp-clear">' . esc_html__('Remove', 'creation-reservoir') . '</button></span> ';
+        return '<span class="ispag-cp-img">' . esc_html($label) . ' <input type="hidden" name="' . esc_attr($name) . '" value="' . esc_attr((string) (int) $id) . '"> '
+            . '<span class="ispag-cp-prev">' . ($url ? '<img src="' . esc_url($url) . '" alt="">' : '<em>' . esc_html__('No image', 'creation-reservoir') . '</em>') . '</span> '
+            . '<button type="button" class="button button-small ispag-cp-pick">' . esc_html__('Choose', 'creation-reservoir') . '</button> '
+            . '<button type="button" class="button-link ispag-cp-clear">' . esc_html__('Remove', 'creation-reservoir') . '</button></span>';
     }
 
-    private static function block_box($pi, $bi, array $b, array $kinds) {
+    /** Un bloc : ligne repliée (poignée, type, résumé, langues manquantes, largeur, actions) + contenu (réglages, textes par langue). */
+    public static function block_card($bi, array $b, array $kinds, $lang = 'fr') {
         $kind = (string) $b['kind'];
         $def  = $kinds[$kind];
-        $name = 'cp[' . $pi . '][blocks][' . $bi . ']';
-        echo '<div style="border-left:3px solid #c3c4c7;background:#f6f7f7;padding:6px 10px;margin:8px 0">';
-        echo '<input type="hidden" name="' . esc_attr($name) . '[kind]" value="' . esc_attr($kind) . '">';
-        echo '<p style="margin:2px 0 6px"><strong>' . esc_html($def['label']) . '</strong> &nbsp; ' . esc_html__('Order', 'creation-reservoir')
-            . ' <input type="number" style="width:64px" name="' . esc_attr($name) . '[order]" value="' . esc_attr((string) (int) ($b['order'] ?? 0)) . '"> &nbsp; ';
-        if ($def['img'] >= 1) echo self::img_field($name . '[img]', (int) ($b['img'] ?? 0), $def['img'] === 2 ? __('Photo 1', 'creation-reservoir') : __('Photo', 'creation-reservoir'));
-        if ($def['img'] >= 2) echo self::img_field($name . '[img2]', (int) ($b['img2'] ?? 0), __('Photo 2', 'creation-reservoir'));
-        if (!empty($def['n'])) echo esc_html($def['n']) . ' <input type="number" min="0" max="20" style="width:56px" name="' . esc_attr($name) . '[n]" value="' . esc_attr((string) (int) ($b['n'] ?? 0)) . '"> &nbsp; ';
-        if (in_array($kind, self::PART_KINDS, true)) {           // largeur : blocs partiels consécutifs imprimés côte à côte
+        $name = 'cp[blocks][' . $bi . ']';
+        $h  = '<div class="cpe-block" data-kind="' . esc_attr($kind) . '">';
+        $h .= '<input type="hidden" name="' . esc_attr($name) . '[kind]" value="' . esc_attr($kind) . '">';
+        $h .= '<div class="cpe-bh"><span class="cpe-handle dashicons dashicons-move" title="' . esc_attr__('Drag to move', 'creation-reservoir') . '"></span>'
+            . '<button type="button" class="cpe-toggle" aria-expanded="false"><span class="dashicons dashicons-arrow-right-alt2"></span>'
+            . '<span class="cpe-kind">' . esc_html($def['label']) . '</span><span class="cpe-sum">' . esc_html(self::block_summary($b, $lang)) . '</span></button>'
+            . '<span class="cpe-miss"></span>';
+        if (in_array($kind, self::PART_KINDS, true)) {               // largeur : blocs partiels consécutifs imprimés côte à côte
             $cur = self::width_of($b);
-            echo esc_html__('Width', 'creation-reservoir') . ' <select name="' . esc_attr($name) . '[w]">';
-            foreach (self::WIDTHS as $wv => $wl) echo '<option value="' . $wv . '"' . selected($cur, $wv, false) . '>' . esc_html($wv === 1 ? __('full', 'creation-reservoir') : $wl) . '</option>';
-            echo '</select> <span class="description">' . esc_html__('(consecutive blocks side by side)', 'creation-reservoir') . '</span> &nbsp; ';
+            $h .= '<label class="cpe-w" title="' . esc_attr__('Width (consecutive blocks side by side)', 'creation-reservoir') . '"><span class="dashicons dashicons-image-flip-horizontal"></span><select name="' . esc_attr($name) . '[w]">';
+            foreach (self::WIDTHS as $wv => $wl) $h .= '<option value="' . $wv . '"' . selected($cur, $wv, false) . '>' . esc_html($wv === 1 ? __('full', 'creation-reservoir') : $wl) . '</option>';
+            $h .= '</select></label>';
         }
-        if ($def['url']) echo esc_html__('Link address', 'creation-reservoir') . ' <input type="url" class="regular-text" name="' . esc_attr($name) . '[url]" value="' . esc_attr((string) ($b['url'] ?? '')) . '" placeholder="https://"> ';
-        echo '<label style="color:#b32d2e"><input type="checkbox" name="' . esc_attr($name) . '[delete]" value="1"> ' . esc_html__('Delete this block', 'creation-reservoir') . '</label></p>';
-        if ($def['txt']) {
-            echo '<table class="widefat" style="margin-bottom:4px"><thead><tr><th style="width:150px"></th>';
-            foreach (self::LANGS as $L) echo '<th>' . esc_html($L) . '</th>';
-            echo '</tr></thead><tbody>';
-            foreach ($def['txt'] as $k => [$label, $rows]) {
-                echo '<tr><td>' . esc_html($label) . '</td>';
-                foreach (array_keys(self::LANGS) as $l) {
-                    echo '<td><textarea class="large-text" rows="' . (int) $rows . '" name="' . esc_attr($name . '[txt][' . $l . '][' . $k . ']') . '">' . esc_textarea((string) ($b['txt'][$l][$k] ?? '')) . '</textarea></td>';
-                }
-                echo '</tr>';
+        $h .= '<span class="cpe-bacts">'
+            . '<button type="button" class="button-link cpe-up" title="' . esc_attr__('Move up', 'creation-reservoir') . '"><span class="dashicons dashicons-arrow-up-alt2"></span></button>'
+            . '<button type="button" class="button-link cpe-down" title="' . esc_attr__('Move down', 'creation-reservoir') . '"><span class="dashicons dashicons-arrow-down-alt2"></span></button>'
+            . '<button type="button" class="button-link cpe-dup" title="' . esc_attr__('Duplicate', 'creation-reservoir') . '"><span class="dashicons dashicons-admin-page"></span></button>'
+            . '<button type="button" class="button-link cpe-rm" title="' . esc_attr__('Delete', 'creation-reservoir') . '"><span class="dashicons dashicons-trash"></span></button></span></div>';
+
+        $h .= '<div class="cpe-bb">';
+        $opts = '';
+        if ($def['img'] >= 1) $opts .= self::img_field($name . '[img]', (int) ($b['img'] ?? 0), $def['img'] === 2 ? __('Photo 1', 'creation-reservoir') : __('Photo', 'creation-reservoir'));
+        if ($def['img'] >= 2) $opts .= self::img_field($name . '[img2]', (int) ($b['img2'] ?? 0), __('Photo 2', 'creation-reservoir'));
+        if (!empty($def['n'])) {
+            $cur = (int) ($b['n'] ?? 0);
+            if (!empty($def['n_opts'])) {
+                $opts .= '<label>' . esc_html($def['n']) . ' <select name="' . esc_attr($name) . '[n]">';
+                foreach ($def['n_opts'] as $v => $l) $opts .= '<option value="' . (int) $v . '"' . selected($cur, (int) $v, false) . '>' . esc_html($l) . '</option>';
+                $opts .= '</select></label>';
+            } else {
+                $opts .= '<label>' . esc_html($def['n']) . ' <input type="number" min="0" max="20" class="small-text" name="' . esc_attr($name) . '[n]" value="' . esc_attr((string) $cur) . '"></label>';
             }
-            echo '</tbody></table>';
         }
-        echo '</div>';
+        if ($def['url']) $opts .= '<label class="cpe-url">' . esc_html__('Link address', 'creation-reservoir') . ' <input type="url" name="' . esc_attr($name) . '[url]" value="' . esc_attr((string) ($b['url'] ?? '')) . '" placeholder="https://"></label>';
+        if ($opts !== '') $h .= '<div class="cpe-opts">' . $opts . '</div>';
+        foreach ($def['txt'] as $k => [$label, $rows]) {
+            $h .= '<div class="cpe-field" data-key="' . esc_attr($k) . '"><div class="cpe-flabel">' . esc_html($label) . '</div><div class="cpe-ls">';
+            foreach (self::LANGS as $l => $L) {
+                $fname = $name . '[txt][' . $l . '][' . $k . ']';
+                $val = (string) ($b['txt'][$l][$k] ?? '');
+                $h .= '<div class="cpe-l" data-lang="' . $l . '"><span class="cpe-ltag">' . esc_html($L) . '</span>'
+                    . ($rows <= 1
+                        ? '<input type="text" name="' . esc_attr($fname) . '" value="' . esc_attr($val) . '" lang="' . $l . '">'
+                        : '<textarea rows="' . (int) min(3, $rows) . '" name="' . esc_attr($fname) . '" lang="' . $l . '">' . esc_textarea($val) . '</textarea>')
+                    . '</div>';
+            }
+            $h .= '</div></div>';
+        }
+        if (!$def['txt'] && $opts === '') $h .= '<p class="description">' . esc_html__('Nothing to fill in.', 'creation-reservoir') . '</p>';
+        $h .= '</div></div>';
+        return $h;
     }
 
-    private static function page_box($pi, array $p, array $types, array $kinds) {
-        $new  = empty($p['type']);
-        $name = 'cp[' . $pi . ']';
-        echo '<div style="border:1px solid #c3c4c7;background:#fff;padding:10px 14px;margin:10px 0">';
-        echo '<p style="margin-top:0"><strong>' . ($new ? esc_html__('New page', 'creation-reservoir') : esc_html(sprintf(__('Page %d', 'creation-reservoir'), $pi + 1))) . '</strong> &nbsp; '
-            . '<label><input type="checkbox" name="' . esc_attr($name) . '[on]" value="1"' . (($new || !empty($p['on'])) ? ' checked' : '') . '> ' . esc_html__('Include in the PDF', 'creation-reservoir') . '</label> &nbsp; '
-            . esc_html__('Chapter', 'creation-reservoir') . ' <select name="' . esc_attr($name) . '[type]"><option value="">—</option>'
-            . '<option value="' . self::START . '"' . selected((int) ($p['type'] ?? 0), self::START, false) . '>' . esc_html__('Start of the list, just after the table of contents', 'creation-reservoir') . '</option>'
-            . '<option value="' . self::END . '"' . selected((int) ($p['type'] ?? 0), self::END, false) . '>' . esc_html__('End of the list, just before the terms and conditions', 'creation-reservoir') . '</option>';
-        foreach ($types as $id => $label) echo '<option value="' . (int) $id . '"' . selected((int) ($p['type'] ?? 0), $id, false) . '>' . esc_html($label) . '</option>';
-        echo '</select> &nbsp; <select name="' . esc_attr($name) . '[where]">'
-            . '<option value="before"' . selected($p['where'] ?? 'before', 'before', false) . '>' . esc_html__('before the chapter content', 'creation-reservoir') . '</option>'
-            . '<option value="after"' . selected($p['where'] ?? 'before', 'after', false) . '>' . esc_html__('after the chapter content', 'creation-reservoir') . '</option></select> &nbsp; '
-            . esc_html__('Order', 'creation-reservoir') . ' <input type="number" style="width:64px" name="' . esc_attr($name) . '[order]" value="' . esc_attr((string) (int) ($p['order'] ?? 0)) . '">';
-        if (!$new) {
-            echo ' &nbsp; ' . esc_html__('Preview', 'creation-reservoir') . ' ';
-            foreach (self::LANGS as $l => $L) echo '<a target="_blank" href="' . esc_url(self::preview_url($pi, $l)) . '">' . esc_html($L) . '</a> ';
-            echo ' &nbsp; <label style="color:#b32d2e"><input type="checkbox" name="' . esc_attr($name) . '[delete]" value="1"> ' . esc_html__('Delete this page', 'creation-reservoir') . '</label>';
-        }
-        echo '</p>';
-        if ($new) {
-            echo '<p>' . esc_html__('Start from', 'creation-reservoir') . ' <select name="' . esc_attr($name) . '[seed]"><option value="">' . esc_html__('an empty page', 'creation-reservoir') . '</option>'
-                . '<option value="custom_tanks">' . esc_html__('the custom tank pages of the 2026 price list (6 pages, texts to check, no photos)', 'creation-reservoir') . '</option>'
-                . '<option value="quote_form">' . esc_html__('the offer request form (1 page)', 'creation-reservoir') . '</option>'
-                . '<option value="start_page">' . esc_html__('the "By your side" page with the map of sites (1 page)', 'creation-reservoir') . '</option></select></p>';
-        }
-        foreach (array_values((array) ($p['blocks'] ?? [])) as $bi => $b) {
-            if (is_array($b) && isset($kinds[(string) ($b['kind'] ?? '')])) self::block_box($pi, $bi, $b, $kinds);
-        }
-        echo '<p style="margin-bottom:0">' . esc_html__('Add a block', 'creation-reservoir') . ' <select name="' . esc_attr($name) . '[add]"><option value="">—</option>';
-        foreach ($kinds as $k => $def) echo '<option value="' . esc_attr($k) . '">' . esc_html($def['label']) . '</option>';
-        echo '</select> <span class="description">' . esc_html__('The block is added at the end when you save.', 'creation-reservoir') . '</span></p>';
-        echo '</div>';
-    }
-
-    public static function render() {
-        wp_enqueue_media();
-        $pages = self::all();
+    private static function render_edit($i, array $all) {
         $types = self::types();
         $kinds = self::kinds();
-        echo '<details id="ispag-cp" style="margin:12px 0"' . (isset($_GET['cp_saved']) ? ' open' : '') . '><summary style="cursor:pointer;font-weight:600">'
-            . esc_html__('Chapter pages (presentation pages built from blocks)', 'creation-reservoir') . '</summary>';
-        echo '<p class="description" style="max-width:900px">' . esc_html__('Pages printed in the chapter of an article type, before or after its content (price table, capacity table). Each page is a stack of blocks printed one under the other; a block that no longer fits goes to the next page. Texts are entered in French, German, Italian and English; the PDF uses the language of the price list, and an empty field is left out. A line starting with "- " becomes a bullet. Photos, links and QR codes are the same in every language.', 'creation-reservoir') . '</p>';
-        if (isset($_GET['cp_saved'])) echo '<div class="notice notice-success inline"><p>' . esc_html__('Chapter pages saved.', 'creation-reservoir') . '</p></div>';
-        echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '"><input type="hidden" name="action" value="' . esc_attr(self::ACTION) . '">';
+        $p = $all[$i];
+        $type = (int) ($p['type'] ?? 0);
+        $special = $type === self::START || $type === self::END;
+        $lang = sanitize_key($_GET['lang'] ?? 'fr');
+        if (!isset(self::LANGS[$lang])) $lang = 'fr';
+
+        echo '<div class="wrap ispag-cpe cpe-edit">';
+        echo '<p class="cpe-back"><a href="' . esc_url(self::list_url()) . '"><span class="dashicons dashicons-arrow-left-alt2"></span>' . esc_html__('All price list pages', 'creation-reservoir') . '</a></p>';
+        echo '<h1>' . esc_html(self::chapter_label($type, $types)) . ($special ? '' : ' <small>— ' . esc_html(($p['where'] ?? 'before') === 'after' ? __('after the content', 'creation-reservoir') : __('before the content', 'creation-reservoir')) . '</small>') . '</h1>';
+        $saved = (string) ($_GET['cp_saved'] ?? '');
+        if ($saved === 'many') echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__('Pages created. This is the first one; the others are in the list of pages.', 'creation-reservoir') . '</p></div>';
+
+        echo '<form id="cpe-form" method="post" action="' . esc_url(admin_url('admin-post.php')) . '" data-page="' . (int) $i . '">'
+            . '<input type="hidden" name="action" value="' . esc_attr(self::ACTION) . '"><input type="hidden" name="i" value="' . (int) $i . '">'
+            . '<input type="hidden" name="lang" id="cpe-lang" value="' . esc_attr($lang) . '">';
         wp_nonce_field(self::ACTION);
-        foreach ($pages as $i => $p) self::page_box($i, $p, $types, $kinds);
-        self::page_box(count($pages), [], $types, $kinds);
-        echo '<p><button class="button button-primary">' . esc_html__('Save chapter pages', 'creation-reservoir') . '</button></p></form></details>';
-        echo '<script>jQuery(function($){'
-            . '$(document).on("click",".ispag-cp-pick",function(e){e.preventDefault();var $c=$(this).closest(".ispag-cp-img");'
-            . 'var f=wp.media({title:"' . esc_js(__('Choose image', 'creation-reservoir')) . '",multiple:false,library:{type:"image"}});'
-            . 'f.on("select",function(){var a=f.state().get("selection").first().toJSON();var u=(a.sizes&&a.sizes.thumbnail)?a.sizes.thumbnail.url:a.url;$c.find("input[type=hidden]").val(a.id);$c.find(".ispag-cp-prev").html($("<img>").attr("src",u).css({height:"36px",width:"auto","vertical-align":"middle"}));});f.open();});'
-            . '$(document).on("click",".ispag-cp-clear",function(e){e.preventDefault();var $c=$(this).closest(".ispag-cp-img");$c.find("input[type=hidden]").val("0");$c.find(".ispag-cp-prev").html($("<em>").text($c.data("empty")));});'
-            . '});</script>';
+
+        echo '<div class="cpe-settings"><label>' . esc_html__('Chapter', 'creation-reservoir') . ' ' . self::chapter_select('cp[type]', $type, $types) . '</label>'
+            . '<label>' . esc_html__('Place', 'creation-reservoir') . ' ' . self::where_select('cp[where]', (string) ($p['where'] ?? 'before')) . '</label>'
+            . '<input type="hidden" name="cp[order]" value="' . (int) ($p['order'] ?? 0) . '">'
+            . '<label><input type="checkbox" name="cp[on]" value="1"' . checked(!empty($p['on']), true, false) . '> ' . esc_html__('Include in the PDF', 'creation-reservoir') . '</label></div>';
+
+        echo '<div class="cpe-cols"><div class="cpe-main">';
+        echo '<div class="cpe-toolbar"><div class="cpe-tabs" role="tablist">';
+        foreach (self::LANGS as $l => $L) echo '<button type="button" role="tab" class="cpe-tab' . ($l === $lang ? ' is-active' : '') . '" data-lang="' . $l . '">' . esc_html($L) . '<span class="cpe-tabmiss"></span></button>';
+        echo '</div><label class="cpe-ref"><input type="checkbox" id="cpe-showref"> ' . esc_html__('Show French alongside', 'creation-reservoir') . '</label>'
+            . '<span class="cpe-spacer"></span><button type="button" class="button-link" id="cpe-open-all">' . esc_html__('Open all', 'creation-reservoir') . '</button> · '
+            . '<button type="button" class="button-link" id="cpe-close-all">' . esc_html__('Close all', 'creation-reservoir') . '</button></div>';
+
+        echo '<div class="cpe-blocks" id="cpe-blocks">';
+        $n = 0;
+        foreach (array_values((array) ($p['blocks'] ?? [])) as $b) {
+            if (is_array($b) && isset($kinds[(string) ($b['kind'] ?? '')])) echo self::block_card($n++, $b, $kinds, $lang);
+        }
+        echo '</div><p class="cpe-empty"' . ($n ? ' hidden' : '') . '>' . esc_html__('No block yet: add one below.', 'creation-reservoir') . '</p>';
+
+        echo '<div class="cpe-palette"><span class="cpe-pal-label">' . esc_html__('Add a block', 'creation-reservoir') . '</span>';
+        foreach ($kinds as $k => $def) echo '<button type="button" class="button button-small cpe-add" data-kind="' . esc_attr($k) . '">' . esc_html($def['label']) . '</button>';
+        echo '</div>';
+        echo '<p class="description">' . esc_html__('A line starting with "- " becomes a bullet. An empty field is not printed. Photos, links and QR codes are the same in every language.', 'creation-reservoir') . '</p>';
+        echo '</div>';
+
+        echo '<aside class="cpe-preview"><div class="cpe-pv-head"><strong>' . esc_html__('Preview', 'creation-reservoir') . '</strong> <span class="cpe-pv-lang">' . esc_html(self::LANGS[$lang]) . '</span>'
+            . ' <span class="description">' . esc_html__('(saved version)', 'creation-reservoir') . '</span><span class="cpe-spacer"></span>'
+            . '<a href="' . esc_url(self::preview_url($i, $lang)) . '" target="_blank" class="cpe-pv-open">' . esc_html__('Open', 'creation-reservoir') . '</a> · '
+            . '<button type="button" class="button-link" id="cpe-pv-hide">' . esc_html__('Hide', 'creation-reservoir') . '</button></div>';
+        $urls = [];
+        foreach (array_keys(self::LANGS) as $l) $urls[$l] = self::preview_url($i, $l);
+        echo '<iframe id="cpe-pv" title="' . esc_attr__('Preview', 'creation-reservoir') . '" src="' . esc_url($urls[$lang]) . '" data-urls="' . esc_attr(wp_json_encode($urls)) . '"></iframe></aside>';
+        echo '</div>';
+
+        echo '<div class="cpe-savebar"><button class="button button-primary button-large" id="cpe-save">' . esc_html__('Save', 'creation-reservoir') . '</button>'
+            . '<span class="cpe-state' . ($saved ? ' is-saved' : '') . '">' . ($saved ? esc_html__('All changes saved', 'creation-reservoir') : '') . '</span>'
+            . '<button type="button" class="button-link" id="cpe-pv-show" hidden>' . esc_html__('Show preview', 'creation-reservoir') . '</button>'
+            . '<span class="cpe-spacer"></span><a class="cpe-del" data-confirm="page" href="' . esc_url(self::op_url('delete', $i)) . '">' . esc_html__('Delete this page', 'creation-reservoir') . '</a></div>';
+        echo '</form>';
+
+        foreach ($kinds as $k => $def) {                                // modèles des blocs ajoutés sans recharger la page
+            echo '<template id="cpe-tpl-' . esc_attr($k) . '">' . self::block_card('__I__', ['kind' => $k], $kinds, $lang) . '</template>';
+        }
+        echo '</div>';
     }
 }
