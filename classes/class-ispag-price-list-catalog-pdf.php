@@ -572,7 +572,12 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->square = false;            // couverture : cadres blancs à coins arrondis (exception à « angles droits partout », Cyril 12.12.2026)
         $this->next_plain = true;
         $this->AddPage();
-        $img = $this->photo_file($photo_id, 210);
+        // Largeur réellement affichée (photo zoomée pour remplir 216 × 163 mm) : une photo très large dépasse 216 mm, sa copie réduite suit
+        $mm = 216;
+        $orig = function_exists('get_attached_file') ? get_attached_file((int) $photo_id) : '';
+        $info = $orig ? @getimagesize($orig) : false;
+        if ($info && $info[1] > 0) $mm = (int) ceil(max(216, 163 * $info[0] / $info[1]));
+        $img = $this->photo_file($photo_id, $mm);
         if ($img) {
             try { $e0 = $this->bleed(); $this->image_cover($img, -$e0, -$e0, 210 + 2 * $e0, 297 + 2 * $e0); } catch (\Throwable $e) { /* photo illisible : page sans photo */ }
             if (isset($img['tmp'])) @unlink($img['tmp']);
@@ -628,7 +633,12 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         if ($this->clean) { $this->end_page_clean($photo_id); return; }
         $this->next_plain = true;
         $this->AddPage();
-        $img = $this->photo_file($photo_id, 210);
+        // Largeur réellement affichée (photo zoomée pour remplir 216 × 163 mm) : une photo très large dépasse 216 mm, sa copie réduite suit
+        $mm = 216;
+        $orig = function_exists('get_attached_file') ? get_attached_file((int) $photo_id) : '';
+        $info = $orig ? @getimagesize($orig) : false;
+        if ($info && $info[1] > 0) $mm = (int) ceil(max(216, 163 * $info[0] / $info[1]));
+        $img = $this->photo_file($photo_id, $mm);
         if ($img) {
             // Photo entière (proportions conservées, pas de rognage), centrée dans la zone du haut (210 × 190 mm)
             try {
@@ -667,12 +677,18 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     protected function end_page_clean($photo_id = 0) {
         $this->next_plain = true;
         $this->AddPage();
-        $img = $this->photo_file($photo_id, 210);
+        // Largeur réellement affichée (photo zoomée pour remplir 216 × 163 mm) : une photo très large dépasse 216 mm, sa copie réduite suit
+        $mm = 216;
+        $orig = function_exists('get_attached_file') ? get_attached_file((int) $photo_id) : '';
+        $info = $orig ? @getimagesize($orig) : false;
+        if ($info && $info[1] > 0) $mm = (int) ceil(max(216, 163 * $info[0] / $info[1]));
+        $img = $this->photo_file($photo_id, $mm);
         if ($img) {
             try {
-                $e0 = $this->bleed();                     // imprimeur : la photo déborde dans le fond perdu (haut et côtés)
-                $d = $this->fit_image($img['file'], 210 + 2 * $e0, 160 + $e0);
-                $this->Image($img['file'], (210 - $d[0]) / 2, (160 - $e0 - $d[1]) / 2, $d[0], $d[1], $img['type']);
+                // Photo en « cover » : elle remplit toute la zone au-dessus du filet rouge, bord à bord, proportions gardées, l'excédent
+                // est rogné (plus de bandes blanches, Cyril 13.12.2026). Imprimeur : elle déborde dans le fond perdu (haut et côtés).
+                $e0 = $this->bleed();
+                $this->image_cover($img, -$e0, -$e0, 210 + 2 * $e0, 160 + $e0);
             } catch (\Throwable $e) { /* photo illisible */ }
             if (isset($img['tmp'])) @unlink($img['tmp']);
         }
