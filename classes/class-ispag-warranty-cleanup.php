@@ -2,16 +2,20 @@
 defined('ABSPATH') || exit;
 
 /**
- * Retrait des mentions de garantie (« Garantie 5 ans », « 5 Jahre Garantie », « garanzia 5 anni », « 5-year warranty »…)
- * des descriptions produits, dans toutes les langues (ISPAG Settings → Imports & tools → Remove warranty mentions).
+ * Nettoyage des textes produits (ISPAG Settings → Imports & tools → Clean up product texts) :
+ *  1) retrait des mentions de garantie (« Garantie 5 ans », « 5 Jahre Garantie », « garanzia 5 anni », « 5-year warranty »…)
+ *     des descriptions produits, dans toutes les langues ;
+ *  2) correction des fautes relevées à la relecture de la liste de prix du 13.12.2026 (S235JR, magnésium, émaillé…),
+ *     dans les noms et les descriptions (voir spelling_rules()). Les références d'article ne sont jamais modifiées.
  *
  * Pourquoi : les descriptions donnaient des durées contradictoires (2, 3 et 5 ans). Seules les CGV font foi ; elles ne sont jamais touchées
  * (elles ne sont pas stockées dans les champs parcourus ici).
  *
  * Champs parcourus :
- *  - types d'article (achats_type_prestations) : « description » (anglais, texte d'intro des chapitres de la liste de prix)
- *    et « description_i18n » (JSON langue => texte) ;
- *  - articles standard (achats_articles) : « description_ispag ».
+ *  - types d'article (achats_type_prestations) : « description » (anglais, texte d'intro des chapitres de la liste de prix),
+ *    « description_i18n » et « type_i18n » (JSON langue => texte). Le nom de base « type » n'est pas touché (clé gettext) ;
+ *  - articles standard (achats_articles) : « TitreArticle » et « description_ispag » (saisis en français).
+ *  Les mentions de garantie ne sont retirées que des descriptions ; les noms ne reçoivent que les corrections d'orthographe.
  * Les lignes d'offres et de commandes déjà créées (achats_details_commande) ne sont PAS modifiées : ce sont des documents passés.
  *
  * Déroulement : 1) aperçu avant / après, rien n'est écrit ; 2) on décoche ce qu'on veut garder et on applique ;
@@ -34,7 +38,7 @@ class ISPAG_Warranty_Cleanup {
     }
 
     public static function admin_menu() {
-        $title = __('Remove warranty mentions', 'creation-reservoir');
+        $title = __('Clean up product texts', 'creation-reservoir');
         add_submenu_page(ISPAG_Settings::PAGE, $title, $title, 'manage_options', self::PAGE, [self::class, 'render']);
     }
 
@@ -122,6 +126,48 @@ class ISPAG_Warranty_Cleanup {
         return trim($out);
     }
 
+    // ------------------------------------------------------------------ Fautes d'orthographe (relecture de la liste de prix du 13.12.2026)
+
+    /**
+     * Corrections sûres, mot à mot. Chaque règle : [langues ('*' = toutes), expression, remplacement ($1… = groupes)].
+     * Les références d'article (ref_article_ispag) ne passent jamais ici : « S235 Jr » y sert de clé.
+     */
+    public static function spelling_rules(): array {
+        return [
+            // R11 : désignation de la norme EN 10025, partout « S235JR » (« S 235 Jr », « S235 JR », « s235jr »…)
+            ['*', '/(?<![\p{L}\d])S\s?235\s?J\s?R(?![\p{L}\d])/iu', 'S235JR'],
+            // R12 : « magnesium » → « magnésium » (français seulement : l'anglais et l'allemand s'écrivent sans accent)
+            ['fr', '/(?<!\p{L})MAGNESIUM(?!\p{L})/u', 'MAGNÉSIUM'],
+            ['fr', '/(?<!\p{L})([Mm])agnesium(?!\p{L})/u', '$1agnésium'],
+            // R12 : « Emaillé », « emaillée », « Emaillage » → « Émaillé », « émaillée », « Émaillage » (français seulement)
+            ['fr', '/(?<!\p{L})EMAILL(?=(?:É|ÉE|ÉS|ÉES|AGE|AGES)(?!\p{L}))/u', 'ÉMAILL'],
+            ['fr', '/(?<!\p{L})Emaill(?=(?:é|ée|és|ées|age|ages)(?!\p{L}))/u', 'Émaill'],
+            ['fr', '/(?<!\p{L})emaill(?=(?:é|ée|és|ées|age|ages)(?!\p{L}))/u', 'émaill'],
+            // Accord vu dans les textes des soudures sur place : « Réalisation d'une soudures »
+            ['fr', '/(?<!\p{L})(d[\'’]une|une) soudures(?!\p{L})/u', '$1 soudure'],
+        ];
+    }
+
+    /**
+     * Corrige les fautes connues d'un texte.
+     * @param string $lang Langue du texte (en, fr, de, it…)
+     * @return array{text:string, fixes:array<int,array{0:string,1:string}>} Texte corrigé et paires [avant, après]
+     */
+    public static function fix_spelling(string $text, string $lang): array {
+        $fixes = [];
+        $lang = strtolower($lang);
+        foreach (self::spelling_rules() as [$langs, $re, $rep]) {
+            if ($langs !== '*' && $langs !== $lang) continue;
+            $text = preg_replace_callback($re, function ($m) use ($rep, &$fixes) {
+                // $1, $2… du remplacement pris dans la correspondance (pas de nouvel appel à l'expression : ses (?=…) ne verraient plus la suite)
+                $new = preg_replace_callback('/\$(\d)/', function ($g) use ($m) { return $m[(int) $g[1]] ?? ''; }, $rep);
+                if ($new !== $m[0]) $fixes[] = [$m[0], $new];
+                return $new;
+            }, $text);
+        }
+        return ['text' => $text, 'fixes' => $fixes];
+    }
+
     // ------------------------------------------------------------------ Lecture de la base
 
     private static function t($name) {
@@ -129,50 +175,67 @@ class ISPAG_Warranty_Cleanup {
         return $wpdb->prefix . $name;
     }
 
+    /** Colonnes JSON langue => texte (traductions saisies dans les tables de référence). */
+    const I18N_FIELDS = ['description_i18n', 'type_i18n'];
+
     /**
      * Toutes les modifications proposées, et les textes qui parlent encore de garantie sans mention reconnue.
-     * Chaque entrée : key (identifiant stable), source, id, name, field, lang, before, after, removed.
+     * Chaque entrée : key (identifiant stable), source, id, name, field, lang, before, after, removed (garantie), fixes (orthographe).
      * @return array{changes:array, manual:array}
      */
     public static function scan(): array {
         global $wpdb;
         $changes = [];
         $manual  = [];
-        $add = function ($source, $id, $name, $field, $lang, $before) use (&$changes, &$manual) {
+        // $warranty : retirer aussi les mentions de garantie (descriptions seulement, pas les noms)
+        $add = function ($source, $id, $name, $field, $lang, $before, $warranty) use (&$changes, &$manual) {
             $before = (string) $before;
             if ($before === '') return;
-            $r = self::strip($before);
             $entry = ['key' => $source . ':' . $id . ':' . $field . ':' . $lang, 'source' => $source, 'id' => (int) $id, 'name' => (string) $name,
-                      'field' => $field, 'lang' => $lang, 'before' => $before, 'after' => $r['text'], 'removed' => $r['removed']];
-            // Un texte qui serait vidé entièrement (« Isolation garantie 5 ans » seul) n'est pas modifié : il va dans la liste à revoir à la main
-            if ($r['removed'] && trim($r['text']) === '') { $entry['after'] = $before; $manual[] = $entry; return; }
-            if ($r['removed']) $changes[] = $entry;
-            if (self::mentions_warranty($r['text'])) $manual[] = $entry;
+                      'field' => $field, 'lang' => $lang, 'before' => $before, 'after' => $before, 'removed' => [], 'fixes' => []];
+            $text = $before;
+            if ($warranty) {
+                $r = self::strip($text);
+                // Un texte qui serait vidé entièrement (« Isolation garantie 5 ans » seul) n'est pas modifié : il va dans la liste à revoir à la main
+                if ($r['removed'] && trim($r['text']) === '') { $manual[] = $entry; return; }
+                $text = $r['text'];
+                $entry['removed'] = $r['removed'];
+            }
+            $s = self::fix_spelling($text, $lang === '' ? 'fr' : $lang);   // articles standard : saisis en français
+            $entry['after'] = $s['text'];
+            $entry['fixes'] = $s['fixes'];
+            if ($entry['after'] !== $before) $changes[] = $entry;
+            if ($warranty && self::mentions_warranty($entry['after'])) $manual[] = $entry;
+        };
+        $i18n = function ($raw) {
+            $map = json_decode((string) $raw, true);
+            return is_array($map) ? array_filter($map, 'is_string') : [];
         };
 
         $types = self::t('achats_type_prestations');
         if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $types)) === $types) {
-            $has_i18n = ISPAG_Reference_Tables::has_type_description_i18n();
-            $rows = (array) $wpdb->get_results('SELECT Id, type, description' . ($has_i18n ? ', description_i18n' : '') . " FROM `{$types}` ORDER BY sort ASC, type ASC");
+            $has_desc = ISPAG_Reference_Tables::has_type_description_i18n();
+            $has_name = ISPAG_Reference_Tables::has_type_i18n();
+            $rows = (array) $wpdb->get_results('SELECT Id, type, description' . ($has_desc ? ', description_i18n' : '') . ($has_name ? ', type_i18n' : '') . " FROM `{$types}` ORDER BY sort ASC, type ASC");
             foreach ($rows as $r) {
-                $add('type', $r->Id, $r->type, 'description', 'en', $r->description);
-                if ($has_i18n) {
-                    $map = json_decode((string) ($r->description_i18n ?? ''), true);
-                    if (is_array($map)) {
-                        foreach ($map as $lang => $txt) {
-                            if (is_string($txt)) $add('type', $r->Id, $r->type, 'description_i18n', (string) $lang, $txt);
-                        }
-                    }
+                // Le nom de base (colonne « type ») n'est pas corrigé : c'est aussi la clé des traductions gettext
+                if ($has_name) {
+                    foreach ($i18n($r->type_i18n ?? '') as $lang => $txt) $add('type', $r->Id, $r->type, 'type_i18n', (string) $lang, $txt, false);
+                }
+                $add('type', $r->Id, $r->type, 'description', 'en', $r->description, true);
+                if ($has_desc) {
+                    foreach ($i18n($r->description_i18n ?? '') as $lang => $txt) $add('type', $r->Id, $r->type, 'description_i18n', (string) $lang, $txt, true);
                 }
             }
         }
 
         $articles = self::t('achats_articles');
         if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $articles)) === $articles) {
-            $rows = (array) $wpdb->get_results("SELECT Id, ref_article_ispag, TitreArticle, description_ispag FROM `{$articles}` WHERE description_ispag REGEXP 'garan|gewähr|gewahr|warrant|guarant' ORDER BY Id ASC");
+            $rows = (array) $wpdb->get_results("SELECT Id, ref_article_ispag, TitreArticle, description_ispag FROM `{$articles}` ORDER BY Id ASC");
             foreach ($rows as $r) {
                 $name = trim((string) $r->ref_article_ispag . ' ' . (string) $r->TitreArticle);
-                $add('article', $r->Id, $name, 'description_ispag', '', $r->description_ispag);
+                $add('article', $r->Id, $name, 'TitreArticle', '', $r->TitreArticle, false);
+                $add('article', $r->Id, $name, 'description_ispag', '', $r->description_ispag, true);
             }
         }
         return ['changes' => $changes, 'manual' => $manual];
@@ -183,33 +246,28 @@ class ISPAG_Warranty_Cleanup {
     /** Écrit un texte dans le bon champ ; vérifie que la valeur en base est toujours celle de l'aperçu. Retourne true si écrit. */
     private static function write(array $c, string $expected_before, string $value): bool {
         global $wpdb;
-        if ($c['source'] === 'type') {
-            $table = self::t('achats_type_prestations');
-            if ($c['field'] === 'description') {
-                $cur = (string) $wpdb->get_var($wpdb->prepare("SELECT description FROM `{$table}` WHERE Id = %d", $c['id']));
-                if ($cur !== $expected_before) return false;
-                return $wpdb->update($table, ['description' => $value], ['Id' => $c['id']], ['%s'], ['%d']) !== false;
-            }
-            $raw = (string) $wpdb->get_var($wpdb->prepare("SELECT description_i18n FROM `{$table}` WHERE Id = %d", $c['id']));
-            $map = json_decode($raw, true);
+        $allowed = ['type' => ['description', 'description_i18n', 'type_i18n'], 'article' => ['TitreArticle', 'description_ispag']];
+        $tables  = ['type' => 'achats_type_prestations', 'article' => 'achats_articles'];
+        $source = (string) ($c['source'] ?? '');
+        $field  = (string) ($c['field'] ?? '');
+        if (!isset($allowed[$source]) || !in_array($field, $allowed[$source], true)) return false;
+        $table = self::t($tables[$source]);
+        $cur = $wpdb->get_var($wpdb->prepare("SELECT `{$field}` FROM `{$table}` WHERE Id = %d", $c['id']));
+        if (in_array($field, self::I18N_FIELDS, true)) {
+            $map = json_decode((string) $cur, true);
             if (!is_array($map) || !isset($map[$c['lang']]) || (string) $map[$c['lang']] !== $expected_before) return false;
             $map[$c['lang']] = $value;
-            return $wpdb->update($table, ['description_i18n' => wp_json_encode($map, JSON_UNESCAPED_UNICODE)], ['Id' => $c['id']], ['%s'], ['%d']) !== false;
+            $value = wp_json_encode($map, JSON_UNESCAPED_UNICODE);
+        } elseif ((string) $cur !== $expected_before) {
+            return false;
         }
-        if ($c['source'] === 'article') {
-            $table = self::t('achats_articles');
-            $cur = (string) $wpdb->get_var($wpdb->prepare("SELECT description_ispag FROM `{$table}` WHERE Id = %d", $c['id']));
-            if ($cur !== $expected_before) return false;
-            return $wpdb->update($table, ['description_ispag' => $value], ['Id' => $c['id']], ['%s'], ['%d']) !== false;
-        }
-        return false;
+        return $wpdb->update($table, [$field => $value], ['Id' => $c['id']], ['%s'], ['%d']) !== false;
     }
 
     public static function handle_apply() {
         if (!current_user_can('manage_options')) wp_die(esc_html__('You do not have permission to do this.', 'creation-reservoir'));
         check_admin_referer(self::ACTION_APPLY);
-        $selected = array_map('strval', (array) wp_unslash($_POST['keys'] ?? []));
-        $selected = array_flip($selected);
+        $selected = array_flip(array_map('strval', (array) wp_unslash($_POST['keys'] ?? [])));
         $scan = self::scan();
         $backup = [];
         $done = 0; $skipped = 0;
@@ -247,28 +305,32 @@ class ISPAG_Warranty_Cleanup {
 
     // ------------------------------------------------------------------ Page
 
-    /** Texte avec les mentions retirées surlignées. */
-    private static function highlight(string $text, array $removed): string {
+    /** Texte échappé avec des fragments surlignés (rouge barré : retiré ; vert : corrigé). */
+    private static function highlight(string $text, array $parts, string $style): string {
         $html = esc_html($text);
-        foreach (array_unique($removed) as $m) {
-            $e = esc_html($m);
-            if ($e === '') continue;
-            $html = str_replace($e, '<mark style="background:#fde2e2;text-decoration:line-through">' . $e . '</mark>', $html);
+        $parts = array_unique(array_filter(array_map('strval', $parts), 'strlen'));
+        usort($parts, function ($a, $b) { return strlen($b) - strlen($a); });
+        foreach ($parts as $p) {
+            $e = esc_html($p);
+            $html = str_replace($e, '<mark style="' . $style . '">' . $e . '</mark>', $html);
         }
         return nl2br($html);
     }
 
     private static function label(array $c): string {
         $src = $c['source'] === 'type' ? __('Article type', 'creation-reservoir') : __('Standard article', 'creation-reservoir');
+        $what = in_array($c['field'], ['type_i18n', 'TitreArticle'], true) ? __('Name', 'creation-reservoir') : __('Description', 'creation-reservoir');
         $lang = $c['lang'] !== '' ? strtoupper($c['lang']) : '';
-        return $src . ' #' . $c['id'] . ($lang !== '' ? ' · ' . $lang : '');
+        return $src . ' #' . $c['id'] . ' · ' . $what . ($lang !== '' ? ' · ' . $lang : '');
     }
 
     public static function render() {
         if (!current_user_can('manage_options')) return;
         $scan = self::scan();
-        echo '<div class="wrap"><h1>' . esc_html__('Remove warranty mentions', 'creation-reservoir') . '</h1>';
-        echo '<p>' . esc_html__('Finds warranty durations (e.g. "5-year warranty") in product descriptions, in every language, and removes them. Only the general terms and conditions state the warranty: they are not changed here. Nothing is saved until you click "Apply the checked changes".', 'creation-reservoir') . '</p>';
+        $red   = 'background:#fde2e2;text-decoration:line-through';
+        $green = 'background:#dcfce7';
+        echo '<div class="wrap"><h1>' . esc_html__('Clean up product texts', 'creation-reservoir') . '</h1>';
+        echo '<p>' . esc_html__('Removes warranty durations (e.g. "5-year warranty") from product descriptions, in every language: only the general terms and conditions state the warranty, and they are not changed here. Also fixes known spelling mistakes in names and descriptions (S235JR, magnésium, émaillé). Article references are never changed. Nothing is saved until you click "Apply the checked changes".', 'creation-reservoir') . '</p>';
 
         if (isset($_GET['done'])) {
             echo '<div class="notice notice-success"><p>' . esc_html(sprintf(__('%1$d text(s) updated, %2$d skipped (changed in the meantime).', 'creation-reservoir'), (int) $_GET['done'], (int) ($_GET['skipped'] ?? 0))) . '</p></div>';
@@ -289,17 +351,19 @@ class ISPAG_Warranty_Cleanup {
 
         echo '<h2>' . esc_html(sprintf(__('Proposed changes (%d)', 'creation-reservoir'), count($scan['changes']))) . '</h2>';
         if (!$scan['changes']) {
-            echo '<p>' . esc_html__('No warranty mention found.', 'creation-reservoir') . '</p>';
+            echo '<p>' . esc_html__('Nothing to change.', 'creation-reservoir') . '</p>';
         } else {
             echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '">';
             wp_nonce_field(self::ACTION_APPLY);
             echo '<input type="hidden" name="action" value="' . esc_attr(self::ACTION_APPLY) . '">';
             echo '<table class="widefat striped"><thead><tr><th style="width:30px"></th><th style="width:220px">' . esc_html__('Where', 'creation-reservoir') . '</th><th>' . esc_html__('Before', 'creation-reservoir') . '</th><th>' . esc_html__('After', 'creation-reservoir') . '</th></tr></thead><tbody>';
             foreach ($scan['changes'] as $c) {
+                $from = array_merge($c['removed'], array_column($c['fixes'], 0));
+                $to   = array_column($c['fixes'], 1);
                 echo '<tr><td><input type="checkbox" name="keys[]" value="' . esc_attr($c['key']) . '" checked></td>';
                 echo '<td><strong>' . esc_html(self::label($c)) . '</strong><br>' . esc_html($c['name']) . '</td>';
-                echo '<td>' . self::highlight($c['before'], $c['removed']) . '</td>';
-                echo '<td>' . nl2br(esc_html($c['after'])) . '</td></tr>';
+                echo '<td>' . self::highlight($c['before'], $from, $red) . '</td>';
+                echo '<td>' . self::highlight($c['after'], $to, $green) . '</td></tr>';
             }
             echo '</tbody></table>';
             submit_button(__('Apply the checked changes', 'creation-reservoir'));
