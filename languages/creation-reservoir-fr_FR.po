@@ -965,10 +965,6 @@ msgstr "Travaux confirmés par"
 msgid "Signed electronically on the recipient's phone"
 msgstr "Signé électroniquement sur le téléphone du réceptionnaire"
 
-#: classes/class-ispag-delivery-note-pdf.php:318
-msgid "Name"
-msgstr "Nom"
-
 #: classes/class-ispag-delivery-note-pdf.php:333
 msgid "Scan to confirm the work on your phone"
 msgstr "Scannez pour confirmer les travaux sur votre téléphone"
@@ -5008,65 +5004,65 @@ msgstr "Comment les ajouter (2 minutes)"
 msgid "Create your <a href=\"%s\">application password</a> (name: iPhone) and copy it."
 msgstr "Créez votre <a href=\"%s\">mot de passe d'application</a> (nom : iPhone) et copiez-le."
 
-#: classes/class-ispag-warranty-cleanup.php:209
+#: classes/class-ispag-warranty-cleanup.php:268
 msgid "You do not have permission to do this."
 msgstr "Vous n'avez pas le droit de faire cela."
 
-#: classes/class-ispag-warranty-cleanup.php:271
-msgid "Finds warranty durations (e.g. \"5-year warranty\") in product descriptions, in every language, and removes them. Only the general terms and conditions state the warranty: they are not changed here. Nothing is saved until you click \"Apply the checked changes\"."
-msgstr "Recherche les durées de garantie (p. ex. « Garantie 5 ans ») dans les descriptions produits, dans toutes les langues, et les retire. Seules les conditions générales de vente indiquent la garantie : elles ne sont pas modifiées ici. Rien n'est enregistré tant que vous n'avez pas cliqué sur « Appliquer les modifications cochées »."
+#: classes/class-ispag-warranty-cleanup.php:322
+msgid "Name"
+msgstr "Nom"
 
-#: classes/class-ispag-warranty-cleanup.php:274
+#: classes/class-ispag-warranty-cleanup.php:333
+msgid "Removes warranty durations (e.g. \"5-year warranty\") from product descriptions, in every language: only the general terms and conditions state the warranty, and they are not changed here. Also fixes known spelling mistakes in names and descriptions (S235JR, magnésium, émaillé). Article references are never changed. Nothing is saved until you click \"Apply the checked changes\"."
+msgstr "Retire les durées de garantie (p. ex. « Garantie 5 ans ») des descriptions produits, dans toutes les langues : seules les conditions générales de vente indiquent la garantie, et elles ne sont pas modifiées ici. Corrige aussi les fautes connues dans les noms et les descriptions (S235JR, magnésium, émaillé). Les références d'article ne sont jamais modifiées. Rien n'est enregistré tant que vous n'avez pas cliqué sur « Appliquer les modifications cochées »."
+
+#: classes/class-ispag-warranty-cleanup.php:336
 msgid "%1$d text(s) updated, %2$d skipped (changed in the meantime)."
 msgstr "%1$d texte(s) mis à jour, %2$d ignoré(s) (modifié(s) entre-temps)."
 
-#: classes/class-ispag-warranty-cleanup.php:277
+#: classes/class-ispag-warranty-cleanup.php:339
 msgid "%1$d text(s) restored, %2$d skipped (changed in the meantime)."
 msgstr "%1$d texte(s) rétabli(s), %2$d ignoré(s) (modifié(s) entre-temps)."
 
-#: classes/class-ispag-warranty-cleanup.php:285
+#: classes/class-ispag-warranty-cleanup.php:347
 msgid "Last run: %1$s, %2$d text(s) changed."
 msgstr "Dernier passage : %1$s, %2$d texte(s) modifié(s)."
 
-#: classes/class-ispag-warranty-cleanup.php:286
+#: classes/class-ispag-warranty-cleanup.php:348
 msgid "Undo last run"
 msgstr "Annuler le dernier passage"
 
-#: classes/class-ispag-warranty-cleanup.php:290
+#: classes/class-ispag-warranty-cleanup.php:352
 msgid "Proposed changes (%d)"
 msgstr "Modifications proposées (%d)"
 
-#: classes/class-ispag-warranty-cleanup.php:292
-msgid "No warranty mention found."
-msgstr "Aucune mention de garantie trouvée."
-
-#: classes/class-ispag-warranty-cleanup.php:297
+#: classes/class-ispag-warranty-cleanup.php:359
 msgid "After"
 msgstr "Après"
 
-#: classes/class-ispag-warranty-cleanup.php:297
+#: classes/class-ispag-warranty-cleanup.php:359
 msgid "Before"
 msgstr "Avant"
 
-#: classes/class-ispag-warranty-cleanup.php:297
+#: classes/class-ispag-warranty-cleanup.php:359
 msgid "Where"
 msgstr "Où"
 
-#: classes/class-ispag-warranty-cleanup.php:305
+#: classes/class-ispag-warranty-cleanup.php:369
 msgid "Apply the checked changes"
 msgstr "Appliquer les modifications cochées"
 
-#: classes/class-ispag-warranty-cleanup.php:309
+#: classes/class-ispag-warranty-cleanup.php:373
 msgid "Still mentions a warranty: check by hand (%d)"
 msgstr "Parle encore de garantie : à vérifier à la main (%d)"
 
-#: classes/class-ispag-warranty-cleanup.php:313
+#: classes/class-ispag-warranty-cleanup.php:377
 msgid "Text after the changes above"
 msgstr "Texte après les modifications ci-dessus"
 
-#: classes/class-ispag-warranty-cleanup.php:37
-msgid "Remove warranty mentions"
-msgstr "Retirer les mentions de garantie"
+#: classes/class-ispag-warranty-cleanup.php:41
+msgid "Clean up product texts"
+msgstr "Nettoyer les textes produits"
 
 #: classes/helpers/ispag-translations-support.php:10
 msgid "Customer order"
