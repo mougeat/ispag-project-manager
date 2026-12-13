@@ -257,13 +257,13 @@ class ISPAG_Price_List_Check {
 
     /** Libellé du groupe de matériau. */
     public static function material_label($m) {
-        $labels = ['family' => 'Families (all materials)', 'v4a' => 'Stainless steel (V4A)', 'enamel' => 'Enamel', 's235jr' => 'Carbon steel (S235JR)'];
+        $labels = ['family' => 'Families (all materials)', 'v4a' => 'Stainless steel (V4A)', 'v2a' => 'Stainless steel (V2A)', 'enamel' => 'Enamel', 's235jr' => 'Carbon steel (S235JR)'];
         return $labels[(string) $m] ?? 'Other materials';
     }
 
     /** Ordre des groupes : inox, émail, acier, autres. */
     public static function material_rank($m) {
-        $rank = ['family' => 0, 'v4a' => 1, 'enamel' => 2, 's235jr' => 3];
+        $rank = ['family' => 0, 'v4a' => 1, 'v2a' => 1, 'enamel' => 2, 's235jr' => 3];
         return $rank[(string) $m] ?? 9;
     }
 
@@ -443,6 +443,8 @@ class ISPAG_Price_List_Check {
                 // Une famille (type parent + sous-familles) sort de tous les matériaux. Un type sans matériau (ex. réservoirs sur mesure) aussi :
                 // il garde sa place dans l'ordre des types au lieu de partir en fin de liste sous « Autres » (Cyril, 12.12.2026)
                 $gk = (isset($in_family[$id]) || $m === '') ? 'family' : $m;
+                // Inox 304 (V2A) : reste dans la rubrique Inox avec le 316L ; seul le chapitre affiche « Inox 304 »
+                if ($gk === 'v2a') $gk = 'v4a';
                 $groups[$gk]['material'] = $gk;
                 $groups[$gk]['label'] = self::material_label($gk);
                 $groups[$gk]['chapters'][] = $chapter;

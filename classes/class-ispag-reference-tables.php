@@ -111,7 +111,7 @@ class ISPAG_Reference_Tables {
         if ($wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'parent_id'")) {
             update_option('ispag_ref_type_parent_col', 1, true);
         }
-        // Pastille « matériau » affichée sur l'icône du type dans la fenêtre de choix ('' = aucune, 'v4a', 'enamel', 's235jr')
+        // Pastille « matériau » affichée sur l'icône du type dans la fenêtre de choix ('' = aucune, 'v4a', 'v2a', 'enamel', 's235jr')
         if (!$wpdb->get_var("SHOW COLUMNS FROM `{$table}` LIKE 'material'")) {
             $wpdb->query("ALTER TABLE `{$table}` ADD COLUMN `material` VARCHAR(20) NOT NULL DEFAULT ''");
         }
@@ -619,11 +619,13 @@ class ISPAG_Reference_Tables {
 
     /**
      * Pastille d'un matériau : ['label' => texte, 'class' => suffixe CSS, 'bg' => couleur de fond], ou null (aucune pastille).
-     * S235JR : désignation de l'acier des accus (non traduite) ; V4A : désignation courante de l'inox des produits ISPAG (non traduite) ; Enamel : traduit (FR Émail, DE Emaille, IT Smalto).
+     * S235JR : désignation de l'acier des accus (non traduite) ; V4A : inox 316L, désignation courante de l'inox des produits ISPAG (non traduite) ;
+     * V2A : inox 304 (1.4301), pour distinguer les types qui ne sont pas en 316L (Cyril, 13.12.2026) ; Enamel : traduit (FR Émail, DE Emaille, IT Smalto).
      */
     public static function material_badge($material) {
         switch ((string) $material) {
-            case 'v4a':    return ['label' => 'V4A', 'class' => 'v4a', 'bg' => '#334155'];                                   // inox : gris acier foncé
+            case 'v4a':    return ['label' => 'V4A', 'class' => 'v4a', 'bg' => '#334155'];                                   // inox 316L : gris acier foncé
+            case 'v2a':    return ['label' => 'V2A', 'class' => 'v2a', 'bg' => '#0f766e'];                                   // inox 304 : vert sarcelle, bien distinct du 316L
             case 'enamel': return ['label' => __('Enamel', 'creation-reservoir'), 'class' => 'enamel', 'bg' => '#1e40af'];   // émail : bleu
             case 's235jr': return ['label' => 'S235JR', 'class' => 's235jr', 'bg' => '#7c2d12'];                            // acier carbone (accus) : brun rouille
         }
@@ -739,7 +741,7 @@ class ISPAG_Reference_Tables {
                 ] : []) + (self::has_type_icon() ? [
                     'icon'          => ['label' => 'Plugin icon', 'type' => 'select', 'default' => '', 'options' => self::icon_options(), 'help' => 'Icon supplied with the plugin, shown for this type in the application. Automatic: by type Id, then by service code.'],
                 ] : []) + (self::has_type_material() ? [
-                    'material'      => ['label' => 'Material badge', 'type' => 'select', 'list' => true, 'default' => '', 'no_copy' => true, 'options' => ['' => '— None —', 'v4a' => 'V4A (stainless steel)', 'enamel' => 'Enamel', 's235jr' => 'S235JR (carbon steel)'], 'help' => 'Small badge shown on the icon of this type in the « Select article type » window.'],
+                    'material'      => ['label' => 'Material badge', 'type' => 'select', 'list' => true, 'default' => '', 'no_copy' => true, 'options' => ['' => '— None —', 'v4a' => 'V4A (stainless steel 316L)', 'v2a' => 'V2A (stainless steel 304)', 'enamel' => 'Enamel', 's235jr' => 'S235JR (carbon steel)'], 'help' => 'Small badge shown on the icon of this type in the « Select article type » window.'],
                 ] : []) + (self::has_type_family() ? [
                     'family'        => ['label' => 'Family', 'type' => 'select', 'list' => true, 'assoc' => true, 'default' => '', 'options' => ['' => self::family_other_label()] + self::families(), 'help' => 'First selector of the « Standard articles » list. Types left on « Other » are grouped together. The families are edited in Reference tables → Article families.'],
                 ] : []) + (self::has_type_parent() ? [
