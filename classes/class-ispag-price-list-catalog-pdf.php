@@ -119,7 +119,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
      * @param int $dpi 0 = images d'origine ; sinon résolution visée (ex. 170 écran, 350 imprimeur)
      * @param int $logo_id logo de la médiathèque pour cette langue ; 0 ou illisible = logo du site (comportement de ISPAG_PDF_Generator)
      */
-    public static function generate(array $data, $date, $lang, array $fixed = [], $logo_id = 0, array $photos = [], array $links = [], $dpi = 0, $layout = 'classic', array $built = [], $with_prices = true, $print = false) {
+    public static function generate(array $data, $date, $lang, array $fixed = [], $logo_id = 0, array $photos = [], array $links = [], $dpi = 0, $layout = 'classic', array $built = [], $with_prices = true, $print = false, $even_chapters = true) {
         $lang  = isset(self::STRINGS[$lang]) ? $lang : 'fr';
         $fixed = array_filter([
             'inside_front' => (string) ($fixed['inside_front'] ?? ''), 'front' => (string) ($fixed['front'] ?? ''),
@@ -144,6 +144,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $pdf->clean = $layout === 'clean';
             $pdf->built = $built;
             $pdf->no_prices = !$with_prices;
+            $pdf->even_chapters = (bool) $even_chapters;
             $pdf->setup($lang, $date);
             $pdf->use_logo($logo_id);
             $pdf->links_info = $links;
@@ -395,6 +396,8 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     public $built = [];
     /** true = version sans prix (voir STRINGS_NO_PRICES). */
     public $no_prices = false;
+    /** Chapitres principaux sur une page paire (page de notes insérée sinon) ; false = à la suite, sans page de notes (case de Cyril, 13.12.2026) */
+    public $even_chapters = true;
     protected static $photo_cache = [];
 
     /** Liens du bloc de contact du sommaire : ['quote' => URL du QR code, 'configurator' => adresse affichée]. */
@@ -1232,7 +1235,8 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         // Exception (décision de Cyril, 12.12.2026) : un chapitre sans article ni données techniques (réservoirs sur mesure : tableau de capacités
         // et pages de présentation) n'est pas tenu à la page paire.
         $free = empty($ch['rows']) && empty($ch['tech']) && (!empty($ch['capacity']) || !empty($ch['pages_before']) || !empty($ch['pages_after']));
-        if ($main && !$free && ($this->PageNo() + 1) % 2 === 1) $this->notes_page();
+        // Règle désactivable par la case « Chapters on even pages » de la page de contrôle (Cyril, 13.12.2026)
+        if ($this->even_chapters && $main && !$free && ($this->PageNo() + 1) % 2 === 1) $this->notes_page();
         $this->running_title = (string) $ch['name'];
         // Nouvelle famille (type parent, ou chapitre sans parent) : numéro suivant, bandeau d'ouverture sur sa première page (décision de Cyril, 12.12.2026)
         $fam_key = (int) ($ch['parent'] ?? 0) ?: (int) ($ch['id'] ?? 0);
