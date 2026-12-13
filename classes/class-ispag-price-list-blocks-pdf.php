@@ -434,7 +434,7 @@ trait ISPAG_Price_List_Blocks_PDF {
             if ($t['title'] !== '') {
                 $this->SetFont(self::FONT, 'B', self::FS_TABLE);
                 $this->SetTextColor(...$this->accent);
-                $this->Text($px + 6, $ty + 3, $this->cleanStr(mb_strtoupper($this->built_vars($t['title']), 'UTF-8')));
+                $this->Text($px + 6, $ty + 3, $this->one_line($this->cleanStr(mb_strtoupper($this->built_vars($t['title']), 'UTF-8')), $pw - 12));
                 $ty += 8;
             }
             $this->draw_swiss_map($sites, $px + 6, $ty, $pw - 12);
@@ -456,7 +456,7 @@ trait ISPAG_Price_List_Blocks_PDF {
             if ($t['title'] !== '') {
                 $this->SetFont(self::FONT, 'B', self::FS_BODY);
                 $this->SetTextColor(...$this->accent);
-                $this->Text($tx, $ty + 3.6, $this->cleanStr(mb_strtoupper($this->built_vars($t['title']), 'UTF-8')));
+                $this->Text($tx, $ty + 3.6, $this->one_line($this->cleanStr(mb_strtoupper($this->built_vars($t['title']), 'UTF-8')), $x + $w - 8 - $tx));
                 $ty += 9;
             }
             if ($t['text'] !== '') {
@@ -508,7 +508,7 @@ trait ISPAG_Price_List_Blocks_PDF {
         if ($t['title'] !== '') {
             $this->SetFont(self::FONT, 'B', self::FS_SUBTITLE);
             $this->SetTextColor(...self::DARK);
-            $this->Text($bx + 8, $ty + 3, $this->cleanStr(mb_strtoupper($this->built_vars($t['title']), 'UTF-8')));
+            $this->Text($bx + 8, $ty + 3, $this->one_line($this->cleanStr(mb_strtoupper($this->built_vars($t['title']), 'UTF-8')), $bw - 16));
             $ty += 10;
         }
         $cw = ($bw - 16 - 6) / 2;
@@ -522,7 +522,7 @@ trait ISPAG_Price_List_Blocks_PDF {
             if ($t[$kt] !== '') {
                 $this->SetFont(self::FONT, 'B', self::FS_SMALL);
                 $this->SetTextColor(...self::MID);
-                $this->Text($cx0 + 5, $yy + 2, $this->cleanStr(mb_strtoupper($this->built_vars($t[$kt]), 'UTF-8')));
+                $this->Text($cx0 + 5, $yy + 2, $this->one_line($this->cleanStr(mb_strtoupper($this->built_vars($t[$kt]), 'UTF-8')), $cw - 10));
                 $yy += 7;
             }
             $this->SetFont(self::FONT, 'B', self::FS_BODY);
@@ -549,13 +549,18 @@ trait ISPAG_Price_List_Blocks_PDF {
     /** Lignes d'un titre en gros caractères (largeur $w) ; renvoie les lignes [texte, couleur]. */
     protected function hero_title_lines(array $t, $w) {
         $this->SetFont(self::FONT, 'B', 22);
-        $out = [];
+        $parts = [];
         foreach ([['title', self::DARK], ['accent', $this->accent]] as [$k, $color]) {
-            if ($t[$k] === '') continue;
-            foreach ($this->wrap_plain($this->cleanStr(mb_strtoupper($this->built_vars($t[$k]), 'UTF-8')), $w) as $l) $out[] = [$l, $color];
+            if ($t[$k] !== '') $parts[] = [$this->cleanStr(mb_strtoupper($this->built_vars($t[$k]), 'UTF-8')), $color];
         }
+        // Mot trop long (allemand) : les deux parties du titre sont réduites ensemble, à la même taille
+        $this->hero_fs = $this->shrink_for_words(array_column($parts, 0), $w);
+        $out = [];
+        foreach ($parts as [$txt, $color]) foreach ($this->wrap_words($txt, $w) as $l) $out[] = [$l, $color];
         return $out;
     }
+
+    protected $hero_fs = 22;
 
     protected function hero_text_height(array $t, $tw) {
         $h = 8 + count($this->hero_title_lines($t, $tw)) * 9.5;
@@ -575,7 +580,7 @@ trait ISPAG_Price_List_Blocks_PDF {
         $this->Rect($x, $y0, 30, 1.2, 'F');
         $y = $y0 + 8;
         foreach ($this->hero_title_lines($t, $tw) as [$l, $color]) {
-            $this->SetFont(self::FONT, 'B', 22);
+            $this->SetFont(self::FONT, 'B', $this->hero_fs);
             $this->SetTextColor(...$color);
             $this->Text($x, $y + 7, $l);
             $y += 9.5;
@@ -596,13 +601,13 @@ trait ISPAG_Price_List_Blocks_PDF {
     }
 
     protected function block_text(array $t) {
-        $x = $this->lMargin;
-        $w = $this->usable_width();
+        $x = $this->bx();                                    // bloc texte en 1/2, 1/3, 1/4 : sa colonne
+        $w = $this->bw();
         $y = $this->GetY();
         if ($t['title'] !== '') {
             $this->SetFont(self::FONT, 'B', self::FS_SUBTITLE);
             $this->SetTextColor(...self::DARK);
-            $this->Text($x, $y + 5, $this->cleanStr($this->built_vars($t['title'])));
+            $this->Text($x, $y + 5, $this->one_line($this->cleanStr($this->built_vars($t['title'])), $w));
             $y += 9;
         }
         $this->SetFont(self::FONT, '', self::FS_BODY);
@@ -793,7 +798,7 @@ trait ISPAG_Price_List_Blocks_PDF {
         if ($t['title'] !== '') {
             $this->SetFont(self::FONT, 'B', self::FS_SMALL);
             $this->SetTextColor(...self::MID);
-            $this->Text($x, $y + 4, $this->cleanStr(mb_strtoupper($this->built_vars($t['title']), 'UTF-8')));
+            $this->Text($x, $y + 4, $this->one_line($this->cleanStr(mb_strtoupper($this->built_vars($t['title']), 'UTF-8')), $w));
             $y += 8;
         }
         $hh = 10;
