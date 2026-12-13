@@ -53026,5 +53026,455 @@
     "fr": "Page 2, avant le sommaire (remplace la 2e de couverture)",
     "de": "Seite 2, vor dem Inhaltsverzeichnis (ersetzt die Umschlaginnenseite)",
     "it": "Pagina 2, prima del sommario (sostituisce la seconda di copertina)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Location",
+    "msgid_plural": "",
+    "fr": "Lieu",
+    "de": "Ort",
+    "it": "Luogo"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Desired delivery",
+    "msgid_plural": "",
+    "fr": "Livraison souhaitée",
+    "de": "Gewünschte Lieferung",
+    "it": "Consegna desiderata"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Quote request from the website",
+    "msgid_plural": "",
+    "fr": "Demande d'offre du site",
+    "de": "Angebotsanfrage über die Website",
+    "it": "Richiesta d'offerta dal sito"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "📩 Quote request from the website: %s",
+    "msgid_plural": "",
+    "fr": "📩 Demande d'offre du site : %s",
+    "de": "📩 Angebotsanfrage über die Website: %s",
+    "it": "📩 Richiesta d'offerta dal sito: %s"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "%1$s (%2$s, %3$s) sent a quote request from the website.",
+    "msgid_plural": "",
+    "fr": "%1$s (%2$s, %3$s) a envoyé une demande d'offre depuis le site.",
+    "de": "%1$s (%2$s, %3$s) hat über die Website ein Angebot angefragt.",
+    "it": "%1$s (%2$s, %3$s) ha inviato una richiesta d'offerta dal sito."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Your quote request at ISPAG",
+    "msgid_plural": "",
+    "fr": "Votre demande d'offre chez ISPAG",
+    "de": "Ihre Angebotsanfrage bei ISPAG",
+    "it": "La sua richiesta d'offerta presso ISPAG"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Hello %s,",
+    "msgid_plural": "",
+    "fr": "Bonjour %s,",
+    "de": "Guten Tag %s",
+    "it": "Buongiorno %s,"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "We have received your quote request for the project \"%s\". Our team will study it and send you an offer by email.",
+    "msgid_plural": "",
+    "fr": "Nous avons bien reçu votre demande d'offre pour le projet « %s ». Notre équipe l'étudie et vous enverra une offre par e-mail.",
+    "de": "Wir haben Ihre Angebotsanfrage für das Projekt «%s» erhalten. Unser Team prüft sie und sendet Ihnen ein Angebot per E-Mail.",
+    "it": "Abbiamo ricevuto la sua richiesta d'offerta per il progetto «%s». Il nostro team la esaminerà e le invierà un'offerta per e-mail."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Best regards, ISPAG",
+    "msgid_plural": "",
+    "fr": "Meilleures salutations, ISPAG",
+    "de": "Freundliche Grüsse, ISPAG",
+    "it": "Cordiali saluti, ISPAG"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Custom Tank Quote Request",
+    "msgid_plural": "",
+    "fr": "Demande d'offre pour réservoirs sur mesure",
+    "de": "Angebotsanfrage für Speicher nach Mass",
+    "it": "Richiesta d'offerta per serbatoi su misura"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Describe your tanks and their connections: we prepare your offer and send it to you by email.",
+    "msgid_plural": "",
+    "fr": "Décrivez vos réservoirs et leurs piquages : nous préparons votre offre et vous l'envoyons par e-mail.",
+    "de": "Beschreiben Sie Ihre Speicher und deren Anschlüsse: Wir erstellen Ihr Angebot und senden es Ihnen per E-Mail.",
+    "it": "Descriva i suoi serbatoi e i loro attacchi: prepariamo la sua offerta e gliela inviamo per e-mail."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Thank you! Your request has been sent to our technical department. You will receive a confirmation by email.",
+    "msgid_plural": "",
+    "fr": "Merci ! Votre demande a été transmise à notre service technique. Vous recevrez une confirmation par e-mail.",
+    "de": "Vielen Dank! Ihre Anfrage wurde an unsere technische Abteilung weitergeleitet. Sie erhalten eine Bestätigung per E-Mail.",
+    "it": "Grazie! La sua richiesta è stata trasmessa al nostro ufficio tecnico. Riceverà una conferma per e-mail."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Too many requests from your connection. Please try again in an hour or write to info@ispag-asp.ch.",
+    "msgid_plural": "",
+    "fr": "Trop de demandes depuis votre connexion. Réessayez dans une heure ou écrivez à info@ispag-asp.ch.",
+    "de": "Zu viele Anfragen von Ihrer Verbindung. Bitte versuchen Sie es in einer Stunde erneut oder schreiben Sie an info@ispag-asp.ch.",
+    "it": "Troppe richieste dalla sua connessione. Riprovi tra un'ora o scriva a info@ispag-asp.ch."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Please describe at least one tank (type and volume).",
+    "msgid_plural": "",
+    "fr": "Décrivez au moins un réservoir (type et volume).",
+    "de": "Bitte beschreiben Sie mindestens einen Speicher (Typ und Volumen).",
+    "it": "Descriva almeno un serbatoio (tipo e volume)."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Please fill in the required fields (company, name, email, project name).",
+    "msgid_plural": "",
+    "fr": "Remplissez les champs obligatoires (société, nom, e-mail, nom du projet).",
+    "de": "Bitte füllen Sie die Pflichtfelder aus (Firma, Name, E-Mail, Projektname).",
+    "it": "Compili i campi obbligatori (azienda, nome, e-mail, nome del progetto)."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Your request could not be saved. Please try again or write to info@ispag-asp.ch.",
+    "msgid_plural": "",
+    "fr": "Votre demande n'a pas pu être enregistrée. Réessayez ou écrivez à info@ispag-asp.ch.",
+    "de": "Ihre Anfrage konnte nicht gespeichert werden. Bitte versuchen Sie es erneut oder schreiben Sie an info@ispag-asp.ch.",
+    "it": "Non è stato possibile registrare la sua richiesta. Riprovi o scriva a info@ispag-asp.ch."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "The online form is not available at the moment. Please write to info@ispag-asp.ch.",
+    "msgid_plural": "",
+    "fr": "Le formulaire en ligne n'est pas disponible pour le moment. Écrivez à info@ispag-asp.ch.",
+    "de": "Das Online-Formular ist zurzeit nicht verfügbar. Bitte schreiben Sie an info@ispag-asp.ch.",
+    "it": "Il modulo online non è al momento disponibile. Scriva a info@ispag-asp.ch."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Your details",
+    "msgid_plural": "",
+    "fr": "Vos coordonnées",
+    "de": "Ihre Angaben",
+    "it": "I suoi dati"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Company *",
+    "msgid_plural": "",
+    "fr": "Société *",
+    "de": "Firma *",
+    "it": "Azienda *"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Email *",
+    "msgid_plural": "",
+    "fr": "E-mail *",
+    "de": "E-Mail *",
+    "it": "E-mail *"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Last name *",
+    "msgid_plural": "",
+    "fr": "Nom *",
+    "de": "Name *",
+    "it": "Cognome *"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Project name *",
+    "msgid_plural": "",
+    "fr": "Nom du projet *",
+    "de": "Projektname *",
+    "it": "Nome del progetto *"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Your project reference, as it should appear on the offer.",
+    "msgid_plural": "",
+    "fr": "Votre référence de projet, telle qu'elle doit figurer sur l'offre.",
+    "de": "Ihre Projektreferenz, wie sie auf dem Angebot erscheinen soll.",
+    "it": "Il riferimento del suo progetto, come deve figurare sull'offerta."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Site location",
+    "msgid_plural": "",
+    "fr": "Lieu du chantier",
+    "de": "Ort der Baustelle",
+    "it": "Luogo del cantiere"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Town, canton",
+    "msgid_plural": "",
+    "fr": "Localité, canton",
+    "de": "Ort, Kanton",
+    "it": "Località, cantone"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "e.g. week 12 / spring 2027",
+    "msgid_plural": "",
+    "fr": "ex. semaine 12 / printemps 2027",
+    "de": "z. B. KW 12 / Frühling 2027",
+    "it": "es. settimana 12 / primavera 2027"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Add a tank",
+    "msgid_plural": "",
+    "fr": "Ajouter un réservoir",
+    "de": "Speicher hinzufügen",
+    "it": "Aggiungi un serbatoio"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Message and documents",
+    "msgid_plural": "",
+    "fr": "Message et documents",
+    "de": "Nachricht und Unterlagen",
+    "it": "Messaggio e documenti"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Diagram or drawing",
+    "msgid_plural": "",
+    "fr": "Schéma ou plan",
+    "de": "Schema oder Plan",
+    "it": "Schema o disegno"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "PDF, JPG or PNG, up to 5 files of 10 MB.",
+    "msgid_plural": "",
+    "fr": "PDF, JPG ou PNG, jusqu'à 5 fichiers de 10 Mo.",
+    "de": "PDF, JPG oder PNG, bis zu 5 Dateien à 10 MB.",
+    "it": "PDF, JPG o PNG, fino a 5 file da 10 MB."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Our team will analyse your data and send you a formal offer by email.",
+    "msgid_plural": "",
+    "fr": "Notre équipe analyse vos données et vous envoie une offre par e-mail.",
+    "de": "Unser Team prüft Ihre Angaben und sendet Ihnen ein Angebot per E-Mail.",
+    "it": "Il nostro team analizza i suoi dati e le invia un'offerta per e-mail."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Send quote request",
+    "msgid_plural": "",
+    "fr": "Envoyer la demande d'offre",
+    "de": "Angebotsanfrage senden",
+    "it": "Invia la richiesta d'offerta"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Remove this tank",
+    "msgid_plural": "",
+    "fr": "Retirer ce réservoir",
+    "de": "Diesen Speicher entfernen",
+    "it": "Rimuovi questo serbatoio"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Tank type *",
+    "msgid_plural": "",
+    "fr": "Type de réservoir *",
+    "de": "Speichertyp *",
+    "it": "Tipo di serbatoio *"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Material *",
+    "msgid_plural": "",
+    "fr": "Matière *",
+    "de": "Werkstoff *",
+    "it": "Materiale *"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Max. pressure (bar)",
+    "msgid_plural": "",
+    "fr": "Pression max. (bar)",
+    "de": "Max. Druck (bar)",
+    "it": "Pressione max. (bar)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Volume unknown? Give the diameter and height: we estimate it.",
+    "msgid_plural": "",
+    "fr": "Volume inconnu ? Indiquez le diamètre et la hauteur : nous l'estimons.",
+    "de": "Volumen unbekannt? Geben Sie Durchmesser und Höhe an: Wir schätzen es.",
+    "it": "Volume sconosciuto? Indichi diametro e altezza: lo stimiamo noi."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Connections",
+    "msgid_plural": "",
+    "fr": "Piquages",
+    "de": "Anschlüsse",
+    "it": "Attacchi"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Function",
+    "msgid_plural": "",
+    "fr": "Fonction",
+    "de": "Funktion",
+    "it": "Funzione"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "DN *",
+    "msgid_plural": "",
+    "fr": "DN *",
+    "de": "DN *",
+    "it": "DN *"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Remarks on this tank",
+    "msgid_plural": "",
+    "fr": "Remarques sur ce réservoir",
+    "de": "Bemerkungen zu diesem Speicher",
+    "it": "Osservazioni su questo serbatoio"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "e.g. heating flow",
+    "msgid_plural": "",
+    "fr": "ex. départ chauffage",
+    "de": "z. B. Heizungsvorlauf",
+    "it": "es. mandata riscaldamento"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Remove this connection",
+    "msgid_plural": "",
+    "fr": "Retirer ce piquage",
+    "de": "Diesen Anschluss entfernen",
+    "it": "Rimuovi questo attacco"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Heating flow",
+    "msgid_plural": "",
+    "fr": "Départ chauffage",
+    "de": "Heizungsvorlauf",
+    "it": "Mandata riscaldamento"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Heating return",
+    "msgid_plural": "",
+    "fr": "Retour chauffage",
+    "de": "Heizungsrücklauf",
+    "it": "Ritorno riscaldamento"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Vent",
+    "msgid_plural": "",
+    "fr": "Purge",
+    "de": "Entlüftung",
+    "it": "Sfiato"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Safety valve",
+    "msgid_plural": "",
+    "fr": "Soupape de sécurité",
+    "de": "Sicherheitsventil",
+    "it": "Valvola di sicurezza"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Manhole",
+    "msgid_plural": "",
+    "fr": "Trou d'homme",
+    "de": "Mannloch",
+    "it": "Passo d'uomo"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Tank %d: give the volume, or the diameter and the height.",
+    "msgid_plural": "",
+    "fr": "Réservoir %d : indiquez le volume, ou le diamètre et la hauteur.",
+    "de": "Speicher %d: Geben Sie das Volumen oder Durchmesser und Höhe an.",
+    "it": "Serbatoio %d: indichi il volume, oppure diametro e altezza."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Tank %d: choose the DN of each connection, or remove the empty line.",
+    "msgid_plural": "",
+    "fr": "Réservoir %d : choisissez le DN de chaque piquage, ou retirez la ligne vide.",
+    "de": "Speicher %d: Wählen Sie den DN jedes Anschlusses oder entfernen Sie die leere Zeile.",
+    "it": "Serbatoio %d: scelga il DN di ogni attacco o rimuova la riga vuota."
   }
 ]

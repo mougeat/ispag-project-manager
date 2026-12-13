@@ -4542,14 +4542,6 @@ msgstr "L'ouvrir"
 msgid "Company name"
 msgstr "Nom de l'entreprise"
 
-#: classes/class-ispag-projet-creation.php:856
-msgid "Phone"
-msgstr "Téléphone"
-
-#: classes/class-ispag-projet-creation.php:857
-msgid "Email"
-msgstr "E-mail"
-
 #: classes/class-ispag-projet-creation.php:86
 msgid "Similar projects already exist:"
 msgstr "Des projets similaires existent déjà :"
@@ -4613,6 +4605,54 @@ msgstr "version"
 #: classes/class-ispag-projet-suivi.php:166
 msgid "Closed"
 msgstr "Clôturé"
+
+#: classes/class-ispag-public-quote-request.php:380
+msgid "Email"
+msgstr "E-mail"
+
+#: classes/class-ispag-public-quote-request.php:381
+msgid "Phone"
+msgstr "Téléphone"
+
+#: classes/class-ispag-public-quote-request.php:383
+msgid "Location"
+msgstr "Lieu"
+
+#: classes/class-ispag-public-quote-request.php:384
+msgid "Desired delivery"
+msgstr "Livraison souhaitée"
+
+#: classes/class-ispag-public-quote-request.php:392
+msgid "Tank %d"
+msgstr "Cuve %d"
+
+#: classes/class-ispag-public-quote-request.php:421
+msgid "Quote request from the website"
+msgstr "Demande d'offre du site"
+
+#: classes/class-ispag-public-quote-request.php:436
+msgid "📩 Quote request from the website: %s"
+msgstr "📩 Demande d'offre du site : %s"
+
+#: classes/class-ispag-public-quote-request.php:437
+msgid "%1$s (%2$s, %3$s) sent a quote request from the website."
+msgstr "%1$s (%2$s, %3$s) a envoyé une demande d'offre depuis le site."
+
+#: classes/class-ispag-public-quote-request.php:470
+msgid "Your quote request at ISPAG"
+msgstr "Votre demande d'offre chez ISPAG"
+
+#: classes/class-ispag-public-quote-request.php:471
+msgid "Hello %s,"
+msgstr "Bonjour %s,"
+
+#: classes/class-ispag-public-quote-request.php:472
+msgid "We have received your quote request for the project \"%s\". Our team will study it and send you an offer by email."
+msgstr "Nous avons bien reçu votre demande d'offre pour le projet « %s ». Notre équipe l'étudie et vous enverra une offre par e-mail."
+
+#: classes/class-ispag-public-quote-request.php:473
+msgid "Best regards, ISPAG"
+msgstr "Meilleures salutations, ISPAG"
 
 #: classes/class-ispag-publishable-projects.php:121
 msgid "Allows an anonymised summary of this project and its photos to inspire posts (LinkedIn, blog)."
@@ -5747,6 +5787,10 @@ msgstr "JSON lu par la description et la liste de prix. Les piquages vont dans �
 #: classes/templates/standard-article-sheet.php:129
 msgid "Connections (ports)"
 msgstr "Piquages (ports)"
+
+#: classes/templates/standard-article-sheet.php:131
+msgid "Function"
+msgstr "Fonction"
 
 #: classes/templates/standard-article-sheet.php:131
 msgid "Height (mm)"

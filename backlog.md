@@ -78,3 +78,10 @@ Rien n'est construit. Points connus :
 - Étendre la recherche aux pages en blocs de la liste de prix (textes de chapitre libres) et aux modèles de mails / paragraphes d'offre, toujours sans toucher aux CGV.
 - Outil générique « rechercher / remplacer dans les descriptions » (toutes langues, aperçu, annulation), réutilisant la même mécanique pour les corrections de la relecture (graphie des normes, matières).
 - Contrôle dans « Price list check » : avertissement si une description contient de nouveau une durée de garantie.
+
+## Formulaire public de demande d'offre (13.12.2026)
+- Pièces jointes : aujourd'hui dans la médiathèque (adresse publique devinable) ; dossier privé si des plans confidentiels arrivent.
+- Libellés des listes du formulaire (catalogue du tank builder) en une seule langue : prévoir leurs traductions DE/IT.
+- Owner d'un contact créé par le formulaire : aucun (chef de projet = admin). Idée : attribution par région ou représentant.
+- Confirmation au client : joindre le récapitulatif (réservoirs, piquages) ou un lien de suivi.
+- Volume inconnu : proposer les capacités standard (tableau Ø × Hv de la liste de prix).
