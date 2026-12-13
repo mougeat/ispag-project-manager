@@ -52981,5 +52981,50 @@
     "fr": "Retire les durées de garantie (p. ex. « Garantie 5 ans ») des descriptions produits, dans toutes les langues : seules les conditions générales de vente indiquent la garantie, et elles ne sont pas modifiées ici. Corrige aussi les fautes connues dans les noms et les descriptions (S235JR, magnésium, émaillé). Les références d'article ne sont jamais modifiées. Rien n'est enregistré tant que vous n'avez pas cliqué sur « Appliquer les modifications cochées ».",
     "de": "Entfernt Garantiedauern (z. B. « 5 Jahre Garantie ») aus den Produktbeschreibungen in allen Sprachen: Nur die Allgemeinen Geschäftsbedingungen nennen die Garantie, und sie werden hier nicht geändert. Korrigiert auch bekannte Schreibfehler in Namen und Beschreibungen (S235JR, magnésium, émaillé). Artikelreferenzen werden nie geändert. Gespeichert wird erst, wenn Sie auf « Markierte Änderungen anwenden » klicken.",
     "it": "Rimuove le durate di garanzia (ad es. « garanzia 5 anni ») dalle descrizioni dei prodotti, in tutte le lingue: solo le condizioni generali di vendita indicano la garanzia, e qui non vengono modificate. Corregge anche gli errori di ortografia noti nei nomi e nelle descrizioni (S235JR, magnésium, émaillé). I riferimenti degli articoli non vengono mai modificati. Nulla viene salvato finché non si clicca su « Applica le modifiche selezionate »."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Key figures (up to 4)",
+    "msgid_plural": "",
+    "fr": "Chiffres clés (4 au plus)",
+    "de": "Kennzahlen (höchstens 4)",
+    "it": "Cifre chiave (al massimo 4)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Figures, one per line: figure|text below",
+    "msgid_plural": "",
+    "fr": "Chiffres, un par ligne : chiffre|texte dessous",
+    "de": "Kennzahlen, eine pro Zeile: Zahl|Text darunter",
+    "it": "Cifre, una per riga: cifra|testo sotto"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "the ISPAG presentation page (1 page)",
+    "msgid_plural": "",
+    "fr": "la page de présentation d'ISPAG (1 page)",
+    "de": "die Vorstellungsseite von ISPAG (1 Seite)",
+    "it": "la pagina di presentazione di ISPAG (1 pagina)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Page 2, before the table of contents",
+    "msgid_plural": "",
+    "fr": "Page 2, avant le sommaire",
+    "de": "Seite 2, vor dem Inhaltsverzeichnis",
+    "it": "Pagina 2, prima del sommario"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Page 2, before the table of contents (replaces the 2nd cover)",
+    "msgid_plural": "",
+    "fr": "Page 2, avant le sommaire (remplace la 2e de couverture)",
+    "de": "Seite 2, vor dem Inhaltsverzeichnis (ersetzt die Umschlaginnenseite)",
+    "it": "Pagina 2, prima del sommario (sostituisce la seconda di copertina)"
   }
 ]

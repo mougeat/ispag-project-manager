@@ -467,7 +467,9 @@ class ISPAG_Price_List_Check {
         $end_pages = ISPAG_Price_List_Chapter_Pages::for_type(ISPAG_Price_List_Chapter_Pages::END, $lang, 'before');
         // Pages « début de liste » (ex. « À vos côtés », carte des sites) : juste après le sommaire
         $start_pages = ISPAG_Price_List_Chapter_Pages::for_type(ISPAG_Price_List_Chapter_Pages::START, $lang, 'before');
-        return ['groups' => array_values($groups), 'ignored' => $ignored, 'articles' => $nb_articles, 'warnings' => $nb_warnings, 'end_pages' => $end_pages, 'start_pages' => $start_pages];
+        // Page 2, avant le sommaire (présentation d'ISPAG) : remplace la 2e de couverture
+        $intro_pages = ISPAG_Price_List_Chapter_Pages::for_type(ISPAG_Price_List_Chapter_Pages::INTRO, $lang, 'before');
+        return ['groups' => array_values($groups), 'ignored' => $ignored, 'articles' => $nb_articles, 'warnings' => $nb_warnings, 'end_pages' => $end_pages, 'start_pages' => $start_pages, 'intro_pages' => $intro_pages];
     }
 
     // ------------------------------------------------------------------ Page

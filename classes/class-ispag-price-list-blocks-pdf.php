@@ -125,7 +125,7 @@ trait ISPAG_Price_List_Blocks_PDF {
     /** Blocs mis côte à côte automatiquement quand la page déborde. */
     const HALF_KINDS = ['box', 'fields', 'checks', 'qr'];
     /** Blocs qui peuvent prendre 1/2, 1/3 ou 1/4 de la largeur (choix « Largeur »). */
-    const PART_KINDS = ['box', 'fields', 'checks', 'qr', 'map', 'text', 'contact'];
+    const PART_KINDS = ['box', 'fields', 'checks', 'qr', 'map', 'text', 'contact', 'figures'];
 
     protected function item_height(array $it) {
         $h = count($it) > 1 || $this->block_frac($it[0]) < 1 ? $this->row_height($it) : $this->block_height($it[0]);
@@ -228,6 +228,8 @@ trait ISPAG_Price_List_Blocks_PDF {
                 return $this->map_height($t, $w) + 8;
             case 'contact':
                 return $this->contact_height($t, $w) + 8;
+            case 'figures':
+                return $this->figures_height($t, $w) + 8;
             case 'qr':
                 $this->SetFont(self::FONT, '', self::FS_BODY);
                 return max(32, 10 + ($t['subtitle'] !== '' ? 7 : 0) + $this->wrapped_height($t['text'], $this->bw() - 40, 5)) + 8;
@@ -251,6 +253,7 @@ trait ISPAG_Price_List_Blocks_PDF {
             case 'grid':   $this->block_grid($b['t'], (int) ($b['n'] ?? 0)); break;
             case 'map':    $this->block_map($b); break;
             case 'contact': $this->block_contact($b['t'], $b['url']); break;
+            case 'figures': $this->block_figures($b['t']); break;
         }
     }
 
@@ -538,6 +541,69 @@ trait ISPAG_Price_List_Blocks_PDF {
         $this->SetLineWidth(0.2);
         $this->SetTextColor(0);
         $this->SetDrawColor(...self::LINE);
+        $this->SetY($y + $h + 8);
+    }
+
+    /** Chiffres clés saisis « chiffre|texte » (4 au plus) : [[chiffre, texte], …]. */
+    protected function figures_of($text) {
+        $out = [];
+        foreach ($this->lines_of($text) as $l) {
+            $p = array_map('trim', explode('|', $l, 2));
+            if ($p[0] !== '') $out[] = [$p[0], $p[1] ?? ''];
+        }
+        return array_slice($out, 0, 4);
+    }
+
+    protected function figures_height(array $t, $w) {
+        $f = $this->figures_of($t['lines']);
+        if (!$f) return $t['title'] !== '' ? 9 : 0;
+        $cw = ($w - 4 * (count($f) - 1)) / count($f);
+        $this->SetFont(self::FONT, '', self::FS_TABLE);
+        $n = 1;
+        foreach ($f as [, $label]) $n = max($n, count($this->wrap_plain($this->cleanStr($this->built_vars($label)), $cw - 6)));
+        return ($t['title'] !== '' ? 9 : 0) + 17 + 4 * $n + 3;
+    }
+
+    /**
+     * Chiffres clés (page de présentation, Cyril 13.12.2026) : une case par chiffre, côte à côte, fond gris clair, filet rouge en haut,
+     * chiffre en gros et en rouge, texte court centré dessous. Tailles fixes de la liste (titre 18 pt, texte 8.5 pt).
+     */
+    protected function block_figures(array $t) {
+        $x = $this->bx();
+        $w = $this->bw();
+        $y = $this->GetY();
+        $h = $this->row_h !== null ? $this->row_h - 8 : $this->figures_height($t, $w);
+        if ($t['title'] !== '') {
+            $this->SetFont(self::FONT, 'B', self::FS_SUBTITLE);
+            $this->SetTextColor(...self::DARK);
+            $this->Text($x, $y + 5, $this->one_line($this->cleanStr($this->built_vars($t['title'])), $w));
+            $y += 9;
+            $h -= 9;
+        }
+        $f = $this->figures_of($t['lines']);
+        $n = count($f);
+        if ($n) {
+            $cw = ($w - 4 * ($n - 1)) / $n;
+            foreach ($f as $i => [$value, $label]) {
+                $cx = $x + $i * ($cw + 4);
+                $this->SetFillColor(...self::HEAD);
+                $this->Rect($cx, $y, $cw, $h, 'F');
+                $this->SetFillColor(...$this->accent);
+                $this->Rect($cx, $y, $cw, 1.2, 'F');
+                $this->SetFont(self::FONT, 'B', self::FS_TITLE);
+                $this->SetTextColor(...$this->accent);
+                $v = $this->one_line($this->cleanStr($this->built_vars($value)), $cw - 4);
+                $this->Text($cx + ($cw - $this->GetStringWidth($v)) / 2, $y + 12, $v);
+                $this->SetFont(self::FONT, '', self::FS_TABLE);
+                $this->SetTextColor(...self::MID);
+                $ly = $y + 17.5;
+                foreach ($this->wrap_plain($this->cleanStr($this->built_vars($label)), $cw - 6) as $l) {
+                    $this->Text($cx + ($cw - $this->GetStringWidth($l)) / 2, $ly + 2.5, $l);
+                    $ly += 4;
+                }
+            }
+        }
+        $this->SetTextColor(...self::DARK);
         $this->SetY($y + $h + 8);
     }
 

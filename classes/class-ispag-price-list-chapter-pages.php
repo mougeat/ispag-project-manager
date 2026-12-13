@@ -21,10 +21,11 @@ class ISPAG_Price_List_Chapter_Pages {
     const ACTION_PREVIEW = 'ispag_price_list_chapter_pages_preview';
     const LANGS = ['fr' => 'FR', 'de' => 'DE', 'it' => 'IT', 'en' => 'EN'];
     const END = -1;                 // « chapitre » spécial : fin de la liste, juste avant les CGV (formulaire de demande d'offre)
-    const START = -2;               // « chapitre » spécial : début de la liste, juste après le sommaire (page « À vos côtés »)
+    const START = -2;               // « chapitre » spécial : début de la liste, juste après le sommaire (ex-page « À vos côtés »)
+    const INTRO = -3;               // « chapitre » spécial : page 2, avant le sommaire (présentation d'ISPAG, remplace la 2e de couverture)
     const HALF_KINDS = ['box', 'fields', 'checks', 'qr'];
     /** Blocs qui peuvent prendre une partie de la largeur (1/2, 1/3, 1/4) : mêmes que ISPAG_Price_List_Blocks_PDF::PART_KINDS. */
-    const PART_KINDS = ['box', 'fields', 'checks', 'qr', 'map', 'text', 'contact'];
+    const PART_KINDS = ['box', 'fields', 'checks', 'qr', 'map', 'text', 'contact', 'figures'];
     const WIDTHS = [1 => '1', 2 => '1/2', 3 => '1/3', 4 => '1/4'];
 
     /** Types de blocs : textes saisis par langue (clé => [libellé, lignes]), images, lien. */
@@ -91,6 +92,10 @@ class ISPAG_Price_List_Chapter_Pages {
                 'c_text'  => [__('Right card text', 'creation-reservoir'), 2],
                 'link'    => [__('Link text (needs the link address)', 'creation-reservoir'), 1],
             ]],
+            'figures' => ['label' => __('Key figures (up to 4)', 'creation-reservoir'), 'img' => 0, 'url' => false, 'txt' => [
+                'title' => [__('Title', 'creation-reservoir'), 1],
+                'lines' => [__('Figures, one per line: figure|text below', 'creation-reservoir'), 4],
+            ]],
             'grid' => ['label' => __('Form: table to fill in', 'creation-reservoir'), 'img' => 0, 'url' => false, 'n' => __('Empty rows added', 'creation-reservoir'), 'txt' => [
                 'title' => [__('Section title', 'creation-reservoir'), 1],
                 'head'  => [__('Column headings, separated by |', 'creation-reservoir'), 1],
@@ -108,6 +113,7 @@ class ISPAG_Price_List_Chapter_Pages {
         'heading' => ['title', 'text'], 'fields' => ['title', 'lines'], 'checks' => ['title', 'lines'], 'grid' => ['title', 'head', 'rows'],
         'map' => ['title', 'text', 'sites'],
         'contact' => ['title', 's_title', 's_text', 'c_title', 'c_text', 'link'],
+        'figures' => ['title', 'lines'],
     ];
 
     public static function init() {
@@ -125,14 +131,16 @@ class ISPAG_Price_List_Chapter_Pages {
         $list = is_array($list) ? array_values(array_filter($list, 'is_array')) : [];
         // Formulaire de demande d'offre présent par défaut (demande de Cyril, 12.12.2026) : tant qu'aucune page « fin de liste » n'est
         // enregistrée, la page de départ est utilisée et affichée dans l'outil (enregistrer la garde ; décocher « Include » la retire du PDF).
-        $has_end = $has_start = false;
+        $has_end = $has_intro = false;
         foreach ($list as $p) {
             if ((int) ($p['type'] ?? 0) === self::END) $has_end = true;
-            if ((int) ($p['type'] ?? 0) === self::START) $has_start = true;
+            if ((int) ($p['type'] ?? 0) === self::INTRO) $has_intro = true;
         }
         if (!$has_end) foreach (self::seed_quote_form() as $sp) $list[] = ['type' => self::END] + $sp;
-        // Page « À vos côtés » (ancienne page 4 en PDF fixe, refaite en blocs à la demande de Cyril, 13.12.2026) : même principe
-        if (!$has_start) foreach (self::seed_start_page() as $sp) $list[] = ['type' => self::START] + $sp;
+        // Page de présentation d'ISPAG en page 2, en face du sommaire (demande de Cyril, 13.12.2026 : présenter ISPAG au client sur le livret,
+        // à la place d'un PowerPoint) : même principe. Elle reprend la carte et le Groupe Roth de l'ancienne page « À vos côtés », qui n'est
+        // plus ajoutée d'office (Cyril, 13.12.2026) ; si elle a été enregistrée, la décocher ou la supprimer dans « Price list pages ».
+        if (!$has_intro) foreach (self::seed_presentation() as $sp) $list[] = ['type' => self::INTRO] + $sp;
         return $list;
     }
 
@@ -217,6 +225,16 @@ class ISPAG_Price_List_Chapter_Pages {
         return self::seed_file('price-list-start-page.json');
     }
 
+    /**
+     * Page de départ « présentation d'ISPAG » (page 2, avant le sommaire ; maquette validée par Cyril le 13.12.2026) : accroche, chiffres
+     * donnés par Cyril (2019, 100 à 150 réservoirs sur mesure par an, jusqu'à 250'000 L), sur mesure et nouvelle gamme standard,
+     * rencontres dans les bureaux du Groupe Roth (carte), contacts. FR de Claude d'après Cyril ; DE, IT, EN traduits par Claude (à relire).
+     * Fichier install/price-list-presentation-page.json.
+     */
+    public static function seed_presentation() {
+        return self::seed_file('price-list-presentation-page.json');
+    }
+
     private static function seed_file($name) {
         $file = dirname(__DIR__) . '/install/' . $name;
         $list = is_readable($file) ? json_decode((string) file_get_contents($file), true) : null;
@@ -260,7 +278,7 @@ class ISPAG_Price_List_Chapter_Pages {
 
     private static function clean_type($v) {
         $t = (int) $v;
-        return ($t === self::END || $t === self::START) ? $t : max(0, $t);
+        return ($t === self::END || $t === self::START || $t === self::INTRO) ? $t : max(0, $t);
     }
 
     private static function store(array $pages) {
@@ -287,6 +305,7 @@ class ISPAG_Price_List_Chapter_Pages {
         return [
             'custom_tanks' => [__('the custom tank pages of the 2026 price list (6 pages, texts to check, no photos)', 'creation-reservoir'), 'seed_custom_tanks'],
             'quote_form'   => [__('the offer request form (1 page)', 'creation-reservoir'), 'seed_quote_form'],
+            'presentation' => [__('the ISPAG presentation page (1 page)', 'creation-reservoir'), 'seed_presentation'],
             'start_page'   => [__('the "By your side" page with the map of sites (1 page)', 'creation-reservoir'), 'seed_start_page'],
         ];
     }
@@ -351,8 +370,8 @@ class ISPAG_Price_List_Chapter_Pages {
                 array_splice($all, $i + 1, 0, [$all[$i]]);
                 return $all;
             case 'delete':
-                // Début / fin de liste : la page de départ revient d'elle-même s'il n'en reste aucune, donc on l'exclut au lieu de la supprimer
-                if ($type === self::START || $type === self::END) {
+                // Page 2 / fin de liste : la page de départ revient d'elle-même s'il n'en reste aucune, donc on l'exclut au lieu de la supprimer
+                if ($type === self::INTRO || $type === self::END) {
                     $same = 0;
                     foreach ($all as $p) if ((int) ($p['type'] ?? 0) === $type) $same++;
                     if ($same <= 1) { $all[$i]['on'] = false; return $all; }
@@ -504,6 +523,7 @@ class ISPAG_Price_List_Chapter_Pages {
     }
 
     private static function chapter_label($type, array $types) {
+        if ((int) $type === self::INTRO) return __('Page 2, before the table of contents', 'creation-reservoir');
         if ((int) $type === self::START) return __('Start of the list', 'creation-reservoir');
         if ((int) $type === self::END) return __('End of the list', 'creation-reservoir');
         return $types[(int) $type] ?? sprintf(__('Type %d (missing)', 'creation-reservoir'), (int) $type);
@@ -511,6 +531,7 @@ class ISPAG_Price_List_Chapter_Pages {
 
     private static function chapter_select($name, $cur, array $types) {
         $h = '<select name="' . esc_attr($name) . '" required><option value="">—</option>'
+            . '<option value="' . self::INTRO . '"' . selected((int) $cur, self::INTRO, false) . '>' . esc_html__('Page 2, before the table of contents (replaces the 2nd cover)', 'creation-reservoir') . '</option>'
             . '<option value="' . self::START . '"' . selected((int) $cur, self::START, false) . '>' . esc_html__('Start of the list, just after the table of contents', 'creation-reservoir') . '</option>'
             . '<option value="' . self::END . '"' . selected((int) $cur, self::END, false) . '>' . esc_html__('End of the list, just before the terms and conditions', 'creation-reservoir') . '</option>';
         foreach ($types as $id => $label) $h .= '<option value="' . (int) $id . '"' . selected((int) $cur, $id, false) . '>' . esc_html($label) . '</option>';
@@ -559,9 +580,9 @@ class ISPAG_Price_List_Chapter_Pages {
         else self::render_list($all);
     }
 
-    /** Ordre d'affichage de la liste : début de liste, chapitres dans l'ordre des types, fin de liste ; avant puis après ; ordre. */
+    /** Ordre d'affichage de la liste : page 2, début de liste, chapitres dans l'ordre des types, fin de liste ; avant puis après ; ordre. */
     private static function sorted_indexes(array $all, array $types) {
-        $rank = [self::START => -1, self::END => PHP_INT_MAX];
+        $rank = [self::INTRO => -2, self::START => -1, self::END => PHP_INT_MAX];
         $n = 0;
         foreach (array_keys($types) as $id) $rank[$id] = $n++;
         $idx = array_keys($all);
@@ -597,7 +618,7 @@ class ISPAG_Price_List_Chapter_Pages {
         foreach (self::sorted_indexes($all, $types) as $i) {
             $p = $all[$i];
             $type = (int) ($p['type'] ?? 0);
-            $special = $type === self::START || $type === self::END;
+            $special = $type === self::INTRO || $type === self::START || $type === self::END;
             $sum = self::page_summary($p);
             $same = $prev === $type;
             $prev = $type;
@@ -697,7 +718,7 @@ class ISPAG_Price_List_Chapter_Pages {
         $kinds = self::kinds();
         $p = $all[$i];
         $type = (int) ($p['type'] ?? 0);
-        $special = $type === self::START || $type === self::END;
+        $special = $type === self::INTRO || $type === self::START || $type === self::END;
         $lang = sanitize_key($_GET['lang'] ?? 'fr');
         if (!isset(self::LANGS[$lang])) $lang = 'fr';
 
