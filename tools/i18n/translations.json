@@ -52855,5 +52855,140 @@
     "fr": "Cochée : chaque chapitre principal commence sur une page paire (une page de notes est ajoutée si besoin). Décochée : pas de page de notes entre les chapitres.",
     "de": "Aktiviert: Jedes Hauptkapitel beginnt auf einer geraden Seite (bei Bedarf wird eine Notizseite eingefügt). Deaktiviert: keine Notizseiten zwischen den Kapiteln.",
     "it": "Selezionata: ogni capitolo principale inizia su una pagina pari (se necessario viene aggiunta una pagina per appunti). Deselezionata: nessuna pagina per appunti tra i capitoli."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "%1$d text(s) restored, %2$d skipped (changed in the meantime).",
+    "msgid_plural": "",
+    "fr": "%1$d texte(s) rétabli(s), %2$d ignoré(s) (modifié(s) entre-temps).",
+    "de": "%1$d Text(e) wiederhergestellt, %2$d übersprungen (inzwischen geändert).",
+    "it": "%1$d testo/i ripristinato/i, %2$d ignorato/i (modificato/i nel frattempo)."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "%1$d text(s) updated, %2$d skipped (changed in the meantime).",
+    "msgid_plural": "",
+    "fr": "%1$d texte(s) mis à jour, %2$d ignoré(s) (modifié(s) entre-temps).",
+    "de": "%1$d Text(e) aktualisiert, %2$d übersprungen (inzwischen geändert).",
+    "it": "%1$d testo/i aggiornato/i, %2$d ignorato/i (modificato/i nel frattempo)."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "After",
+    "msgid_plural": "",
+    "fr": "Après",
+    "de": "Nachher",
+    "it": "Dopo"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Apply the checked changes",
+    "msgid_plural": "",
+    "fr": "Appliquer les modifications cochées",
+    "de": "Markierte Änderungen anwenden",
+    "it": "Applica le modifiche selezionate"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Before",
+    "msgid_plural": "",
+    "fr": "Avant",
+    "de": "Vorher",
+    "it": "Prima"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Finds warranty durations (e.g. \"5-year warranty\") in product descriptions, in every language, and removes them. Only the general terms and conditions state the warranty: they are not changed here. Nothing is saved until you click \"Apply the checked changes\".",
+    "msgid_plural": "",
+    "fr": "Recherche les durées de garantie (p. ex. « Garantie 5 ans ») dans les descriptions produits, dans toutes les langues, et les retire. Seules les conditions générales de vente indiquent la garantie : elles ne sont pas modifiées ici. Rien n'est enregistré tant que vous n'avez pas cliqué sur « Appliquer les modifications cochées ».",
+    "de": "Sucht Garantiedauern (z. B. « 5 Jahre Garantie ») in den Produktbeschreibungen in allen Sprachen und entfernt sie. Nur die Allgemeinen Geschäftsbedingungen nennen die Garantie: Sie werden hier nicht geändert. Gespeichert wird erst, wenn Sie auf « Markierte Änderungen anwenden » klicken.",
+    "it": "Cerca le durate di garanzia (ad es. « garanzia 5 anni ») nelle descrizioni dei prodotti, in tutte le lingue, e le rimuove. Solo le condizioni generali di vendita indicano la garanzia: qui non vengono modificate. Nulla viene salvato finché non si clicca su « Applica le modifiche selezionate »."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Last run: %1$s, %2$d text(s) changed.",
+    "msgid_plural": "",
+    "fr": "Dernier passage : %1$s, %2$d texte(s) modifié(s).",
+    "de": "Letzter Durchlauf: %1$s, %2$d Text(e) geändert.",
+    "it": "Ultima esecuzione: %1$s, %2$d testo/i modificato/i."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "No warranty mention found.",
+    "msgid_plural": "",
+    "fr": "Aucune mention de garantie trouvée.",
+    "de": "Keine Garantieangabe gefunden.",
+    "it": "Nessuna menzione di garanzia trovata."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Proposed changes (%d)",
+    "msgid_plural": "",
+    "fr": "Modifications proposées (%d)",
+    "de": "Vorgeschlagene Änderungen (%d)",
+    "it": "Modifiche proposte (%d)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Remove warranty mentions",
+    "msgid_plural": "",
+    "fr": "Retirer les mentions de garantie",
+    "de": "Garantieangaben entfernen",
+    "it": "Rimuovi le menzioni di garanzia"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Still mentions a warranty: check by hand (%d)",
+    "msgid_plural": "",
+    "fr": "Parle encore de garantie : à vérifier à la main (%d)",
+    "de": "Erwähnt noch eine Garantie: von Hand prüfen (%d)",
+    "it": "Menziona ancora una garanzia: da verificare a mano (%d)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Text after the changes above",
+    "msgid_plural": "",
+    "fr": "Texte après les modifications ci-dessus",
+    "de": "Text nach den obigen Änderungen",
+    "it": "Testo dopo le modifiche qui sopra"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Undo last run",
+    "msgid_plural": "",
+    "fr": "Annuler le dernier passage",
+    "de": "Letzten Durchlauf rückgängig machen",
+    "it": "Annulla l'ultima esecuzione"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Where",
+    "msgid_plural": "",
+    "fr": "Où",
+    "de": "Wo",
+    "it": "Dove"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "You do not have permission to do this.",
+    "msgid_plural": "",
+    "fr": "Vous n'avez pas le droit de faire cela.",
+    "de": "Sie sind dazu nicht berechtigt.",
+    "it": "Non hai l'autorizzazione per farlo."
   }
 ]
