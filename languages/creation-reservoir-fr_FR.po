@@ -4068,31 +4068,31 @@ msgstr "Libellés des lignes, un par ligne"
 msgid "Price list check"
 msgstr "Contrôle de la liste de prix"
 
-#: classes/class-ispag-price-list-check.php:509
+#: classes/class-ispag-price-list-check.php:513
 msgid "With prices"
 msgstr "Avec prix"
 
-#: classes/class-ispag-price-list-check.php:511
+#: classes/class-ispag-price-list-check.php:515
 msgid "Checked: each main chapter starts on an even page (a notes page is added if needed). Unchecked: no notes pages between chapters."
 msgstr "Cochée : chaque chapitre principal commence sur une page paire (une page de notes est ajoutée si besoin). Décochée : pas de page de notes entre les chapitres."
 
-#: classes/class-ispag-price-list-check.php:512
+#: classes/class-ispag-price-list-check.php:516
 msgid "Chapters on even pages"
 msgstr "Chapitres en page paire"
 
-#: classes/class-ispag-price-list-check.php:515
+#: classes/class-ispag-price-list-check.php:519
 msgid "Export PDF (screen, light)"
 msgstr "Export PDF (écran, léger)"
 
-#: classes/class-ispag-price-list-check.php:516
+#: classes/class-ispag-price-list-check.php:520
 msgid "Export PDF (print, HD)"
 msgstr "Export PDF (imprimeur, HD)"
 
-#: classes/class-ispag-price-list-check.php:547
+#: classes/class-ispag-price-list-check.php:551
 msgid "Capacity table: %1$d diameter(s) × %2$d shell height(s), printed instead of a price table."
 msgstr "Tableau des capacités : %1$d diamètre(s) × %2$d hauteur(s) de virole, imprimé à la place d'un tableau de prix."
 
-#: classes/class-ispag-price-list-check.php:792
+#: classes/class-ispag-price-list-check.php:796
 msgid "No type is included in the price list yet."
 msgstr "Aucun type n'est encore inclus dans la liste de prix."
 
@@ -4630,7 +4630,7 @@ msgstr "Commande générée"
 msgid "Other"
 msgstr "Autre"
 
-#: classes/class-ispag-reference-tables.php:627
+#: classes/class-ispag-reference-tables.php:629
 msgid "Enamel"
 msgstr "Émail"
 
@@ -5007,6 +5007,66 @@ msgstr "Comment les ajouter (2 minutes)"
 #: classes/class-ispag-sync-invite.php:99
 msgid "Create your <a href=\"%s\">application password</a> (name: iPhone) and copy it."
 msgstr "Créez votre <a href=\"%s\">mot de passe d'application</a> (nom : iPhone) et copiez-le."
+
+#: classes/class-ispag-warranty-cleanup.php:209
+msgid "You do not have permission to do this."
+msgstr "Vous n'avez pas le droit de faire cela."
+
+#: classes/class-ispag-warranty-cleanup.php:271
+msgid "Finds warranty durations (e.g. \"5-year warranty\") in product descriptions, in every language, and removes them. Only the general terms and conditions state the warranty: they are not changed here. Nothing is saved until you click \"Apply the checked changes\"."
+msgstr "Recherche les durées de garantie (p. ex. « Garantie 5 ans ») dans les descriptions produits, dans toutes les langues, et les retire. Seules les conditions générales de vente indiquent la garantie : elles ne sont pas modifiées ici. Rien n'est enregistré tant que vous n'avez pas cliqué sur « Appliquer les modifications cochées »."
+
+#: classes/class-ispag-warranty-cleanup.php:274
+msgid "%1$d text(s) updated, %2$d skipped (changed in the meantime)."
+msgstr "%1$d texte(s) mis à jour, %2$d ignoré(s) (modifié(s) entre-temps)."
+
+#: classes/class-ispag-warranty-cleanup.php:277
+msgid "%1$d text(s) restored, %2$d skipped (changed in the meantime)."
+msgstr "%1$d texte(s) rétabli(s), %2$d ignoré(s) (modifié(s) entre-temps)."
+
+#: classes/class-ispag-warranty-cleanup.php:285
+msgid "Last run: %1$s, %2$d text(s) changed."
+msgstr "Dernier passage : %1$s, %2$d texte(s) modifié(s)."
+
+#: classes/class-ispag-warranty-cleanup.php:286
+msgid "Undo last run"
+msgstr "Annuler le dernier passage"
+
+#: classes/class-ispag-warranty-cleanup.php:290
+msgid "Proposed changes (%d)"
+msgstr "Modifications proposées (%d)"
+
+#: classes/class-ispag-warranty-cleanup.php:292
+msgid "No warranty mention found."
+msgstr "Aucune mention de garantie trouvée."
+
+#: classes/class-ispag-warranty-cleanup.php:297
+msgid "After"
+msgstr "Après"
+
+#: classes/class-ispag-warranty-cleanup.php:297
+msgid "Before"
+msgstr "Avant"
+
+#: classes/class-ispag-warranty-cleanup.php:297
+msgid "Where"
+msgstr "Où"
+
+#: classes/class-ispag-warranty-cleanup.php:305
+msgid "Apply the checked changes"
+msgstr "Appliquer les modifications cochées"
+
+#: classes/class-ispag-warranty-cleanup.php:309
+msgid "Still mentions a warranty: check by hand (%d)"
+msgstr "Parle encore de garantie : à vérifier à la main (%d)"
+
+#: classes/class-ispag-warranty-cleanup.php:313
+msgid "Text after the changes above"
+msgstr "Texte après les modifications ci-dessus"
+
+#: classes/class-ispag-warranty-cleanup.php:37
+msgid "Remove warranty mentions"
+msgstr "Retirer les mentions de garantie"
 
 #: classes/helpers/ispag-translations-support.php:10
 msgid "Customer order"

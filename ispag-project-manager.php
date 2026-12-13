@@ -57,6 +57,8 @@ ISPAG_Pricing_Files::init();
 ISPAG_Price_List_Export::init();
 // Contrôle de la liste de prix (aperçu des types cochés « Include in price list », avertissements, export CSV)
 ISPAG_Price_List_Check::init();
+// Retrait des mentions de garantie des descriptions produits (toutes langues ; les CGV font foi) : aperçu puis application
+ISPAG_Warranty_Cleanup::init();
 // Liste de prix en ligne, feuilletée comme un livre : interrupteur dans ISPAG Settings, publication depuis Price list check
 ISPAG_Price_List_Online::init();
 ISPAG_Home_Page::init();
