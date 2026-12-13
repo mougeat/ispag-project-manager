@@ -483,13 +483,19 @@ class ISPAG_Price_List_Check {
         return (string) wp_unslash($_REQUEST['prices'] ?? '1') !== '0';
     }
 
+    /** Chapitres sur page paire sauf « even=0 » (case « Chapters on even pages » décochée) ; sans paramètre : oui (comportement d'avant). */
+    private static function request_even() {
+        return (string) wp_unslash($_REQUEST['even'] ?? '1') !== '0';
+    }
+
     public static function render() {
         if (!current_user_can('manage_options')) wp_die(esc_html__('Access denied', 'creation-reservoir'), '', ['response' => 403]);
         $date = self::request_date();
         $lang = self::request_lang();
         $data = self::build($date, $lang);
         $prices = self::request_prices();
-        $pdf_args = ['action' => self::ACTION_PDF, 'date' => $date, 'lang' => $lang] + ($prices ? [] : ['prices' => '0']);
+        $even   = self::request_even();
+        $pdf_args = ['action' => self::ACTION_PDF, 'date' => $date, 'lang' => $lang] + ($prices ? [] : ['prices' => '0']) + ($even ? [] : ['even' => '0']);
 
         echo '<div class="wrap"><h1>Price list check</h1>';
         echo '<p class="description" style="max-width:900px">What the sales price list will contain, with warnings. Types appear here when « Include in price list » <strong>and</strong> « Selectable by all users » are checked in Reference tables → Article types. '
@@ -501,12 +507,15 @@ class ISPAG_Price_List_Check {
         // Version sans prix (pour internet) : case cochée par défaut, décochée = PDF sans colonne prix (Cyril, 12.12.2026)
         echo '<input type="hidden" name="prices" value="0"><label><input type="checkbox" name="prices" value="1"' . checked($prices, true, false) . ' onchange="this.form.submit()"> '
             . esc_html__('With prices', 'creation-reservoir') . '</label> ';
+        // Chapitres sur page paire (recto-verso, pages de notes) : oui par défaut, décochée = chapitres à la suite sans page de notes (Cyril, 13.12.2026)
+        echo '<input type="hidden" name="even" value="0"><label title="' . esc_attr__('Checked: each main chapter starts on an even page (a notes page is added if needed). Unchecked: no notes pages between chapters.', 'creation-reservoir') . '"><input type="checkbox" name="even" value="1"' . checked($even, true, false) . ' onchange="this.form.submit()"> '
+            . esc_html__('Chapters on even pages', 'creation-reservoir') . '</label> ';
         echo '<button class="button">Refresh</button> ';
         echo '<a class="button" href="' . esc_url(wp_nonce_url(add_query_arg(['action' => self::ACTION, 'date' => $date, 'lang' => $lang], admin_url('admin-post.php')), self::ACTION)) . '">Export CSV</a> '
             . '<a class="button button-primary" target="_blank" href="' . esc_url(wp_nonce_url(add_query_arg($pdf_args + ['quality' => 'web'], admin_url('admin-post.php')), self::ACTION_PDF)) . '">' . esc_html__('Export PDF (screen, light)', 'creation-reservoir') . '</a> '
             . '<a class="button" target="_blank" href="' . esc_url(wp_nonce_url(add_query_arg($pdf_args + ['quality' => 'print'], admin_url('admin-post.php')), self::ACTION_PDF)) . '">' . esc_html__('Export PDF (print, HD)', 'creation-reservoir') . '</a></form>';
 
-        ISPAG_Price_List_Online::render_publish_box($date);
+        ISPAG_Price_List_Online::render_publish_box($date, $even);
         self::render_fixed();
         ISPAG_Price_List_Built_Pages::render();
         ISPAG_Price_List_Capacity::render();
@@ -755,14 +764,14 @@ class ISPAG_Price_List_Check {
      * @param int $dpi 0 = images d'origine ; 170 écran (léger) ; 350 imprimeur (HD)
      * @param bool $print version imprimeur : fond perdu de 3 mm et traits de coupe
      */
-    public static function make_pdf($date, $lang, $dpi, $with_prices, $print = false) {
+    public static function make_pdf($date, $lang, $dpi, $with_prices, $print = false, $even_chapters = true) {
         // Textes traduits par __() (noms de types sans traduction saisie, etc.) dans la langue du PDF, pas dans celle de l'utilisateur
         $switched = function_exists('switch_to_locale') && switch_to_locale($lang === 'de' ? 'de_DE' : 'fr_FR');
         try {
             $data = self::build($date, $lang);
             if (!$data['groups']) return null;
             $layout = 'clean';      // présentation sobre seule gardée, en écran (léger) et imprimeur (HD) ; l'ancienne n'est plus proposée (décision de Cyril, 11.12.2026)
-            return ISPAG_Price_List_Catalog_PDF::generate($data, $date, $lang, self::fixed_files($lang), self::logo_id($lang), ['cover' => self::photo_id('cover'), 'end' => self::photo_id('end')], self::contact_links(), $dpi, $layout, self::built_pages($lang), $with_prices, $print);
+            return ISPAG_Price_List_Catalog_PDF::generate($data, $date, $lang, self::fixed_files($lang), self::logo_id($lang), ['cover' => self::photo_id('cover'), 'end' => self::photo_id('end')], self::contact_links(), $dpi, $layout, self::built_pages($lang), $with_prices, $print, $even_chapters);
         } finally {
             if ($switched) restore_previous_locale();
         }
@@ -778,7 +787,7 @@ class ISPAG_Price_List_Check {
         $quality = sanitize_key($_REQUEST['quality'] ?? '');
         $dpi     = $quality === 'web' ? 170 : ($quality === 'print' ? 350 : 0);
         $prices = self::request_prices();
-        $pdf = self::make_pdf($date, $lang, $dpi, $prices, $quality === 'print');   // imprimeur : fond perdu 3 mm + traits de coupe
+        $pdf = self::make_pdf($date, $lang, $dpi, $prices, $quality === 'print', self::request_even());   // imprimeur : fond perdu 3 mm + traits de coupe
         if (!$pdf) {
             wp_die(esc_html__('No type is included in the price list yet.', 'creation-reservoir'), '', ['response' => 404]);
         }

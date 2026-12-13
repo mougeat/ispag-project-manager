@@ -52837,5 +52837,23 @@
     "fr": "Afficher l'aperçu",
     "de": "Vorschau anzeigen",
     "it": "Mostra anteprima"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Chapters on even pages",
+    "msgid_plural": "",
+    "fr": "Chapitres en page paire",
+    "de": "Kapitel auf gerader Seite",
+    "it": "Capitoli su pagina pari"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Checked: each main chapter starts on an even page (a notes page is added if needed). Unchecked: no notes pages between chapters.",
+    "msgid_plural": "",
+    "fr": "Cochée : chaque chapitre principal commence sur une page paire (une page de notes est ajoutée si besoin). Décochée : pas de page de notes entre les chapitres.",
+    "de": "Aktiviert: Jedes Hauptkapitel beginnt auf einer geraden Seite (bei Bedarf wird eine Notizseite eingefügt). Deaktiviert: keine Notizseiten zwischen den Kapiteln.",
+    "it": "Selezionata: ogni capitolo principale inizia su una pagina pari (se necessario viene aggiunta una pagina per appunti). Deselezionata: nessuna pagina per appunti tra i capitoli."
   }
 ]

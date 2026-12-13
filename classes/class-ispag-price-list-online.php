@@ -75,7 +75,8 @@ class ISPAG_Price_List_Online {
         }
         $d    = (string) wp_unslash($_REQUEST['date'] ?? '');
         $date = (preg_match('/^\d{4}-\d{2}-\d{2}$/', $d) && strtotime($d)) ? $d : current_time('Y-m-d');
-        $back = add_query_arg(['page' => ISPAG_Price_List_Check::PAGE, 'date' => $date], admin_url('admin.php'));
+        $even = (string) wp_unslash($_REQUEST['even'] ?? '1') !== '0';      // case « Chapters on even pages » de la page de contrôle (13.12.2026)
+        $back = add_query_arg(['page' => ISPAG_Price_List_Check::PAGE, 'date' => $date] + ($even ? [] : ['even' => '0']), admin_url('admin.php'));
 
         $dir = self::ensure_dir();
         if ($dir === '') {
@@ -89,7 +90,7 @@ class ISPAG_Price_List_Online {
         try {
             foreach (self::LANGS as $lang) {
                 foreach (['prices' => true, 'catalog' => false] as $kind => $with_prices) {
-                    $pdf = ISPAG_Price_List_Check::make_pdf($date, $lang, self::DPI, $with_prices);
+                    $pdf = ISPAG_Price_List_Check::make_pdf($date, $lang, self::DPI, $with_prices, false, $even);
                     if (!$pdf) throw new \RuntimeException('No type is included in the price list yet.');
                     $name = $lang . '-' . $kind . '-' . wp_generate_password(24, false, false) . '.pdf';
                     $pdf->Output('F', $dir . $name);
@@ -113,7 +114,8 @@ class ISPAG_Price_List_Online {
     }
 
     /** Bloc de la page Price list check : état et bouton « Publish online » (date choisie sur la page). */
-    public static function render_publish_box($date) {
+    /** @param bool $even chapitres sur page paire, comme la case de la page de contrôle : la version publiée suit ce choix */
+    public static function render_publish_box($date, $even = true) {
         if (isset($_GET['pl_online_published'])) echo '<div class="notice notice-success is-dismissible"><p>Price list published online.</p></div>';
         if (isset($_GET['pl_online_error'])) echo '<div class="notice notice-error"><p>Online price list: ' . esc_html(wp_unslash($_GET['pl_online_error'])) . '</p></div>';
         $p = self::published();
@@ -124,7 +126,7 @@ class ISPAG_Price_List_Online {
             : 'Nothing published yet.';
         echo ' <form method="post" action="' . esc_url(admin_url('admin-post.php')) . '" style="display:inline" onsubmit="this.querySelector(\'button\').disabled=true;this.querySelector(\'button\').textContent=\'Publishing… (several minutes)\'">';
         wp_nonce_field(self::ACTION_PUBLISH);
-        echo '<input type="hidden" name="action" value="' . esc_attr(self::ACTION_PUBLISH) . '"><input type="hidden" name="date" value="' . esc_attr($date) . '">';
+        echo '<input type="hidden" name="action" value="' . esc_attr(self::ACTION_PUBLISH) . '"><input type="hidden" name="date" value="' . esc_attr($date) . '">' . ($even ? '' : '<input type="hidden" name="even" value="0">');
         echo '<button class="button">' . esc_html(sprintf('Publish online (prices valid on %s)', $date)) . '</button></form>';
         echo '<p class="description" style="margin:6px 0 0">Freezes the light PDF (screen, 170 dpi) in FR and DE, with and without prices. Visitors who are not signed in see the version without prices; any signed-in account sees the prices. Republish after each price change.</p></div>';
     }
