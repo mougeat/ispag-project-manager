@@ -1,0 +1,153 @@
+[
+ {
+  "where": "before",
+  "order": 0,
+  "blocks": [
+   {
+    "kind": "hero",
+    "order": 10,
+    "txt": {
+     "fr": {
+      "title": "Vos réservoirs,",
+      "accent": "du sur mesure au standard.",
+      "text": "Depuis 2019, ISPAG dimensionne et livre des réservoirs en inox et en acier pour le chauffage, l'eau chaude sanitaire et l'eau froide, pour les installateurs CVCS et les bureaux d'études en Suisse. Vous parlez directement à ceux qui dimensionnent votre réservoir."
+     },
+     "de": {
+      "title": "Ihre Speicher,",
+      "accent": "nach Mass und ab Katalog.",
+      "text": "Seit 2019 legt ISPAG Speicher aus Edelstahl und Stahl für Heizung, Brauchwarmwasser und Kälte aus und liefert sie an HLKS-Installateure und Planungsbüros in der ganzen Schweiz. Sie sprechen direkt mit denen, die Ihren Speicher auslegen."
+     },
+     "it": {
+      "title": "I vostri serbatoi,",
+      "accent": "su misura e standard.",
+      "text": "Dal 2019 ISPAG dimensiona e fornisce serbatoi in acciaio inox e in acciaio per il riscaldamento, l'acqua calda sanitaria e l'acqua fredda, per installatori RVCS e studi di progettazione in Svizzera. Parlate direttamente con chi dimensiona il vostro serbatoio."
+     },
+     "en": {
+      "title": "Your tanks,",
+      "accent": "custom-made or standard.",
+      "text": "Since 2019, ISPAG has been designing and supplying stainless steel and steel tanks for heating, domestic hot water and chilled water, for HVAC installers and engineering offices in Switzerland. You talk directly to the people who size your tank."
+     }
+    }
+   },
+   {
+    "kind": "figures",
+    "order": 20,
+    "txt": {
+     "fr": {
+      "title": "",
+      "lines": "2019|fondation\n100 – 150|réservoirs sur mesure par an\n250'000 L|volume max. sur mesure"
+     },
+     "de": {
+      "title": "",
+      "lines": "2019|Gründung\n100 – 150|Speicher nach Mass pro Jahr\n250'000 L|max. Volumen nach Mass"
+     },
+     "it": {
+      "title": "",
+      "lines": "2019|fondazione\n100 – 150|serbatoi su misura all'anno\n250'000 L|volume max. su misura"
+     },
+     "en": {
+      "title": "",
+      "lines": "2019|founded\n100 – 150|custom tanks a year\n250,000 L|max. custom volume"
+     }
+    }
+   },
+   {
+    "kind": "box",
+    "order": 30,
+    "w": 2,
+    "txt": {
+     "fr": {
+      "title": "Sur mesure",
+      "text": "- Dimensionnement selon votre installation\n- Soudure sur site si le réservoir ne passe pas\n- Isolation sur site\n- Suivi de fabrication en ligne"
+     },
+     "de": {
+      "title": "Nach Mass",
+      "text": "- Auslegung nach Ihrer Anlage\n- Platzschweissung, wenn der Speicher nicht durch die Tür passt\n- Isolierung vor Ort\n- Fertigung online verfolgen"
+     },
+     "it": {
+      "title": "Su misura",
+      "text": "- Dimensionamento secondo il vostro impianto\n- Saldatura in loco se il serbatoio non passa\n- Isolamento in loco\n- Avanzamento della produzione online"
+     },
+     "en": {
+      "title": "Custom-made",
+      "text": "- Sized for your installation\n- On-site welding when the tank does not fit through the door\n- On-site insulation\n- Production tracking online"
+     }
+    }
+   },
+   {
+    "kind": "box",
+    "order": 40,
+    "w": 2,
+    "txt": {
+     "fr": {
+      "title": "Nouveau : la gamme standard",
+      "text": "- Chauffe-eau inox et émaillés, 1 ou 2 registres, pour PAC\n- Accumulateurs d'énergie 4 et 6 bar\n- Accumulateurs d'eau froide\n- Prix publiés dans cette liste"
+     },
+     "de": {
+      "title": "Neu: das Standardsortiment",
+      "text": "- Wassererwärmer aus Edelstahl und emailliert, 1 oder 2 Register, für Wärmepumpen\n- Energiespeicher 4 und 6 bar\n- Kältespeicher\n- Preise in dieser Liste"
+     },
+     "it": {
+      "title": "Novità: la gamma standard",
+      "text": "- Scaldacqua inox e smaltati, 1 o 2 serpentini, per PdC\n- Accumulatori di energia 4 e 6 bar\n- Accumulatori di acqua fredda\n- Prezzi pubblicati in questo listino"
+     },
+     "en": {
+      "title": "New: the standard range",
+      "text": "- Stainless steel and enamelled water heaters, 1 or 2 coils, for heat pumps\n- Energy storage tanks, 4 and 6 bar\n- Chilled water tanks\n- Prices published in this list"
+     }
+    }
+   },
+   {
+    "kind": "box",
+    "order": 45,
+    "w": 2,
+    "n": 2,
+    "txt": {
+     "fr": {
+      "title": "Proches de vos chantiers",
+      "text": "Grâce au réseau du Groupe Roth, nous vous recevons dans ses bureaux, près de chez vous.\n\nUn interlocuteur direct, du premier calcul jusqu'au chantier.\n\n{phone}\n{mail}"
+     },
+     "de": {
+      "title": "Nah an Ihren Baustellen",
+      "text": "Dank dem Netz der Roth-Gruppe empfangen wir Sie in deren Büros, in Ihrer Nähe.\n\nEin direkter Ansprechpartner, von der ersten Berechnung bis zur Baustelle.\n\n{phone}\n{mail}"
+     },
+     "it": {
+      "title": "Vicini ai vostri cantieri",
+      "text": "Grazie alla rete del Gruppo Roth, vi riceviamo nei suoi uffici, vicino a voi.\n\nUn interlocutore diretto, dal primo calcolo fino al cantiere.\n\n{phone}\n{mail}"
+     },
+     "en": {
+      "title": "Close to your sites",
+      "text": "Thanks to the Roth Group network, we meet you in its offices, close to you.\n\nOne direct contact, from the first calculation to the building site.\n\n{phone}\n{mail}"
+     }
+    }
+   },
+   {
+    "kind": "map",
+    "order": 50,
+    "txt": {
+     "fr": {
+      "title": "Nous rencontrer",
+      "text": "",
+      "sites": "Vaulruz|46.621|6.989\nGenève|46.204|6.143\nLausanne|46.520|6.633\nSion|46.233|7.360\nDelémont|47.365|7.344\nGerlafingen|47.171|7.574\nLausen|47.471|7.761\nMalters|47.036|8.182\nZürich|47.377|8.540"
+     },
+     "de": {
+      "title": "Treffpunkte",
+      "text": "",
+      "sites": "Vaulruz|46.621|6.989\nGenf|46.204|6.143\nLausanne|46.520|6.633\nSitten|46.233|7.360\nDelsberg|47.365|7.344\nGerlafingen|47.171|7.574\nLausen|47.471|7.761\nMalters|47.036|8.182\nZürich|47.377|8.540"
+     },
+     "it": {
+      "title": "Dove incontrarci",
+      "text": "",
+      "sites": "Vaulruz|46.621|6.989\nGinevra|46.204|6.143\nLausanne|46.520|6.633\nSion|46.233|7.360\nDelémont|47.365|7.344\nGerlafingen|47.171|7.574\nLausen|47.471|7.761\nMalters|47.036|8.182\nZurigo|47.377|8.540"
+     },
+     "en": {
+      "title": "Where to meet us",
+      "text": "",
+      "sites": "Vaulruz|46.621|6.989\nGeneva|46.204|6.143\nLausanne|46.520|6.633\nSion|46.233|7.360\nDelémont|47.365|7.344\nGerlafingen|47.171|7.574\nLausen|47.471|7.761\nMalters|47.036|8.182\nZurich|47.377|8.540"
+     }
+    },
+    "w": 2
+   }
+  ]
+ }
+]

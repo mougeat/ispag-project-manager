@@ -152,10 +152,15 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $pdf->use_logo($logo_id);
             $pdf->links_info = $links;
             $pdf->cover($date, (int) ($photos['cover'] ?? 0));
-            if (!empty($fixed['inside_front'])) $pdf->import_fixed($fixed['inside_front'], true);
-            $pdf->render_built('inside_front');
+            if (!empty($data['intro_pages'])) {
+                // Page 2 en blocs (présentation d'ISPAG, en face du sommaire, Cyril 13.12.2026) : remplace la 2e de couverture (PDF fixe ou page construite)
+                $pdf->render_chapter_pages((array) $data['intro_pages']);
+            } else {
+                if (!empty($fixed['inside_front'])) $pdf->import_fixed($fixed['inside_front'], true);
+                $pdf->render_built('inside_front');
+            }
             $pdf->toc($data, $pages);
-            if (!empty($data['start_pages'])) $pdf->render_chapter_pages((array) $data['start_pages']);   // pages en blocs « début de liste » (« À vos côtés »)
+            if (!empty($data['start_pages'])) $pdf->render_chapter_pages((array) $data['start_pages']);   // pages en blocs « début de liste » (ex. « À vos côtés »)
             if (!empty($fixed['front'])) $pdf->import_fixed($fixed['front']);
             $pdf->render_built('front');
             foreach ($data['groups'] as $gi => $g) {
