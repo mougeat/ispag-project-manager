@@ -428,24 +428,57 @@
     "url": "",
     "txt": {
      "fr": {
-      "title": "Solutions",
-      "accent": "thermiques",
-      "text": "Une isolation performante est le garant de l'efficience de votre installation. ISPAG propose une isolation adaptée à chaque régime de température.\n\n- Laine minérale sous manteau Aluman : pour réservoirs d'eau sanitaire ou de chauffage\n- Armaflex collé sous manteau Aluman : pour réservoirs d'eau froide ou glacée"
+      "title": "Isolation",
+      "accent": "sur mesure",
+      "text": "Une isolation performante est le garant de l'efficience de votre installation. ISPAG propose une isolation adaptée à chaque régime de température, de l'eau glacée au chauffage."
      },
      "de": {
-      "title": "Wärmetechnische",
-      "accent": "Lösungen",
-      "text": "Eine leistungsfähige Isolation garantiert die Effizienz Ihrer Anlage. ISPAG bietet für jedes Temperaturniveau die passende Isolation.\n\n- Mineralwolle unter Aluman-Mantel: für Brauchwasser- oder Heizungsspeicher\n- Verklebtes Armaflex unter Aluman-Mantel: für Kalt- oder Eiswasserspeicher"
+      "title": "Isolation",
+      "accent": "nach Mass",
+      "text": "Eine leistungsfähige Isolation garantiert die Effizienz Ihrer Anlage. ISPAG bietet für jedes Temperaturniveau die passende Isolation, vom Eiswasser bis zur Heizung."
      },
      "it": {
-      "title": "Soluzioni",
-      "accent": "termiche",
-      "text": "Un isolamento performante è la garanzia dell'efficienza del vostro impianto. ISPAG propone un isolamento adatto a ogni regime di temperatura.\n\n- Lana minerale sotto mantello Aluman: per serbatoi di acqua sanitaria o di riscaldamento\n- Armaflex incollato sotto mantello Aluman: per serbatoi di acqua fredda o refrigerata"
+      "title": "Isolamento",
+      "accent": "su misura",
+      "text": "Un isolamento performante è la garanzia dell'efficienza del vostro impianto. ISPAG propone un isolamento adatto a ogni regime di temperatura, dall'acqua refrigerata al riscaldamento."
      },
      "en": {
-      "title": "Thermal",
-      "accent": "solutions",
-      "text": "High-performance insulation guarantees the efficiency of your installation. ISPAG offers insulation suited to every temperature range.\n\n- Mineral wool under Aluman jacket: for domestic hot water or heating tanks\n- Bonded Armaflex under Aluman jacket: for cold or chilled water tanks"
+      "title": "Custom-made",
+      "accent": "insulation",
+      "text": "High-performance insulation guarantees the efficiency of your installation. ISPAG offers insulation suited to every temperature range, from chilled water to heating."
+     }
+    }
+   },
+   {
+    "kind": "table",
+    "order": 15,
+    "img": 0,
+    "img2": 0,
+    "url": "",
+    "txt": {
+     "fr": {
+      "title": "Matières d'isolation",
+      "head": "Matière d'isolation | Conductivité thermique à 40 °C [W/m·K] | Épaisseur [mm] | Manteau extérieur* | Utilisation",
+      "rows": "Laine minérale | 0.035 – 0.042 | 80 – 200 | Aluman Stucco | Réservoir chaud\nMousse polyuréthane expansé (PUR) 0 % CFC | 0.026 – 0.035 | 50 – 100 | Aluman Stucco | Réservoir froid (ou chaud)\nArmaflex collé | 0.040 | 19 – 50 | Avec ou sans manteau Aluman Stucco | Réservoir froid",
+      "note": "* Variante sur demande : manteau en tôle d'acier inoxydable."
+     },
+     "de": {
+      "title": "Dämmstoffe",
+      "head": "Dämmstoff | Wärmeleitfähigkeit bei 40 °C [W/m·K] | Dicke [mm] | Aussenmantel* | Verwendung",
+      "rows": "Mineralwolle | 0.035 – 0.042 | 80 – 200 | Aluman Stucco | Warmspeicher\nPolyurethan-Hartschaum (PUR), FCKW-frei | 0.026 – 0.035 | 50 – 100 | Aluman Stucco | Kaltspeicher (oder Warmspeicher)\nArmaflex verklebt | 0.040 | 19 – 50 | Mit oder ohne Mantel Aluman Stucco | Kaltspeicher",
+      "note": "* Variante auf Anfrage: Mantel aus Edelstahlblech."
+     },
+     "it": {
+      "title": "Materiali isolanti",
+      "head": "Materiale isolante | Conduttività termica a 40 °C [W/m·K] | Spessore [mm] | Mantello esterno* | Utilizzo",
+      "rows": "Lana minerale | 0.035 – 0.042 | 80 – 200 | Aluman Stucco | Serbatoio caldo\nSchiuma poliuretanica espansa (PUR) 0 % CFC | 0.026 – 0.035 | 50 – 100 | Aluman Stucco | Serbatoio freddo (o caldo)\nArmaflex incollato | 0.040 | 19 – 50 | Con o senza mantello Aluman Stucco | Serbatoio freddo",
+      "note": "* Variante su richiesta: mantello in lamiera d'acciaio inossidabile."
+     },
+     "en": {
+      "title": "Insulation materials",
+      "head": "Insulation material | Thermal conductivity at 40 °C [W/m·K] | Thickness [mm] | Outer jacket* | Use",
+      "rows": "Mineral wool | 0.035 – 0.042 | 80 – 200 | Aluman Stucco | Hot tank\nExpanded polyurethane foam (PUR), CFC-free | 0.026 – 0.035 | 50 – 100 | Aluman Stucco | Cold (or hot) tank\nBonded Armaflex | 0.040 | 19 – 50 | With or without Aluman Stucco jacket | Cold tank",
+      "note": "* Option on request: stainless steel sheet jacket."
      }
     }
    },
@@ -487,19 +520,19 @@
     "txt": {
      "fr": {
       "title": "Exécutions spéciales",
-      "text": "- Fonds Zeppelin ou coniques\n- Manteaux inox\n- Exécutions étanches pour pose en extérieur"
+      "text": "- Fonds Zeppelin ou coniques\n- Exécutions étanches pour pose en extérieur"
      },
      "de": {
       "title": "Sonderausführungen",
-      "text": "- Zeppelin- oder Kegelböden\n- Edelstahlmäntel\n- Dichte Ausführungen für die Aufstellung im Freien"
+      "text": "- Zeppelin- oder Kegelböden\n- Dichte Ausführungen für die Aufstellung im Freien"
      },
      "it": {
       "title": "Esecuzioni speciali",
-      "text": "- Fondi Zeppelin o conici\n- Mantelli in inox\n- Esecuzioni stagne per posa all'esterno"
+      "text": "- Fondi Zeppelin o conici\n- Esecuzioni stagne per posa all'esterno"
      },
      "en": {
       "title": "Special designs",
-      "text": "- Zeppelin or conical heads\n- Stainless steel jackets\n- Weatherproof designs for outdoor installation"
+      "text": "- Zeppelin or conical heads\n- Weatherproof designs for outdoor installation"
      }
     },
     "half": true

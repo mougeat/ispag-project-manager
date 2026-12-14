@@ -85,3 +85,7 @@ Rien n'est construit. Points connus :
 - Owner d'un contact créé par le formulaire : aucun (chef de projet = admin). Idée : attribution par région ou représentant.
 - Confirmation au client : joindre le récapitulatif (réservoirs, piquages) ou un lien de suivi.
 - Volume inconnu : proposer les capacités standard (tableau Ø × Hv de la liste de prix).
+
+## Liste de prix : symboles hors Windows-1252 (λ, ≤, ≥)
+
+**Idée (14 décembre 2026)** : le PDF de la liste de prix est écrit en Windows-1252 (FPDF, police Roboto). Les caractères grecs et mathématiques (λ de la conductivité, ≤, ≥) sont supprimés à l'impression. Le tableau des isolations écrit donc « Conductivité thermique » sans λ. Piste : dessiner ces symboles avec la police Symbol de FPDF, ou passer à une police Unicode (tFPDF). Rien n'est commencé.
