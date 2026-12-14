@@ -1,0 +1,283 @@
+[
+ {
+  "where": "before",
+  "order": 0,
+  "blocks": [
+   {
+    "kind": "hero",
+    "order": 10,
+    "txt": {
+     "fr": {
+      "title": "Échangeurs",
+      "accent": "à plaques",
+      "text": "Du dimensionnement jusqu'à l'entretien sur site, ISPAG vous propose un accompagnement global pour maximiser l'efficacité de vos réseaux thermiques.\nInox 304, 316L et titane : du traitement de l'eau chaude sanitaire aux applications industrielles exigeantes, nos échangeurs sont fabriqués avec des matériaux choisis pour leur résistance à la corrosion et leur durabilité."
+     },
+     "de": {
+      "title": "Platten-",
+      "accent": "wärmetauscher",
+      "text": "Von der Auslegung bis zur Wartung vor Ort begleitet Sie ISPAG umfassend, um die Effizienz Ihrer Wärmenetze zu maximieren.\nEdelstahl 304, 316L und Titan: vom Trinkwarmwasser bis zu anspruchsvollen industriellen Anwendungen werden unsere Wärmetauscher aus Werkstoffen gefertigt, die für ihre Korrosionsbeständigkeit und Langlebigkeit ausgewählt sind."
+     },
+     "it": {
+      "title": "Scambiatori",
+      "accent": "a piastre",
+      "text": "Dal dimensionamento alla manutenzione in loco, ISPAG vi offre un accompagnamento completo per massimizzare l'efficienza delle vostre reti termiche.\nInox 304, 316L e titanio: dall'acqua calda sanitaria alle applicazioni industriali più esigenti, i nostri scambiatori sono realizzati con materiali scelti per la loro resistenza alla corrosione e la loro durata."
+     },
+     "en": {
+      "title": "Plate heat",
+      "accent": "exchangers",
+      "text": "From sizing to on-site maintenance, ISPAG supports you all the way to get the most out of your heating and cooling networks.\nStainless steel 304, 316L and titanium: from domestic hot water to demanding industrial applications, our exchangers are made of materials chosen for their corrosion resistance and durability."
+     }
+    }
+   },
+   {
+    "kind": "table",
+    "order": 20,
+    "txt": {
+     "fr": {
+      "title": "Deux gammes",
+      "head": "|Gamme compacte|Gamme modulaire",
+      "rows": "Technologie|Échangeur brasé|Échangeur vissé, démontable\nApplications|Chauffage, ECS, PAC|Process exigeants, fluides agressifs\nMatières|Plaques inox 316L, brasure cuivre|Joints clippés EPDM ou NBR\nAtout|Format compact, rapport coût / performance|Nettoyage mécanique, plaques ajoutables"
+     },
+     "de": {
+      "title": "Zwei Baureihen",
+      "head": "|Kompakte Baureihe|Modulare Baureihe",
+      "rows": "Technologie|Gelöteter Wärmetauscher|Geschraubter, zerlegbarer Wärmetauscher\nAnwendungen|Heizung, Warmwasser, Wärmepumpe|Anspruchsvolle Prozesse, aggressive Medien\nWerkstoffe|Platten Edelstahl 316L, Kupferlot|Eingeclipste Dichtungen EPDM oder NBR\nVorteil|Kompakt, Preis-Leistung|Mechanische Reinigung, Platten erweiterbar"
+     },
+     "it": {
+      "title": "Due gamme",
+      "head": "|Gamma compatta|Gamma modulare",
+      "rows": "Tecnologia|Scambiatore saldobrasato|Scambiatore ispezionabile, a guarnizioni\nApplicazioni|Riscaldamento, ACS, PDC|Processi esigenti, fluidi aggressivi\nMateriali|Piastre inox 316L, brasatura rame|Guarnizioni a clip EPDM o NBR\nVantaggio|Compatto, rapporto costo / prestazioni|Pulizia meccanica, piastre aggiungibili"
+     },
+     "en": {
+      "title": "Two ranges",
+      "head": "|Compact range|Modular range",
+      "rows": "Technology|Brazed exchanger|Gasketed exchanger, can be opened\nApplications|Heating, DHW, heat pumps|Demanding processes, aggressive fluids\nMaterials|Stainless steel 316L plates, copper brazing|Clip-on EPDM or NBR gaskets\nStrength|Compact, cost / performance|Mechanical cleaning, plates can be added"
+     }
+    }
+   },
+   {
+    "kind": "box",
+    "order": 30,
+    "txt": {
+     "fr": {
+      "title": "Calculs personnalisés",
+      "text": "Simulations de transfert thermique adaptées à vos régimes de température, fluides et pertes de charge admissibles."
+     },
+     "de": {
+      "title": "Individuelle Berechnung",
+      "text": "Wärmeübertragungs-Simulationen passend zu Ihren Temperaturen, Medien und zulässigen Druckverlusten."
+     },
+     "it": {
+      "title": "Calcoli personalizzati",
+      "text": "Simulazioni di scambio termico adattate alle vostre temperature, ai fluidi e alle perdite di carico ammesse."
+     },
+     "en": {
+      "title": "Custom calculations",
+      "text": "Heat transfer simulations matched to your temperatures, fluids and allowed pressure drops."
+     }
+    },
+    "half": true
+   },
+   {
+    "kind": "box",
+    "order": 40,
+    "txt": {
+     "fr": {
+      "title": "Suivi et intégration",
+      "text": "Suivi complet et traçabilité de vos projets sur notre plateforme, de la commande à la livraison.",
+      "link": "APP.ISPAG-ASP.CH"
+     },
+     "de": {
+      "title": "Verfolgung und Integration",
+      "text": "Vollständige Verfolgung und Rückverfolgbarkeit Ihrer Projekte auf unserer Plattform, von der Bestellung bis zur Lieferung.",
+      "link": "APP.ISPAG-ASP.CH"
+     },
+     "it": {
+      "title": "Monitoraggio e integrazione",
+      "text": "Monitoraggio completo e tracciabilità dei vostri progetti sulla nostra piattaforma, dall'ordine alla consegna.",
+      "link": "APP.ISPAG-ASP.CH"
+     },
+     "en": {
+      "title": "Tracking and integration",
+      "text": "Full tracking and traceability of your projects on our platform, from order to delivery.",
+      "link": "APP.ISPAG-ASP.CH"
+     }
+    },
+    "half": true,
+    "url": "https://app.ispag-asp.ch"
+   },
+   {
+    "kind": "box",
+    "order": 50,
+    "txt": {
+     "fr": {
+      "title": "Maintenance et nettoyage",
+      "text": "Nettoyage des plaques, remplacement des joints usagés et remise en état pour retrouver les performances initiales."
+     },
+     "de": {
+      "title": "Wartung und Reinigung",
+      "text": "Reinigung der Platten, Ersatz verschlissener Dichtungen und Instandsetzung für die ursprüngliche Leistung."
+     },
+     "it": {
+      "title": "Manutenzione e pulizia",
+      "text": "Pulizia delle piastre, sostituzione delle guarnizioni usurate e ripristino delle prestazioni iniziali."
+     },
+     "en": {
+      "title": "Maintenance and cleaning",
+      "text": "Plate cleaning, replacement of worn gaskets and overhaul to restore the original performance."
+     }
+    },
+    "half": true
+   },
+   {
+    "kind": "box",
+    "order": 60,
+    "txt": {
+     "fr": {
+      "title": "Proximité et réactivité",
+      "text": "Basés à Vaulruz, au cœur de la Suisse : délais de livraison courts et service après-vente de proximité."
+     },
+     "de": {
+      "title": "Nähe und Reaktionsfähigkeit",
+      "text": "In Vaulruz, im Herzen der Schweiz: kurze Lieferfristen und Kundendienst in Ihrer Nähe."
+     },
+     "it": {
+      "title": "Vicinanza e reattività",
+      "text": "Con sede a Vaulruz, nel cuore della Svizzera: tempi di consegna brevi e assistenza vicina a voi."
+     },
+     "en": {
+      "title": "Close by and responsive",
+      "text": "Based in Vaulruz, in the heart of Switzerland: short delivery times and local after-sales service."
+     }
+    },
+    "half": true
+   }
+  ]
+ },
+ {
+  "where": "before",
+  "order": 1,
+  "blocks": [
+   {
+    "kind": "photos",
+    "order": 5,
+    "txt": {
+     "fr": {},
+     "de": {},
+     "it": {},
+     "en": {}
+    }
+   },
+   {
+    "kind": "heading",
+    "order": 10,
+    "txt": {
+     "fr": {
+      "title": "Demande de calcul d'échangeur",
+      "text": "{mail} | {phone}"
+     },
+     "de": {
+      "title": "Anfrage Wärmetauscher-Berechnung",
+      "text": "{mail} | {phone}"
+     },
+     "it": {
+      "title": "Richiesta di calcolo scambiatore",
+      "text": "{mail} | {phone}"
+     },
+     "en": {
+      "title": "Heat exchanger calculation request",
+      "text": "{mail} | {phone}"
+     }
+    }
+   },
+   {
+    "kind": "fields",
+    "order": 20,
+    "txt": {
+     "fr": {
+      "title": "Client / entreprise",
+      "lines": "Nom du contact :\nSociété :\nE-mail / Tél. :\nRéf. du projet :"
+     },
+     "de": {
+      "title": "Kunde / Firma",
+      "lines": "Kontaktperson:\nFirma:\nE-Mail / Tel.:\nProjekt-Ref.:"
+     },
+     "it": {
+      "title": "Cliente / azienda",
+      "lines": "Nome del contatto:\nSocietà:\nE-mail / Tel.:\nRif. progetto:"
+     },
+     "en": {
+      "title": "Customer / company",
+      "lines": "Contact name:\nCompany:\nE-mail / phone:\nProject ref.:"
+     }
+    },
+    "half": true,
+    "n": 1
+   },
+   {
+    "kind": "checks",
+    "order": 30,
+    "txt": {
+     "fr": {
+      "title": "Technologie",
+      "lines": "Gamme compacte (échangeur brasé)\nGamme modulaire (échangeur vissé)"
+     },
+     "de": {
+      "title": "Technologie",
+      "lines": "Kompakte Baureihe (gelötet)\nModulare Baureihe (geschraubt)"
+     },
+     "it": {
+      "title": "Tecnologia",
+      "lines": "Gamma compatta (saldobrasato)\nGamma modulare (a guarnizioni)"
+     },
+     "en": {
+      "title": "Technology",
+      "lines": "Compact range (brazed)\nModular range (gasketed)"
+     }
+    },
+    "half": true
+   },
+   {
+    "kind": "fields",
+    "order": 40,
+    "txt": {
+     "fr": {
+      "title": "Données de dimensionnement",
+      "lines": "Fluide primaire :\nFluide secondaire :\nTemp. primaire entrée / sortie :|°C\nTemp. secondaire entrée / sortie :|°C\nPerte de charge max. primaire :|kPa\nPerte de charge max. secondaire :|kPa\nPuissance :|kW"
+     },
+     "de": {
+      "title": "Auslegungsdaten",
+      "lines": "Medium primär:\nMedium sekundär:\nTemp. primär Ein / Aus:|°C\nTemp. sekundär Ein / Aus:|°C\nMax. Druckverlust primär:|kPa\nMax. Druckverlust sekundär:|kPa\nLeistung:|kW"
+     },
+     "it": {
+      "title": "Dati di dimensionamento",
+      "lines": "Fluido primario:\nFluido secondario:\nTemp. primario ingresso / uscita:|°C\nTemp. secondario ingresso / uscita:|°C\nPerdita di carico max. primario:|kPa\nPerdita di carico max. secondario:|kPa\nPotenza:|kW"
+     },
+     "en": {
+      "title": "Sizing data",
+      "lines": "Primary fluid:\nSecondary fluid:\nPrimary temp. in / out:|°C\nSecondary temp. in / out:|°C\nMax. pressure drop, primary:|kPa\nMax. pressure drop, secondary:|kPa\nCapacity:|kW"
+     }
+    },
+    "n": 2
+   },
+   {
+    "kind": "qr",
+    "order": 50,
+    "txt": {
+     "fr": {
+      "subtitle": "Demande de calcul en ligne"
+     },
+     "de": {
+      "subtitle": "Berechnungsanfrage online"
+     },
+     "it": {
+      "subtitle": "Richiesta di calcolo online"
+     },
+     "en": {
+      "subtitle": "Online calculation request"
+     }
+    }
+   }
+  ]
+ }
+]
