@@ -41,7 +41,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             'notes_title' => ['NOTES', 'TECHNIQUES'], 'notes_online' => 'CONFIGURATEUR EN LIGNE', 'notes_text' => 'Plans et fiches techniques sur',
             'tech_title' => 'Données techniques', 'tech_dim' => 'Dimensions', 'tech_conn' => 'Raccords',
             'tech' => ['material' => 'Matériau', 'volume' => 'Volume [l]', 'pressure' => 'Pression nominale [bar]', 'exchanger' => 'Surface d\'échange [m²]', 'ex_upper' => 'Surface d\'échange haut [m²]', 'ex_lower' => 'Surface d\'échange bas [m²]', 'erp' => 'Classe ErP',
-                       'd_in' => 'Ød [mm]', 'd_out' => 'ØD [mm]', 'height' => 'Hauteur [mm]', 'tilt' => 'Côte de basculement [mm]', 'weight' => 'Poids à vide [kg]', 'flange' => 'Bride de révision'],
+                       'd_in' => 'Ød [mm]', 'd_out' => 'ØD [mm]', 'height' => 'Hauteur [mm]', 'tilt' => 'Cote de basculement [mm]', 'weight' => 'Poids à vide [kg]', 'flange' => 'Bride de révision'],
             'conn' => ['cold_water_in_u_hot_out' => 'Eau froide / eau chaude', 'cold_water_in' => 'Eau froide', 'hot_water_out' => 'Eau chaude', 'hp_exchanger' => 'Échangeur PAC', 'hp_and_solar_exchangers' => 'Échangeurs PAC et solaire',
                        'primary_exchanger' => 'Échangeur primaire', 'upper_exchanger' => 'Échangeur haut', 'lower_solar_exchanger' => 'Échangeur bas (solaire)', 'exchangers' => 'Échangeurs',
                        'recirculation' => 'Circulation', 'drain' => 'Vidange', 'anode' => 'Anode', 'sensor' => 'Sonde', 'thermometer' => 'Thermomètre', 'electric_heater' => 'Corps de chauffe électrique',

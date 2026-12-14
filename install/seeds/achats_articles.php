@@ -36,7 +36,7 @@ Bride de diam&egrave;tre 180mm. Pression de service max 6bar
 Temp&eacute;rature de service max. eau chaude 95 °C.
 Classe de protection incendie B2. Classe energetique C
 Diam&egrave;tre sans isol. 850 mm - Hauteur avec isol. 2075 mm
-Côte de basculement 2050 mm
+Cote de basculement 2050 mm
 Contenance 990 litres
 Echangeur de chaleur interne haut 7.0 m²
 ', 'conception' => 'null', 'drawing' => 1531, 'documentation' => 1558, 'sales_price' => '13642.00', 'delivery_time' => 56, 'Poids' => '0.00', 'UnitePoids' => '1', 'image' => 1136],
@@ -53,7 +53,7 @@ Bride de diam&egrave;tre 180mm. Pression de service max 6bar
 Temp&eacute;rature de service max. eau chaude 95 °C.
 Classe de protection incendie B2. Classe energetique C
 Diam&egrave;tre sans isol. 750 mm - Hauteur avec isol. 2080 mm
-Côte de basculement 2035 mm
+Cote de basculement 2035 mm
 Contenance 756 litres
 ', 'conception' => 'null', 'drawing' => 1537, 'documentation' => 1557, 'sales_price' => '8893.00', 'delivery_time' => 56, 'Poids' => '0.00', 'UnitePoids' => '1', 'image' => 1132],
     ['Id' => 25, 'TypeArticle' => 4, 'ref_article_ispag' => 'Ø280/16', 'CodeBarre' => '-', 'TitreArticle' => 'Corps de chauffe &Oslash;280 / 8-16kW', 'description_ispag' => 'Corps de chauffe électrique avec bride Ø 280/16kW
@@ -110,7 +110,7 @@ Isolation d&eacute;montable en NEODUL 100mm sous manteau PS.
 Ønon isol&eacute; 1000mm
 Hauteur 2225mm
 volume 1500l
-Côte de basculement 2280mm
+Cote de basculement 2280mm
 Bride Ø400/480
 Pression de service 6 bar
 Pression d\\\'essais 12 bar
@@ -124,7 +124,7 @@ Bride de diam&egrave;tre 180mm. Pression de service max 6bar
 Temp&eacute;rature de service max. eau chaude 95 °C.
 Classe de protection incendie B2. Classe energetique B
 Diam&egrave;tre sans isol. 500 mm - Hauteur avec isol. 1105 mm
-Côte de basculement 1015 mm
+Cote de basculement 1015 mm
 Contenance 147 litres
 ', 'conception' => 'null', 'drawing' => 0, 'documentation' => 1557, 'sales_price' => '3377.00', 'delivery_time' => 56, 'Poids' => '0.00', 'UnitePoids' => '1', 'image' => 1132],
     ['Id' => 36, 'TypeArticle' => 7, 'ref_article_ispag' => '02.02', 'CodeBarre' => '', 'TitreArticle' => 'Chauffe-eau &agrave; registre Thermostar 200', 'description_ispag' => 'Chauffe-eau inox &agrave; 1 &eacute;changeur Thermostar 200
@@ -135,7 +135,7 @@ Bride de diam&egrave;tre 180mm. Pression de service max 6bar
 Temp&eacute;rature de service max. eau chaude 95 °C.
 Classe de protection incendie B2. Classe energetique B
 Diam&egrave;tre sans isol. 500 mm - Hauteur avec isol. 1480 mm
-Côte de basculement 1370 mm
+Cote de basculement 1370 mm
 Contenance 212 litres
 ', 'conception' => 'null', 'drawing' => 0, 'documentation' => 1557, 'sales_price' => '3710.00', 'delivery_time' => 56, 'Poids' => '0.00', 'UnitePoids' => '1', 'image' => 1132],
     ['Id' => 37, 'TypeArticle' => 7, 'ref_article_ispag' => '02.03', 'CodeBarre' => '', 'TitreArticle' => 'Chauffe-eau &agrave; registre Thermostar 300', 'description_ispag' => 'Chauffe-eau inox &agrave; 1 &eacute;changeur Thermostar 300
@@ -146,7 +146,7 @@ Bride de diam&egrave;tre 180mm. Pression de service max 6bar
 Temp&eacute;rature de service max. eau chaude 95 °C.
 Classe de protection incendie B2. Classe energetique B
 Diam&egrave;tre sans isol. 500 mm - Hauteur avec isol. 1740 mm
-Côte de basculement 1625 mm
+Cote de basculement 1625 mm
 Contenance 289 litres
 ', 'conception' => 'null', 'drawing' => 0, 'documentation' => 1557, 'sales_price' => '4224.00', 'delivery_time' => 56, 'Poids' => '0.00', 'UnitePoids' => '1', 'image' => 1132],
     ['Id' => 38, 'TypeArticle' => 7, 'ref_article_ispag' => '02.04', 'CodeBarre' => '', 'TitreArticle' => 'Chauffe-eau &agrave; registre Thermostar 350', 'description_ispag' => 'Chauffe-eau inox &agrave; 1 &eacute;changeur Thermostar 350
@@ -157,7 +157,7 @@ Bride de diam&egrave;tre 180mm. Pression de service max 6bar
 Temp&eacute;rature de service max. eau chaude 95 °C.
 Classe de protection incendie B2. Classe energetique B
 Diam&egrave;tre sans isol. 500 mm - Hauteur avec isol. 1940 mm
-Côte de basculement 1870 mm
+Cote de basculement 1870 mm
 Contenance 339 litres
 ', 'conception' => 'null', 'drawing' => 0, 'documentation' => 1557, 'sales_price' => '4904.00', 'delivery_time' => 56, 'Poids' => '0.00', 'UnitePoids' => '1', 'image' => 1132],
     ['Id' => 39, 'TypeArticle' => 7, 'ref_article_ispag' => '02.05', 'CodeBarre' => '', 'TitreArticle' => 'Chauffe-eau &agrave; registre Thermostar 400', 'description_ispag' => 'Chauffe-eau inox &agrave; 1 &eacute;changeur Thermostar 400
@@ -168,7 +168,7 @@ Bride de diam&egrave;tre 180mm. Pression de service max 6bar
 Temp&eacute;rature de service max. eau chaude 95 °C.
 Classe de protection incendie B2. Classe energetique B
 Diam&egrave;tre sans isol. 600 mm - Hauteur avec isol. 1735 mm
-Côte de basculement 1680 mm
+Cote de basculement 1680 mm
 Contenance 411 litres
 ', 'conception' => 'null', 'drawing' => 0, 'documentation' => 1557, 'sales_price' => '5213.00', 'delivery_time' => 56, 'Poids' => '0.00', 'UnitePoids' => '1', 'image' => 1132],
     ['Id' => 40, 'TypeArticle' => 7, 'ref_article_ispag' => '02.06', 'CodeBarre' => '', 'TitreArticle' => 'Chauffe-eau &agrave; registre Thermostar 500', 'description_ispag' => 'Chauffe-eau inox &agrave; 1 &eacute;changeur Thermostar 500
@@ -179,7 +179,7 @@ Bride de diam&egrave;tre 180mm. Pression de service max 6bar
 Temp&eacute;rature de service max. eau chaude 95 °C.
 Classe de protection incendie B2. Classe energetique B
 Diam&egrave;tre sans isol. 600 mm - Hauteur avec isol. 1990 mm
-Côte de basculement 1920 mm
+Cote de basculement 1920 mm
 Contenance 490 litres
 ', 'conception' => 'null', 'drawing' => 0, 'documentation' => 1557, 'sales_price' => '5575.00', 'delivery_time' => 56, 'Poids' => '0.00', 'UnitePoids' => '1', 'image' => 1132],
     ['Id' => 41, 'TypeArticle' => 7, 'ref_article_ispag' => '02.07', 'CodeBarre' => '', 'TitreArticle' => 'Chauffe-eau &agrave; registre Thermostar 580', 'description_ispag' => 'Chauffe-eau inox &agrave; 1 &eacute;changeur Thermostar 580
@@ -190,7 +190,7 @@ Bride de diam&egrave;tre 180mm. Pression de service max 6bar
 Temp&eacute;rature de service max. eau chaude 95 °C.
 Classe de protection incendie B2. Classe energetique C
 Diam&egrave;tre sans isol. 650 mm - Hauteur avec isol. 1990 mm
-Côte de basculement 1930 mm
+Cote de basculement 1930 mm
 Contenance 575 litres
 ', 'conception' => 'null', 'drawing' => 0, 'documentation' => 1557, 'sales_price' => '6529.00', 'delivery_time' => 56, 'Poids' => '0.00', 'UnitePoids' => '1', 'image' => 1132],
     ['Id' => 42, 'TypeArticle' => 7, 'ref_article_ispag' => '02.09', 'CodeBarre' => '-', 'TitreArticle' => 'Chauffe-eau &agrave; registre Thermostar 1000', 'description_ispag' => 'Chauffe-eau inox &agrave; 1 &eacute;changeur Thermostar 1000
@@ -201,7 +201,7 @@ Bride de diam&egrave;tre 180mm. Pression de service max 6bar
 Temp&eacute;rature de service max. eau chaude 95 °C.
 Classe de protection incendie B2. Classe energetique C
 Diam&egrave;tre sans isol. 850 mm - Hauteur avec isol. 2080 mm
-Côte de basculement 2045 mm
+Cote de basculement 2045 mm
 Contenance 990 litres
 ', 'conception' => 'null', 'drawing' => 0, 'documentation' => 1557, 'sales_price' => '10250.00', 'delivery_time' => 56, 'Poids' => '0.00', 'UnitePoids' => '1', 'image' => 1132],
     ['Id' => 43, 'TypeArticle' => 5, 'ref_article_ispag' => 'CB30-24H (V22, V22)', 'CodeBarre' => '-', 'TitreArticle' => 'CB30-24H (V22, V22)', 'description_ispag' => 'CB30-24H (V22, V22)', 'conception' => 'null', 'drawing' => 1568, 'documentation' => 1965, 'sales_price' => '719.00', 'delivery_time' => 30, 'Poids' => '0.00', 'UnitePoids' => '1', 'image' => 1133],
@@ -483,7 +483,7 @@ Bride de diam&egrave;tre 180mm. Pression de service max 6bar
 Temp&eacute;rature de service max. eau chaude 95 °C.
 Classe de protection incendie B2. Classe energetique B
 Diam&egrave;tre sans isol. 500 mm - Hauteur avec isol. 1240 mm
-Côte de basculement 1150 mm
+Cote de basculement 1150 mm
 Contenance 172 litres
 Echangeur de chaleur interne haut 1.4 m²
 ', 'conception' => 'null', 'drawing' => 0, 'documentation' => 1558, 'sales_price' => '5198.00', 'delivery_time' => 28, 'Poids' => '0.00', 'UnitePoids' => '1', 'image' => 1136],
@@ -495,7 +495,7 @@ Bride de diam&egrave;tre 180mm. Pression de service max 6bar
 Temp&eacute;rature de service max. eau chaude 95 °C.
 Classe de protection incendie B2. Classe energetique B
 Diam&egrave;tre sans isol. 500 mm - Hauteur avec isol. 1490 mm
-Côte de basculement 1395 mm
+Cote de basculement 1395 mm
 Contenance 212 litres
 Echangeur de chaleur interne haut 1.8 m²
 ', 'conception' => 'null', 'drawing' => 0, 'documentation' => 1558, 'sales_price' => '5655.00', 'delivery_time' => 28, 'Poids' => '0.00', 'UnitePoids' => '1', 'image' => 1136],
@@ -507,7 +507,7 @@ Bride de diam&egrave;tre 180mm. Pression de service max 6bar
 Temp&eacute;rature de service max. eau chaude 95 °C.
 Classe de protection incendie B2. Classe energetique B
 Diam&egrave;tre sans isol. 500 mm - Hauteur avec isol. 1740 mm
-Côte de basculement 1645 mm
+Cote de basculement 1645 mm
 Contenance 289 litres
 Echangeur de chaleur interne haut 2.6 m²
 ', 'conception' => 'null', 'drawing' => 0, 'documentation' => 1558, 'sales_price' => '6407.00', 'delivery_time' => 28, 'Poids' => '0.00', 'UnitePoids' => '1', 'image' => 1136],
@@ -519,7 +519,7 @@ Bride de diam&egrave;tre 180mm. Pression de service max 6bar
 Temp&eacute;rature de service max. eau chaude 95 °C.
 Classe de protection incendie B2. Classe energetique B
 Diam&egrave;tre sans isol. 600 mm - Hauteur avec isol. 1735 mm
-Côte de basculement 1690 mm
+Cote de basculement 1690 mm
 Contenance 411 litres
 Echangeur de chaleur interne haut 3.8 m²
 ', 'conception' => 'null', 'drawing' => 1529, 'documentation' => 1558, 'sales_price' => '7173.00', 'delivery_time' => 28, 'Poids' => '0.00', 'UnitePoids' => '1', 'image' => 1136],
@@ -531,7 +531,7 @@ Bride de diam&egrave;tre 180mm. Pression de service max 6bar
 Temp&eacute;rature de service max. eau chaude 95 °C.
 Classe de protection incendie B2. Classe energetique C
 Diam&egrave;tre sans isol. 600 mm - Hauteur avec isol. 1985 mm
-Côte de basculement 1940 mm
+Cote de basculement 1940 mm
 Contenance 490 litres
 Echangeur de chaleur interne haut 4.0 m²
 ', 'conception' => 'null', 'drawing' => 1532, 'documentation' => 1558, 'sales_price' => '7669.00', 'delivery_time' => 28, 'Poids' => '0.00', 'UnitePoids' => '1', 'image' => 1136],
@@ -543,7 +543,7 @@ Bride de diam&egrave;tre 180mm. Pression de service max 6bar
 Temp&eacute;rature de service max. eau chaude 95 °C.
 Classe de protection incendie B2. Classe energetique C
 Diam&egrave;tre sans isol. 750 mm - Hauteur avec isol. 2075 mm
-Côte de basculement 2040 mm
+Cote de basculement 2040 mm
 Contenance 760 litres
 Echangeur de chaleur interne haut 5.0 m²
 ', 'conception' => 'null', 'drawing' => 1530, 'documentation' => 1558, 'sales_price' => '10479.00', 'delivery_time' => 28, 'Poids' => '0.00', 'UnitePoids' => '1', 'image' => 1136],
@@ -555,7 +555,7 @@ Bride de diam&egrave;tre 180mm. Pression de service max 6bar
 Temp&eacute;rature de service max. eau chaude 95 °C.
 Classe de protection incendie B2. Classe energetique B
 Diam&egrave;tre sans isol. 500 mm - Hauteur avec isol. 1740 mm
-Côte de basculement 1625 mm
+Cote de basculement 1625 mm
 Contenance 289 litres
 Echangeur de chaleur interne haut 0.8 m²
 Echangeur de chaleur interne bas 1.4 m²
@@ -568,7 +568,7 @@ Bride de diam&egrave;tre 180mm. Pression de service max 6bar
 Temp&eacute;rature de service max. eau chaude 95 °C.
 Classe de protection incendie B2. Classe energetique B
 Diam&egrave;tre sans isol. 500 mm - Hauteur avec isol. 1940 mm
-Côte de basculement 1870 mm
+Cote de basculement 1870 mm
 Contenance 339 litres
 Echangeur de chaleur interne haut 0.9 m²
 Echangeur de chaleur interne bas 1.4 m²
@@ -581,7 +581,7 @@ Bride de diam&egrave;tre 180mm. Pression de service max 6bar
 Temp&eacute;rature de service max. eau chaude 95 °C.
 Classe de protection incendie B2. Classe energetique B
 Diam&egrave;tre sans isol. 600 mm - Hauteur avec isol. 1735 mm
-Côte de basculement 1680 mm
+Cote de basculement 1680 mm
 Contenance 411 litres
 Echangeur de chaleur interne haut 0.9 m²
 Echangeur de chaleur interne bas 1.7 m²
@@ -594,7 +594,7 @@ Bride de diam&egrave;tre 180mm. Pression de service max 6bar
 Temp&eacute;rature de service max. eau chaude 95 °C.
 Classe de protection incendie B2. Classe energetique B
 Diam&egrave;tre sans isol. 600 mm - Hauteur avec isol. 1990 mm
-Côte de basculement 1920 mm
+Cote de basculement 1920 mm
 Contenance 490 litres
 Echangeur de chaleur interne haut 0.9 m²
 Echangeur de chaleur interne bas 1.7 m²
@@ -607,7 +607,7 @@ Bride de diam&egrave;tre 180mm. Pression de service max 6bar
 Temp&eacute;rature de service max. eau chaude 95 °C.
 Classe de protection incendie B2. Classe energetique C
 Diam&egrave;tre sans isol. 650 mm - Hauteur avec isol. 1990 mm
-Côte de basculement 1930 mm
+Cote de basculement 1930 mm
 Contenance 575 litres
 Echangeur de chaleur interne haut 0.9 m²
 Echangeur de chaleur interne bas 1.8 m²
@@ -620,7 +620,7 @@ Bride de diam&egrave;tre 180mm. Pression de service max 6bar
 Temp&eacute;rature de service max. eau chaude 95 °C.
 Classe de protection incendie B2. Classe energetique C
 Diam&egrave;tre sans isol. 750 mm - Hauteur avec isol. 2080 mm
-Côte de basculement 2035 mm
+Cote de basculement 2035 mm
 Contenance 756 litres
 Echangeur de chaleur interne haut 1.4 m²
 Echangeur de chaleur interne bas 2.4 m²
@@ -633,7 +633,7 @@ Bride de diam&egrave;tre 180mm. Pression de service max 6bar
 Temp&eacute;rature de service max. eau chaude 95 °C.
 Classe de protection incendie B2. Classe energetique C
 Diam&egrave;tre sans isol. 850 mm - Hauteur avec isol. 2080 mm
-Côte de basculement 2045 mm
+Cote de basculement 2045 mm
 Contenance 990 litres
 Echangeur de chaleur interne haut 1.8 m²
 Echangeur de chaleur interne bas 2.4 m²
@@ -646,7 +646,7 @@ Bride de diam&egrave;tre 180mm. Pression de service max 6bar
 Temp&eacute;rature de service max. eau chaude 95 °C.
 Classe de protection incendie B2. Classe energetique C
 Diam&egrave;tre sans isol. 1000 mm - Hauteur avec isol. 2095 mm
-Côte de basculement 2180 mm
+Cote de basculement 2180 mm
 Contenance 1415 litres
 Echangeur de chaleur interne haut 2.4 m²
 Echangeur de chaleur interne bas 3.8 m²
@@ -659,7 +659,7 @@ Bride de diam&egrave;tre 180mm. Pression de service max 6bar
 Temp&eacute;rature de service max. eau chaude 95 °C.
 Classe de protection incendie B2. Classe energetique C
 Diam&egrave;tre sans isol. 1100 mm - Hauteur avec isol. 2510 mm
-Côte de basculement 2045 mm
+Cote de basculement 2045 mm
 Contenance 1975 litres
 Echangeur de chaleur interne haut 3.0 m²
 Echangeur de chaleur interne bas 5.0 m²
@@ -785,7 +785,7 @@ Bride avec corps de chauffe électrique, commutable, conçue aussi bien pour l\'
     ['Id' => 541, 'TypeArticle' => 12, 'ref_article_ispag' => 'PF500', 'CodeBarre' => '', 'TitreArticle' => 'Accumulateur d&#039;&eacute;nergie vertical sur virole 500 Litres', 'description_ispag' => 'Accumulateur d\'&eacute;nergie vertical sur virole 500 LitresØ isol&eacute; : 800mm
 Ø isol&eacute; : 800mm
 H avec isol. : 1700mm
-Côte de redressement : 1890mm
+Cote de redressement : 1890mm
 Isolation 75mm mousse de polyur&eacute;thane expans&eacute;e
 Int&eacute;rieur brut, ext&eacute;rieur peint anti-rouille
 Pression de service : 3 (4,5) bar
@@ -846,7 +846,7 @@ vertical sur virole', 'conception' => 'null', 'drawing' => 0, 'documentation' =>
 Ø non isol&eacute; : 1000mm
 H totale : 2095mm
 Echangeur de chaleur  : 3.8m²
-Côte de redressement : 2180mm
+Cote de redressement : 2180mm
 Isolation 130mm mousse de polyur&eacute;thane rigide sous manteau ABS
 Pression de service : 6 (12) bar
 Temp&eacute;rature de service max. : 95°C
@@ -868,7 +868,7 @@ Raccords
     ['Id' => 575, 'TypeArticle' => 6, 'ref_article_ispag' => '01.10', 'CodeBarre' => '-', 'TitreArticle' => 'Accumulateur sanitaire RET 2500', 'description_ispag' => 'Accumulateur sanitaire en acier inox
 Isolation 130mm NEODUL manteau PS
 Diamètre non isolé 1300, Hauteur: 2345mm
-Côte de baculement 2420mm
+Cote de basculement 2420mm
 Pression de service 6(12) bar
 Classe energetique C
 
