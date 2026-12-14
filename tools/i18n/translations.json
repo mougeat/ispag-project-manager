@@ -53476,5 +53476,77 @@
     "fr": "Réservoir %d : choisissez le DN de chaque piquage, ou retirez la ligne vide.",
     "de": "Speicher %d: Wählen Sie den DN jedes Anschlusses oder entfernen Sie die leere Zeile.",
     "it": "Serbatoio %d: scelga il DN di ogni attacco o rimuova la riga vuota."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Postpone the expected decision date",
+    "msgid_plural": "",
+    "fr": "Décaler la date de décision attendue",
+    "de": "Erwartetes Entscheidungsdatum verschieben",
+    "it": "Posticipa la data di decisione prevista"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Moves the expected decision date of the deal forward by a number of days, weeks or months (from the current decision date or from today)",
+    "msgid_plural": "",
+    "fr": "Repousse la date de décision attendue du deal de X jours, semaines ou mois (à partir de la date de décision actuelle ou d'aujourd'hui)",
+    "de": "Verschiebt das erwartete Entscheidungsdatum des Deals um X Tage, Wochen oder Monate (ab dem aktuellen Entscheidungsdatum oder ab heute)",
+    "it": "Sposta in avanti la data di decisione prevista della trattativa di X giorni, settimane o mesi (dalla data di decisione attuale o da oggi)"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Postpone by",
+    "msgid_plural": "",
+    "fr": "Décaler de",
+    "de": "Verschieben um",
+    "it": "Posticipa di"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Unit",
+    "msgid_plural": "",
+    "fr": "Unité",
+    "de": "Einheit",
+    "it": "Unità"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Counted from",
+    "msgid_plural": "",
+    "fr": "À partir de",
+    "de": "Ab",
+    "it": "A partire da"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "The current decision date (today if it is already past)",
+    "msgid_plural": "",
+    "fr": "La date de décision actuelle (aujourd'hui si elle est déjà passée)",
+    "de": "Dem aktuellen Entscheidungsdatum (heute, falls es schon vorbei ist)",
+    "it": "La data di decisione attuale (oggi se è già passata)"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "weeks",
+    "msgid_plural": "",
+    "fr": "semaines",
+    "de": "Wochen",
+    "it": "settimane"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "months",
+    "msgid_plural": "",
+    "fr": "mois",
+    "de": "Monate",
+    "it": "mesi"
   }
 ]
