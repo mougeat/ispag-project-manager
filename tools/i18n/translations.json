@@ -53908,5 +53908,158 @@
     "fr": "icônes : personnes, règle et compas, coche",
     "de": "Symbole: Personen, Lineal und Zirkel, Häkchen",
     "it": "icone: persone, righello e compasso, spunta"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "ruler and compass",
+    "msgid_plural": "",
+    "fr": "règle et compas",
+    "de": "Lineal und Zirkel",
+    "it": "righello e compasso"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "check",
+    "msgid_plural": "",
+    "fr": "coche",
+    "de": "Häkchen",
+    "it": "spunta"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "truck",
+    "msgid_plural": "",
+    "fr": "camion",
+    "de": "Lastwagen",
+    "it": "camion"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "wrench",
+    "msgid_plural": "",
+    "fr": "clé (service)",
+    "de": "Schraubenschlüssel",
+    "it": "chiave inglese"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "flame",
+    "msgid_plural": "",
+    "fr": "flamme",
+    "de": "Flamme",
+    "it": "fiamma"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "snowflake",
+    "msgid_plural": "",
+    "fr": "flocon",
+    "de": "Schneeflocke",
+    "it": "fiocco di neve"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "water drop",
+    "msgid_plural": "",
+    "fr": "goutte d'eau",
+    "de": "Wassertropfen",
+    "it": "goccia d'acqua"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "clock",
+    "msgid_plural": "",
+    "fr": "horloge",
+    "de": "Uhr",
+    "it": "orologio"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "shield",
+    "msgid_plural": "",
+    "fr": "bouclier (garantie)",
+    "de": "Schild (Garantie)",
+    "it": "scudo (garanzia)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "gear",
+    "msgid_plural": "",
+    "fr": "roue dentée",
+    "de": "Zahnrad",
+    "it": "ingranaggio"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "screen",
+    "msgid_plural": "",
+    "fr": "écran",
+    "de": "Bildschirm",
+    "it": "schermo"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "tank",
+    "msgid_plural": "",
+    "fr": "réservoir",
+    "de": "Speicher",
+    "it": "serbatoio"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "leaf",
+    "msgid_plural": "",
+    "fr": "feuille",
+    "de": "Blatt",
+    "it": "foglia"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "factory",
+    "msgid_plural": "",
+    "fr": "usine",
+    "de": "Fabrik",
+    "it": "fabbrica"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "document",
+    "msgid_plural": "",
+    "fr": "document",
+    "de": "Dokument",
+    "it": "documento"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Card %d mark",
+    "msgid_plural": "",
+    "fr": "Carte %d : repère",
+    "de": "Karte %d: Symbol",
+    "it": "Scheda %d: simbolo"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "number",
+    "msgid_plural": "",
+    "fr": "numéro",
+    "de": "Nummer",
+    "it": "numero"
   }
 ]
