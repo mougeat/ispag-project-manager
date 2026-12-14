@@ -31,7 +31,7 @@ class ISPAG_Price_List_Chapter_Pages {
     /** Types de blocs : textes saisis par langue (clé => [libellé, lignes]), images, lien. */
     public static function kinds() {
         return [
-            'hero' => ['label' => __('Title, text and photo', 'creation-reservoir'), 'img' => 1, 'url' => false, 'txt' => [
+            'hero' => ['label' => __('Title, text and photo', 'creation-reservoir'), 'img' => 1, 'url' => false, 'n' => __('Photo framing', 'creation-reservoir'), 'n_opts' => self::crop_opts(), 'txt' => [
                 'title'  => [__('Title (dark)', 'creation-reservoir'), 1],
                 'accent' => [__('Title, end in red', 'creation-reservoir'), 1],
                 'text'   => [__('Text', 'creation-reservoir'), 5],
@@ -61,7 +61,7 @@ class ISPAG_Price_List_Chapter_Pages {
                 'head'  => [__('Column headings, separated by |', 'creation-reservoir'), 1],
                 'rows'  => [__('Rows, one per line, cells separated by |', 'creation-reservoir'), 5],
             ]],
-            'photos' => ['label' => __('One or two photos', 'creation-reservoir'), 'img' => 2, 'url' => false, 'txt' => []],
+            'photos' => ['label' => __('One or two photos', 'creation-reservoir'), 'img' => 2, 'url' => false, 'n' => __('Photo framing', 'creation-reservoir'), 'n_opts' => self::crop_opts(), 'txt' => []],
             'qr' => ['label' => __('QR code with text', 'creation-reservoir'), 'img' => 0, 'url' => true, 'txt' => [
                 'title'    => [__('Title', 'creation-reservoir'), 1],
                 'subtitle' => [__('Subtitle (red)', 'creation-reservoir'), 1],
@@ -102,6 +102,11 @@ class ISPAG_Price_List_Chapter_Pages {
                 'rows'  => [__('Row labels, one per line', 'creation-reservoir'), 5],
             ]],
         ];
+    }
+
+    /** Cadrage d'une photo : 0 = remplit le cadre (recadrée), 1 = photo entière (non recadrée). */
+    private static function crop_opts() {
+        return [0 => __('Fill the frame (cropped)', 'creation-reservoir'), 1 => __('Whole photo (not cropped)', 'creation-reservoir')];
     }
 
     /** Clés de texte de chaque type de bloc (sans libellés : utilisable sans WordPress). */
