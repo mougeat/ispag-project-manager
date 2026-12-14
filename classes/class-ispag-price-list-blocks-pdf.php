@@ -218,7 +218,7 @@ trait ISPAG_Price_List_Blocks_PDF {
                 if ($this->blocks_full) return $top + array_sum($L['rh']);
                 return $top + array_sum(array_slice($L['rh'], 0, 4));   // le tableau peut se couper : il démarre s'il reste la place de 4 lignes
             case 'photos':
-                return 70;
+                return $this->photos_size($b)[1] + 8;
             case 'heading':
                 $this->SetFont(self::FONT, '', 20);
                 return 4 + 9 * count($this->wrap_plain($this->cleanStr(mb_strtoupper($this->built_vars($t['title']), 'UTF-8')), $this->bw() - 40)) + ($t['text'] !== '' ? 7 : 0) + 8;
@@ -674,6 +674,19 @@ trait ISPAG_Price_List_Blocks_PDF {
         $this->SetY($bottom + 10);
     }
 
+    /**
+     * Cadre de chaque photo du bloc « Une ou deux photos » [largeur, hauteur] en mm : largeur réglable (vide = pleine largeur, ou la moitié
+     * pour deux photos), hauteur réglable (62 par défaut, 30 à 200) ; demande de Cyril 14.12.2026 (schéma trop petit en « photo entière »).
+     */
+    protected function photos_size(array $b) {
+        $w = $this->usable_width();
+        $two = (int) ($b['img'] ?? 0) && (int) ($b['img2'] ?? 0);
+        $max = $two ? ($w - 6) / 2 : $w;
+        $pw = (int) ($b['pw'] ?? 0);
+        $ph = (int) ($b['ph'] ?? 0);
+        return [$pw ? max(40, min($max, $pw)) : $max, $ph ? max(30, min(200, $ph)) : 62];
+    }
+
     /** Largeur (mm) du cadre photo du bloc titre : 70 par défaut, 40 à 110. */
     protected function hero_pw(array $b) {
         $pw = (int) ($b['pw'] ?? 0);
@@ -1008,17 +1021,18 @@ trait ISPAG_Price_List_Blocks_PDF {
         $y = $this->GetY();
         $ids = array_values(array_filter([(int) $b['img'], (int) $b['img2']]));
         $gap = 6;
-        $pw = count($ids) === 2 ? ($w - $gap) / 2 : $w;
+        [$pw, $ph] = $this->photos_size($b);
+        $x += ($w - (count($ids) === 2 ? 2 * $pw + $gap : $pw)) / 2;      // plus étroit que la page : centré
         foreach ($ids as $i => $id) {
-            $img = $this->photo_file($id, count($ids) === 2 ? 90 : 180);
+            $img = $this->photo_file($id, $pw);
             if (!$img) continue;
             try {
-                if ((int) ($b['n'] ?? 0) === 1) $this->image_contain($img, $x + $i * ($pw + $gap), $y, $pw, 62);   // photo entière
-                else $this->image_cover($img, $x + $i * ($pw + $gap), $y, $pw, 62, $b['crop'][$i === 0 && (int) $b['img'] ? 'img' : 'img2'] ?? []);
+                if ((int) ($b['n'] ?? 0) === 1) $this->image_contain($img, $x + $i * ($pw + $gap), $y, $pw, $ph);   // photo entière
+                else $this->image_cover($img, $x + $i * ($pw + $gap), $y, $pw, $ph, $b['crop'][$i === 0 && (int) $b['img'] ? 'img' : 'img2'] ?? []);
             } catch (\Throwable $e) { /* photo illisible */ }
             if (isset($img['tmp'])) @unlink($img['tmp']);
         }
-        $this->SetY($y + 70);
+        $this->SetY($y + $ph + 8);
     }
 
     /** QR code à droite (lien saisi, cliquable), titre en capitales, sous-titre rouge et texte à gauche. Sans adresse : pas de QR code. */

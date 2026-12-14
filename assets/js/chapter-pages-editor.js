@@ -200,7 +200,8 @@
         var $b = $w.closest('.cpe-block');
         if ($w.data('kind') === 'hero') return [parseFloat($b.find('.cpe-pw').val()) || 70, 88];
         var two = (parseInt($b.find('input[name$="[img]"]').val(), 10) || 0) > 0 && (parseInt($b.find('input[name$="[img2]"]').val(), 10) || 0) > 0;
-        return [two ? (USABLE - GAP) / 2 : USABLE, 62];
+        var max = two ? (USABLE - GAP) / 2 : USABLE, pw = parseFloat($b.find('.cpe-pw').val()) || 0, ph = parseFloat($b.find('.cpe-ph').val()) || 62;
+        return [pw ? Math.max(40, Math.min(max, pw)) : max, Math.max(30, Math.min(200, ph))];
     }
     function cropDraw($w) {
         var $f = $w.find('.cpe-crop-frame'), img = $w.data('img');
@@ -263,7 +264,7 @@
         cropDraw($w);
         setDirty();
     });
-    $form.on('input change', '.cpe-pw', function () { $(this).closest('.cpe-block').find('.cpe-crop').each(function () { cropDraw($(this)); }); });
+    $form.on('input change', '.cpe-pw, .cpe-ph', function () { $(this).closest('.cpe-block').find('.cpe-crop').each(function () { cropDraw($(this)); }); });
     // un bloc ouvert après coup : redessiner (cadre masqué = tailles nulles au chargement)
     $form.on('click', '.cpe-toggle', function () { var $b = $(this).closest('.cpe-block'); setTimeout(function () { $b.find('.cpe-crop').each(function () { cropDraw($(this)); }); }, 0); });
 
