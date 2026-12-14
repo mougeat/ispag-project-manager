@@ -170,8 +170,10 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
                 $pdf->end_run();                  // données techniques en attente, et fin de l'enchaînement à la fin du matériau
             }
             $pdf->running_title = '';             // pages après les chapitres : en-tête habituel
-            // Index des références retiré de la liste (demande de Cyril, 12.12.2026) ; ref_index() reste disponible
             $pdf->guide_page();
+            // Index des références : retiré le 12.12.2026, remis le 14.12.2026 « à la place d'une page de notes » (Cyril) ; les pages de
+            // notes de fin ne servent qu'à compléter le livret à un multiple de 4, l'index en prend donc la place
+            $pdf->ref_index();
             if (!empty($fixed['back'])) $pdf->import_fixed($fixed['back']);
             $pdf->render_built('back');
             $pdf->end_pages = (array) ($data['end_pages'] ?? []);
