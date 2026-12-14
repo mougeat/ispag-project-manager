@@ -213,10 +213,10 @@ trait ISPAG_Price_List_Blocks_PDF {
                 $this->SetFont(self::FONT, '', self::FS_BODY);
                 return ($t['title'] !== '' ? 14 : 0) + ($t['intro'] !== '' ? $this->wrapped_height($t['intro'], $w * 0.6, 5.2) + 6 : 0) + 12 * count($this->lines_of($t['steps'])) + 6;
             case 'table':
-                $nr = count($this->lines_of($t['rows']));
-                $top = ($t['title'] !== '' ? 8 : 0) + ($t['head'] !== '' ? 10 : 0) + 10;
-                if ($this->blocks_full) return $top + ($nr <= 8 && !$this->blocks_tight ? 8 : 5.6) * $nr;
-                return $top + ($nr <= 8 && !$this->blocks_tight ? 8 * $nr : 5.6 * min(4, $nr));   // le tableau peut se couper : il démarre s'il reste la place de 4 lignes
+                $L = $this->table_layout($t, $w);
+                $top = ($t['title'] !== '' ? 8 : 0) + $L['hh'] + 10 + $L['note_h'];
+                if ($this->blocks_full) return $top + array_sum($L['rh']);
+                return $top + array_sum(array_slice($L['rh'], 0, 4));   // le tableau peut se couper : il démarre s'il reste la place de 4 lignes
             case 'photos':
                 return 70;
             case 'heading':
@@ -880,44 +880,88 @@ trait ISPAG_Price_List_Blocks_PDF {
      * autres colonnes centrées ; cellules séparées par « | ». Lignes plus hautes quand le tableau est court. Coupé sur plusieurs pages si besoin
      * (en-têtes répétés).
      */
+    /**
+     * Mise en page d'un tableau simple : largeurs de colonnes, cellules coupées sur plusieurs lignes (plus de « ... », modèle du tableau des
+     * isolations CIPAG demandé par Cyril le 14.12.2026), hauteur de l'en-tête et de chaque ligne, hauteur de la note sous le tableau.
+     * La taille de police ne change jamais (tailles fixes) : c'est la ligne qui s'agrandit.
+     */
+    protected function table_layout(array $t, $w) {
+        $split = function ($l) { return array_map('trim', explode('|', $l)); };
+        $head = ($t['head'] ?? '') !== '' ? $split($t['head']) : [];
+        $rows = array_map($split, $this->lines_of($t['rows'] ?? ''));
+        $n = max(count($head), $rows ? max(array_map('count', $rows)) : 0);
+        $first = $n ? min(55, $w / $n * 1.3) : $w;
+        $cw = $n > 1 ? ($w - $first) / ($n - 1) : $w;
+        $widths = [];
+        for ($j = 0; $j < $n; $j++) $widths[$j] = $n > 1 ? ($j === 0 ? $first - 4 : $cw) : $first - 4;   // 4 mm de marge à gauche, pris sur la 1re colonne
+        $lh = $this->blocks_tight ? 3.6 : 3.9;
+        $wrap = function ($txt, $j, $style) use ($widths) {
+            $this->SetFont(self::FONT, $style, self::FS_TABLE);
+            $txt = $this->cleanStr((string) $txt);
+            return $txt === '' ? [] : $this->wrap_words($txt, $widths[$j] - 3);
+        };
+        $hcells = [];
+        $hlines = 1;
+        foreach ($head as $j => $c) { $hcells[$j] = $wrap($c, $j, 'B'); $hlines = max($hlines, count($hcells[$j])); }
+        $hh = $head ? max(10, $hlines * $lh + 4) : 0;
+        $base = count($rows) <= 8 && !$this->blocks_tight ? 8 : 5.6;
+        $cells = [];
+        $rh = [];
+        foreach ($rows as $k => $r) {
+            $nl = 1;
+            for ($j = 0; $j < $n; $j++) { $cells[$k][$j] = $wrap($r[$j] ?? '', $j, $j === 0 ? 'B' : ''); $nl = max($nl, count($cells[$k][$j])); }
+            $rh[$k] = $nl > 1 ? max($base, $nl * $lh + ($this->blocks_tight ? 2.4 : 3.6)) : $base;
+        }
+        $note = trim((string) ($t['note'] ?? ''));
+        $note_h = 0;
+        if ($note !== '') {
+            $this->SetFont(self::FONT, '', self::FS_SMALL);
+            $note_h = $this->wrapped_height($note, $w, 3.8) + 1;
+        }
+        return ['n' => $n, 'widths' => $widths, 'lh' => $lh, 'hcells' => $hcells, 'hh' => $hh, 'cells' => $cells, 'rh' => $rh, 'note' => $note, 'note_h' => $note_h];
+    }
+
     protected function block_table(array $t) {
         $x = $this->lMargin;
         $w = $this->usable_width();
         $y = $this->GetY();
-        $split = function ($l) { return array_map('trim', explode('|', $l)); };
-        $head = $t['head'] !== '' ? $split($t['head']) : [];
-        $rows = array_map($split, $this->lines_of($t['rows']));
-        $n = max(count($head), $rows ? max(array_map('count', $rows)) : 0);
+        $L = $this->table_layout($t, $w);
+        $n = $L['n'];
         if (!$n) { $this->SetY($y + 4); return; }
-        $rh = count($rows) <= 8 && !$this->blocks_tight ? 8 : 5.6;
-        $first = min(55, $w / $n * 1.3);
-        $cw = $n > 1 ? ($w - $first) / ($n - 1) : $w;
-        $wid = function ($j) use ($first, $cw, $n) { return $n > 1 ? ($j === 0 ? $first : $cw) : $first; };
+        $lh = $L['lh'];
         if ($t['title'] !== '') {
             $this->SetFont(self::FONT, 'B', self::FS_SMALL);
             $this->SetTextColor(...self::MID);
             $this->Text($x, $y + 4, $this->one_line($this->cleanStr(mb_strtoupper($this->built_vars($t['title']), 'UTF-8')), $w));
             $y += 8;
         }
-        $hh = 10;
         $frame = function ($top, $bottom) use ($x, $w) {
             $this->SetDrawColor(...self::FRAME);
             $this->SetLineWidth(0.5);
             $this->rrect($x, $top, $w, $bottom - $top, 2.5, 'D');
             $this->SetLineWidth(0.2);
         };
-        $draw_head = function ($y) use ($head, $n, $wid, $x, $w, $hh) {
-            if (!$head) return $y;
+        // Lignes d'une cellule centrées verticalement dans la hauteur $h ; 1re colonne à gauche, les autres centrées
+        $cell = function (array $lines, $j, $cx, $y, $h) use ($L, $lh) {
+            $cw = $L['widths'][$j];
+            $y0 = $y + ($h - count($lines) * $lh) / 2;
+            foreach ($lines as $i => $l) {
+                $lw = $this->GetStringWidth($l);
+                $tx = $j === 0 ? $cx : $cx + ($cw - $lw) / 2;
+                $this->Text($tx, $y0 + $i * $lh + $lh * 0.74, $l);
+            }
+        };
+        $draw_head = function ($y) use ($L, $n, $x, $w, $cell) {
+            if (!$L['hh']) return $y;
+            $hh = $L['hh'];
             $this->SetFillColor(...self::HEAD);
             $this->Rect($x + 0.3, $y + 0.3, $w - 0.6, $hh - 0.3, 'F');
             $this->SetFont(self::FONT, 'B', self::FS_TABLE);
             $this->SetTextColor(...self::DARK);
             $cx = $x + 4;
             for ($j = 0; $j < $n; $j++) {
-                $cw = $j === 0 ? $wid($j) - 4 : $wid($j);
-                $this->SetXY($cx, $y);
-                $this->Cell($cw, $hh, $this->fit($head[$j] ?? '', $cw - 2, self::FS_TABLE, 'B'), 0, 0, $j === 0 ? 'L' : 'C');
-                $cx += $cw;
+                $cell($L['hcells'][$j] ?? [], $j, $cx, $y, $hh);
+                $cx += $L['widths'][$j];
             }
             $this->SetDrawColor(...self::FRAME);
             $this->Line($x, $y + $hh, $x + $w, $y + $hh);
@@ -925,7 +969,8 @@ trait ISPAG_Price_List_Blocks_PDF {
         };
         $top = $y;
         $y = $draw_head($y);
-        foreach ($rows as $k => $r) {
+        $nr = count($L['rh']);
+        foreach ($L['rh'] as $k => $rh) {
             if ($y + $rh > $this->PageBreakTrigger) {
                 $frame($top, $y);
                 $this->AddPage();
@@ -933,23 +978,27 @@ trait ISPAG_Price_List_Blocks_PDF {
                 $y = $draw_head($y);
             }
             $cx = $x + 4;
+            $this->SetTextColor(...self::DARK);
             for ($j = 0; $j < $n; $j++) {
-                $cw = $j === 0 ? $wid($j) - 4 : $wid($j);
-                $this->SetXY($cx, $y);
                 $this->SetFont(self::FONT, $j === 0 ? 'B' : '', self::FS_TABLE);
-                $this->SetTextColor(...self::DARK);
-                $this->Cell($cw, $rh, $this->fit($r[$j] ?? '', $cw - 2, self::FS_TABLE, $j === 0 ? 'B' : ''), 0, 0, $j === 0 ? 'L' : 'C');
-                $cx += $cw;
+                $cell($L['cells'][$k][$j], $j, $cx, $y, $rh);
+                $cx += $L['widths'][$j];
             }
             $y += $rh;
-            if ($k < count($rows) - 1) {
+            if ($k < $nr - 1) {
                 $this->SetDrawColor(232, 235, 241);
                 $this->Line($x + 3, $y, $x + $w - 3, $y);
             }
         }
         $frame($top, $y + 1);
         $this->SetDrawColor(...self::LINE);
-        $this->SetY($y + 9);
+        $y += 1;
+        if ($L['note'] !== '') {
+            $this->SetFont(self::FONT, '', self::FS_SMALL);
+            $y = $this->draw_wrapped($L['note'], $x, $y + 2, $w, 3.8, $this->PageBreakTrigger, self::MID) - 1;
+            $this->SetTextColor(...self::DARK);
+        }
+        $this->SetY($y + 8);
     }
 
     /** Une photo pleine largeur ou deux côte à côte, recadrées à 62 mm de haut. */

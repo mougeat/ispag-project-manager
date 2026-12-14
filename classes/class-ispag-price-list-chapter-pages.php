@@ -60,6 +60,7 @@ class ISPAG_Price_List_Chapter_Pages {
                 'title' => [__('Title', 'creation-reservoir'), 1],
                 'head'  => [__('Column headings, separated by |', 'creation-reservoir'), 1],
                 'rows'  => [__('Rows, one per line, cells separated by |', 'creation-reservoir'), 5],
+                'note'  => [__('Note under the table (small grey text, optional)', 'creation-reservoir'), 2],
             ]],
             'photos' => ['label' => __('One or two photos', 'creation-reservoir'), 'img' => 2, 'url' => false, 'n' => __('Photo framing', 'creation-reservoir'), 'n_opts' => self::crop_opts(), 'txt' => []],
             'qr' => ['label' => __('QR code with text', 'creation-reservoir'), 'img' => 0, 'url' => true, 'txt' => [
@@ -113,7 +114,7 @@ class ISPAG_Price_List_Chapter_Pages {
     const TEXT_KEYS = [
         'hero' => ['title', 'accent', 'text'], 'text' => ['title', 'text'],
         'cards' => ['c1_title', 'c1_text', 'c2_title', 'c2_text', 'c3_title', 'c3_text'],
-        'box' => ['title', 'text', 'link'], 'steps' => ['title', 'intro', 'steps'], 'table' => ['title', 'head', 'rows'],
+        'box' => ['title', 'text', 'link'], 'steps' => ['title', 'intro', 'steps'], 'table' => ['title', 'head', 'rows', 'note'],
         'photos' => [], 'qr' => ['title', 'subtitle', 'text'],
         'heading' => ['title', 'text'], 'fields' => ['title', 'lines'], 'checks' => ['title', 'lines'], 'grid' => ['title', 'head', 'rows'],
         'map' => ['title', 'text', 'sites'],

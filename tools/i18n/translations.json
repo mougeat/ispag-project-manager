@@ -51833,6 +51833,15 @@
   {
     "domain": "creation-reservoir",
     "msgctxt": "",
+    "msgid": "Note under the table (small grey text, optional)",
+    "msgid_plural": "",
+    "fr": "Note sous le tableau (petit texte gris, facultatif)",
+    "de": "Hinweis unter der Tabelle (kleiner grauer Text, optional)",
+    "it": "Nota sotto la tabella (piccolo testo grigio, facoltativo)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
     "msgid": "One or two photos",
     "msgid_plural": "",
     "fr": "Une ou deux photos",
