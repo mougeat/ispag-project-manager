@@ -54385,5 +54385,14 @@
     "fr": "Copier le texte par défaut",
     "de": "Standardtext kopieren",
     "it": "Copia il testo predefinito"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Sketch page: legend under the sketch (one item per line, numbered 1, 2, 3… like the marks of the sketch; empty = no legend)",
+    "msgid_plural": "",
+    "fr": "Page du croquis : légende sous le croquis (un point par ligne, numéroté 1, 2, 3… comme les repères du croquis ; vide = pas de légende)",
+    "de": "Skizzenseite: Legende unter der Skizze (ein Punkt pro Zeile, nummeriert 1, 2, 3… wie die Markierungen der Skizze; leer = keine Legende)",
+    "it": "Pagina dello schizzo: legenda sotto lo schizzo (un punto per riga, numerato 1, 2, 3… come i riferimenti dello schizzo; vuoto = nessuna legenda)"
   }
 ]
