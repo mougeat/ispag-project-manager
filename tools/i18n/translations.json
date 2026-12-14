@@ -54142,5 +54142,248 @@
     "fr": "Échangeur livré séparément, à souder sur place",
     "de": "Wärmetauscher separat geliefert, vor Ort zu verschweißen",
     "it": "Scambiatore fornito separatamente, da saldare in loco"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Sketch page: header title",
+    "msgid_plural": "",
+    "fr": "Page du croquis : titre du bandeau",
+    "de": "Skizzenseite: Titel der Kopfzeile",
+    "it": "Pagina dello schizzo: titolo dell'intestazione"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Sketch page: title",
+    "msgid_plural": "",
+    "fr": "Page du croquis : titre",
+    "de": "Skizzenseite: Titel",
+    "it": "Pagina dello schizzo: titolo"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Sketch page: note",
+    "msgid_plural": "",
+    "fr": "Page du croquis : remarque",
+    "de": "Skizzenseite: Hinweis",
+    "it": "Pagina dello schizzo: nota"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Conditions: title",
+    "msgid_plural": "",
+    "fr": "Conditions : titre",
+    "de": "Bedingungen: Titel",
+    "it": "Condizioni: titolo"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Conditions: title of section A",
+    "msgid_plural": "",
+    "fr": "Conditions : titre de la section A",
+    "de": "Bedingungen: Titel von Abschnitt A",
+    "it": "Condizioni: titolo della sezione A"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Conditions: items of section A (one per line, bullets)",
+    "msgid_plural": "",
+    "fr": "Conditions : points de la section A (un par ligne, à puces)",
+    "de": "Bedingungen: Punkte von Abschnitt A (einer pro Zeile, Aufzählung)",
+    "it": "Condizioni: punti della sezione A (uno per riga, elenco puntato)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Conditions: title of section B",
+    "msgid_plural": "",
+    "fr": "Conditions : titre de la section B",
+    "de": "Bedingungen: Titel von Abschnitt B",
+    "it": "Condizioni: titolo della sezione B"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Conditions: items of section B (one per line, numbered)",
+    "msgid_plural": "",
+    "fr": "Conditions : points de la section B (un par ligne, numérotés)",
+    "de": "Bedingungen: Punkte von Abschnitt B (einer pro Zeile, nummeriert)",
+    "it": "Condizioni: punti della sezione B (uno per riga, numerati)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Conditions: signature caption",
+    "msgid_plural": "",
+    "fr": "Conditions : texte de la signature",
+    "de": "Bedingungen: Text der Unterschrift",
+    "it": "Condizioni: testo della firma"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Layout and texts of the on-site welding checklist PDF generated from a project.",
+    "msgid_plural": "",
+    "fr": "Mise en page et textes du PDF de la checklist de soudure sur site généré depuis un projet.",
+    "de": "Aufbau und Texte des PDF der Checkliste Schweissung vor Ort, das aus einem Projekt erstellt wird.",
+    "it": "Impaginazione e testi del PDF della checklist di saldatura in cantiere generato da un progetto."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Pages and layout",
+    "msgid_plural": "",
+    "fr": "Pages et mise en page",
+    "de": "Seiten und Aufbau",
+    "it": "Pagine e impaginazione"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Pages to include",
+    "msgid_plural": "",
+    "fr": "Pages à inclure",
+    "de": "Einzufügende Seiten",
+    "it": "Pagine da includere"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Introduction sketch page",
+    "msgid_plural": "",
+    "fr": "Page du croquis d'introduction",
+    "de": "Seite der Einbringungsskizze",
+    "it": "Pagina dello schizzo di introduzione"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Last validated plan of each tank",
+    "msgid_plural": "",
+    "fr": "Dernier plan validé de chaque réservoir",
+    "de": "Letzter freigegebener Plan jedes Behälters",
+    "it": "Ultimo disegno approvato di ogni serbatoio"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "General assembly conditions and client signature",
+    "msgid_plural": "",
+    "fr": "Conditions générales de montage et signature du client",
+    "de": "Allgemeine Montagebedingungen und Unterschrift des Kunden",
+    "it": "Condizioni generali di montaggio e firma del cliente"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "The site questionnaire and the tank pages are always included.",
+    "msgid_plural": "",
+    "fr": "Le questionnaire de chantier et les pages des réservoirs sont toujours inclus.",
+    "de": "Der Baustellenfragebogen und die Behälterseiten sind immer enthalten.",
+    "it": "Il questionario di cantiere e le pagine dei serbatoi sono sempre inclusi."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Introduction sketch",
+    "msgid_plural": "",
+    "fr": "Croquis d'introduction",
+    "de": "Einbringungsskizze",
+    "it": "Schizzo di introduzione"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Back to the default sketch",
+    "msgid_plural": "",
+    "fr": "Revenir au croquis par défaut",
+    "de": "Zurück zur Standardskizze",
+    "it": "Torna allo schizzo predefinito"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Image from the media library (PNG or JPEG). It is fitted in the sketch frame (186 × 150 mm), proportions kept.",
+    "msgid_plural": "",
+    "fr": "Image de la médiathèque (PNG ou JPEG). Elle est ajustée dans le cadre du croquis (186 × 150 mm), proportions conservées.",
+    "de": "Bild aus der Mediathek (PNG oder JPEG). Es wird in den Skizzenrahmen (186 × 150 mm) eingepasst, Proportionen bleiben erhalten.",
+    "it": "Immagine della libreria media (PNG o JPEG). Viene adattata nel riquadro dello schizzo (186 × 150 mm), proporzioni mantenute."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Return deadline (days)",
+    "msgid_plural": "",
+    "fr": "Délai de retour (jours)",
+    "de": "Rücksendefrist (Tage)",
+    "it": "Termine di restituzione (giorni)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "\"Please return by\" date on the first page = generation date + this number of days.",
+    "msgid_plural": "",
+    "fr": "Date « À retourner avant le » de la première page = date de génération + ce nombre de jours.",
+    "de": "Datum «Zurücksenden bis» auf der ersten Seite = Erstellungsdatum + diese Anzahl Tage.",
+    "it": "Data «Da restituire entro» sulla prima pagina = data di generazione + questo numero di giorni."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Electricity requirement",
+    "msgid_plural": "",
+    "fr": "Exigence électrique",
+    "de": "Elektrische Anforderung",
+    "it": "Requisito elettrico"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Shown before the Yes / No boxes of \"Electricity available\".",
+    "msgid_plural": "",
+    "fr": "Affiché avant les cases Oui / Non de « Électricité disponible ».",
+    "de": "Wird vor den Kästchen Ja / Nein von «Strom verfügbar» angezeigt.",
+    "it": "Mostrato prima delle caselle Sì / No di «Elettricità disponibile»."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Texts",
+    "msgid_plural": "",
+    "fr": "Textes",
+    "de": "Texte",
+    "it": "Testi"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "The sheet is written in the language of the person who generates it. An empty field uses the default text shown in grey; \"Copy the default text\" puts it in the field so you can edit it.",
+    "msgid_plural": "",
+    "fr": "La fiche est rédigée dans la langue de la personne qui la génère. Un champ vide utilise le texte par défaut affiché en gris ; « Copier le texte par défaut » le place dans le champ pour le modifier.",
+    "de": "Das Blatt wird in der Sprache der Person verfasst, die es erstellt. Ein leeres Feld verwendet den grau angezeigten Standardtext; «Standardtext kopieren» setzt ihn ins Feld, damit Sie ihn ändern können.",
+    "it": "La scheda è redatta nella lingua della persona che la genera. Un campo vuoto usa il testo predefinito mostrato in grigio; «Copia il testo predefinito» lo inserisce nel campo per modificarlo."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "%d custom text(s)",
+    "msgid_plural": "",
+    "fr": "%d texte(s) personnalisé(s)",
+    "de": "%d angepasste(r) Text(e)",
+    "it": "%d testo/i personalizzato/i"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Copy the default text",
+    "msgid_plural": "",
+    "fr": "Copier le texte par défaut",
+    "de": "Standardtext kopieren",
+    "it": "Copia il testo predefinito"
   }
 ]
