@@ -511,6 +511,38 @@ class ISPAG_Price_List_Chapter_Pages {
         return $out;
     }
 
+    /**
+     * Numéro de chapitre (famille) de chaque type dans la liste : [Id du type => n], même règle que family_band_for() et le PDF.
+     * Le type parent reçoit le numéro de sa famille, même s'il n'est pas lui-même un chapitre. Types hors liste : absents.
+     */
+    public static function chapter_numbers(array $groups) {
+        $no = 0;
+        $key = null;
+        $out = [];
+        foreach ($groups as $g) {
+            foreach ((array) ($g['chapters'] ?? []) as $ch) {
+                $id = (int) ($ch['id'] ?? 0);
+                $parent = (int) ($ch['parent'] ?? 0);
+                $k = $parent ?: $id;
+                if ($k !== $key) { $key = $k; $no++; }
+                if ($id && !isset($out[$id])) $out[$id] = $no;
+                if ($parent && !isset($out[$parent])) $out[$parent] = $no;
+            }
+        }
+        return $out;
+    }
+
+    /** Numéros de chapitre de la liste du jour (FR) pour l'écran des types d'article ; [] si la liste ne peut pas être construite. */
+    public static function current_chapter_numbers() {
+        if (!class_exists('ISPAG_Price_List_Check')) return [];
+        try {
+            $data = ISPAG_Price_List_Check::build(date('Y-m-d'), 'fr');
+        } catch (\Throwable $e) {
+            return [];
+        }
+        return self::chapter_numbers((array) ($data['groups'] ?? []));
+    }
+
     // ------------------------------------------------------------------ Résumés (logique pure)
 
     /** État des traductions d'une page : [lang => 'full'|'part'|'empty'] ; un champ rempli dans une langue est attendu dans toutes. */
