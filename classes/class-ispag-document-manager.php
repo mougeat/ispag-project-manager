@@ -101,9 +101,9 @@ class ISPAG_Document_Manager
                             aria-label="<?php esc_attr_e('Display / Mask panel', 'ispag-crm'); ?>"
                             title="<?php esc_attr_e('Mask panel', 'ispag-crm'); ?>">
                         <img
-                            src="<?php echo esc_url(get_stylesheet_directory_uri() . '/assets/img/ios-sidebar-hide.png'); ?>"
-                            data-icon-hide="<?php echo esc_url(get_stylesheet_directory_uri() . '/assets/img/ios-sidebar-hide.png'); ?>"
-                            data-icon-show="<?php echo esc_url(get_stylesheet_directory_uri() . '/assets/img/ios-sidebar-display.png'); ?>"
+                            src="<?php echo esc_url(( function_exists( 'ispag_site_url' ) ? ispag_site_url() : get_stylesheet_directory_uri() ) . '/assets/img/ios-sidebar-hide.png'); ?>"
+                            data-icon-hide="<?php echo esc_url(( function_exists( 'ispag_site_url' ) ? ispag_site_url() : get_stylesheet_directory_uri() ) . '/assets/img/ios-sidebar-hide.png'); ?>"
+                            data-icon-show="<?php echo esc_url(( function_exists( 'ispag_site_url' ) ? ispag_site_url() : get_stylesheet_directory_uri() ) . '/assets/img/ios-sidebar-display.png'); ?>"
                             alt=""
                             class="ispag-panel-toggle-icon">
                     </button>

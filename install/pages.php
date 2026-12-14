@@ -32,4 +32,6 @@ return [
     ['key' => 'price_list_online', 'slug' => 'liste-de-prix-en-ligne', 'title' => 'Liste de prix', 'content' => '[ispag_price_list_online]', 'group' => 'price_list_online'],
     ['key' => 'price_list_online_de', 'slug' => 'preisliste-online', 'title' => 'Preisliste', 'content' => '[ispag_price_list_online]', 'lang' => 'de', 'group' => 'price_list_online'],
     ['key' => 'price_list_online_it', 'slug' => 'listino-prezzi-online', 'title' => 'Listino prezzi', 'content' => '[ispag_price_list_online]', 'lang' => 'it', 'group' => 'price_list_online'],
+    // Modèle de page du plugin (page-templates/), autrefois dans le thème
+    ['key' => 'project_viewer', 'slug' => 'project', 'title' => 'Project detail', 'template' => 'page-project-detail-viewer.php', 'group' => 'project_viewer'],
 ];

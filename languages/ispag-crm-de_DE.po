@@ -9,14 +9,6 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: ispag-crm\n"
 
-#: classes/class-ispag-calendar-livraisons.php:42
-msgid "Restricted access"
-msgstr "Eingeschränkter Zugriff"
-
-#: classes/class-ispag-calendar-livraisons.php:43
-msgid "You do not have the necessary rights to view this order."
-msgstr "Sie haben nicht die erforderlichen Rechte, um diese Bestellung anzuzeigen."
-
 #: classes/class-ispag-calendar-livraisons.php:44
 msgid "To login page"
 msgstr "Zur Anmeldeseite"
@@ -80,18 +72,6 @@ msgstr "Zur Startseite"
 #: classes/class-ispag-detail-page.php:469
 msgid "No registered activity"
 msgstr "Keine erfasste Aktivität"
-
-#: classes/class-ispag-detail-page.php:552
-msgid "Activities"
-msgstr "Aktivitäten"
-
-#: classes/class-ispag-document-manager.php:101
-msgid "Display / Mask panel"
-msgstr "Panel ein- / ausblenden"
-
-#: classes/class-ispag-document-manager.php:102
-msgid "Mask panel"
-msgstr "Panel ausblenden"
 
 #: classes/class-ispag-document-manager.php:112
 msgid "Add attachments"
@@ -216,3 +196,99 @@ msgstr "KI-Analyse..."
 #: ispag-project-manager.php:411
 msgid "Loading…"
 msgstr "Wird geladen…"
+
+#: page-templates/page-project-detail-viewer.php:102
+msgid "Select..."
+msgstr "Auswählen..."
+
+#: page-templates/page-project-detail-viewer.php:211
+msgid "Amount"
+msgstr "Betrag"
+
+#: page-templates/page-project-detail-viewer.php:216
+msgid "Creation date"
+msgstr "Erstellungsdatum"
+
+#: page-templates/page-project-detail-viewer.php:220
+msgid "Unknown"
+msgstr "Unbekannt"
+
+#: page-templates/page-project-detail-viewer.php:224
+msgid "Project Manager"
+msgstr "Projektleiter"
+
+#: page-templates/page-project-detail-viewer.php:237
+msgid "Next step"
+msgstr "Nächster Schritt"
+
+#: page-templates/page-project-detail-viewer.php:26
+msgid "Restricted access"
+msgstr "Eingeschränkter Zugriff"
+
+#: page-templates/page-project-detail-viewer.php:263
+msgid "Force price display"
+msgstr "Preisanzeige erzwingen"
+
+#: page-templates/page-project-detail-viewer.php:266
+msgid "Hide prices"
+msgstr "Preise ausblenden"
+
+#: page-templates/page-project-detail-viewer.php:27
+msgid "You do not have the necessary rights to view this order."
+msgstr "Sie haben nicht die erforderlichen Rechte, um diese Bestellung anzuzeigen."
+
+#: page-templates/page-project-detail-viewer.php:286
+msgid "To purchase"
+msgstr "Zu bestellen"
+
+#: page-templates/page-project-detail-viewer.php:312
+msgid "Overview"
+msgstr "Übersicht"
+
+#: page-templates/page-project-detail-viewer.php:315
+msgid "Activities"
+msgstr "Aktivitäten"
+
+#: page-templates/page-project-detail-viewer.php:319
+msgid "Details"
+msgstr "Details"
+
+#: page-templates/page-project-detail-viewer.php:324
+msgid "Follow up"
+msgstr "Nachverfolgung"
+
+#: page-templates/page-project-detail-viewer.php:327
+msgid "Documents"
+msgstr "Dokumente"
+
+#: page-templates/page-project-detail-viewer.php:481
+msgid "Display / Mask panel"
+msgstr "Panel ein- / ausblenden"
+
+#: page-templates/page-project-detail-viewer.php:482
+msgid "Mask panel"
+msgstr "Panel ausblenden"
+
+#: page-templates/page-project-detail-viewer.php:49
+msgid "Deal data are missing or not found for ID : %s"
+msgstr "Die Deal-Daten fehlen oder wurden für die ID nicht gefunden: %s"
+
+#: page-templates/page-project-detail-viewer.php:495
+msgid "Company"
+msgstr "Unternehmen"
+
+#: page-templates/page-project-detail-viewer.php:523
+msgid "Contacts"
+msgstr "Kontakte"
+
+#: page-templates/page-project-detail-viewer.php:64
+msgid "Error while creating page for deal ID : %s"
+msgstr "Fehler beim Erstellen der Seite für die Deal-ID: %s"
+
+#: page-templates/page-project-detail-viewer.php:86
+msgid "Project not found"
+msgstr "Projekt nicht gefunden"
+
+#: page-templates/page-project-detail-viewer.php:87
+msgid "No project matches the deal ID %s. It may have been deleted or the link is incorrect."
+msgstr "Kein Projekt entspricht der Deal-ID %s. Es wurde möglicherweise gelöscht oder der Link ist falsch."
