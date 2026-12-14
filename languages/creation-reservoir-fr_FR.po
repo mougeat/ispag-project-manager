@@ -3560,25 +3560,9 @@ msgstr "Remplir le cadre (recadrée)"
 msgid "Whole photo (not cropped)"
 msgstr "Photo entière (non recadrée)"
 
-#: classes/class-ispag-price-list-chapter-pages.php:293
+#: classes/class-ispag-price-list-chapter-pages.php:302
 msgid "Price list pages"
 msgstr "Pages de la liste de prix"
-
-#: classes/class-ispag-price-list-chapter-pages.php:336
-msgid "the custom tank pages of the 2026 price list (6 pages, texts to check, no photos)"
-msgstr "les pages sur mesure de la liste de prix 2026 (6 pages, textes à vérifier, sans photos)"
-
-#: classes/class-ispag-price-list-chapter-pages.php:337
-msgid "the offer request form (1 page)"
-msgstr "le formulaire de demande d'offre (1 page)"
-
-#: classes/class-ispag-price-list-chapter-pages.php:338
-msgid "the ISPAG presentation page (1 page)"
-msgstr "la page de présentation d'ISPAG (1 page)"
-
-#: classes/class-ispag-price-list-chapter-pages.php:339
-msgid "the \"By your side\" page with the map of sites (1 page)"
-msgstr "la page « À vos côtés » avec la carte des sites (1 page)"
 
 #: classes/class-ispag-price-list-chapter-pages.php:34
 msgid "Photo framing"
@@ -3588,7 +3572,23 @@ msgstr "Cadrage de la photo"
 msgid "Title, text and photo"
 msgstr "Titre, texte et photo"
 
-#: classes/class-ispag-price-list-chapter-pages.php:340
+#: classes/class-ispag-price-list-chapter-pages.php:345
+msgid "the custom tank pages of the 2026 price list (6 pages, texts to check, no photos)"
+msgstr "les pages sur mesure de la liste de prix 2026 (6 pages, textes à vérifier, sans photos)"
+
+#: classes/class-ispag-price-list-chapter-pages.php:346
+msgid "the offer request form (1 page)"
+msgstr "le formulaire de demande d'offre (1 page)"
+
+#: classes/class-ispag-price-list-chapter-pages.php:347
+msgid "the ISPAG presentation page (1 page)"
+msgstr "la page de présentation d'ISPAG (1 page)"
+
+#: classes/class-ispag-price-list-chapter-pages.php:348
+msgid "the \"By your side\" page with the map of sites (1 page)"
+msgstr "la page « À vos côtés » avec la carte des sites (1 page)"
+
+#: classes/class-ispag-price-list-chapter-pages.php:349
 msgid "the plate heat exchanger pages (2 pages, photos to choose)"
 msgstr "les pages échangeurs à plaques (2 pages, photos à choisir)"
 
@@ -3620,10 +3620,6 @@ msgstr "Texte carte 1"
 msgid "Card 1 title"
 msgstr "Titre carte 1"
 
-#: classes/class-ispag-price-list-chapter-pages.php:441
-msgid "Nothing to preview in this language yet."
-msgstr "Rien à prévisualiser dans cette langue pour l'instant."
-
 #: classes/class-ispag-price-list-chapter-pages.php:45
 msgid "Card 2 text"
 msgstr "Texte carte 2"
@@ -3631,6 +3627,10 @@ msgstr "Texte carte 2"
 #: classes/class-ispag-price-list-chapter-pages.php:45
 msgid "Card 2 title"
 msgstr "Titre carte 2"
+
+#: classes/class-ispag-price-list-chapter-pages.php:450
+msgid "Nothing to preview in this language yet."
+msgstr "Rien à prévisualiser dans cette langue pour l'instant."
 
 #: classes/class-ispag-price-list-chapter-pages.php:46
 msgid "Card 3 text"
@@ -3676,235 +3676,235 @@ msgstr "Étapes (une par ligne)"
 msgid "Title (white on red)"
 msgstr "Titre (blanc sur rouge)"
 
-#: classes/class-ispag-price-list-chapter-pages.php:557
-msgid "Page 2, before the table of contents"
-msgstr "Page 2, avant le sommaire"
-
-#: classes/class-ispag-price-list-chapter-pages.php:558
-msgid "Start of the list"
-msgstr "Début de la liste"
-
-#: classes/class-ispag-price-list-chapter-pages.php:559
-msgid "End of the list"
-msgstr "Fin de la liste"
-
 #: classes/class-ispag-price-list-chapter-pages.php:56
 msgid "Introduction"
 msgstr "Introduction"
 
-#: classes/class-ispag-price-list-chapter-pages.php:560
-msgid "Type %d (missing)"
-msgstr "Type %d (introuvable)"
-
-#: classes/class-ispag-price-list-chapter-pages.php:565
-msgid "Page 2, before the table of contents (replaces the 2nd cover)"
-msgstr "Page 2, avant le sommaire (remplace la 2e de couverture)"
-
 #: classes/class-ispag-price-list-chapter-pages.php:566
-msgid "Start of the list, just after the table of contents"
-msgstr "Début de la liste, juste après le sommaire"
+msgid "Page 2, before the table of contents"
+msgstr "Page 2, avant le sommaire"
 
 #: classes/class-ispag-price-list-chapter-pages.php:567
-msgid "End of the list, just before the terms and conditions"
-msgstr "Fin de la liste, juste avant les CGV"
+msgid "Start of the list"
+msgstr "Début de la liste"
+
+#: classes/class-ispag-price-list-chapter-pages.php:568
+msgid "End of the list"
+msgstr "Fin de la liste"
+
+#: classes/class-ispag-price-list-chapter-pages.php:569
+msgid "Type %d (missing)"
+msgstr "Type %d (introuvable)"
 
 #: classes/class-ispag-price-list-chapter-pages.php:57
 msgid "Steps, one per line"
 msgstr "Étapes, une par ligne"
 
 #: classes/class-ispag-price-list-chapter-pages.php:574
+msgid "Page 2, before the table of contents (replaces the 2nd cover)"
+msgstr "Page 2, avant le sommaire (remplace la 2e de couverture)"
+
+#: classes/class-ispag-price-list-chapter-pages.php:575
+msgid "Start of the list, just after the table of contents"
+msgstr "Début de la liste, juste après le sommaire"
+
+#: classes/class-ispag-price-list-chapter-pages.php:576
+msgid "End of the list, just before the terms and conditions"
+msgstr "Fin de la liste, juste avant les CGV"
+
+#: classes/class-ispag-price-list-chapter-pages.php:583
 msgid "before the chapter content"
 msgstr "avant le contenu du chapitre"
 
-#: classes/class-ispag-price-list-chapter-pages.php:575
+#: classes/class-ispag-price-list-chapter-pages.php:584
 msgid "after the chapter content"
 msgstr "après le contenu du chapitre"
-
-#: classes/class-ispag-price-list-chapter-pages.php:586
-msgid "Choose image"
-msgstr "Choisir une image"
-
-#: classes/class-ispag-price-list-chapter-pages.php:587
-msgid "No image"
-msgstr "Aucune image"
-
-#: classes/class-ispag-price-list-chapter-pages.php:588
-msgid "(empty)"
-msgstr "(vide)"
-
-#: classes/class-ispag-price-list-chapter-pages.php:589
-msgid "Unsaved changes"
-msgstr "Modifications non enregistrées"
 
 #: classes/class-ispag-price-list-chapter-pages.php:59
 msgid "Simple table"
 msgstr "Tableau simple"
 
-#: classes/class-ispag-price-list-chapter-pages.php:590
+#: classes/class-ispag-price-list-chapter-pages.php:595
+msgid "Choose image"
+msgstr "Choisir une image"
+
+#: classes/class-ispag-price-list-chapter-pages.php:596
+msgid "No image"
+msgstr "Aucune image"
+
+#: classes/class-ispag-price-list-chapter-pages.php:597
+msgid "(empty)"
+msgstr "(vide)"
+
+#: classes/class-ispag-price-list-chapter-pages.php:598
+msgid "Unsaved changes"
+msgstr "Modifications non enregistrées"
+
+#: classes/class-ispag-price-list-chapter-pages.php:599
 msgid "All changes saved"
 msgstr "Modifications enregistrées"
 
-#: classes/class-ispag-price-list-chapter-pages.php:591
+#: classes/class-ispag-price-list-chapter-pages.php:600
 msgid "Delete this block?"
 msgstr "Supprimer ce bloc ?"
 
-#: classes/class-ispag-price-list-chapter-pages.php:592
+#: classes/class-ispag-price-list-chapter-pages.php:601
 msgid "Delete this page?"
 msgstr "Supprimer cette page ?"
 
-#: classes/class-ispag-price-list-chapter-pages.php:593
+#: classes/class-ispag-price-list-chapter-pages.php:602
 msgid "Missing in"
 msgstr "Manque en"
-
-#: classes/class-ispag-price-list-chapter-pages.php:602
-msgid "Chapter pages (presentation pages built from blocks)"
-msgstr "Pages de chapitre (pages de présentation en blocs)"
-
-#: classes/class-ispag-price-list-chapter-pages.php:603
-msgid "%1$d page(s), %2$d included in the PDF"
-msgstr "%1$d page(s), dont %2$d dans le PDF"
-
-#: classes/class-ispag-price-list-chapter-pages.php:604
-msgid "Edit chapter pages"
-msgstr "Modifier les pages de chapitre"
 
 #: classes/class-ispag-price-list-chapter-pages.php:61
 msgid "Column headings, separated by |"
 msgstr "Titres des colonnes, séparés par |"
 
+#: classes/class-ispag-price-list-chapter-pages.php:611
+msgid "Chapter pages (presentation pages built from blocks)"
+msgstr "Pages de chapitre (pages de présentation en blocs)"
+
+#: classes/class-ispag-price-list-chapter-pages.php:612
+msgid "%1$d page(s), %2$d included in the PDF"
+msgstr "%1$d page(s), dont %2$d dans le PDF"
+
+#: classes/class-ispag-price-list-chapter-pages.php:613
+msgid "Edit chapter pages"
+msgstr "Modifier les pages de chapitre"
+
 #: classes/class-ispag-price-list-chapter-pages.php:62
 msgid "Rows, one per line, cells separated by |"
 msgstr "Lignes, une par ligne, cases séparées par |"
 
-#: classes/class-ispag-price-list-chapter-pages.php:629
+#: classes/class-ispag-price-list-chapter-pages.php:638
 msgid "complete"
 msgstr "complet"
 
-#: classes/class-ispag-price-list-chapter-pages.php:629
+#: classes/class-ispag-price-list-chapter-pages.php:638
 msgid "empty"
 msgstr "vide"
 
-#: classes/class-ispag-price-list-chapter-pages.php:629
+#: classes/class-ispag-price-list-chapter-pages.php:638
 msgid "incomplete"
 msgstr "incomplet"
-
-#: classes/class-ispag-price-list-chapter-pages.php:638
-msgid "Add a page"
-msgstr "Ajouter une page"
 
 #: classes/class-ispag-price-list-chapter-pages.php:64
 msgid "One or two photos"
 msgstr "Une ou deux photos"
 
-#: classes/class-ispag-price-list-chapter-pages.php:640
+#: classes/class-ispag-price-list-chapter-pages.php:647
+msgid "Add a page"
+msgstr "Ajouter une page"
+
+#: classes/class-ispag-price-list-chapter-pages.php:649
 msgid "Presentation pages printed in a chapter of the price list, before or after its content, or at the start / end of the list. Click a page to edit it. Each page is a stack of blocks; a block that no longer fits goes to the next page."
 msgstr "Pages de présentation imprimées dans un chapitre de la liste de prix, avant ou après son contenu, ou au début / à la fin de la liste. Cliquez sur une page pour la modifier. Chaque page est une suite de blocs ; un bloc qui ne tient plus passe à la page suivante."
-
-#: classes/class-ispag-price-list-chapter-pages.php:641
-msgid "Done."
-msgstr "C'est fait."
-
-#: classes/class-ispag-price-list-chapter-pages.php:642
-msgid "Choose a chapter for the new page."
-msgstr "Choisissez un chapitre pour la nouvelle page."
-
-#: classes/class-ispag-price-list-chapter-pages.php:644
-msgid "Chapter"
-msgstr "Chapitre"
-
-#: classes/class-ispag-price-list-chapter-pages.php:644
-msgid "Place"
-msgstr "Place"
-
-#: classes/class-ispag-price-list-chapter-pages.php:645
-msgid "Blocks"
-msgstr "Blocs"
-
-#: classes/class-ispag-price-list-chapter-pages.php:645
-msgid "In the PDF"
-msgstr "Dans le PDF"
-
-#: classes/class-ispag-price-list-chapter-pages.php:645
-msgid "Languages"
-msgstr "Langues"
-
-#: classes/class-ispag-price-list-chapter-pages.php:646
-msgid "Preview"
-msgstr "Aperçu"
-
-#: classes/class-ispag-price-list-chapter-pages.php:647
-msgid "No page yet."
-msgstr "Aucune page pour l'instant."
 
 #: classes/class-ispag-price-list-chapter-pages.php:65
 msgid "QR code with text"
 msgstr "QR code avec texte"
 
-#: classes/class-ispag-price-list-chapter-pages.php:658
+#: classes/class-ispag-price-list-chapter-pages.php:650
+msgid "Done."
+msgstr "C'est fait."
+
+#: classes/class-ispag-price-list-chapter-pages.php:651
+msgid "Choose a chapter for the new page."
+msgstr "Choisissez un chapitre pour la nouvelle page."
+
+#: classes/class-ispag-price-list-chapter-pages.php:653
+msgid "Chapter"
+msgstr "Chapitre"
+
+#: classes/class-ispag-price-list-chapter-pages.php:653
+msgid "Place"
+msgstr "Place"
+
+#: classes/class-ispag-price-list-chapter-pages.php:654
+msgid "Blocks"
+msgstr "Blocs"
+
+#: classes/class-ispag-price-list-chapter-pages.php:654
+msgid "In the PDF"
+msgstr "Dans le PDF"
+
+#: classes/class-ispag-price-list-chapter-pages.php:654
+msgid "Languages"
+msgstr "Langues"
+
+#: classes/class-ispag-price-list-chapter-pages.php:655
+msgid "Preview"
+msgstr "Aperçu"
+
+#: classes/class-ispag-price-list-chapter-pages.php:656
+msgid "No page yet."
+msgstr "Aucune page pour l'instant."
+
+#: classes/class-ispag-price-list-chapter-pages.php:667
 msgid "after the content"
 msgstr "après le contenu"
 
-#: classes/class-ispag-price-list-chapter-pages.php:658
+#: classes/class-ispag-price-list-chapter-pages.php:667
 msgid "before the content"
 msgstr "avant le contenu"
 
-#: classes/class-ispag-price-list-chapter-pages.php:660
+#: classes/class-ispag-price-list-chapter-pages.php:669
 msgid "Click to change"
 msgstr "Cliquer pour changer"
-
-#: classes/class-ispag-price-list-chapter-pages.php:661
-msgid "No"
-msgstr "Non"
-
-#: classes/class-ispag-price-list-chapter-pages.php:661
-msgid "Yes"
-msgstr "Oui"
-
-#: classes/class-ispag-price-list-chapter-pages.php:663
-msgid "Edit"
-msgstr "Modifier"
-
-#: classes/class-ispag-price-list-chapter-pages.php:664
-msgid "Print earlier in the chapter"
-msgstr "Imprimer plus tôt dans le chapitre"
-
-#: classes/class-ispag-price-list-chapter-pages.php:665
-msgid "Print later in the chapter"
-msgstr "Imprimer plus loin dans le chapitre"
-
-#: classes/class-ispag-price-list-chapter-pages.php:666
-msgid "Duplicate"
-msgstr "Dupliquer"
-
-#: classes/class-ispag-price-list-chapter-pages.php:667
-msgid "Delete"
-msgstr "Supprimer"
 
 #: classes/class-ispag-price-list-chapter-pages.php:67
 msgid "Subtitle (red)"
 msgstr "Sous-titre (rouge)"
 
 #: classes/class-ispag-price-list-chapter-pages.php:670
+msgid "No"
+msgstr "Non"
+
+#: classes/class-ispag-price-list-chapter-pages.php:670
+msgid "Yes"
+msgstr "Oui"
+
+#: classes/class-ispag-price-list-chapter-pages.php:672
+msgid "Edit"
+msgstr "Modifier"
+
+#: classes/class-ispag-price-list-chapter-pages.php:673
+msgid "Print earlier in the chapter"
+msgstr "Imprimer plus tôt dans le chapitre"
+
+#: classes/class-ispag-price-list-chapter-pages.php:674
+msgid "Print later in the chapter"
+msgstr "Imprimer plus loin dans le chapitre"
+
+#: classes/class-ispag-price-list-chapter-pages.php:675
+msgid "Duplicate"
+msgstr "Dupliquer"
+
+#: classes/class-ispag-price-list-chapter-pages.php:676
+msgid "Delete"
+msgstr "Supprimer"
+
+#: classes/class-ispag-price-list-chapter-pages.php:679
 msgid "Languages: green = complete, orange = some texts missing, grey = empty. The start and end pages come back by default: to remove one, set « In the PDF » to No."
 msgstr "Langues : vert = complet, orange = textes manquants, gris = vide. Les pages de début et de fin reviennent par défaut : pour en retirer une, mettez « Dans le PDF » sur Non."
 
-#: classes/class-ispag-price-list-chapter-pages.php:677
+#: classes/class-ispag-price-list-chapter-pages.php:686
 msgid "Start from"
 msgstr "Partir de"
 
-#: classes/class-ispag-price-list-chapter-pages.php:677
+#: classes/class-ispag-price-list-chapter-pages.php:686
 msgid "an empty page"
 msgstr "une page vide"
 
-#: classes/class-ispag-price-list-chapter-pages.php:679
+#: classes/class-ispag-price-list-chapter-pages.php:688
 msgid "Create and edit"
 msgstr "Créer et modifier"
 
-#: classes/class-ispag-price-list-chapter-pages.php:686
+#: classes/class-ispag-price-list-chapter-pages.php:695
 msgid "Choose"
 msgstr "Choisir"
 
-#: classes/class-ispag-price-list-chapter-pages.php:687
+#: classes/class-ispag-price-list-chapter-pages.php:696
 msgid "Remove"
 msgstr "Retirer"
 
@@ -3912,69 +3912,53 @@ msgstr "Retirer"
 msgid "Form title and contact line"
 msgstr "Titre du formulaire et ligne de contact"
 
-#: classes/class-ispag-price-list-chapter-pages.php:700
+#: classes/class-ispag-price-list-chapter-pages.php:709
 msgid "Framing of photo 1"
 msgstr "Recadrage de la photo 1"
 
-#: classes/class-ispag-price-list-chapter-pages.php:700
+#: classes/class-ispag-price-list-chapter-pages.php:709
 msgid "Framing of photo 2"
 msgstr "Recadrage de la photo 2"
 
-#: classes/class-ispag-price-list-chapter-pages.php:700
+#: classes/class-ispag-price-list-chapter-pages.php:709
 msgid "Framing of the photo"
 msgstr "Recadrage de la photo"
 
-#: classes/class-ispag-price-list-chapter-pages.php:701
+#: classes/class-ispag-price-list-chapter-pages.php:710
 msgid "Drag the photo to choose what is shown"
 msgstr "Faites glisser la photo pour choisir la partie affichée"
 
-#: classes/class-ispag-price-list-chapter-pages.php:702
+#: classes/class-ispag-price-list-chapter-pages.php:711
 msgid "Zoom"
 msgstr "Zoom"
 
-#: classes/class-ispag-price-list-chapter-pages.php:703
+#: classes/class-ispag-price-list-chapter-pages.php:712
 msgid "Centre"
 msgstr "Centrer"
-
-#: classes/class-ispag-price-list-chapter-pages.php:717
-msgid "Drag to move"
-msgstr "Glisser pour déplacer"
 
 #: classes/class-ispag-price-list-chapter-pages.php:72
 msgid "Contact line ({mail}, {phone} allowed)"
 msgstr "Ligne de contact ({mail}, {phone} possibles)"
 
-#: classes/class-ispag-price-list-chapter-pages.php:723
+#: classes/class-ispag-price-list-chapter-pages.php:726
+msgid "Drag to move"
+msgstr "Glisser pour déplacer"
+
+#: classes/class-ispag-price-list-chapter-pages.php:732
 msgid "Width (consecutive blocks side by side)"
 msgstr "Largeur (blocs qui se suivent côte à côte)"
 
-#: classes/class-ispag-price-list-chapter-pages.php:724
+#: classes/class-ispag-price-list-chapter-pages.php:733
 msgid "full"
 msgstr "pleine"
 
-#: classes/class-ispag-price-list-chapter-pages.php:728
+#: classes/class-ispag-price-list-chapter-pages.php:737
 msgid "Move up"
 msgstr "Monter"
 
-#: classes/class-ispag-price-list-chapter-pages.php:729
+#: classes/class-ispag-price-list-chapter-pages.php:738
 msgid "Move down"
 msgstr "Descendre"
-
-#: classes/class-ispag-price-list-chapter-pages.php:735
-msgid "Photo"
-msgstr "Photo"
-
-#: classes/class-ispag-price-list-chapter-pages.php:735
-msgid "Photo 1"
-msgstr "Photo 1"
-
-#: classes/class-ispag-price-list-chapter-pages.php:736
-msgid "Photo 2"
-msgstr "Photo 2"
-
-#: classes/class-ispag-price-list-chapter-pages.php:739
-msgid "Photo width (mm)"
-msgstr "Largeur de la photo (mm)"
 
 #: classes/class-ispag-price-list-chapter-pages.php:74
 msgid "Columns"
@@ -3984,97 +3968,113 @@ msgstr "Colonnes"
 msgid "Form: fields to fill in"
 msgstr "Formulaire : champs à remplir"
 
+#: classes/class-ispag-price-list-chapter-pages.php:744
+msgid "Photo"
+msgstr "Photo"
+
+#: classes/class-ispag-price-list-chapter-pages.php:744
+msgid "Photo 1"
+msgstr "Photo 1"
+
+#: classes/class-ispag-price-list-chapter-pages.php:745
+msgid "Photo 2"
+msgstr "Photo 2"
+
+#: classes/class-ispag-price-list-chapter-pages.php:748
+msgid "Photo width (mm)"
+msgstr "Largeur de la photo (mm)"
+
 #: classes/class-ispag-price-list-chapter-pages.php:75
 msgid "Section title"
 msgstr "Titre de rubrique"
-
-#: classes/class-ispag-price-list-chapter-pages.php:755
-msgid "Link address"
-msgstr "Adresse du lien"
 
 #: classes/class-ispag-price-list-chapter-pages.php:76
 msgid "Fields, one per line: label|unit"
 msgstr "Champs, un par ligne : libellé|unité"
 
-#: classes/class-ispag-price-list-chapter-pages.php:771
-msgid "Nothing to fill in."
-msgstr "Rien à remplir."
+#: classes/class-ispag-price-list-chapter-pages.php:764
+msgid "Link address"
+msgstr "Adresse du lien"
 
 #: classes/class-ispag-price-list-chapter-pages.php:78
 msgid "Form: tick boxes"
 msgstr "Formulaire : cases à cocher"
 
-#: classes/class-ispag-price-list-chapter-pages.php:786
+#: classes/class-ispag-price-list-chapter-pages.php:780
+msgid "Nothing to fill in."
+msgstr "Rien à remplir."
+
+#: classes/class-ispag-price-list-chapter-pages.php:795
 msgid "All price list pages"
 msgstr "Toutes les pages de la liste de prix"
 
-#: classes/class-ispag-price-list-chapter-pages.php:789
+#: classes/class-ispag-price-list-chapter-pages.php:798
 msgid "Pages created. This is the first one; the others are in the list of pages."
 msgstr "Pages créées. Voici la première ; les autres sont dans la liste des pages."
-
-#: classes/class-ispag-price-list-chapter-pages.php:799
-msgid "Include in the PDF"
-msgstr "Inclure dans le PDF"
 
 #: classes/class-ispag-price-list-chapter-pages.php:80
 msgid "Boxes, one per line (label|unit adds a line to fill in)"
 msgstr "Cases, une par ligne (libellé|unité ajoute une ligne à remplir)"
 
-#: classes/class-ispag-price-list-chapter-pages.php:804
+#: classes/class-ispag-price-list-chapter-pages.php:808
+msgid "Include in the PDF"
+msgstr "Inclure dans le PDF"
+
+#: classes/class-ispag-price-list-chapter-pages.php:813
 msgid "Show French alongside"
 msgstr "Afficher le français à côté"
 
-#: classes/class-ispag-price-list-chapter-pages.php:805
+#: classes/class-ispag-price-list-chapter-pages.php:814
 msgid "Open all"
 msgstr "Tout ouvrir"
 
-#: classes/class-ispag-price-list-chapter-pages.php:806
+#: classes/class-ispag-price-list-chapter-pages.php:815
 msgid "Close all"
 msgstr "Tout fermer"
-
-#: classes/class-ispag-price-list-chapter-pages.php:813
-msgid "No block yet: add one below."
-msgstr "Aucun bloc pour l'instant : ajoutez-en un ci-dessous."
-
-#: classes/class-ispag-price-list-chapter-pages.php:815
-msgid "Add a block"
-msgstr "Ajouter un bloc"
-
-#: classes/class-ispag-price-list-chapter-pages.php:818
-msgid "A line starting with \"- \" becomes a bullet. An empty field is not printed. Photos, links and QR codes are the same in every language."
-msgstr "Une ligne qui commence par « - » devient une puce. Un champ vide n'est pas imprimé. Photos, liens et QR codes sont les mêmes dans toutes les langues."
 
 #: classes/class-ispag-price-list-chapter-pages.php:82
 msgid "Map of Switzerland with sites"
 msgstr "Carte de la Suisse avec les sites"
 
 #: classes/class-ispag-price-list-chapter-pages.php:822
-msgid "(saved version)"
-msgstr "(version enregistrée)"
-
-#: classes/class-ispag-price-list-chapter-pages.php:823
-msgid "Open"
-msgstr "Ouvrir"
+msgid "No block yet: add one below."
+msgstr "Aucun bloc pour l'instant : ajoutez-en un ci-dessous."
 
 #: classes/class-ispag-price-list-chapter-pages.php:824
-msgid "Hide"
-msgstr "Masquer"
+msgid "Add a block"
+msgstr "Ajouter un bloc"
+
+#: classes/class-ispag-price-list-chapter-pages.php:827
+msgid "A line starting with \"- \" becomes a bullet. An empty field is not printed. Photos, links and QR codes are the same in every language."
+msgstr "Une ligne qui commence par « - » devient une puce. Un champ vide n'est pas imprimé. Photos, liens et QR codes sont les mêmes dans toutes les langues."
 
 #: classes/class-ispag-price-list-chapter-pages.php:83
 msgid "Title (red)"
 msgstr "Titre (rouge)"
 
+#: classes/class-ispag-price-list-chapter-pages.php:831
+msgid "(saved version)"
+msgstr "(version enregistrée)"
+
 #: classes/class-ispag-price-list-chapter-pages.php:832
-msgid "Show preview"
-msgstr "Afficher l'aperçu"
+msgid "Open"
+msgstr "Ouvrir"
 
 #: classes/class-ispag-price-list-chapter-pages.php:833
-msgid "Delete this page"
-msgstr "Supprimer cette page"
+msgid "Hide"
+msgstr "Masquer"
 
 #: classes/class-ispag-price-list-chapter-pages.php:84
 msgid "Text with the map"
 msgstr "Texte avec la carte"
+
+#: classes/class-ispag-price-list-chapter-pages.php:841
+msgid "Show preview"
+msgstr "Afficher l'aperçu"
+
+#: classes/class-ispag-price-list-chapter-pages.php:842
+msgid "Delete this page"
+msgstr "Supprimer cette page"
 
 #: classes/class-ispag-price-list-chapter-pages.php:85
 msgid "Sites, one per line: name|latitude|longitude (first line = head office, bigger dot)"
@@ -4148,7 +4148,7 @@ msgstr "Export PDF (imprimeur, HD)"
 msgid "Capacity table: %1$d diameter(s) × %2$d shell height(s), printed instead of a price table."
 msgstr "Tableau des capacités : %1$d diamètre(s) × %2$d hauteur(s) de virole, imprimé à la place d'un tableau de prix."
 
-#: classes/class-ispag-price-list-check.php:798
+#: classes/class-ispag-price-list-check.php:807
 msgid "No type is included in the price list yet."
 msgstr "Aucun type n'est encore inclus dans la liste de prix."
 
@@ -4634,51 +4634,67 @@ msgstr "Utilisateur non autorisé à gérer les commandes."
 msgid "Closed"
 msgstr "Clôturé"
 
-#: classes/class-ispag-public-quote-request.php:380
+#: classes/class-ispag-public-quote-request.php:445
 msgid "Email"
 msgstr "E-mail"
 
-#: classes/class-ispag-public-quote-request.php:381
+#: classes/class-ispag-public-quote-request.php:446
 msgid "Phone"
 msgstr "Téléphone"
 
-#: classes/class-ispag-public-quote-request.php:383
+#: classes/class-ispag-public-quote-request.php:448
 msgid "Location"
 msgstr "Lieu"
 
-#: classes/class-ispag-public-quote-request.php:384
+#: classes/class-ispag-public-quote-request.php:449
 msgid "Desired delivery"
 msgstr "Livraison souhaitée"
 
-#: classes/class-ispag-public-quote-request.php:392
+#: classes/class-ispag-public-quote-request.php:457
 msgid "Tank %d"
 msgstr "Cuve %d"
 
-#: classes/class-ispag-public-quote-request.php:421
+#: classes/class-ispag-public-quote-request.php:479
+msgid "Exchanger %d"
+msgstr "Échangeur %d"
+
+#: classes/class-ispag-public-quote-request.php:481
+msgid "Primary"
+msgstr "Primaire"
+
+#: classes/class-ispag-public-quote-request.php:481
+msgid "Secondary"
+msgstr "Secondaire"
+
+#: classes/class-ispag-public-quote-request.php:485
+msgid "max. %s kPa"
+msgstr "max. %s kPa"
+
+#: classes/class-ispag-public-quote-request.php:504
 msgid "Quote request from the website"
 msgstr "Demande d'offre du site"
 
-#: classes/class-ispag-public-quote-request.php:436
+#: classes/class-ispag-public-quote-request.php:519
 msgid "📩 Quote request from the website: %s"
 msgstr "📩 Demande d'offre du site : %s"
 
-#: classes/class-ispag-public-quote-request.php:437
+#: classes/class-ispag-public-quote-request.php:520
 msgid "%1$s (%2$s, %3$s) sent a quote request from the website."
 msgstr "%1$s (%2$s, %3$s) a envoyé une demande d'offre depuis le site."
 
-#: classes/class-ispag-public-quote-request.php:470
+#: classes/class-ispag-public-quote-request.php:554
 msgid "Your quote request at ISPAG"
 msgstr "Votre demande d'offre chez ISPAG"
 
-#: classes/class-ispag-public-quote-request.php:471
+#: classes/class-ispag-public-quote-request.php:555
 msgid "Hello %s,"
 msgstr "Bonjour %s,"
 
-#: classes/class-ispag-public-quote-request.php:472
+#: classes/class-ispag-public-quote-request.php:556
 msgid "We have received your quote request for the project \"%s\". Our team will study it and send you an offer by email."
 msgstr "Nous avons bien reçu votre demande d'offre pour le projet « %s ». Notre équipe l'étudie et vous enverra une offre par e-mail."
 
-#: classes/class-ispag-public-quote-request.php:473
+#: classes/class-ispag-public-quote-request.php:557
 msgid "Best regards, ISPAG"
 msgstr "Meilleures salutations, ISPAG"
 

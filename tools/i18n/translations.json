@@ -53692,5 +53692,167 @@
     "fr": "Retire les durées de garantie (p. ex. « Garantie 5 ans ») des descriptions produits, dans toutes les langues : seules les conditions générales de vente indiquent la garantie, et elles ne sont pas modifiées ici. Corrige aussi les fautes et la terminologie dans les noms et descriptions des produits, dans les pages enregistrées de la liste de prix et dans l'adresse de l'entreprise (S235JR, magnésium, émaillé, Champ-Paccot, SUIVI DES PROJETS, laine minérale), et retire les phrases qui citent le ministère italien. Les références d'article ne sont jamais modifiées. Rien n'est enregistré tant que vous n'avez pas cliqué sur « Appliquer les modifications cochées ».",
     "de": "Entfernt Garantiedauern (z. B. « 5 Jahre Garantie ») aus den Produktbeschreibungen in allen Sprachen: Nur die Allgemeinen Geschäftsbedingungen nennen die Garantie, und sie werden hier nicht geändert. Korrigiert auch Schreibfehler und Begriffe in Produktnamen und -beschreibungen, in den gespeicherten Seiten der Preisliste und in der Firmenadresse (S235JR, magnésium, émaillé, Champ-Paccot, SUIVI DES PROJETS, Mineralwolle) und entfernt die Sätze, die das italienische Ministerium nennen. Artikelreferenzen werden nie geändert. Gespeichert wird erst, wenn Sie auf « Markierte Änderungen anwenden » klicken.",
     "it": "Rimuove le durate di garanzia (ad es. « garanzia 5 anni ») dalle descrizioni dei prodotti, in tutte le lingue: solo le condizioni generali di vendita indicano la garanzia, e qui non vengono modificate. Corregge anche errori e terminologia nei nomi e nelle descrizioni dei prodotti, nelle pagine salvate del listino prezzi e nell'indirizzo dell'azienda (S235JR, magnésium, émaillé, Champ-Paccot, SUIVI DES PROJETS, lana minerale) e rimuove le frasi che citano il ministero italiano. I riferimenti degli articoli non vengono mai modificati. Nulla viene salvato finché non si clicca su « Applica le modifiche selezionate »."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Plate Heat Exchanger Calculation Request",
+    "msgid_plural": "",
+    "fr": "Demande de calcul d'échangeur à plaques",
+    "de": "Anfrage Berechnung Plattenwärmetauscher",
+    "it": "Richiesta di calcolo scambiatore a piastre"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Give us your fluids, temperatures and power: we size the exchanger and send you an offer by email.",
+    "msgid_plural": "",
+    "fr": "Indiquez vos fluides, températures et puissance : nous dimensionnons l'échangeur et vous envoyons une offre par e-mail.",
+    "de": "Geben Sie uns Medien, Temperaturen und Leistung an: Wir legen den Wärmetauscher aus und senden Ihnen ein Angebot per E-Mail.",
+    "it": "Indicateci fluidi, temperature e potenza: dimensioniamo lo scambiatore e vi inviamo un'offerta via e-mail."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Please describe at least one product: a tank (type and volume) or an exchanger (power).",
+    "msgid_plural": "",
+    "fr": "Veuillez décrire au moins un produit : un réservoir (type et volume) ou un échangeur (puissance).",
+    "de": "Bitte beschreiben Sie mindestens ein Produkt: einen Speicher (Typ und Volumen) oder einen Wärmetauscher (Leistung).",
+    "it": "Descrivete almeno un prodotto: un serbatoio (tipo e volume) o uno scambiatore (potenza)."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Plate heat exchangers",
+    "msgid_plural": "",
+    "fr": "Échangeurs à plaques",
+    "de": "Plattenwärmetauscher",
+    "it": "Scambiatori a piastre"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Add an exchanger",
+    "msgid_plural": "",
+    "fr": "Ajouter un échangeur",
+    "de": "Wärmetauscher hinzufügen",
+    "it": "Aggiungi uno scambiatore"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Plate heat exchanger",
+    "msgid_plural": "",
+    "fr": "Échangeur à plaques",
+    "de": "Plattenwärmetauscher",
+    "it": "Scambiatore a piastre"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Remove this exchanger",
+    "msgid_plural": "",
+    "fr": "Retirer cet échangeur",
+    "de": "Diesen Wärmetauscher entfernen",
+    "it": "Rimuovi questo scambiatore"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Technology",
+    "msgid_plural": "",
+    "fr": "Technologie",
+    "de": "Technologie",
+    "it": "Tecnologia"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "No preference",
+    "msgid_plural": "",
+    "fr": "Pas de préférence",
+    "de": "Keine Präferenz",
+    "it": "Nessuna preferenza"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Power (kW) *",
+    "msgid_plural": "",
+    "fr": "Puissance (kW) *",
+    "de": "Leistung (kW) *",
+    "it": "Potenza (kW) *"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Primary circuit",
+    "msgid_plural": "",
+    "fr": "Circuit primaire",
+    "de": "Primärkreis",
+    "it": "Circuito primario"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Secondary circuit",
+    "msgid_plural": "",
+    "fr": "Circuit secondaire",
+    "de": "Sekundärkreis",
+    "it": "Circuito secondario"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Inlet temp. (°C)",
+    "msgid_plural": "",
+    "fr": "Temp. entrée (°C)",
+    "de": "Eintrittstemp. (°C)",
+    "it": "Temp. ingresso (°C)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Outlet temp. (°C)",
+    "msgid_plural": "",
+    "fr": "Temp. sortie (°C)",
+    "de": "Austrittstemp. (°C)",
+    "it": "Temp. uscita (°C)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Max. pressure drop (kPa)",
+    "msgid_plural": "",
+    "fr": "Perte de charge max. (kPa)",
+    "de": "Max. Druckverlust (kPa)",
+    "it": "Perdita di carico max. (kPa)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Remarks on this exchanger",
+    "msgid_plural": "",
+    "fr": "Remarques sur cet échangeur",
+    "de": "Bemerkungen zu diesem Wärmetauscher",
+    "it": "Osservazioni su questo scambiatore"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Please add at least one tank or one exchanger.",
+    "msgid_plural": "",
+    "fr": "Veuillez ajouter au moins un réservoir ou un échangeur.",
+    "de": "Bitte fügen Sie mindestens einen Speicher oder einen Wärmetauscher hinzu.",
+    "it": "Aggiungete almeno un serbatoio o uno scambiatore."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "max. %s kPa",
+    "msgid_plural": "",
+    "fr": "max. %s kPa",
+    "de": "max. %s kPa",
+    "it": "max. %s kPa"
   }
 ]
