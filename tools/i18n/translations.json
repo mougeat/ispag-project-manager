@@ -53854,5 +53854,14 @@
     "fr": "max. %s kPa",
     "de": "max. %s kPa",
     "it": "max. %s kPa"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Chapter in the price list",
+    "msgid_plural": "",
+    "fr": "Chapitre dans la liste de prix",
+    "de": "Kapitel in der Preisliste",
+    "it": "Capitolo nel listino prezzi"
   }
 ]

@@ -885,6 +885,7 @@ class ISPAG_Reference_Tables {
             .ispag-ref-key{font-family:monospace}
             .ispag-ref-actions a{margin-right:8px}
             .ispag-ref-off{color:#a7aaad}
+            .ispag-ref-chapter{display:inline-block;min-width:22px;padding:1px 4px;margin-right:2px;background:#c8102e;color:#fff;font-weight:600;font-size:11px;line-height:16px;text-align:center;border-radius:2px}
             .ispag-ref-handle{width:24px;text-align:center;color:#8c8f94;cursor:grab;user-select:none;font-size:18px}
             .ispag-ref-handle:hover{color:#2271b1}
             .ispag-ref-list tr.ui-sortable-helper{background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.25)}
@@ -973,6 +974,8 @@ class ISPAG_Reference_Tables {
         $order = !empty($t['order']) && isset($t['columns'][$t['order']]) ? "`{$t['order']}` ASC, " : '';
         $rows  = (array) $wpdb->get_results("SELECT * FROM `{$t['full']}` ORDER BY {$order}`{$t['pk']}` ASC");
         if ($t['key'] === 'type_prestations' && self::has_type_parent()) $rows = self::tree_order($rows);
+        // Numéro de chapitre de la liste de prix devant le nom du type, pour s'y retrouver (Cyril, 14.12.2026)
+        $chapters = $t['key'] === 'type_prestations' && class_exists('ISPAG_Price_List_Chapter_Pages') ? ISPAG_Price_List_Chapter_Pages::current_chapter_numbers() : [];
         $cols  = array_filter($t['columns'], function ($c) { return !empty($c['list']); });
         if (!$cols) $cols = array_slice($t['columns'], 0, 4, true);
 
@@ -1000,7 +1003,9 @@ class ISPAG_Reference_Tables {
                . ($bulk ? '<td class="ispag-ref-sel-col"><input type="checkbox" class="ispag-ref-sel" name="ids[]" value="' . $id . '" form="ispag-ref-bulk" aria-label="Select row ' . $id . '"></td>' : '')
                . ($hide_id ? '' : '<td>' . $id . '</td>');
             $is_child = $t['key'] === 'type_prestations' && self::has_type_parent() && self::parent_of($id) > 0;
-            foreach ($cols as $name => $c) echo '<td data-col="' . esc_attr($name) . '">' . ($is_child && $name === 'type' ? '<span class="ispag-ref-off">↳</span> ' : '') . self::cell($c, $r->$name ?? '', $r) . '</td>';
+            $chap = '';
+            if (isset($chapters[$id])) $chap = '<span class="ispag-ref-chapter" title="' . esc_attr__('Chapter in the price list', 'creation-reservoir') . '">' . sprintf('%02d', $chapters[$id]) . '</span> ';
+            foreach ($cols as $name => $c) echo '<td data-col="' . esc_attr($name) . '">' . ($name === 'type' ? $chap : '') . ($is_child && $name === 'type' ? '<span class="ispag-ref-off">↳</span> ' : '') . self::cell($c, $r->$name ?? '', $r) . '</td>';
             $del = wp_nonce_url(admin_url('admin-post.php?action=ispag_ref_delete&tab=' . rawurlencode($t['key']) . '&id=' . $id), self::NONCE);
             $dup = $duplicate ? '<a href="' . esc_url(wp_nonce_url(admin_url('admin-post.php?action=ispag_ref_duplicate&tab=' . rawurlencode($t['key']) . '&id=' . $id), self::NONCE)) . '">Duplicate</a>' : '';
             echo '<td class="ispag-ref-actions"><a href="' . esc_url(self::url($t['key'], ['edit' => $id])) . '">Edit</a>' . $dup
