@@ -172,7 +172,34 @@ class ISPAG_Price_List_Check {
             if ($v['volume'] !== '' || $v['d_in'] !== '' || $v['d_out'] !== '' || $v['height'] !== '' || $v['tilt'] !== '' || $conn) $any = true;
             $cols[] = ['series' => is_string($c['series'] ?? null) ? trim($c['series']) : '', 'vol' => self::litres($c['nominal_volume_l'] ?? null), 'v' => $v];
         }
-        return $any ? $cols : [];
+        return $any ? self::merge_cold_hot($cols) : [];
+    }
+
+    /**
+     * Eau froide et eau chaude saisies à part : une seule ligne « Entrée eau froide / sortie ECS » (« 2 × 1¼" ») quand, dans tout le tableau,
+     * les deux raccords ont la même taille ; deux lignes partout dès qu'un article a des tailles différentes (Cyril, relecture 14.12.2026, R23).
+     */
+    public static function merge_cold_hot(array $cols) {
+        $seen = false;
+        foreach ($cols as $c) {
+            $in  = (string) ($c['v']['conn']['cold_water_in'] ?? '');
+            $out = (string) ($c['v']['conn']['hot_water_out'] ?? '');
+            if ($in === '' && $out === '') continue;
+            if ($in === '' || $out === '' || $in !== $out || preg_match('/[×+]/u', $in) || isset($c['v']['conn']['cold_water_in_u_hot_out'])) return $cols;
+            $seen = true;
+        }
+        if (!$seen) return $cols;
+        foreach ($cols as $i => $c) {
+            $conn = (array) $c['v']['conn'];
+            if (!isset($conn['cold_water_in'])) continue;
+            $merged = [];
+            foreach ($conn as $k => $v) {                       // la ligne fusionnée prend la place de l'eau froide
+                if ($k === 'cold_water_in') $merged['cold_water_in_u_hot_out'] = '2 × ' . $v;
+                elseif ($k !== 'hot_water_out') $merged[$k] = $v;
+            }
+            $cols[$i]['v']['conn'] = $merged;
+        }
+        return $cols;
     }
 
     /**
