@@ -150,6 +150,10 @@ class ISPAG_Warranty_Cleanup {
             // « SUIVIS DES PROJETS » → « SUIVI DES PROJETS » (R15)
             ['fr', '/(?<!\p{L})SUIVIS(?= DES PROJETS(?!\p{L}))/u', 'SUIVI'],
             ['fr', '/(?<!\p{L})([Ss])uivis(?= des projets(?!\p{L}))/u', '$1uivi'],
+            // Relecture du 14.12.2026 (R1) : « cote » (mesure) et non « côte » ; faute « baculement » vue dans un texte
+            ['fr', '/(?<!\p{L})CÔTE(?= DE (?:BASCULEMENT|BACULEMENT|REDRESSEMENT)(?!\p{L}))/u', 'COTE'],
+            ['fr', '/(?<!\p{L})([Cc])ôte(?= de (?:basculement|baculement|redressement)(?!\p{L}))/u', '$1ote'],
+            ['fr', '/(?<!\p{L})([Bb])aculement(?!\p{L})/u', '$1asculement'],
             // Un seul terme : « laine minérale » (R22), et ses équivalents
             ['fr', '/(?<!\p{L})LAINE DE ROCHE(?!\p{L})/u', 'LAINE MINÉRALE'],
             ['fr', '/(?<!\p{L})([Ll])aine de roche(?!\p{L})/u', '$1aine minérale'],
