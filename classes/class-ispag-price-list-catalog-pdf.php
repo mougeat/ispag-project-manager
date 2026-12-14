@@ -16,7 +16,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
 
     const STRINGS = [
         'fr' => [
-            'footer' => 'Modifications réservées, prix sans TVA, valables dès le %s', 'quick_offer' => 'Demande d\'offre rapide', 'support' => 'SUPPORT', 'configurator' => 'CONFIGURATEUR APP',
+            'footer' => 'Modifications réservées, prix hors TVA, valables dès le %s', 'quick_offer' => 'Demande d\'offre rapide', 'support' => 'SUPPORT', 'configurator' => 'CONFIGURATEUR APP',
             'cover_1' => 'Données techniques', 'index' => 'Index des références',
             'guide' => [
                 'eyebrow' => 'Guide de choix', 'title' => 'Volume d\'eau chaude',
