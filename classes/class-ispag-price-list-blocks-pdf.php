@@ -208,7 +208,7 @@ trait ISPAG_Price_List_Blocks_PDF {
             case 'cards':
                 return $this->cards_height($t, ($w - 12) / 3) + 8;
             case 'box':
-                return $this->box_height($t, $w, (int) ($b['n'] ?? 0) > 0 || (int) ($b['img'] ?? 0) > 0) + 8;
+                return $this->box_height($t, $w, (int) ($b['n'] ?? 0) > 0 || (int) ($b['img'] ?? 0) > 0, (string) ($b['url'] ?? '')) + 8;
             case 'steps':
                 $this->SetFont(self::FONT, '', self::FS_BODY);
                 return ($t['title'] !== '' ? 14 : 0) + ($t['intro'] !== '' ? $this->wrapped_height($t['intro'], $w * 0.6, 5.2) + 6 : 0) + 12 * count($this->lines_of($t['steps'])) + 6;
@@ -742,11 +742,21 @@ trait ISPAG_Price_List_Blocks_PDF {
     }
 
     /** Hauteur d'un encadré de largeur $w. */
-    protected function box_height(array $t, $w, $icon = false) {
+    protected function box_height(array $t, $w, $icon = false, $url = '') {
+        $qr = $this->box_qr_size($t, $w, $url);
+        $tw = $w - 16 - ($qr > 0 ? $qr + 6 : 0);
         $this->SetFont(self::FONT, 'B', self::FS_SUBTITLE);
-        $th = $t['title'] !== '' ? 3 + 5.6 * count($this->wrap_plain($this->cleanStr($this->built_vars($t['title'])), $w - 16)) : 0;
+        $th = $t['title'] !== '' ? 3 + 5.6 * count($this->wrap_plain($this->cleanStr($this->built_vars($t['title'])), $tw)) : 0;
         $this->SetFont(self::FONT, '', self::FS_BODY);
-        return 8 + ($icon ? 15 : 0) + $th + $this->wrapped_height($t['text'], $w - 16, 5) + (($t['link'] !== '') ? 12 : 0) + 6;
+        $h = 8 + ($icon ? 15 : 0) + $th + $this->wrapped_height($t['text'], $tw, 5) + (($t['link'] !== '') ? 12 : 0) + 6;
+        return $qr > 0 ? max($h, $qr + 12) : $h;
+    }
+
+    /** Taille du QR code d'un encadré (0 = pas de QR) : seulement avec un lien et une adresse, et s'il reste au moins 80 mm de texte à sa gauche (Cyril, 14.12.2026). */
+    const BOX_QR = 22;
+    protected function box_qr_size(array $t, $w, $url) {
+        if ($url === '' || $t['link'] === '') return 0;
+        return ($w - 16 - self::BOX_QR - 6 >= 80) ? self::BOX_QR : 0;
     }
 
     /** Encadré gris clair : titre rouge, texte (puces possibles), lien encadré cliquable si une adresse est saisie. */
@@ -754,7 +764,9 @@ trait ISPAG_Price_List_Blocks_PDF {
         $x = $x ?? $this->bx();
         $w = $w ?? $this->bw();
         $y = $this->GetY();
-        $h = $h ?? ($this->row_h !== null ? $this->row_h - 8 : $this->box_height($t, $w, $icon > 0 || $img > 0));
+        $h = $h ?? ($this->row_h !== null ? $this->row_h - 8 : $this->box_height($t, $w, $icon > 0 || $img > 0, $url));
+        $qr = $this->box_qr_size($t, $w, $url);
+        $tw = $w - 16 - ($qr > 0 ? $qr + 6 : 0);
         $this->SetFillColor(...self::HEAD);
         $this->SetDrawColor(...self::FRAME);
         $this->SetLineWidth(0.4);
@@ -768,11 +780,11 @@ trait ISPAG_Price_List_Blocks_PDF {
         if ($t['title'] !== '') {
             $this->SetFont(self::FONT, 'B', self::FS_SUBTITLE);
             $this->SetTextColor(...$this->accent);
-            foreach ($this->wrap_plain($this->cleanStr($this->built_vars($t['title'])), $w - 16) as $l) { $this->Text($x + 8, $ty + 2, $l); $ty += 5.6; }
+            foreach ($this->wrap_plain($this->cleanStr($this->built_vars($t['title'])), $tw) as $l) { $this->Text($x + 8, $ty + 2, $l); $ty += 5.6; }
             $ty += 3;
         }
         $this->SetFont(self::FONT, '', self::FS_BODY);
-        $ty = $this->draw_wrapped($t['text'], $x + 8, $ty, $w - 16, 5, $y + $h, self::DARK);
+        $ty = $this->draw_wrapped($t['text'], $x + 8, $ty, $tw, 5, $y + $h, self::DARK);
         if ($t['link'] !== '') {
             $label = $this->cleanStr($this->built_vars($t['link']));
             $this->SetFont(self::FONT, 'B', self::FS_BODY);
@@ -784,6 +796,12 @@ trait ISPAG_Price_List_Blocks_PDF {
             $this->SetTextColor(...self::DARK);
             $this->Text($x + 13, $ty + 7.4, $label);
             if ($url !== '') $this->Link($x + 8, $ty + 2, $lw, 8, $url);
+        }
+        if ($qr > 0) {                                                     // QR code du lien, à droite, centré en hauteur
+            $qx = $x + $w - 8 - $qr;
+            $qy = $y + ($h - $qr) / 2;
+            $this->drawQr($url, $qx, $qy, $qr);
+            $this->Link($qx, $qy, $qr, $qr, $url);
         }
         $this->SetY($y + $h + 8);
     }
