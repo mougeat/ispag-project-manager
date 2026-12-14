@@ -157,6 +157,11 @@ class ISPAG_Warranty_Cleanup {
             // Relecture du 14.12.2026, R19 : la norme s'écrit « DIN 4753-3 » ; une seule référence « DIN EN 12873-1 » (sans l'édition)
             ['*', '/(?<![\p{L}\d])DIN\s?4753\s?[.\/]\s?3(?![\d])/u', 'DIN 4753-3'],
             ['*', '/(?<![\p{L}\d])(DIN EN 12873-1):\d{4}-\d{2}(?!\d)/u', '$1'],
+            // R18 : une seule formule pour l'émail (choix de Cyril, 14.12.2026), français
+            ['fr', '/L[\'’]intérieur est émaillé \(émaillage alimentaire DIN 4753[.\-]3\) et l[\'’]extérieur protégé par une peinture antirouille\./u',
+             'Intérieur émaillé (émail alimentaire de qualité supérieure, DIN 4753-3), extérieur protégé par une peinture antirouille.'],
+            ['fr', '/Doté d[\'’]un émaillage alimentaire inorganique \(DIN 4753[.\-]3\) à l[\'’]intérieur et d[\'’]une peinture antirouille avec émail industriel à l[\'’]extérieur, il est/u',
+             'Intérieur émaillé (émail alimentaire de qualité supérieure, DIN 4753-3), extérieur protégé par une peinture antirouille. Il est'],
             // R20 : « bride de révision » partout (pas « trappe d'inspection »)
             ['fr', '/(?<!\p{L})Trappe d[\'’]inspection(?!\p{L})/u', 'Bride de révision'],
             ['fr', '/(?<!\p{L})trappe d[\'’]inspection(?!\p{L})/u', 'bride de révision'],
