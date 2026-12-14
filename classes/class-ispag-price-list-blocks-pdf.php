@@ -247,7 +247,7 @@ trait ISPAG_Price_List_Blocks_PDF {
         switch ($b['kind']) {
             case 'hero':   $this->block_hero($b); break;
             case 'text':   $this->block_text($b['t']); break;
-            case 'cards':  $this->block_cards($b['t']); break;
+            case 'cards':  $this->block_cards($b['t'], (int) ($b['n'] ?? 0)); break;
             case 'box':    $this->block_box($b['t'], $b['url'], null, null, null, (int) ($b['n'] ?? 0), (int) ($b['img'] ?? 0)); break;
             case 'steps':  $this->block_steps($b['t']); break;
             case 'table':  $this->block_table($b['t']); break;
@@ -720,7 +720,7 @@ trait ISPAG_Price_List_Blocks_PDF {
     }
 
     /** Trois cartes : pastille 01 / 02 / 03 (rouge, foncée, grise), titre en capitales, texte. Une carte vide garde sa place. */
-    protected function block_cards(array $t) {
+    protected function block_cards(array $t, $icons = 0) {
         $x = $this->lMargin;
         $w = $this->usable_width();
         $gap = 6;
@@ -738,12 +738,17 @@ trait ISPAG_Price_List_Blocks_PDF {
             $this->SetLineWidth(0.4);
             $this->rrect($cx, $y, $cw, $h, 3, 'FD');
             $this->SetLineWidth(0.2);
-            $this->SetFillColor(...$badges[$i - 1]);
-            $this->rrect($cx + 6, $y + 6, 11, 7, 1.6, 'F');
-            $this->SetFont(self::FONT, 'B', self::FS_TABLE);
-            $this->SetTextColor(255);
-            $num = sprintf('%02d', $i);
-            $this->Text($cx + 6 + (11 - $this->GetStringWidth($num)) / 2, $y + 11, $num);
+            if ($icons) {
+                // Icônes au trait rouge à la place des numéros (Cyril, relecture 14.12.2026, G1) : deux personnes, règle et compas, coche
+                $this->card_icon($i, $cx + 6, $y + 4.5);
+            } else {
+                $this->SetFillColor(...$badges[$i - 1]);
+                $this->rrect($cx + 6, $y + 6, 11, 7, 1.6, 'F');
+                $this->SetFont(self::FONT, 'B', self::FS_TABLE);
+                $this->SetTextColor(255);
+                $num = sprintf('%02d', $i);
+                $this->Text($cx + 6 + (11 - $this->GetStringWidth($num)) / 2, $y + 11, $num);
+            }
             $ty = $y + 20;
             $this->SetFont(self::FONT, 'B', self::FS_BODY);
             $this->SetTextColor(...self::DARK);
@@ -752,6 +757,38 @@ trait ISPAG_Price_List_Blocks_PDF {
             $this->draw_wrapped($text, $cx + 6, $ty + 3, $cw - 12, 4.8, $y + $h - 3, self::DARK);
         }
         $this->SetY($y + $h + 8);
+    }
+
+    /**
+     * Icône de carte, 11 × 11 mm, au trait rouge (vectoriel) : 1 = deux personnes, 2 = règle et compas, 3 = coche dans un cercle.
+     */
+    protected function card_icon($n, $x, $y) {
+        $k = $this->k;
+        $P = function ($px, $py) use ($x, $y, $k) { return sprintf('%.2F %.2F', ($x + $px) * $k, ($this->h - ($y + $py)) * $k); };
+        $this->SetDrawColor(...$this->accent);
+        $this->SetLineWidth(0.5);
+        $this->_out('1 J 1 j');                                            // bouts et angles arrondis
+        if ($n === 1) {
+            // Deux personnes côte à côte (« à vos côtés ») : têtes rondes, épaules en arc
+            foreach ([3.4, 7.6] as $cx) {
+                $this->rrect($x + $cx - 1.6, $y + 1.2, 3.2, 3.2, 1.6, 'D');
+                $this->_out($P($cx - 2.9, 10.3) . ' m ' . $P($cx - 2.9, 5.6) . ' ' . $P($cx + 2.9, 5.6) . ' ' . $P($cx + 2.9, 10.3) . ' c S');
+            }
+        } elseif ($n === 2) {
+            // Compas (deux branches et tête) posé sur une règle graduée
+            $this->_out($P(5.5, 0.8) . ' m ' . $P(5.5, 1.8) . ' l S');
+            $this->rrect($x + 4.6, $y + 1.8, 1.8, 1.8, 0.9, 'D');
+            $this->_out($P(5.0, 3.5) . ' m ' . $P(2.6, 8.0) . ' l S');
+            $this->_out($P(6.0, 3.5) . ' m ' . $P(8.4, 8.0) . ' l S');
+            $this->Rect($x + 0.5, $y + 8.3, 10, 2.2, 'D');
+            foreach ([2.5, 4.5, 6.5, 8.5] as $tx) $this->_out($P($tx, 8.3) . ' m ' . $P($tx, 9.3) . ' l S');
+        } else {
+            // Coche dans un cercle
+            $this->rrect($x + 0.5, $y + 0.5, 10, 10, 5, 'D');
+            $this->_out($P(3.2, 5.7) . ' m ' . $P(4.9, 7.4) . ' l ' . $P(8.0, 3.9) . ' l S');
+        }
+        $this->_out('0 J 0 j');
+        $this->SetLineWidth(0.2);
     }
 
     /** Hauteur d'un encadré de largeur $w. */

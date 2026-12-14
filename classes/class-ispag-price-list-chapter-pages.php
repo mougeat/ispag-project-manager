@@ -40,7 +40,8 @@ class ISPAG_Price_List_Chapter_Pages {
                 'title' => [__('Title', 'creation-reservoir'), 1],
                 'text'  => [__('Text', 'creation-reservoir'), 5],
             ]],
-            'cards' => ['label' => __('Three numbered cards', 'creation-reservoir'), 'img' => 0, 'url' => false, 'txt' => [
+            'cards' => ['label' => __('Three numbered cards', 'creation-reservoir'), 'img' => 0, 'url' => false, 'n' => __('Card marks', 'creation-reservoir'),
+                'n_opts' => [0 => __('numbers 01, 02, 03', 'creation-reservoir'), 1 => __('icons: people, ruler and compass, check', 'creation-reservoir')], 'txt' => [
                 'c1_title' => [__('Card 1 title', 'creation-reservoir'), 1], 'c1_text' => [__('Card 1 text', 'creation-reservoir'), 3],
                 'c2_title' => [__('Card 2 title', 'creation-reservoir'), 1], 'c2_text' => [__('Card 2 text', 'creation-reservoir'), 3],
                 'c3_title' => [__('Card 3 title', 'creation-reservoir'), 1], 'c3_text' => [__('Card 3 text', 'creation-reservoir'), 3],

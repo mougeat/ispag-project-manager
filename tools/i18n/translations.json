@@ -53881,5 +53881,32 @@
     "fr": "Chapitre dans la liste de prix",
     "de": "Kapitel in der Preisliste",
     "it": "Capitolo nel listino prezzi"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Card marks",
+    "msgid_plural": "",
+    "fr": "Repères des cartes",
+    "de": "Kennzeichen der Karten",
+    "it": "Segni delle schede"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "numbers 01, 02, 03",
+    "msgid_plural": "",
+    "fr": "numéros 01, 02, 03",
+    "de": "Nummern 01, 02, 03",
+    "it": "numeri 01, 02, 03"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "icons: people, ruler and compass, check",
+    "msgid_plural": "",
+    "fr": "icônes : personnes, règle et compas, coche",
+    "de": "Symbole: Personen, Lineal und Zirkel, Häkchen",
+    "it": "icone: persone, righello e compasso, spunta"
   }
 ]
