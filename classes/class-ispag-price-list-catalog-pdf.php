@@ -1784,7 +1784,8 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
                 $ok = is_array($c) && (int) ($c[0] ?? 0) > 0;
                 $this->SetFont(self::FONT, '', self::FS_TABLE);
                 $this->SetTextColor(...self::DARK);
-                $this->Cell($cw, $rh, $ok ? (string) (int) $c[0] : '-', 0, 0, 'C');
+                // Volume arrondi à 5 l comme le reste de la grille, avec séparateur de milliers comme les prix (11'360) (relecture 14.12.2026, G6)
+                $this->Cell($cw, $rh, $ok ? number_format((int) (round((int) $c[0] / 5) * 5), 0, '.', "'") : '-', 0, 0, 'C');
                 $this->SetTextColor(...self::MID);
                 $this->Cell($cw, $rh, ($ok && (int) ($c[1] ?? 0) > 0) ? (string) (int) $c[1] : '-', 0, 0, 'C');
             }
