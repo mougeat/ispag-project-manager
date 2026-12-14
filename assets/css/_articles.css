@@ -429,7 +429,13 @@
     left: -30px;
     top: 50%;
     bottom: -8px;
+    height: auto;              /* annule la hauteur de l'ancien style .ispag-article-secondary::before */
+    width: 0;
     border-left: 2px solid #b8c0cc;
+    border-bottom: 0;          /* sinon une 2e courbe apparaît en haut du sous-article suivant */
+    border-radius: 0;
+    background: none;          /* annule le fond de l'étiquette « Non livré / À facturer » */
+    padding: 0;
     pointer-events: none;
 }
 @media (max-width: 1024px) {
@@ -437,6 +443,31 @@
     .ispag-article.ispag-article--row.ispag-article-secondary::after { left: -16px; width: 12px; }
     .ispag-article.ispag-article--row.ispag-article-secondary:has(+ .ispag-article-secondary)::before { left: -16px; }
 }
+
+/* Sous-article avec bordure gauche de 4 px (non livré / à facturer) : la branche est
+   positionnée depuis l'intérieur de la bordure, on recule de 3 px pour rester alignée */
+.ispag-article.ispag-article--row.ispag-article-secondary.ispag-article-not-delivered::after,
+.ispag-article.ispag-article--row.ispag-article-secondary.ispag-article-not-invoiced::after,
+.ispag-article.ispag-article--row.ispag-article-secondary.ispag-article-not-delivered:has(+ .ispag-article-secondary)::before,
+.ispag-article.ispag-article--row.ispag-article-secondary.ispag-article-not-invoiced:has(+ .ispag-article-secondary)::before { left: -33px; }
+.ispag-article.ispag-article--row.ispag-article-secondary.ispag-article-not-delivered::after,
+.ispag-article.ispag-article--row.ispag-article-secondary.ispag-article-not-invoiced::after { width: 29px; }
+@media (max-width: 1024px) {
+    .ispag-article.ispag-article--row.ispag-article-secondary.ispag-article-not-delivered::after,
+    .ispag-article.ispag-article--row.ispag-article-secondary.ispag-article-not-invoiced::after,
+    .ispag-article.ispag-article--row.ispag-article-secondary.ispag-article-not-delivered:has(+ .ispag-article-secondary)::before,
+    .ispag-article.ispag-article--row.ispag-article-secondary.ispag-article-not-invoiced:has(+ .ispag-article-secondary)::before { left: -19px; }
+    .ispag-article.ispag-article--row.ispag-article-secondary.ispag-article-not-delivered::after,
+    .ispag-article.ispag-article--row.ispag-article-secondary.ispag-article-not-invoiced::after { width: 15px; }
+}
+
+/* Article principal : bordure gauche visible aussi sans survol
+   (1 px neutre ; 4 px seulement pour sélection / non livré / à facturer, padding compensé) */
+.ispag-article.ispag-article--row:not(.ispag-article-secondary) { border-left-width: 1px; border-left-color: #e5e7eb; padding-left: 17px; }
+.ispag-article.ispag-article--row:not(.ispag-article-secondary):hover { border-left-color: #cbd5e1; }
+.ispag-article.ispag-article--row.is-selected:not(.ispag-article-secondary) { border-left-width: 4px; border-left-color: #2271b1; padding-left: 14px; }
+.ispag-article.ispag-article--row.ispag-article-not-delivered:not(.ispag-article-secondary),
+.ispag-article.ispag-article--row.ispag-article-not-invoiced:not(.ispag-article-secondary) { padding-left: 14px; }
 
 /* ==========================================================================
    GLISSER-DÉPOSER D'UN ARTICLE VERS UN AUTRE GROUPE
