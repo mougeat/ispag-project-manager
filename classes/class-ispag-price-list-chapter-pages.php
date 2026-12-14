@@ -171,7 +171,7 @@ class ISPAG_Price_List_Chapter_Pages {
             // QR code sans lien propre sur une page des échangeurs à plaques : formulaire échangeur (réglage de la liste de prix)
             if ($kind === 'qr' && $url === '' && $exch_qr) $url = (string) (ISPAG_Price_List_Check::contact_links()['quote_exchanger'] ?? '');
             $out[] = ['kind' => $kind, 'img' => $img, 'img2' => $img2, 'url' => $url, 'half' => !empty($b['half']), 'w' => self::width_of($b), 'n' => (int) ($b['n'] ?? 0),
-                      'pw' => (int) ($b['pw'] ?? 0), 'crop' => self::clean_crop($b['crop'] ?? []), 't' => $t];
+                      'pw' => (int) ($b['pw'] ?? 0), 'ph' => (int) ($b['ph'] ?? 0), 'crop' => self::clean_crop($b['crop'] ?? []), 't' => $t];
         }
         return $out;
     }
@@ -221,7 +221,8 @@ class ISPAG_Price_List_Chapter_Pages {
         if (!isset(self::TEXT_KEYS[$kind])) return null;
         $b = ['kind' => $kind, 'order' => (int) ($in['order'] ?? 0), 'img' => absint($in['img'] ?? 0), 'img2' => absint($in['img2'] ?? 0),
               'url' => esc_url_raw(trim((string) ($in['url'] ?? ''))), 'half' => false, 'w' => self::width_of($in), 'n' => max(0, min(20, (int) ($in['n'] ?? 0))),
-              'pw' => ($pw = (int) ($in['pw'] ?? 0)) ? max(40, min(110, $pw)) : 0, 'crop' => self::clean_crop($in['crop'] ?? []), 'txt' => []];
+              'pw' => ($pw = (int) ($in['pw'] ?? 0)) ? max(40, min($kind === 'hero' ? 110 : 186, $pw)) : 0,
+              'ph' => ($ph = (int) ($in['ph'] ?? 0)) ? max(30, min(200, $ph)) : 0, 'crop' => self::clean_crop($in['crop'] ?? []), 'txt' => []];
         foreach (array_keys(self::LANGS) as $l) {
             foreach (self::TEXT_KEYS[$kind] as $k) {
                 // sanitize_textarea_field écrit « < » en « &lt; » : on garde le caractère (le texte est toujours échappé à l'affichage)
@@ -779,6 +780,12 @@ class ISPAG_Price_List_Chapter_Pages {
         if ($kind === 'hero') {
             $pw = (int) ($b['pw'] ?? 0) ?: 70;
             $opts .= '<label>' . esc_html__('Photo width (mm)', 'creation-reservoir') . ' <input type="number" min="40" max="110" step="5" class="small-text cpe-pw" name="' . esc_attr($name) . '[pw]" value="' . esc_attr((string) $pw) . '"></label>';
+        }
+        if ($kind === 'photos') {                                    // taille du cadre de chaque photo (vide = pleine largeur / 62 mm)
+            $pw = (int) ($b['pw'] ?? 0);
+            $ph = (int) ($b['ph'] ?? 0) ?: 62;
+            $opts .= '<label>' . esc_html__('Photo width (mm)', 'creation-reservoir') . ' <input type="number" min="40" max="186" step="5" class="small-text cpe-pw" name="' . esc_attr($name) . '[pw]" value="' . esc_attr($pw ? (string) $pw : '') . '" placeholder="' . esc_attr__('full', 'creation-reservoir') . '"></label>'
+                . '<label>' . esc_html__('Photo height (mm)', 'creation-reservoir') . ' <input type="number" min="30" max="200" step="5" class="small-text cpe-ph" name="' . esc_attr($name) . '[ph]" value="' . esc_attr((string) $ph) . '"></label>';
         }
         $crop_html = '';
         if ($kind === 'hero' || $kind === 'photos') {                // cadre visible, photo déplacée dedans (demande de Cyril, 14.12.2026)
