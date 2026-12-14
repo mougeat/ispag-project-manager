@@ -16,7 +16,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
 
     const STRINGS = [
         'fr' => [
-            'footer' => 'Modifications réservées, prix sans TVA, valables dès le %s', 'quick_offer' => 'Demande d\'offre rapide', 'support' => 'SUPPORT', 'configurator' => 'CONFIGURATEUR APP',
+            'footer' => 'Modifications réservées, prix hors TVA, valables dès le %s', 'quick_offer' => 'Demande d\'offre rapide', 'support' => 'SUPPORT', 'configurator' => 'CONFIGURATEUR APP',
             'cover_1' => 'Données techniques', 'index' => 'Index des références',
             'guide' => [
                 'eyebrow' => 'Guide de choix', 'title' => 'Volume d\'eau chaude',
@@ -34,7 +34,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             'cap_other' => 'Ce tableau donne les combinaisons les plus économiques. D\'autres dimensions et configurations sont disponibles sur demande.',
             'title' => 'Liste de prix', 'valid' => 'Prix valables dès le %s', 'excl' => 'Prix en %s, hors TVA', 'toc' => 'Sommaire', 'page' => 'Page',
             'article' => 'Article', 'short' => 'Réf.', 'price' => 'Prix [%s]', 'volume' => 'Volume [l]', 'erp' => 'ErP', 'exchanger' => 'Surface [m²]', 'pressure' => 'Pression [bar]',
-            'power' => 'Puissance [kW]', 'immersion' => 'Immersion [mm]', 'exchanger_note' => 'Surface d\'échange : serpentin haut / serpentin bas.', 'accessories' => 'Accessoires', 'for' => 'Pour',
+            'power' => 'Puissance [kW]', 'immersion' => 'Immersion [mm]', 'exchanger_note' => 'Surface d\'échange : serpentin haut / serpentin bas.', 'erp_note' => 'ERP : classe d\'efficacité énergétique (directive ErP 2009/125/CE) ; « - » : au-delà de 2000 litres, pas de classe.', 'accessories' => 'Accessoires', 'for' => 'Pour',
             'material' => ['v4a' => 'Inox', 'v2a' => 'Inox 304', 'enamel' => 'Émaillé', 's235jr' => 'Acier', '' => 'Autres'],
             // Ligne « Matériau » des données techniques (désignation complète, d'après le badge matière du type)
             'material_full' => ['v4a' => 'Inox AISI 316L (1.4404)', 'v2a' => 'Inox AISI 304 (1.4301)', 'enamel' => 'Acier émaillé', 's235jr' => 'Acier S235JR'],
@@ -67,7 +67,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             'cap_other' => 'Diese Tabelle zeigt die wirtschaftlichsten Kombinationen. Weitere Abmessungen und Ausführungen sind auf Anfrage erhältlich.',
             'title' => 'Preisliste', 'valid' => 'Preise gültig ab %s', 'excl' => 'Preise in %s, exkl. MwSt.', 'toc' => 'Inhalt', 'page' => 'Seite',
             'article' => 'Artikel', 'short' => 'Ref.', 'price' => 'Preis [%s]', 'volume' => 'Volumen [l]', 'erp' => 'ErP', 'exchanger' => 'Fläche [m²]', 'pressure' => 'Druck [bar]',
-            'power' => 'Leistung [kW]', 'immersion' => 'Eintauchtiefe [mm]', 'exchanger_note' => 'Wärmetauscherfläche: oberer / unterer Register.', 'accessories' => 'Zubehör', 'for' => 'Für',
+            'power' => 'Leistung [kW]', 'immersion' => 'Eintauchtiefe [mm]', 'exchanger_note' => 'Wärmetauscherfläche: oberer / unterer Register.', 'erp_note' => 'ERP: Energieeffizienzklasse (ErP-Richtlinie 2009/125/EG); « - »: über 2000 Liter keine Klasse.', 'accessories' => 'Zubehör', 'for' => 'Für',
             'material' => ['v4a' => 'Edelstahl', 'v2a' => 'Edelstahl 304', 'enamel' => 'Emailliert', 's235jr' => 'Stahl', '' => 'Andere'],
             'material_full' => ['v4a' => 'Edelstahl AISI 316L (1.4404)', 'v2a' => 'Edelstahl AISI 304 (1.4301)', 'enamel' => 'Stahl emailliert', 's235jr' => 'Stahl S235JR'],
             'notes_title' => ['TECHNISCHE', 'NOTIZEN'], 'notes_online' => 'ONLINE-KONFIGURATOR', 'notes_text' => 'Pläne und technische Datenblätter auf',
@@ -148,6 +148,8 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $pdf->built = $built;
             $pdf->no_prices = !$with_prices;
             $pdf->even_chapters = (bool) $even_chapters;
+            $pdf->has_offer_form = !empty($data['end_pages']);
+            $pdf->has_cgv = (!empty($fixed['inside_back']) && $class !== self::class) || !empty($built['inside_back']);   // CGV : PDF fixe (lu par FPDI) ou page construite
             $pdf->setup($lang, $date);
             $pdf->use_logo($logo_id);
             $pdf->links_info = $links;
@@ -269,7 +271,11 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $list = $this->pending_tech;
         $this->pending_tech = [];
         // Accessoires de la suite d'abord (après tous les tableaux de prix, ex. 4 bar puis 6 bar), puis les données techniques (Cyril, 12.12.2026)
+        // En-tête des pages qui suivent : nom du bloc (parent pour une suite 4 / 6 bar fusionnée, « ACCUMULATEUR D'ÉNERGIE » et non
+        // « … - 6 BAR ») au lieu du dernier chapitre imprimé (relecture 14.12.2026, G11)
+        $keep_running = $this->running_title;
         foreach ($this->merge_pending_accessories($list) as $a) {
+            if ($this->running_title !== '' && (string) $a[0] !== '') $this->running_title = (string) $a[0];
             $flow  = false;
             $first = true;
             foreach ($a[1] as $g) {
@@ -278,7 +284,11 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
                 $first = false;
             }
         }
-        foreach ($this->merge_same_tech($list) as $t) $this->tech_pages($t[0], $t[1], $t[2]);
+        foreach ($this->merge_same_tech($list) as $t) {
+            if ($this->running_title !== '' && (string) $t[0] !== '') $this->running_title = (string) $t[0];
+            $this->tech_pages($t[0], $t[1], $t[2]);
+        }
+        if ($this->running_title !== '') $this->running_title = $keep_running;
     }
 
     /**
@@ -468,8 +478,10 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         while (($this->PageNo() + $n + 1) % 4 !== 0) $this->notes_page();
         if ($this->end_pages) {
             $this->running_title = '';
+            $this->mark_annex('x-offer', $this->PageNo() + 1);
             $this->render_chapter_pages($this->end_pages);
         }
+        $this->mark_annex('x-cgv', $this->PageNo() + 1);
         if ($inside_back !== '' && $this->fixed_page_count($inside_back)) $this->import_fixed($inside_back, true);
         $this->render_built('inside_back');
         $this->end_page($end_photo_id);
@@ -1133,8 +1145,64 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             }
             $this->Ln(4);
         }
+        $this->toc_annexes($pages);
         $this->toc_contact_block();
         $this->SetTextColor(0);
+    }
+
+    /** Annexes en fin de livret présentes dans cette liste (fixé avant la 1re passe, pour que les deux passes aient le même sommaire). */
+    public $has_offer_form = false;
+    public $has_cgv = false;
+
+    /** Page d'une annexe (« x-guide », « x-offer », « x-cgv ») pour le sommaire, avec son lien. */
+    protected function mark_annex($key, $page) {
+        $this->chapter_pages[$key] = $page;
+        if (isset($this->links[$key])) $this->SetLink($this->links[$key], 0, $page);
+    }
+
+    /**
+     * Sommaire, après les chapitres (relecture 14.12.2026, C10) : guide de choix, formulaire de demande d'offre et conditions générales,
+     * sous une rubrique « Annexes », avec leur numéro de page et un lien. Sobre seulement.
+     */
+    protected function toc_annexes(array $pages) {
+        if (!$this->clean) return;
+        $names = $this->lang === 'de'
+            ? ['x-guide' => 'Auswahlhilfe', 'x-offer' => 'Offertanfrage', 'x-cgv' => 'Allgemeine Geschäftsbedingungen', 'title' => 'Anhang']
+            : ['x-guide' => 'Guide de choix', 'x-offer' => 'Demande d\'offre', 'x-cgv' => 'Conditions générales', 'title' => 'Annexes'];
+        $items = [];
+        if (!empty(self::STRINGS[$this->lang]['guide'])) $items[] = 'x-guide';
+        if ($this->has_offer_form) $items[] = 'x-offer';
+        if ($this->has_cgv) $items[] = 'x-cgv';
+        if (!$items) return;
+        $w  = $this->usable_width();
+        $x0 = $this->lMargin;
+        $rh = 6.4;
+        if ($this->GetY() + 9 + $rh * count($items) > $this->PageBreakTrigger) { $this->AddPage(); $this->SetY(33); }
+        $this->SetFont(self::FONT, 'B', self::FS_SMALL);
+        $this->SetTextColor(...self::MID);
+        $label = $this->cleanStr(mb_strtoupper($names['title'], 'UTF-8'));
+        $y = $this->GetY();
+        $this->Cell($this->GetStringWidth($label) + 1, 6, $label, 0, 0, 'L');
+        $this->SetDrawColor(225, 227, 231);
+        $this->Line($x0 + $this->GetStringWidth($label) + 4, $y + 3, $x0 + $w, $y + 3);
+        $this->SetDrawColor(...self::LINE);
+        $this->SetY($y + 9);
+        foreach ($items as $key) {
+            $this->SetFont(self::FONT, 'B', self::FS_BODY);
+            $this->SetTextColor(0);
+            $this->links[$key] = $this->AddLink();
+            $name = $this->cleanStr($names[$key]);
+            $nw   = $this->GetStringWidth($name);
+            $y    = $this->GetY();
+            $num  = isset($pages[$key]) ? (string) $pages[$key] : '';
+            $this->SetX($x0);
+            $this->Cell($nw + 1, $rh, $name, 0, 0, 'L', false, $this->links[$key]);
+            $this->dots($x0 + $nw + 3, $x0 + $w - max(4, $this->GetStringWidth($num)) - 2, $y + $rh / 2 + 1.7);
+            $this->SetXY($x0 + $w - 12, $y);
+            $this->Cell(12, $rh, $num, 0, 1, 'R', false, $this->links[$key]);
+            $this->SetY($y + $rh);
+        }
+        $this->Ln(4);
     }
 
     /**
@@ -1784,7 +1852,8 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
                 $ok = is_array($c) && (int) ($c[0] ?? 0) > 0;
                 $this->SetFont(self::FONT, '', self::FS_TABLE);
                 $this->SetTextColor(...self::DARK);
-                $this->Cell($cw, $rh, $ok ? (string) (int) $c[0] : '-', 0, 0, 'C');
+                // Volume arrondi à 5 l comme le reste de la grille, avec séparateur de milliers comme les prix (11'360) (relecture 14.12.2026, G6)
+                $this->Cell($cw, $rh, $ok ? number_format((int) (round((int) $c[0] / 5) * 5), 0, '.', "'") : '-', 0, 0, 'C');
                 $this->SetTextColor(...self::MID);
                 $this->Cell($cw, $rh, ($ok && (int) ($c[1] ?? 0) > 0) ? (string) (int) $c[1] : '-', 0, 0, 'C');
             }
@@ -1997,6 +2066,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $g = self::STRINGS[$this->lang]['guide'] ?? null;
         if (!$g) return;
         $this->AddPage();
+        $this->mark_annex('x-guide', $this->PageNo());
         $w  = $this->usable_width();
         $x0 = $this->lMargin;
         // Même ouverture qu'un chapitre : sur-titre gris + court filet rouge, titre, texte d'introduction
@@ -2305,6 +2375,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->SetTextColor(...self::MID);
         $this->SetFont(self::FONT, '', self::FS_SMALL);
         if ($has_both) $this->Cell(0, 5, $this->cleanStr($this->t('exchanger_note')), 0, 1, 'L');
+        $this->erp_note($columns);
         $this->SetTextColor(0);
         $this->Ln(3);
     }
@@ -2342,6 +2413,15 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
      */
     /** Tableaux d'accessoires en présentation sobre : lignes et en-tête plus bas pour tenir toutes les familles sur une page. */
     protected $compact_table = false;
+
+    /** La légende de la colonne ERP est imprimée une seule fois, sous le premier tableau qui a cette colonne (relecture 14.12.2026, G8). */
+    protected $erp_note_done = false;
+
+    protected function erp_note(array $columns) {
+        if ($this->erp_note_done || !in_array('erp', $columns, true)) return;
+        $this->erp_note_done = true;
+        $this->Cell(0, 5, $this->cleanStr($this->t('erp_note')), 0, 1, 'L');
+    }
 
     protected function article_table_clean(array $columns, array $rows, $indent, array $tech) {
         $tw = $this->usable_width() - $indent;
@@ -2382,7 +2462,11 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $labels_short = [];
         if ($show_title) {
             foreach ($rows as $k => $r) $labels_short[$k] = self::short_label((string) $r['title'], (string) ($r['cells']['power'] ?? ''));
-            if ($this->compact_table) $labels_short = $this->drop_common_words($labels_short, $title_w);
+            // Corps de chauffe (toutes les lignes ont une puissance) : le début commun (« Corps de chauffe à visser », « Bride chauffante ») est déjà
+            // dans le titre du tableau, il part toujours, comme dans les accessoires des chapitres (relecture 14.12.2026, G7)
+            $all_power = true;
+            foreach ($rows as $r) if ((string) ($r['cells']['power'] ?? '') === '') { $all_power = false; break; }
+            if ($this->compact_table || $all_power) $labels_short = $this->drop_common_words($labels_short, $title_w, $all_power);
         }
         $x0 = $this->lMargin + $indent;
         $rh = $this->compact_table ? 4.8 : 7.4;                                       // accessoires : lignes serrées (version compacte, 11.12.2026)
@@ -2464,6 +2548,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->SetTextColor(...self::MID);
         $this->SetFont(self::FONT, '', self::FS_SMALL);
         if ($has_both) $this->Cell(0, 5, $this->cleanStr($this->t('exchanger_note')), 0, 1, 'L');
+        $this->erp_note($columns);
         $this->SetTextColor(0);
         $this->Ln($this->compact_table ? 1 : 5);
     }
@@ -2473,10 +2558,10 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
      * sont retirés (« Corps de chauffe à visser 3 kW 1½" » devient « 3 kW 1½" ») : le nom de la famille, au-dessus du tableau, les porte déjà.
      * Rien n'est retiré s'il ne reste rien à une ligne, ou s'il n'y a qu'une ligne.
      */
-    protected function drop_common_words(array $labels, $w) {
+    protected function drop_common_words(array $labels, $w, $always = false) {
         if (count($labels) < 2) return $labels;
         $this->SetFont(self::FONT, '', self::FS_TABLE);
-        $too_wide = false;
+        $too_wide = $always;
         foreach ($labels as $l) if ($this->GetStringWidth($this->cleanStr($l)) > $w - 2) { $too_wide = true; break; }
         if (!$too_wide) return $labels;
         $words = [];

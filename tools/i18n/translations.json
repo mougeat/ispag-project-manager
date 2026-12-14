@@ -53588,6 +53588,15 @@
   {
     "domain": "creation-reservoir",
     "msgctxt": "",
+    "msgid": "Photo height (mm)",
+    "msgid_plural": "",
+    "fr": "Hauteur de la photo (mm)",
+    "de": "Fotohöhe (mm)",
+    "it": "Altezza della foto (mm)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
     "msgid": "Framing of the photo",
     "msgid_plural": "",
     "fr": "Recadrage de la photo",

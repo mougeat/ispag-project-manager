@@ -154,6 +154,14 @@ class ISPAG_Warranty_Cleanup {
             ['fr', '/(?<!\p{L})CÔTE(?= DE (?:BASCULEMENT|BACULEMENT|REDRESSEMENT)(?!\p{L}))/u', 'COTE'],
             ['fr', '/(?<!\p{L})([Cc])ôte(?= de (?:basculement|baculement|redressement)(?!\p{L}))/u', '$1ote'],
             ['fr', '/(?<!\p{L})([Bb])aculement(?!\p{L})/u', '$1asculement'],
+            // Relecture du 14.12.2026, R19 : la norme s'écrit « DIN 4753-3 » ; une seule référence « DIN EN 12873-1 » (sans l'édition)
+            ['*', '/(?<![\p{L}\d])DIN\s?4753\s?[.\/]\s?3(?![\d])/u', 'DIN 4753-3'],
+            ['*', '/(?<![\p{L}\d])(DIN EN 12873-1):\d{4}-\d{2}(?!\d)/u', '$1'],
+            // R20 : « bride de révision » partout (pas « trappe d'inspection »)
+            ['fr', '/(?<!\p{L})Trappe d[\'’]inspection(?!\p{L})/u', 'Bride de révision'],
+            ['fr', '/(?<!\p{L})trappe d[\'’]inspection(?!\p{L})/u', 'bride de révision'],
+            // R16 : espace insécable avant les deux-points (règle française). Pas dans « https: », « 10:30 » ni « 1:2 »
+            ['fr', '/(?<=[\p{L}\)\]»%])[ \t]?:(?=\s|$)/u', "\u{00A0}:"],
             // Un seul terme : « laine minérale » (R22), et ses équivalents
             ['fr', '/(?<!\p{L})LAINE DE ROCHE(?!\p{L})/u', 'LAINE MINÉRALE'],
             ['fr', '/(?<!\p{L})([Ll])aine de roche(?!\p{L})/u', '$1aine minérale'],
@@ -195,6 +203,24 @@ class ISPAG_Warranty_Cleanup {
             $out .= $line . $delim;
         }
         return ['text' => rtrim($out), 'removed' => $removed];
+    }
+
+    /**
+     * Relecture du 14.12.2026, R15 (Cyril : « on peut créer un script ») : la fourchette de volumes est déjà à droite du titre du chapitre,
+     * on la retire du texte d'intro des types (« …sanitaire, de 200 à 5000 litres. » → « …sanitaire. »), dans les 4 langues.
+     * @return array{text:string, removed:string[]}
+     */
+    public static function strip_volume_range(string $text): array {
+        $removed = [];
+        $n   = '\d[\d\'’ ]*';
+        $sep = '[ \t]*(?:,[ \t]*|[ \t])';
+        $res = [
+            '/' . $sep . '(?:de|von|da|from)\s+' . $n . '\s*(?:à|bis|a|to|-|–)\s*' . $n . '\s*(?:litres?|liters?|litri|Litern?|l)(?![\p{L}])/iu',
+        ];
+        foreach ($res as $re) {
+            $text = preg_replace_callback($re, function ($m) use (&$removed) { $removed[] = trim($m[0], " ,\t"); return ''; }, $text);
+        }
+        return ['text' => $text, 'removed' => $removed];
     }
 
     /**
@@ -286,6 +312,11 @@ class ISPAG_Warranty_Cleanup {
                 $r = self::strip($text);
                 $text = $r['text'];
                 $entry['removed'] = $r['removed'];
+            }
+            if ($mode === 'description' && $source === 'type') {
+                $r = self::strip_volume_range($text);
+                $text = $r['text'];
+                $entry['removed'] = array_merge($entry['removed'], $r['removed']);
             }
             if ($mode !== 'name') {
                 $r = self::strip_ministry($text);

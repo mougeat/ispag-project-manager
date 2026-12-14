@@ -172,7 +172,34 @@ class ISPAG_Price_List_Check {
             if ($v['volume'] !== '' || $v['d_in'] !== '' || $v['d_out'] !== '' || $v['height'] !== '' || $v['tilt'] !== '' || $conn) $any = true;
             $cols[] = ['series' => is_string($c['series'] ?? null) ? trim($c['series']) : '', 'vol' => self::litres($c['nominal_volume_l'] ?? null), 'v' => $v];
         }
-        return $any ? $cols : [];
+        return $any ? self::merge_cold_hot($cols) : [];
+    }
+
+    /**
+     * Eau froide et eau chaude saisies à part : une seule ligne « Entrée eau froide / sortie ECS » (« 2 × 1¼" ») quand, dans tout le tableau,
+     * les deux raccords ont la même taille ; deux lignes partout dès qu'un article a des tailles différentes (Cyril, relecture 14.12.2026, R23).
+     */
+    public static function merge_cold_hot(array $cols) {
+        $seen = false;
+        foreach ($cols as $c) {
+            $in  = (string) ($c['v']['conn']['cold_water_in'] ?? '');
+            $out = (string) ($c['v']['conn']['hot_water_out'] ?? '');
+            if ($in === '' && $out === '') continue;
+            if ($in === '' || $out === '' || $in !== $out || preg_match('/[×+]/u', $in) || isset($c['v']['conn']['cold_water_in_u_hot_out'])) return $cols;
+            $seen = true;
+        }
+        if (!$seen) return $cols;
+        foreach ($cols as $i => $c) {
+            $conn = (array) $c['v']['conn'];
+            if (!isset($conn['cold_water_in'])) continue;
+            $merged = [];
+            foreach ($conn as $k => $v) {                       // la ligne fusionnée prend la place de l'eau froide
+                if ($k === 'cold_water_in') $merged['cold_water_in_u_hot_out'] = '2 × ' . $v;
+                elseif ($k !== 'hot_water_out') $merged[$k] = $v;
+            }
+            $cols[$i]['v']['conn'] = $merged;
+        }
+        return $cols;
     }
 
     /**
@@ -246,6 +273,23 @@ class ISPAG_Price_List_Check {
             ];
         }
         return $out;
+    }
+
+    /**
+     * Corps de chauffe : lignes par puissance croissante (relecture du 14.12.2026, G5 : « 4, 9, 6 kW » puis « 30, 10, 16… »).
+     * Seulement si chaque article a une puissance ; sinon l'ordre de la base (Id) est gardé. Tri stable : à puissance égale, ordre d'origine.
+     */
+    public static function sort_by_power(array $articles) {
+        if (count($articles) < 2) return $articles;
+        $kw = [];
+        foreach ($articles as $i => $a) {
+            $c = is_array($a['conception'] ?? null) ? $a['conception'] : [];
+            if (!isset($c['power_kw']) || !is_numeric($c['power_kw'])) return $articles;
+            $kw[$i] = (float) $c['power_kw'];
+        }
+        $keys = array_keys($articles);
+        usort($keys, function ($x, $y) use ($kw) { return [$kw[$x], $x] <=> [$kw[$y], $y]; });
+        return array_map(function ($k) use ($articles) { return $articles[$k]; }, $keys);
     }
 
     /** Désignation courte « série + volume nominal » (ex. « ATX 200 »), comme l'en-tête du tableau technique ; '' si la série ou le volume manque. */
@@ -362,6 +406,7 @@ class ISPAG_Price_List_Check {
         uksort($by_type, function ($x, $y) use ($types) { return [(int) ($types[$x]->sort ?? 0), $x] <=> [(int) ($types[$y]->sort ?? 0), $y]; });
         $out = [];
         foreach ($by_type as $tid => $list) {
+            $list    = self::sort_by_power($list);
             $columns = self::columns_for($list);
             $rows    = self::rows($list, $columns);
             foreach ($rows as $i => $row) {
@@ -418,7 +463,7 @@ class ISPAG_Price_List_Check {
             foreach ($ids as $id) {                       // ordre « sort » déjà fixé par price_list_type_ids()
                 if (!isset($types[$id])) continue;
                 $r = $types[$id];
-                $articles = self::articles($id, $date);
+                $articles = self::sort_by_power(self::articles($id, $date));
                 $columns  = self::columns_for($articles);
                 $rows     = self::rows($articles, $columns);
                 $missing  = [];
