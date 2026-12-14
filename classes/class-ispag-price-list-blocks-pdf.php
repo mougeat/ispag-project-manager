@@ -200,7 +200,7 @@ trait ISPAG_Price_List_Blocks_PDF {
         $t = $b['t'];
         switch ($b['kind']) {
             case 'hero':
-                $tw = $b['img'] ? $w - 78 : $w;
+                $tw = $b['img'] ? $w - $this->hero_pw($b) - 8 : $w;
                 return max($this->hero_text_height($t, $tw), $b['img'] ? $this->hero_img_h : 0) + 10;
             case 'text':
                 $this->SetFont(self::FONT, '', self::FS_BODY);
@@ -643,8 +643,9 @@ trait ISPAG_Price_List_Blocks_PDF {
         $x = $this->lMargin;
         $w = $this->usable_width();
         $y0 = $this->GetY();
-        $photo = $b['img'] ? $this->photo_file($b['img'], 70) : null;
-        $tw = $photo ? $w - 78 : $w;
+        $pw = $this->hero_pw($b);                                  // largeur du cadre photo (mm), réglable dans l'éditeur
+        $photo = $b['img'] ? $this->photo_file($b['img'], $pw) : null;
+        $tw = $photo ? $w - $pw - 8 : $w;
         $this->SetFillColor(...$this->accent);
         $this->Rect($x, $y0, 30, 1.2, 'F');
         $y = $y0 + 8;
@@ -662,15 +663,21 @@ trait ISPAG_Price_List_Blocks_PDF {
         if ($photo) {
             try {
                 if ((int) ($b['n'] ?? 0) === 1) {         // photo entière, non recadrée (demande de Cyril, 14.12.2026)
-                    $bottom = max($bottom, $y0 + $this->image_contain($photo, $x + $w - 70, $y0, 70, $this->hero_img_h, 'R'));
+                    $bottom = max($bottom, $y0 + $this->image_contain($photo, $x + $w - $pw, $y0, $pw, $this->hero_img_h, 'R'));
                 } else {
-                    $this->image_cover($photo, $x + $w - 70, $y0, 70, $this->hero_img_h);
+                    $this->image_cover($photo, $x + $w - $pw, $y0, $pw, $this->hero_img_h, $b['crop']['img'] ?? []);
                     $bottom = max($bottom, $y0 + $this->hero_img_h);
                 }
             } catch (\Throwable $e) { /* photo illisible */ }
             if (isset($photo['tmp'])) @unlink($photo['tmp']);
         }
         $this->SetY($bottom + 10);
+    }
+
+    /** Largeur (mm) du cadre photo du bloc titre : 70 par défaut, 40 à 110. */
+    protected function hero_pw(array $b) {
+        $pw = (int) ($b['pw'] ?? 0);
+        return $pw ? max(40, min(110, $pw)) : 70;
     }
 
     protected function block_text(array $t) {
@@ -940,7 +947,7 @@ trait ISPAG_Price_List_Blocks_PDF {
             if (!$img) continue;
             try {
                 if ((int) ($b['n'] ?? 0) === 1) $this->image_contain($img, $x + $i * ($pw + $gap), $y, $pw, 62);   // photo entière
-                else $this->image_cover($img, $x + $i * ($pw + $gap), $y, $pw, 62);
+                else $this->image_cover($img, $x + $i * ($pw + $gap), $y, $pw, 62, $b['crop'][$i === 0 && (int) $b['img'] ? 'img' : 'img2'] ?? []);
             } catch (\Throwable $e) { /* photo illisible */ }
             if (isset($img['tmp'])) @unlink($img['tmp']);
         }

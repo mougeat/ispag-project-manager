@@ -53584,5 +53584,68 @@
     "fr": "Photo entière (non recadrée)",
     "de": "Ganzes Foto (nicht zugeschnitten)",
     "it": "Foto intera (non ritagliata)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Photo width (mm)",
+    "msgid_plural": "",
+    "fr": "Largeur de la photo (mm)",
+    "de": "Fotobreite (mm)",
+    "it": "Larghezza della foto (mm)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Framing of the photo",
+    "msgid_plural": "",
+    "fr": "Recadrage de la photo",
+    "de": "Bildausschnitt des Fotos",
+    "it": "Inquadratura della foto"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Framing of photo 1",
+    "msgid_plural": "",
+    "fr": "Recadrage de la photo 1",
+    "de": "Bildausschnitt Foto 1",
+    "it": "Inquadratura della foto 1"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Framing of photo 2",
+    "msgid_plural": "",
+    "fr": "Recadrage de la photo 2",
+    "de": "Bildausschnitt Foto 2",
+    "it": "Inquadratura della foto 2"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Drag the photo to choose what is shown",
+    "msgid_plural": "",
+    "fr": "Faites glisser la photo pour choisir la partie affichée",
+    "de": "Foto verschieben, um den sichtbaren Ausschnitt zu wählen",
+    "it": "Trascinare la foto per scegliere la parte visibile"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Zoom",
+    "msgid_plural": "",
+    "fr": "Zoom",
+    "de": "Zoom",
+    "it": "Zoom"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Centre",
+    "msgid_plural": "",
+    "fr": "Centrer",
+    "de": "Zentrieren",
+    "it": "Centrare"
   }
 ]

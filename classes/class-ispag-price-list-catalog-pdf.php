@@ -576,15 +576,23 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         return $dh;
     }
 
-    protected function image_cover(array $img, $x, $y, $w, $h) {
+    /**
+     * Photo recadrée pour remplir le cadre. $crop = [x %, y %, zoom] choisi dans l'éditeur (cadre visible, photo déplacée dedans,
+     * demande de Cyril 14.12.2026) : x / y = point de la photo aligné sur le même point du cadre (comme background-position en CSS),
+     * zoom ≥ 1 agrandit au-delà du simple remplissage. Par défaut : centré, sans zoom.
+     */
+    protected function image_cover(array $img, $x, $y, $w, $h, array $crop = []) {
         $info = @getimagesize($img['file']);
         if (!$info || $info[0] < 1 || $info[1] < 1) return;
-        $ratio = max($w / $info[0], $h / $info[1]);
+        $fx = max(0, min(100, (float) ($crop[0] ?? 50))) / 100;
+        $fy = max(0, min(100, (float) ($crop[1] ?? 50))) / 100;
+        $z  = max(1, min(4, (float) ($crop[2] ?? 1)));
+        $ratio = max($w / $info[0], $h / $info[1]) * $z;
         $dw = $info[0] * $ratio;
         $dh = $info[1] * $ratio;
         $k  = $this->k;
         $this->_out(sprintf('q %.2F %.2F %.2F %.2F re W n', $x * $k, ($this->h - ($y + $h)) * $k, $w * $k, $h * $k));
-        $this->Image($img['file'], $x + ($w - $dw) / 2, $y + ($h - $dh) / 2, $dw, $dh, $img['type']);
+        $this->Image($img['file'], $x + ($w - $dw) * $fx, $y + ($h - $dh) * $fy, $dw, $dh, $img['type']);
         $this->_out('Q');
     }
 
