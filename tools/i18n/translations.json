@@ -54115,5 +54115,23 @@
     "fr": "C'est noté : %s suit ce projet. Le workflow continue avec ce contact.",
     "de": "Notiert: %s betreut dieses Projekt. Der Workflow läuft mit diesem Kontakt weiter.",
     "it": "Annotato: %s segue questo progetto. Il workflow prosegue con questo contatto."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Sections welded on site",
+    "msgid_plural": "",
+    "fr": "Tronçons soudés sur place",
+    "de": "Vor Ort verschweißte Schüsse",
+    "it": "Sezioni saldate in loco"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Delivered in %d separate sections, welded on site",
+    "msgid_plural": "",
+    "fr": "Livré en %d tronçons séparés, soudés sur place",
+    "de": "Lieferung in %d separaten Schüssen, vor Ort verschweißt",
+    "it": "Fornito in %d sezioni separate, saldate in loco"
   }
 ]
