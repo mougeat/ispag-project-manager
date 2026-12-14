@@ -197,7 +197,7 @@ class ISPAG_Public_Quote_Request {
             $type = $s($t['type']);
             $out[] = [
                 'kind'  => 'tank',
-                'title' => trim($type . ($volume ? ' ' . number_format_i18n($volume) . ' L' : '')),
+                'title' => self::french_title($type, $volume),
                 'qty'   => max(1, min(100, intval($t['qty'] ?? 1))),
                 'tank'  => array_filter([
                     'type'             => $type,
@@ -215,6 +215,17 @@ class ISPAG_Public_Quote_Request {
             ];
         }
         return $out;
+    }
+
+    /**
+     * Titre de l'article de la quotation, toujours en français (décision de Cyril, 14.12.2026) : type traduit + volume.
+     * Le type reste envoyé au tank builder avec son libellé de base (anglais) ; seul le titre est traduit.
+     */
+    private static function french_title(string $type, $volume): string {
+        $switched = function_exists('switch_to_locale') && determine_locale() !== 'fr_FR' && switch_to_locale('fr_FR');
+        $title = trim(__($type, 'creation-reservoir') . ($volume ? ' ' . number_format_i18n($volume) . ' L' : ''));
+        if ($switched) restore_previous_locale();
+        return $title;
     }
 
     // ------------------------------------------------------------------ Contact / entreprise
