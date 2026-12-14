@@ -165,7 +165,8 @@ class ISPAG_Price_List_Chapter_Pages {
             $img = (int) ($b['img'] ?? 0);
             $img2 = (int) ($b['img2'] ?? 0);
             if (!array_filter($t, 'strlen') && !$img && !$img2) continue;
-            $out[] = ['kind' => $kind, 'img' => $img, 'img2' => $img2, 'url' => (string) ($b['url'] ?? ''), 'half' => !empty($b['half']), 'w' => self::width_of($b), 'n' => (int) ($b['n'] ?? 0), 't' => $t];
+            $out[] = ['kind' => $kind, 'img' => $img, 'img2' => $img2, 'url' => (string) ($b['url'] ?? ''), 'half' => !empty($b['half']), 'w' => self::width_of($b), 'n' => (int) ($b['n'] ?? 0),
+                      'pw' => (int) ($b['pw'] ?? 0), 'crop' => self::clean_crop($b['crop'] ?? []), 't' => $t];
         }
         return $out;
     }
@@ -191,11 +192,26 @@ class ISPAG_Price_List_Chapter_Pages {
     }
 
     /** Bloc propre à partir du formulaire ; null si le type est inconnu. */
+    /** Recadrage des photos : ['img' => [x %, y %, zoom], 'img2' => …] ; valeurs par défaut (centré, sans zoom) omises. */
+    public static function clean_crop($in) {
+        $out = [];
+        foreach (['img', 'img2'] as $k) {
+            $c = is_array($in) && isset($in[$k]) ? $in[$k] : null;
+            if (!is_array($c)) continue;
+            $x = max(0, min(100, round((float) ($c[0] ?? $c['x'] ?? 50), 1)));
+            $y = max(0, min(100, round((float) ($c[1] ?? $c['y'] ?? 50), 1)));
+            $z = max(1, min(4, round((float) ($c[2] ?? $c['z'] ?? 1), 2)));
+            if ($x != 50 || $y != 50 || $z != 1) $out[$k] = [$x, $y, $z];
+        }
+        return $out;
+    }
+
     public static function sanitize_block(array $in) {
         $kind = (string) ($in['kind'] ?? '');
         if (!isset(self::TEXT_KEYS[$kind])) return null;
         $b = ['kind' => $kind, 'order' => (int) ($in['order'] ?? 0), 'img' => absint($in['img'] ?? 0), 'img2' => absint($in['img2'] ?? 0),
-              'url' => esc_url_raw(trim((string) ($in['url'] ?? ''))), 'half' => false, 'w' => self::width_of($in), 'n' => max(0, min(20, (int) ($in['n'] ?? 0))), 'txt' => []];
+              'url' => esc_url_raw(trim((string) ($in['url'] ?? ''))), 'half' => false, 'w' => self::width_of($in), 'n' => max(0, min(20, (int) ($in['n'] ?? 0))),
+              'pw' => ($pw = (int) ($in['pw'] ?? 0)) ? max(40, min(110, $pw)) : 0, 'crop' => self::clean_crop($in['crop'] ?? []), 'txt' => []];
         foreach (array_keys(self::LANGS) as $l) {
             foreach (self::TEXT_KEYS[$kind] as $k) {
                 // sanitize_textarea_field écrit « < » en « &lt; » : on garde le caractère (le texte est toujours échappé à l'affichage)
@@ -671,6 +687,26 @@ class ISPAG_Price_List_Chapter_Pages {
             . '<button type="button" class="button-link ispag-cp-clear">' . esc_html__('Remove', 'creation-reservoir') . '</button></span>';
     }
 
+    /**
+     * Recadrage d'une photo : cadre aux proportions de l'impression, photo en fond, déplacée à la souris (glisser) et agrandie (curseur).
+     * Valeurs enregistrées : [x %, y %, zoom] (voir ISPAG_Price_List_Catalog_PDF::image_cover). Sans effet en mode « photo entière ».
+     */
+    private static function crop_field($name, $ik, array $b, $kind) {
+        $id = (int) ($b[$ik] ?? 0);
+        $url = ($id && function_exists('wp_get_attachment_image_url')) ? (string) wp_get_attachment_image_url($id, 'large') : '';
+        $c = $b['crop'][$ik] ?? [50, 50, 1];
+        $fn = $name . '[crop][' . $ik . ']';
+        return '<div class="cpe-crop" data-kind="' . esc_attr($kind) . '" data-ik="' . esc_attr($ik) . '"' . ($url ? '' : ' hidden') . '>'
+            . '<div class="cpe-crop-label">' . esc_html($ik === 'img2' ? __('Framing of photo 2', 'creation-reservoir') : ($kind === 'photos' ? __('Framing of photo 1', 'creation-reservoir') : __('Framing of the photo', 'creation-reservoir'))) . '</div>'
+            . '<div class="cpe-crop-frame" title="' . esc_attr__('Drag the photo to choose what is shown', 'creation-reservoir') . '" style="background-image:url(' . esc_url($url) . ')"></div>'
+            . '<label class="cpe-crop-zoom">' . esc_html__('Zoom', 'creation-reservoir') . ' <input type="range" min="1" max="4" step="0.05" value="' . esc_attr((string) (float) $c[2]) . '" class="cpe-cz"></label> '
+            . '<button type="button" class="button-link cpe-crop-reset">' . esc_html__('Centre', 'creation-reservoir') . '</button>'
+            . '<input type="hidden" class="cpe-cx" name="' . esc_attr($fn . '[0]') . '" value="' . esc_attr((string) (float) $c[0]) . '">'
+            . '<input type="hidden" class="cpe-cy" name="' . esc_attr($fn . '[1]') . '" value="' . esc_attr((string) (float) $c[1]) . '">'
+            . '<input type="hidden" class="cpe-czv" name="' . esc_attr($fn . '[2]') . '" value="' . esc_attr((string) (float) $c[2]) . '">'
+            . '</div>';
+    }
+
     /** Un bloc : ligne repliée (poignée, type, résumé, langues manquantes, largeur, actions) + contenu (réglages, textes par langue). */
     public static function block_card($bi, array $b, array $kinds, $lang = 'fr') {
         $kind = (string) $b['kind'];
@@ -698,6 +734,14 @@ class ISPAG_Price_List_Chapter_Pages {
         $opts = '';
         if ($def['img'] >= 1) $opts .= self::img_field($name . '[img]', (int) ($b['img'] ?? 0), $def['img'] === 2 ? __('Photo 1', 'creation-reservoir') : __('Photo', 'creation-reservoir'));
         if ($def['img'] >= 2) $opts .= self::img_field($name . '[img2]', (int) ($b['img2'] ?? 0), __('Photo 2', 'creation-reservoir'));
+        if ($kind === 'hero') {
+            $pw = (int) ($b['pw'] ?? 0) ?: 70;
+            $opts .= '<label>' . esc_html__('Photo width (mm)', 'creation-reservoir') . ' <input type="number" min="40" max="110" step="5" class="small-text cpe-pw" name="' . esc_attr($name) . '[pw]" value="' . esc_attr((string) $pw) . '"></label>';
+        }
+        $crop_html = '';
+        if ($kind === 'hero' || $kind === 'photos') {                // cadre visible, photo déplacée dedans (demande de Cyril, 14.12.2026)
+            foreach (($kind === 'photos' ? ['img', 'img2'] : ['img']) as $ik) $crop_html .= self::crop_field($name, $ik, $b, $kind);
+        }
         if (!empty($def['n'])) {
             $cur = (int) ($b['n'] ?? 0);
             if (!empty($def['n_opts'])) {
@@ -710,6 +754,7 @@ class ISPAG_Price_List_Chapter_Pages {
         }
         if ($def['url']) $opts .= '<label class="cpe-url">' . esc_html__('Link address', 'creation-reservoir') . ' <input type="url" name="' . esc_attr($name) . '[url]" value="' . esc_attr((string) ($b['url'] ?? '')) . '" placeholder="https://"></label>';
         if ($opts !== '') $h .= '<div class="cpe-opts">' . $opts . '</div>';
+        if ($crop_html !== '') $h .= '<div class="cpe-crops">' . $crop_html . '</div>';
         foreach ($def['txt'] as $k => [$label, $rows]) {
             $h .= '<div class="cpe-field" data-key="' . esc_attr($k) . '"><div class="cpe-flabel">' . esc_html($label) . '</div><div class="cpe-ls">';
             foreach (self::LANGS as $l => $L) {

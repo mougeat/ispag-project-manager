@@ -180,6 +180,7 @@
             $c.find('input[type=hidden]').val(a.id);
             $c.find('.ispag-cp-prev').html($('<img alt="">').attr('src', u));
             setDirty();
+            cropImage($c, (a.sizes && a.sizes.large) ? a.sizes.large.url : a.url);
         });
         f.open();
     });
@@ -189,7 +190,82 @@
         $c.find('input[type=hidden]').val('0');
         $c.find('.ispag-cp-prev').html($('<em>').text(T.noImage));
         setDirty();
+        cropImage($c, '');
     });
+
+    // ---------- Recadrage des photos : cadre aux proportions de l'impression, photo déplacée à la souris, zoom au curseur
+    // Valeurs : x / y en % (point de la photo aligné sur le même point du cadre, comme background-position), zoom 1 à 4.
+    var USABLE = 186, GAP = 6;                                   // largeur utile de la page (mm) et écart entre deux photos
+    function cropSize($w) {
+        var $b = $w.closest('.cpe-block');
+        if ($w.data('kind') === 'hero') return [parseFloat($b.find('.cpe-pw').val()) || 70, 88];
+        var two = (parseInt($b.find('input[name$="[img]"]').val(), 10) || 0) > 0 && (parseInt($b.find('input[name$="[img2]"]').val(), 10) || 0) > 0;
+        return [two ? (USABLE - GAP) / 2 : USABLE, 62];
+    }
+    function cropDraw($w) {
+        var $f = $w.find('.cpe-crop-frame'), img = $w.data('img');
+        var mm = cropSize($w), fw = Math.min(260, Math.max(140, mm[0] * 2.4)), fh = fw * mm[1] / mm[0];
+        $f.css({ width: fw + 'px', height: fh + 'px' });
+        if (!img || !img.naturalWidth) return;
+        var z = parseFloat($w.find('.cpe-czv').val()) || 1;
+        var r = Math.max(fw / img.naturalWidth, fh / img.naturalHeight) * z;
+        $w.data('dw', img.naturalWidth * r).data('dh', img.naturalHeight * r).data('fw', fw).data('fh', fh);
+        $f.css({ backgroundSize: (img.naturalWidth * r) + 'px ' + (img.naturalHeight * r) + 'px',
+                 backgroundPosition: $w.find('.cpe-cx').val() + '% ' + $w.find('.cpe-cy').val() + '%' });
+    }
+    function cropLoad($w, url) {
+        if (!url) { $w.prop('hidden', true); return; }
+        $w.prop('hidden', false).find('.cpe-crop-frame').css('background-image', 'url("' + url + '")');
+        var img = new Image();
+        img.onload = function () { $w.data('img', img); cropDraw($w); };
+        img.src = url;
+    }
+    function cropImage($c, url) {                                // photo choisie ou retirée dans un bloc
+        var ik = /\[img2\]$/.test($c.find('input[type=hidden]').attr('name') || '') ? 'img2' : 'img';
+        var $b = $c.closest('.cpe-block'), $w = $b.find('.cpe-crop[data-ik="' + ik + '"]');
+        if ($w.length) { $w.find('.cpe-cx, .cpe-cy').val(50); $w.find('.cpe-czv, .cpe-cz').val(1); cropLoad($w, url); }
+        $b.find('.cpe-crop').each(function () { cropDraw($(this)); });   // une ou deux photos : proportions du cadre
+    }
+    $('.cpe-crop').each(function () {
+        var m = /url\(["']?([^"')]+)["']?\)/.exec(this.querySelector('.cpe-crop-frame').style.backgroundImage || '');
+        cropLoad($(this), m ? m[1] : '');
+    });
+    $form.on('mousedown touchstart', '.cpe-crop-frame', function (e) {
+        var $w = $(this).closest('.cpe-crop');
+        if (!$w.data('img')) return;
+        e.preventDefault();
+        var p0 = e.originalEvent.touches ? e.originalEvent.touches[0] : e;
+        var sx = p0.clientX, sy = p0.clientY;
+        var x0 = parseFloat($w.find('.cpe-cx').val()), y0 = parseFloat($w.find('.cpe-cy').val());
+        var ox = $w.data('fw') - $w.data('dw'), oy = $w.data('fh') - $w.data('dh');   // débord (négatif) de la photo
+        $(document).on('mousemove.cpecrop touchmove.cpecrop', function (ev) {
+            var p = ev.originalEvent.touches ? ev.originalEvent.touches[0] : ev;
+            var nx = ox < -0.5 ? x0 + (p.clientX - sx) / ox * 100 : 50;
+            var ny = oy < -0.5 ? y0 + (p.clientY - sy) / oy * 100 : 50;
+            $w.find('.cpe-cx').val(Math.max(0, Math.min(100, nx)).toFixed(1));
+            $w.find('.cpe-cy').val(Math.max(0, Math.min(100, ny)).toFixed(1));
+            cropDraw($w);
+        }).on('mouseup.cpecrop touchend.cpecrop', function () {
+            $(document).off('.cpecrop');
+            setDirty();
+        });
+    });
+    $form.on('input change', '.cpe-cz', function () {
+        var $w = $(this).closest('.cpe-crop');
+        $w.find('.cpe-czv').val(this.value);
+        cropDraw($w);
+        setDirty();
+    });
+    $form.on('click', '.cpe-crop-reset', function () {
+        var $w = $(this).closest('.cpe-crop');
+        $w.find('.cpe-cx, .cpe-cy').val(50);
+        $w.find('.cpe-czv, .cpe-cz').val(1);
+        cropDraw($w);
+        setDirty();
+    });
+    $form.on('input change', '.cpe-pw', function () { $(this).closest('.cpe-block').find('.cpe-crop').each(function () { cropDraw($(this)); }); });
+    // un bloc ouvert après coup : redessiner (cadre masqué = tailles nulles au chargement)
+    $form.on('click', '.cpe-toggle', function () { var $b = $(this).closest('.cpe-block'); setTimeout(function () { $b.find('.cpe-crop').each(function () { cropDraw($(this)); }); }, 0); });
 
     // ---------- Aperçu
     var pvKey = 'ispagCpePreview';
