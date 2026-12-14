@@ -2382,7 +2382,11 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $labels_short = [];
         if ($show_title) {
             foreach ($rows as $k => $r) $labels_short[$k] = self::short_label((string) $r['title'], (string) ($r['cells']['power'] ?? ''));
-            if ($this->compact_table) $labels_short = $this->drop_common_words($labels_short, $title_w);
+            // Corps de chauffe (toutes les lignes ont une puissance) : le début commun (« Corps de chauffe à visser », « Bride chauffante ») est déjà
+            // dans le titre du tableau, il part toujours, comme dans les accessoires des chapitres (relecture 14.12.2026, G7)
+            $all_power = true;
+            foreach ($rows as $r) if ((string) ($r['cells']['power'] ?? '') === '') { $all_power = false; break; }
+            if ($this->compact_table || $all_power) $labels_short = $this->drop_common_words($labels_short, $title_w, $all_power);
         }
         $x0 = $this->lMargin + $indent;
         $rh = $this->compact_table ? 4.8 : 7.4;                                       // accessoires : lignes serrées (version compacte, 11.12.2026)
@@ -2473,10 +2477,10 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
      * sont retirés (« Corps de chauffe à visser 3 kW 1½" » devient « 3 kW 1½" ») : le nom de la famille, au-dessus du tableau, les porte déjà.
      * Rien n'est retiré s'il ne reste rien à une ligne, ou s'il n'y a qu'une ligne.
      */
-    protected function drop_common_words(array $labels, $w) {
+    protected function drop_common_words(array $labels, $w, $always = false) {
         if (count($labels) < 2) return $labels;
         $this->SetFont(self::FONT, '', self::FS_TABLE);
-        $too_wide = false;
+        $too_wide = $always;
         foreach ($labels as $l) if ($this->GetStringWidth($this->cleanStr($l)) > $w - 2) { $too_wide = true; break; }
         if (!$too_wide) return $labels;
         $words = [];
