@@ -681,12 +681,19 @@ class ISPAG_Price_List_Check {
 
     const OPT_QUOTE_URL = 'ispag_pl_quote_url';
     const OPT_CONF_URL  = 'ispag_pl_configurator_url';
+    const OPT_QUOTE_EXCH_URL = 'ispag_pl_quote_exchanger_url';
 
-    /** Liens du bloc de contact du sommaire : lien du QR code (vide = pas de QR code) et adresse du configurateur affichée. */
+    /**
+     * Liens du bloc de contact du sommaire : lien du QR code (vide = pas de QR code) et adresse du configurateur affichée.
+     * 'quote_exchanger' : QR code des pages échangeurs ; sans réglage, le lien de demande d'offre avec ?form=exchanger (même page, formulaire échangeur).
+     */
     public static function contact_links() {
+        $quote = esc_url_raw((string) get_option(self::OPT_QUOTE_URL, ''));
+        $exch  = esc_url_raw((string) get_option(self::OPT_QUOTE_EXCH_URL, ''));
         return [
-            'quote'        => esc_url_raw((string) get_option(self::OPT_QUOTE_URL, '')),
-            'configurator' => sanitize_text_field((string) get_option(self::OPT_CONF_URL, '')),
+            'quote'           => $quote,
+            'quote_exchanger' => $exch !== '' ? $exch : ($quote !== '' ? add_query_arg('form', 'exchanger', $quote) : ''),
+            'configurator'    => sanitize_text_field((string) get_option(self::OPT_CONF_URL, '')),
         ];
     }
 
@@ -714,6 +721,7 @@ class ISPAG_Price_List_Check {
         self::render_image_row('Cover photo (FR and DE)', self::photo_option('cover'), 'No photo');
         self::render_image_row('End page photo (FR and DE)', self::photo_option('end'), 'No photo');
         echo '<tr><th scope="row">Quick offer request link (QR code)</th><td><input type="url" class="regular-text" name="' . esc_attr(self::OPT_QUOTE_URL) . '" value="' . esc_attr((string) get_option(self::OPT_QUOTE_URL, '')) . '" placeholder="https://"> <span class="description">Without a link, the QR code is left out.</span></td></tr>';
+        echo '<tr><th scope="row">Plate heat exchanger request link (QR code)</th><td><input type="url" class="regular-text" name="' . esc_attr(self::OPT_QUOTE_EXCH_URL) . '" value="' . esc_attr((string) get_option(self::OPT_QUOTE_EXCH_URL, '')) . '" placeholder="https://"> <span class="description">QR code of the plate heat exchanger pages. Empty: the quick offer request link above with ?form=exchanger (same page, exchanger form).</span></td></tr>';
         echo '<tr><th scope="row">Configurator address (shown in the contact block)</th><td><input type="text" class="regular-text" name="' . esc_attr(self::OPT_CONF_URL) . '" value="' . esc_attr((string) get_option(self::OPT_CONF_URL, '')) . '" placeholder="app.example.ch"></td></tr>';
         foreach (self::FIXED_POSITIONS as $pos => $label) {
             foreach (['fr' => 'FR', 'de' => 'DE'] as $l => $L) {
@@ -751,6 +759,7 @@ class ISPAG_Price_List_Check {
             update_option($name, $id, false);
         }
         update_option(self::OPT_QUOTE_URL, esc_url_raw(trim((string) wp_unslash($_POST[self::OPT_QUOTE_URL] ?? ''))), false);
+        update_option(self::OPT_QUOTE_EXCH_URL, esc_url_raw(trim((string) wp_unslash($_POST[self::OPT_QUOTE_EXCH_URL] ?? ''))), false);
         update_option(self::OPT_CONF_URL, sanitize_text_field(wp_unslash($_POST[self::OPT_CONF_URL] ?? '')), false);
         foreach (array_keys(self::FIXED_POSITIONS) as $pos) {
             foreach (['fr', 'de'] as $l) {

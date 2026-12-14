@@ -2,7 +2,11 @@
 defined('ABSPATH') || exit;
 
 /**
- * Demande d'offre publique (page « Formulaire Offre » du thème, modèle page-formulaire-cuve.php).
+ * Demande d'offre publique (page « Formulaire Offre », modèle page-formulaire-cuve.php du tank builder).
+ *
+ * Réservoirs et échangeurs à plaques (14.12.2026) : la même page sert aux deux (?form=exchanger pour le QR code des pages échangeurs),
+ * et on peut mélanger les deux dans une demande. Un échangeur devient un article « Plate exchanger » (type 5) avec ses données
+ * de dimensionnement, comme pour un échangeur créé avec l'IA du tank builder.
  *
  * Décisions de Cyril (13.12.2026) :
  *  - réservoirs SUR MESURE uniquement ; les cuves et leurs piquages deviennent de vrais articles de la quotation
@@ -20,6 +24,7 @@ class ISPAG_Public_Quote_Request {
     const ACTION        = 'submit_ispag_quote';
     const LOG_NAME      = 'public_quote_request';
     const MAX_TANKS     = 10;
+    const MAX_EXCHANGERS = 10;
     const MAX_FITTINGS  = 40;      // par cuve, quantités déroulées
     const MAX_FILES     = 5;
     const MAX_FILE_SIZE = 10485760; // 10 Mo
@@ -40,6 +45,14 @@ class ISPAG_Public_Quote_Request {
         if (!class_exists('ISPAG_Tank_AI_Builder') || !method_exists('ISPAG_Tank_AI_Builder', 'public_catalog')) return [];
         static $c = null;
         if ($c === null) $c = ISPAG_Tank_AI_Builder::public_catalog();
+        return $c;
+    }
+
+    /** Listes de choix d'un échangeur ['types' => [clé => libellé], 'fluids' => [clé => libellé]] ; vide si le tank builder est absent ou trop ancien. */
+    public static function exchanger_catalog(): array {
+        if (!class_exists('ISPAG_Tank_AI_Builder') || !method_exists('ISPAG_Tank_AI_Builder', 'public_exchanger_catalog')) return [];
+        static $c = null;
+        if ($c === null) $c = ISPAG_Tank_AI_Builder::public_exchanger_catalog();
         return $c;
     }
 
@@ -104,7 +117,8 @@ class ISPAG_Public_Quote_Request {
         $f = self::read_fields();
         if ($f['email'] === '' || !is_email($f['email']) || $f['project'] === '' || $f['company'] === '' || $f['last_name'] === '') $fail('fields');
         $tanks = self::read_tanks();
-        if (!$tanks) $fail('tanks');
+        $exchangers = self::exchanger_catalog() ? self::read_exchangers() : [];
+        if (!$tanks && !$exchangers) $fail('tanks');
 
         $lang = in_array($f['lang'], ['fr', 'de', 'it', 'en'], true) ? $f['lang'] : 'fr';
 
@@ -121,9 +135,9 @@ class ISPAG_Public_Quote_Request {
         $result = ['created' => [], 'warnings' => []];
         try {
             if (class_exists('ISPAG_Tank_AI_Builder') && method_exists('ISPAG_Tank_AI_Builder', 'create_items_for_deal')) {
-                $result = ISPAG_Tank_AI_Builder::create_items_for_deal($tanks, $deal_id);
+                $result = ISPAG_Tank_AI_Builder::create_items_for_deal(array_merge($tanks, $exchangers), $deal_id);
             } else {
-                $result['warnings'][] = 'ISPAG Tank Builder is not active: no tank was created.';
+                $result['warnings'][] = 'ISPAG Tank Builder is not active: no article was created.';
             }
         } catch (\Throwable $e) {
             $result['warnings'][] = $e->getMessage();
@@ -131,7 +145,7 @@ class ISPAG_Public_Quote_Request {
 
         // 3. Pièces jointes, note CRM, notification
         $media = self::save_files($deal_id);
-        $summary = self::summary_html($f, $tanks, $who);
+        $summary = self::summary_html($f, $tanks, $who, $exchangers);
         $note_id = self::save_note($deal_id, $who, $summary, $media);
         wp_set_current_user($previous_user);
 
@@ -163,6 +177,7 @@ class ISPAG_Public_Quote_Request {
             'delivery'   => self::text('delivery', 60),
             'message'    => function_exists('mb_substr') ? mb_substr($msg, 0, 4000) : substr($msg, 0, 4000),
             'lang'       => self::text('lang', 5),
+            'form'       => self::text('form', 20) === 'exchanger' ? 'exchanger' : 'tank',
         ];
     }
 
@@ -212,6 +227,45 @@ class ISPAG_Public_Quote_Request {
                     'comment'          => isset($t['comment']) ? sanitize_textarea_field((string) $t['comment']) : '',
                     'fittings'         => $fittings,
                 ], function ($v) { return $v !== null && $v !== '' && $v !== []; }),
+            ];
+        }
+        return $out;
+    }
+
+    /**
+     * Échangeurs envoyés → format attendu par ISPAG_Tank_AI_Builder (kind = exchanger ; clés du designer d'échangeurs, le reste est écarté là-bas).
+     * La puissance est obligatoire ; la remarque n'a pas de colonne dans les données de l'échangeur : elle va dans la note et le mail.
+     */
+    private static function read_exchangers(): array {
+        $raw = isset($_POST['exchangers']) && is_array($_POST['exchangers']) ? wp_unslash($_POST['exchangers']) : [];
+        $num = function ($v) { $v = str_replace([',', "'", ' '], ['.', '', ''], (string) $v); return is_numeric($v) ? $v + 0 : null; };
+        $s = function ($v) { return is_scalar($v) ? sanitize_key((string) $v) : ''; };
+        $cat = self::exchanger_catalog();
+        $types = $cat['types'] ?? [];
+        $out = [];
+        foreach (array_slice(array_values($raw), 0, self::MAX_EXCHANGERS) as $e) {
+            if (!is_array($e)) continue;
+            $power = $num($e['power'] ?? '');
+            if (!$power || $power <= 0) continue;
+            $type = $s($e['type'] ?? '');
+            $out[] = [
+                'kind'      => 'exchanger',
+                'title'     => trim(__('Plate heat exchanger', 'creation-reservoir') . ' ' . number_format_i18n($power, floor($power) == $power ? 0 : 1) . ' kW'),
+                'qty'       => max(1, min(100, intval($e['qty'] ?? 1))),
+                'type_label' => $types[$type] ?? '',
+                'comment'   => isset($e['comment']) ? sanitize_textarea_field((string) $e['comment']) : '',
+                'exchanger' => array_filter([
+                    'type'                        => $type,
+                    'power_kw'                    => $power,
+                    'primary_fluid'               => $s($e['primary_fluid'] ?? ''),
+                    'primary_temp_in'             => $num($e['primary_temp_in'] ?? ''),
+                    'primary_temp_out'            => $num($e['primary_temp_out'] ?? ''),
+                    'primary_pressure_drop_kpa'   => $num($e['primary_pressure_drop'] ?? ''),
+                    'secondary_fluid'             => $s($e['secondary_fluid'] ?? ''),
+                    'secondary_temp_in'           => $num($e['secondary_temp_in'] ?? ''),
+                    'secondary_temp_out'          => $num($e['secondary_temp_out'] ?? ''),
+                    'secondary_pressure_drop_kpa' => $num($e['secondary_pressure_drop'] ?? ''),
+                ], function ($v) { return $v !== null && $v !== ''; }),
             ];
         }
         return $out;
@@ -372,7 +426,7 @@ class ISPAG_Public_Quote_Request {
         return $ids;
     }
 
-    private static function summary_html(array $f, array $tanks, array $who): string {
+    private static function summary_html(array $f, array $tanks, array $who, array $exchangers = []): string {
         $e = 'esc_html';
         $rows = [
             __('Company', 'creation-reservoir')      => $f['company'],
@@ -404,6 +458,24 @@ class ISPAG_Public_Quote_Request {
                 $h .= '– ' . $e(trim(($fi['usage'] ?: '') . ' ' . $fi['diameter'] . ' ' . $fi['connection'] . (!empty($fi['height_mm']) ? ' @ ' . $fi['height_mm'] . ' mm' : ''))) . '<br>';
             }
             if (!empty($d['comment'])) $h .= '<em>' . nl2br($e($d['comment'])) . '</em><br>';
+        }
+
+        $fluids = self::exchanger_catalog()['fluids'] ?? [];
+        $fl = function ($k) use ($fluids) { return $k !== '' ? ($fluids[$k] ?? $k) : ''; };
+        $range = function ($a, $b) { return ($a === null && $b === null) ? '' : (($a ?? '?') . ' → ' . ($b ?? '?') . ' °C'); };
+        foreach ($exchangers as $n => $x) {
+            $d = $x['exchanger'];
+            $h .= '<br><strong>' . $e(sprintf(__('Exchanger %d', 'creation-reservoir'), $n + 1)) . ' : ' . $e($x['title']) . ' × ' . (int) $x['qty'] . '</strong><br>';
+            if ($x['type_label'] !== '') $h .= $e($x['type_label']) . '<br>';
+            foreach (['primary' => __('Primary', 'creation-reservoir'), 'secondary' => __('Secondary', 'creation-reservoir')] as $side => $label) {
+                $line = array_filter([
+                    $fl($d[$side . '_fluid'] ?? ''),
+                    $range($d[$side . '_temp_in'] ?? null, $d[$side . '_temp_out'] ?? null),
+                    isset($d[$side . '_pressure_drop_kpa']) ? sprintf(__('max. %s kPa', 'creation-reservoir'), $d[$side . '_pressure_drop_kpa']) : '',
+                ]);
+                if ($line) $h .= '– ' . $e($label . ' : ' . implode(' · ', $line)) . '<br>';
+            }
+            if ($x['comment'] !== '') $h .= '<em>' . nl2br($e($x['comment'])) . '</em><br>';
         }
         return $h;
     }
@@ -453,7 +525,7 @@ class ISPAG_Public_Quote_Request {
         $html = '<div style="font-family:sans-serif;color:#333;max-width:640px">'
             . '<h2 style="color:#E11D48;margin:0 0 12px">Nouvelle demande d\'offre du site</h2>'
             . '<p><a href="' . esc_url($url) . '">Ouvrir la quotation</a><br>' . esc_html($status) . '<br>'
-            . esc_html(sprintf('%d réservoir(s) créé(s) sur %d demandé(s).', count($ok), count($result['created']))) . '</p>';
+            . esc_html(sprintf('%d article(s) créé(s) sur %d demandé(s) (réservoirs et échangeurs).', count($ok), count($result['created']))) . '</p>';
         if ($result['warnings']) {
             $html .= '<p style="color:#b32d2e"><strong>À vérifier :</strong><br>' . implode('<br>', array_map('esc_html', $result['warnings'])) . '</p>';
         }
@@ -461,7 +533,8 @@ class ISPAG_Public_Quote_Request {
 
         $files = array_filter(array_map('get_attached_file', $media));
         $headers = ['Content-Type: text/html; charset=UTF-8', 'Reply-To: ' . $f['email']];
-        wp_mail(apply_filters('ispag_quote_request_recipient', self::INFO_MAIL), sprintf('[OFFRE] %s - %s', $f['company'], $f['project']), $html, $headers, $files);
+        $tag = $f['form'] === 'exchanger' ? '[OFFRE ÉCHANGEUR]' : '[OFFRE]';
+        wp_mail(apply_filters('ispag_quote_request_recipient', self::INFO_MAIL), sprintf('%s %s - %s', $tag, $f['company'], $f['project']), $html, $headers, $files);
     }
 
     private static function mail_customer(array $f, string $lang): void {

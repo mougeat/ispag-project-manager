@@ -154,6 +154,7 @@ class ISPAG_Price_List_Chapter_Pages {
      * Un bloc sans aucun contenu dans cette langue (ni texte, ni image) est omis.
      */
     public static function resolve(array $page, $lang) {
+        $exch_qr = self::is_exchanger_type((int) ($page['type'] ?? 0));
         $blocks = array_values(array_filter((array) ($page['blocks'] ?? []), 'is_array'));
         usort($blocks, function ($a, $b) { return (int) ($a['order'] ?? 0) <=> (int) ($b['order'] ?? 0); });
         $out = [];
@@ -165,10 +166,18 @@ class ISPAG_Price_List_Chapter_Pages {
             $img = (int) ($b['img'] ?? 0);
             $img2 = (int) ($b['img2'] ?? 0);
             if (!array_filter($t, 'strlen') && !$img && !$img2) continue;
-            $out[] = ['kind' => $kind, 'img' => $img, 'img2' => $img2, 'url' => (string) ($b['url'] ?? ''), 'half' => !empty($b['half']), 'w' => self::width_of($b), 'n' => (int) ($b['n'] ?? 0),
+            $url = (string) ($b['url'] ?? '');
+            // QR code sans lien propre sur une page des échangeurs à plaques : formulaire échangeur (réglage de la liste de prix)
+            if ($kind === 'qr' && $url === '' && $exch_qr) $url = (string) (ISPAG_Price_List_Check::contact_links()['quote_exchanger'] ?? '');
+            $out[] = ['kind' => $kind, 'img' => $img, 'img2' => $img2, 'url' => $url, 'half' => !empty($b['half']), 'w' => self::width_of($b), 'n' => (int) ($b['n'] ?? 0),
                       'pw' => (int) ($b['pw'] ?? 0), 'crop' => self::clean_crop($b['crop'] ?? []), 't' => $t];
         }
         return $out;
+    }
+
+    /** Types d'article des échangeurs à plaques (5 « Plate exchanger », 500 ses accessoires) : leur QR code ouvre le formulaire échangeur. */
+    public static function is_exchanger_type($type_id) {
+        return in_array((int) $type_id, array_map('intval', (array) apply_filters('ispag_pl_exchanger_types', [5, 500])), true);
     }
 
     /** Pages actives d'un type à une place (before / after), dans l'ordre, résolues dans la langue : [[blocs], …] (pages vides omises). */
