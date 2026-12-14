@@ -54061,5 +54061,41 @@
     "fr": "numéro",
     "de": "Nummer",
     "it": "numero"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Action to take",
+    "msgid_plural": "",
+    "fr": "Action à faire",
+    "de": "Zu erledigen",
+    "it": "Azione da svolgere"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "%s is an estimator",
+    "msgid_plural": "",
+    "fr": "%s est chiffreur",
+    "de": "%s ist Kalkulator",
+    "it": "%s è preventivista"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "%s is the project manager",
+    "msgid_plural": "",
+    "fr": "%s est le chef de projet",
+    "de": "%s ist der Projektleiter",
+    "it": "%s è il capoprogetto"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Change the main contact of the deal",
+    "msgid_plural": "",
+    "fr": "Changer le contact principal du deal",
+    "de": "Hauptkontakt des Deals ändern",
+    "it": "Cambiare il contatto principale del deal"
   }
 ]
