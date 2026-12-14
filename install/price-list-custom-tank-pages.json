@@ -120,22 +120,22 @@
      "fr": {
       "title": "L'accompagnement ISPAG",
       "intro": "ISPAG a développé une offre globale pour vous accompagner de manière efficace tout au long de votre projet.",
-      "steps": "Analyse du besoin & co-ingénierie\nRédaction de l'offre technique\nAdaptation des plans (si besoin)\nLogistique et livraison\nSoudure sur site (si besoin)\nIsolation thermique\nSatisfaction client"
+      "steps": "Analyse du besoin & co-ingénierie\nRédaction de l'offre technique\nAdaptation des plans (si besoin)\nFabrication\nLogistique et livraison\nSoudure sur site (si besoin)\nIsolation thermique\nMise en service et suivi en ligne"
      },
      "de": {
       "title": "Die Begleitung durch ISPAG",
       "intro": "ISPAG hat ein Gesamtangebot entwickelt, um Sie während Ihres ganzen Projekts wirksam zu begleiten.",
-      "steps": "Bedarfsanalyse & gemeinsame Planung\nTechnisches Angebot\nAnpassung der Pläne (falls nötig)\nLogistik und Lieferung\nSchweissen vor Ort (falls nötig)\nWärmedämmung\nKundenzufriedenheit"
+      "steps": "Bedarfsanalyse & gemeinsame Planung\nTechnisches Angebot\nAnpassung der Pläne (falls nötig)\nFertigung\nLogistik und Lieferung\nSchweissen vor Ort (falls nötig)\nWärmedämmung\nInbetriebnahme und Online-Verfolgung"
      },
      "it": {
       "title": "L'accompagnamento ISPAG",
       "intro": "ISPAG ha sviluppato un'offerta globale per accompagnarvi in modo efficace durante tutto il vostro progetto.",
-      "steps": "Analisi del fabbisogno & co-ingegneria\nRedazione dell'offerta tecnica\nAdattamento dei piani (se necessario)\nLogistica e consegna\nSaldatura in loco (se necessario)\nIsolamento termico\nSoddisfazione del cliente"
+      "steps": "Analisi del fabbisogno & co-ingegneria\nRedazione dell'offerta tecnica\nAdattamento dei piani (se necessario)\nFabbricazione\nLogistica e consegna\nSaldatura in loco (se necessario)\nIsolamento termico\nMessa in servizio e monitoraggio online"
      },
      "en": {
       "title": "ISPAG support",
       "intro": "ISPAG has developed a complete offer to support you efficiently throughout your project.",
-      "steps": "Needs analysis & co-engineering\nTechnical offer\nAdaptation of the drawings (if needed)\nLogistics and delivery\nOn-site welding (if needed)\nThermal insulation\nCustomer satisfaction"
+      "steps": "Needs analysis & co-engineering\nTechnical offer\nAdaptation of the drawings (if needed)\nManufacturing\nLogistics and delivery\nOn-site welding (if needed)\nThermal insulation\nCommissioning and online tracking"
      }
     }
    },

@@ -162,6 +162,15 @@ class ISPAG_Warranty_Cleanup {
              'Intérieur émaillé (émail alimentaire de qualité supérieure, DIN 4753-3), extérieur protégé par une peinture antirouille.'],
             ['fr', '/Doté d[\'’]un émaillage alimentaire inorganique \(DIN 4753[.\-]3\) à l[\'’]intérieur et d[\'’]une peinture antirouille avec émail industriel à l[\'’]extérieur, il est/u',
              'Intérieur émaillé (émail alimentaire de qualité supérieure, DIN 4753-3), extérieur protégé par une peinture antirouille. Il est'],
+            // Relecture 14.12.2026, choix de Cyril : R24 (page de présentation, gamme standard) et R26 (dernière étape de la frise)
+            ['fr', '/' . preg_quote('Chauffe-eau inox et émaillés, 1 ou 2 registres, pour PAC', '/') . '/u', "Accumulateurs sanitaires inox et émaillés\n- Chauffe-eau 1 ou 2 registres, aussi en version PAC"],
+            ['de', '/' . preg_quote('Wassererwärmer aus Edelstahl und emailliert, 1 oder 2 Register, für Wärmepumpen', '/') . '/u', "Brauchwasserspeicher aus Edelstahl und emailliert\n- Wassererwärmer mit 1 oder 2 Registern, auch für Wärmepumpen"],
+            ['it', '/' . preg_quote('Scaldacqua inox e smaltati, 1 o 2 serpentini, per PdC', '/') . '/u', "Accumulatori sanitari inox e smaltati\n- Scaldacqua a 1 o 2 serpentini, anche per PdC"],
+            ['en', '/' . preg_quote('Stainless steel and enamelled water heaters, 1 or 2 coils, for heat pumps', '/') . '/u', "Stainless steel and enamelled DHW storage tanks\n- Water heaters with 1 or 2 coils, also for heat pumps"],
+            ['fr', '/(?<!\\p{L})Satisfaction client(?!\\p{L})/u', 'Mise en service et suivi en ligne'],
+            ['de', '/(?<!\\p{L})Kundenzufriedenheit(?!\\p{L})/u', 'Inbetriebnahme und Online-Verfolgung'],
+            ['it', '/(?<!\\p{L})Soddisfazione del cliente(?!\\p{L})/u', 'Messa in servizio e monitoraggio online'],
+            ['en', '/(?<!\\p{L})Customer satisfaction(?!\\p{L})/u', 'Commissioning and online tracking'],
             // R20 : « bride de révision » partout (pas « trappe d'inspection »)
             ['fr', '/(?<!\p{L})Trappe d[\'’]inspection(?!\p{L})/u', 'Bride de révision'],
             ['fr', '/(?<!\p{L})trappe d[\'’]inspection(?!\p{L})/u', 'bride de révision'],
