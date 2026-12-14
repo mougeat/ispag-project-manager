@@ -661,8 +661,12 @@ trait ISPAG_Price_List_Blocks_PDF {
         $bottom = $y;
         if ($photo) {
             try {
-                $this->image_cover($photo, $x + $w - 70, $y0, 70, $this->hero_img_h);
-                $bottom = max($bottom, $y0 + $this->hero_img_h);
+                if ((int) ($b['n'] ?? 0) === 1) {         // photo entière, non recadrée (demande de Cyril, 14.12.2026)
+                    $bottom = max($bottom, $y0 + $this->image_contain($photo, $x + $w - 70, $y0, 70, $this->hero_img_h, 'R'));
+                } else {
+                    $this->image_cover($photo, $x + $w - 70, $y0, 70, $this->hero_img_h);
+                    $bottom = max($bottom, $y0 + $this->hero_img_h);
+                }
             } catch (\Throwable $e) { /* photo illisible */ }
             if (isset($photo['tmp'])) @unlink($photo['tmp']);
         }
@@ -934,7 +938,10 @@ trait ISPAG_Price_List_Blocks_PDF {
         foreach ($ids as $i => $id) {
             $img = $this->photo_file($id, count($ids) === 2 ? 90 : 180);
             if (!$img) continue;
-            try { $this->image_cover($img, $x + $i * ($pw + $gap), $y, $pw, 62); } catch (\Throwable $e) { /* photo illisible */ }
+            try {
+                if ((int) ($b['n'] ?? 0) === 1) $this->image_contain($img, $x + $i * ($pw + $gap), $y, $pw, 62);   // photo entière
+                else $this->image_cover($img, $x + $i * ($pw + $gap), $y, $pw, 62);
+            } catch (\Throwable $e) { /* photo illisible */ }
             if (isset($img['tmp'])) @unlink($img['tmp']);
         }
         $this->SetY($y + 70);

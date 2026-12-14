@@ -565,6 +565,17 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
     }
 
     /** Photo en « cover » : remplit la boîte $w × $h (proportions conservées), l'excédent est rogné. */
+    /** Photo entière (non recadrée) dans le cadre $w × $h, centrée horizontalement ($align 'C') ou à droite ('R'), en haut. Renvoie la hauteur dessinée. */
+    protected function image_contain(array $img, $x, $y, $w, $h, $align = 'C') {
+        $info = @getimagesize($img['file']);
+        if (!$info || $info[0] < 1 || $info[1] < 1) return 0;
+        $ratio = min($w / $info[0], $h / $info[1]);
+        $dw = $info[0] * $ratio;
+        $dh = $info[1] * $ratio;
+        $this->Image($img['file'], $align === 'R' ? $x + $w - $dw : $x + ($w - $dw) / 2, $y, $dw, $dh, $img['type']);
+        return $dh;
+    }
+
     protected function image_cover(array $img, $x, $y, $w, $h) {
         $info = @getimagesize($img['file']);
         if (!$info || $info[0] < 1 || $info[1] < 1) return;

@@ -53557,5 +53557,32 @@
     "fr": "les pages échangeurs à plaques (2 pages, photos à choisir)",
     "de": "die Seiten Plattenwärmetauscher (2 Seiten, Fotos auszuwählen)",
     "it": "le pagine scambiatori a piastre (2 pagine, foto da scegliere)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Photo framing",
+    "msgid_plural": "",
+    "fr": "Cadrage de la photo",
+    "de": "Bildausschnitt",
+    "it": "Inquadratura della foto"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Fill the frame (cropped)",
+    "msgid_plural": "",
+    "fr": "Remplir le cadre (recadrée)",
+    "de": "Rahmen füllen (zugeschnitten)",
+    "it": "Riempire il riquadro (ritagliata)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Whole photo (not cropped)",
+    "msgid_plural": "",
+    "fr": "Photo entière (non recadrée)",
+    "de": "Ganzes Foto (nicht zugeschnitten)",
+    "it": "Foto intera (non ritagliata)"
   }
 ]
