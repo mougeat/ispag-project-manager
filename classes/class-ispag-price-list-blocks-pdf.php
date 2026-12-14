@@ -247,7 +247,7 @@ trait ISPAG_Price_List_Blocks_PDF {
         switch ($b['kind']) {
             case 'hero':   $this->block_hero($b); break;
             case 'text':   $this->block_text($b['t']); break;
-            case 'cards':  $this->block_cards($b['t'], (int) ($b['n'] ?? 0)); break;
+            case 'cards':  $this->block_cards($b['t'], (int) ($b['n'] ?? 0), isset($b['ic']) && $b['ic'] ? (array) $b['ic'] : null); break;
             case 'box':    $this->block_box($b['t'], $b['url'], null, null, null, (int) ($b['n'] ?? 0), (int) ($b['img'] ?? 0)); break;
             case 'steps':  $this->block_steps($b['t']); break;
             case 'table':  $this->block_table($b['t']); break;
@@ -401,7 +401,9 @@ trait ISPAG_Price_List_Blocks_PDF {
         $P = function ($px, $py) use ($x, $y, $k) { return sprintf('%.2F %.2F', ($x + $px) * $k, ($this->h - ($y + $py)) * $k); };
         $this->SetDrawColor(...$this->accent);
         $this->SetLineWidth(0.45);
-        if ($kind === 'phone') {
+        if (is_int($kind)) {                                               // autre icône de la bibliothèque
+            $this->lib_icon($kind, $x, $y);
+        } elseif ($kind === 'phone') {
             $this->SetFillColor(...$this->accent);
             $this->draw_phone($x + 1.5, $y + 1.5, 8);
         } elseif ($kind === 'pin') {
@@ -719,8 +721,8 @@ trait ISPAG_Price_List_Blocks_PDF {
         return $h;
     }
 
-    /** Trois cartes : pastille 01 / 02 / 03 (rouge, foncée, grise), titre en capitales, texte. Une carte vide garde sa place. */
-    protected function block_cards(array $t, $icons = 0) {
+    /** Trois cartes : pastille 01 / 02 / 03 (rouge, foncée, grise) ou icône choisie, titre en capitales, texte. Une carte vide garde sa place. */
+    protected function block_cards(array $t, $icons = 0, $icon_list = null) {
         $x = $this->lMargin;
         $w = $this->usable_width();
         $gap = 6;
@@ -738,9 +740,10 @@ trait ISPAG_Price_List_Blocks_PDF {
             $this->SetLineWidth(0.4);
             $this->rrect($cx, $y, $cw, $h, 3, 'FD');
             $this->SetLineWidth(0.2);
-            if ($icons) {
-                // Icônes au trait rouge à la place des numéros (Cyril, relecture 14.12.2026, G1) : deux personnes, règle et compas, coche
-                $this->card_icon($i, $cx + 6, $y + 4.5);
+            // Icône choisie pour la carte (bibliothèque, 0 = numéro) ; l'ancien réglage « icônes » vaut deux personnes, règle et compas, coche
+            $ic = isset($icon_list[$i - 1]) ? (int) $icon_list[$i - 1] : ($icons === 1 ? [1 => 1, 2 => 4, 3 => 5][$i] : 0);
+            if ($ic > 0) {
+                $this->lib_icon($ic, $cx + 6, $y + 4.5);
             } else {
                 $this->SetFillColor(...$badges[$i - 1]);
                 $this->rrect($cx + 6, $y + 6, 11, 7, 1.6, 'F');
@@ -760,32 +763,137 @@ trait ISPAG_Price_List_Blocks_PDF {
     }
 
     /**
-     * Icône de carte, 11 × 11 mm, au trait rouge (vectoriel) : 1 = deux personnes, 2 = règle et compas, 3 = coche dans un cercle.
+     * Bibliothèque d'icônes, 11 × 11 mm, au trait rouge (vectoriel). Numéros fixes, enregistrés dans les blocs : voir
+     * ISPAG_Price_List_Chapter_Pages::icon_library() (Cyril, 14.12.2026 : une icône au choix par carte).
      */
-    protected function card_icon($n, $x, $y) {
+    protected function lib_icon($id, $x, $y) {
         $k = $this->k;
         $P = function ($px, $py) use ($x, $y, $k) { return sprintf('%.2F %.2F', ($x + $px) * $k, ($this->h - ($y + $py)) * $k); };
+        $L = function (array $pts, $close = false) use ($P) {             // ligne brisée
+            $o = '';
+            foreach ($pts as $j => [$px, $py]) $o .= $P($px, $py) . ($j ? ' l ' : ' m ');
+            $this->_out($o . ($close ? 'h S' : 'S'));
+        };
+        $C = function ($cx, $cy, $r) use ($x, $y) { $this->rrect($x + $cx - $r, $y + $cy - $r, 2 * $r, 2 * $r, $r, 'D'); };
         $this->SetDrawColor(...$this->accent);
         $this->SetLineWidth(0.5);
         $this->_out('1 J 1 j');                                            // bouts et angles arrondis
-        if ($n === 1) {
-            // Deux personnes côte à côte (« à vos côtés ») : têtes rondes, épaules en arc
-            foreach ([3.4, 7.6] as $cx) {
-                $this->rrect($x + $cx - 1.6, $y + 1.2, 3.2, 3.2, 1.6, 'D');
-                $this->_out($P($cx - 2.9, 10.3) . ' m ' . $P($cx - 2.9, 5.6) . ' ' . $P($cx + 2.9, 5.6) . ' ' . $P($cx + 2.9, 10.3) . ' c S');
-            }
-        } elseif ($n === 2) {
-            // Compas (deux branches et tête) posé sur une règle graduée
-            $this->_out($P(5.5, 0.8) . ' m ' . $P(5.5, 1.8) . ' l S');
-            $this->rrect($x + 4.6, $y + 1.8, 1.8, 1.8, 0.9, 'D');
-            $this->_out($P(5.0, 3.5) . ' m ' . $P(2.6, 8.0) . ' l S');
-            $this->_out($P(6.0, 3.5) . ' m ' . $P(8.4, 8.0) . ' l S');
-            $this->Rect($x + 0.5, $y + 8.3, 10, 2.2, 'D');
-            foreach ([2.5, 4.5, 6.5, 8.5] as $tx) $this->_out($P($tx, 8.3) . ' m ' . $P($tx, 9.3) . ' l S');
-        } else {
-            // Coche dans un cercle
-            $this->rrect($x + 0.5, $y + 0.5, 10, 10, 5, 'D');
-            $this->_out($P(3.2, 5.7) . ' m ' . $P(4.9, 7.4) . ' l ' . $P(8.0, 3.9) . ' l S');
+        switch ((int) $id) {
+            case 1:   // deux personnes
+                foreach ([3.4, 7.6] as $cx) {
+                    $C($cx, 2.8, 1.6);
+                    $this->_out($P($cx - 2.9, 10.3) . ' m ' . $P($cx - 2.9, 5.6) . ' ' . $P($cx + 2.9, 5.6) . ' ' . $P($cx + 2.9, 10.3) . ' c S');
+                }
+                break;
+            case 2:   // lieu
+                $this->_out($P(5.5, 10.2) . ' m ' . $P(3.4, 7.9) . ' ' . $P(2.4, 6.3) . ' ' . $P(2.4, 4.4) . ' c ' . $P(2.4, 2.5) . ' ' . $P(3.8, 1) . ' ' . $P(5.5, 1) . ' c '
+                    . $P(7.2, 1) . ' ' . $P(8.6, 2.5) . ' ' . $P(8.6, 4.4) . ' c ' . $P(8.6, 6.3) . ' ' . $P(7.6, 7.9) . ' ' . $P(5.5, 10.2) . ' c h S');
+                $C(5.5, 4.4, 1.3);
+                break;
+            case 3:   // téléphone
+                $this->SetFillColor(...$this->accent);
+                $this->draw_phone($x + 1.5, $y + 1.5, 8);
+                break;
+            case 4:   // règle et compas
+                $L([[5.5, 0.8], [5.5, 1.8]]);
+                $C(5.5, 2.7, 0.9);
+                $L([[5.0, 3.5], [2.6, 8.0]]);
+                $L([[6.0, 3.5], [8.4, 8.0]]);
+                $this->Rect($x + 0.5, $y + 8.3, 10, 2.2, 'D');
+                foreach ([2.5, 4.5, 6.5, 8.5] as $tx) $L([[$tx, 8.3], [$tx, 9.3]]);
+                break;
+            case 5:   // coche dans un cercle
+                $C(5.5, 5.5, 5);
+                $L([[3.2, 5.7], [4.9, 7.4], [8.0, 3.9]]);
+                break;
+            case 6:   // camion
+                $this->Rect($x + 0.6, $y + 2.6, 6.4, 5.4, 'D');
+                $L([[7.0, 4.2], [9.0, 4.2], [10.5, 6.0], [10.5, 8.0], [7.0, 8.0]]);
+                $C(2.8, 8.9, 1.1);
+                $C(8.4, 8.9, 1.1);
+                break;
+            case 7:   // clé (service, entretien)
+                $arc = [];                                                 // tête ouverte vers le haut à droite
+                for ($d = -5; $d <= 275; $d += 14) $arc[] = [7.6 + 2.5 * cos(deg2rad($d)), 3.4 + 2.5 * sin(deg2rad($d))];
+                $L($arc);
+                $L([[7.6 + 2.5 * cos(deg2rad(-5)), 3.4 + 2.5 * sin(deg2rad(-5))], [7.9, 3.7], [7.3, 3.1], [7.6 + 2.5 * cos(deg2rad(275)), 3.4 + 2.5 * sin(deg2rad(275))]]);
+                $this->SetLineWidth(0.9);
+                $L([[5.8, 5.2], [1.6, 9.4]]);
+                $this->SetLineWidth(0.5);
+                break;
+            case 8:   // flamme (chauffage)
+                $this->_out($P(5.8, 0.6) . ' m ' . $P(6.4, 3.2) . ' ' . $P(9.3, 4.8) . ' ' . $P(9.3, 7.4) . ' c ' . $P(9.3, 9.3) . ' ' . $P(7.6, 10.6) . ' ' . $P(5.5, 10.6) . ' c '
+                    . $P(3.4, 10.6) . ' ' . $P(1.7, 9.3) . ' ' . $P(1.7, 7.4) . ' c ' . $P(1.7, 5.6) . ' ' . $P(2.6, 4.4) . ' ' . $P(3.6, 3.6) . ' c ' . $P(3.7, 4.8) . ' ' . $P(4.2, 5.4) . ' ' . $P(4.7, 5.6) . ' c '
+                    . $P(4.4, 3.8) . ' ' . $P(4.9, 2.0) . ' ' . $P(5.8, 0.6) . ' c h S');
+                $this->_out($P(5.5, 6.4) . ' m ' . $P(6.6, 7.6) . ' ' . $P(7.0, 8.3) . ' ' . $P(7.0, 8.9) . ' c ' . $P(7.0, 9.7) . ' ' . $P(6.3, 10.2) . ' ' . $P(5.5, 10.2) . ' c '
+                    . $P(4.7, 10.2) . ' ' . $P(4.0, 9.7) . ' ' . $P(4.0, 8.9) . ' c ' . $P(4.0, 8.3) . ' ' . $P(4.4, 7.6) . ' ' . $P(5.5, 6.4) . ' c h S');
+                break;
+            case 9:   // flocon (eau glacée, froid)
+                foreach ([90, 30, 150] as $deg) {
+                    $dx = 4.8 * cos(deg2rad($deg)); $dy = 4.8 * sin(deg2rad($deg));
+                    $L([[5.5 - $dx, 5.5 - $dy], [5.5 + $dx, 5.5 + $dy]]);
+                    foreach ([1, -1] as $sg) {
+                        $ex = 5.5 + $sg * 3.2 * cos(deg2rad($deg)); $ey = 5.5 + $sg * 3.2 * sin(deg2rad($deg));
+                        foreach ([40, -40] as $off) {
+                            $ang = deg2rad($deg + ($sg > 0 ? 0 : 180) + $off);    // branches vers l'extérieur
+                            $L([[$ex, $ey], [$ex + 1.5 * cos($ang), $ey + 1.5 * sin($ang)]]);
+                        }
+                    }
+                }
+                break;
+            case 10:  // goutte (eau)
+                $this->_out($P(5.5, 0.8) . ' m ' . $P(7.5, 3.6) . ' ' . $P(9.0, 5.6) . ' ' . $P(9.0, 7.3) . ' c ' . $P(9.0, 9.2) . ' ' . $P(7.4, 10.5) . ' ' . $P(5.5, 10.5) . ' c '
+                    . $P(3.6, 10.5) . ' ' . $P(2.0, 9.2) . ' ' . $P(2.0, 7.3) . ' c ' . $P(2.0, 5.6) . ' ' . $P(3.5, 3.6) . ' ' . $P(5.5, 0.8) . ' c h S');
+                $this->_out($P(3.8, 7.2) . ' m ' . $P(3.8, 8.3) . ' ' . $P(4.5, 9.0) . ' ' . $P(5.4, 9.1) . ' c S');
+                break;
+            case 11:  // horloge (délais)
+                $C(5.5, 5.5, 5);
+                $L([[5.5, 2.4], [5.5, 5.5], [7.8, 6.9]]);
+                break;
+            case 12:  // bouclier (garantie)
+                $this->_out($P(5.5, 0.7) . ' m ' . $P(9.8, 2.3) . ' l ' . $P(9.8, 5.4) . ' l ' . $P(9.8, 8.0) . ' ' . $P(7.9, 9.6) . ' ' . $P(5.5, 10.6) . ' c '
+                    . $P(3.1, 9.6) . ' ' . $P(1.2, 8.0) . ' ' . $P(1.2, 5.4) . ' c ' . $P(1.2, 2.3) . ' l h S');
+                $L([[3.6, 5.6], [5.0, 7.0], [7.6, 4.2]]);
+                break;
+            case 13:  // roue dentée (technique)
+                $this->SetLineWidth(1.4);
+                $this->_out('0 J');                                        // dents carrées
+                for ($j = 0; $j < 8; $j++) {
+                    $ang = deg2rad(22.5 + 45 * $j);
+                    $L([[5.5 + 3.4 * cos($ang), 5.5 + 3.4 * sin($ang)], [5.5 + 4.9 * cos($ang), 5.5 + 4.9 * sin($ang)]]);
+                }
+                $this->_out('1 J');
+                $this->SetLineWidth(0.5);
+                $C(5.5, 5.5, 3.4);
+                $C(5.5, 5.5, 1.3);
+                break;
+            case 14:  // écran (suivi en ligne)
+                $this->Rect($x + 0.8, $y + 1.2, 9.4, 6.6, 'D');
+                $L([[2.6, 6.0], [4.4, 4.2], [6.0, 5.4], [8.4, 3.0]]);
+                $L([[5.5, 7.8], [5.5, 9.6]]);
+                $L([[3.2, 9.8], [7.8, 9.8]]);
+                break;
+            case 15:  // réservoir
+                $this->_out($P(3.0, 2.8) . ' m ' . $P(3.0, 1.3) . ' ' . $P(4.1, 0.8) . ' ' . $P(5.5, 0.8) . ' c ' . $P(6.9, 0.8) . ' ' . $P(8.0, 1.3) . ' ' . $P(8.0, 2.8) . ' c '
+                    . $P(8.0, 7.6) . ' l ' . $P(8.0, 9.1) . ' ' . $P(6.9, 9.6) . ' ' . $P(5.5, 9.6) . ' c ' . $P(4.1, 9.6) . ' ' . $P(3.0, 9.1) . ' ' . $P(3.0, 7.6) . ' c h S');
+                $L([[8.0, 6.4], [9.8, 6.4]]);
+                $L([[4.0, 9.4], [3.6, 10.6]]);
+                $L([[7.0, 9.4], [7.4, 10.6]]);
+                break;
+            case 16:  // feuille (environnement)
+                $this->_out($P(1.6, 9.6) . ' m ' . $P(1.6, 4.0) . ' ' . $P(5.2, 1.4) . ' ' . $P(9.8, 1.2) . ' c ' . $P(9.8, 6.0) . ' ' . $P(7.0, 9.6) . ' ' . $P(1.6, 9.6) . ' c h S');
+                $L([[1.6, 9.6], [7.0, 4.2]]);
+                break;
+            case 17:  // usine (fabrication)
+                $L([[0.8, 10.2], [0.8, 5.2], [3.8, 3.4], [3.8, 5.2], [6.8, 3.4], [6.8, 1.0], [9.8, 1.0], [9.8, 10.2]], true);
+                $this->Rect($x + 2.4, $y + 7.2, 1.6, 1.6, 'D');
+                $this->Rect($x + 5.6, $y + 7.2, 1.6, 1.6, 'D');
+                break;
+            case 18:  // document (offre, plans)
+                $L([[2.0, 0.8], [7.0, 0.8], [9.4, 3.2], [9.4, 10.4], [2.0, 10.4]], true);
+                $L([[7.0, 0.8], [7.0, 3.2], [9.4, 3.2]]);
+                foreach ([5.0, 6.8, 8.6] as $ly) $L([[3.6, $ly], [7.8, $ly]]);
+                break;
         }
         $this->_out('0 J 0 j');
         $this->SetLineWidth(0.2);
@@ -824,7 +932,7 @@ trait ISPAG_Price_List_Blocks_PDF {
         $this->SetLineWidth(0.2);
         $ty = $y + 8;
         if ($icon > 0 || $img > 0) {                                       // icône (personnes, lieu, téléphone) ou image saisie
-            $this->draw_icon([1 => 'people', 2 => 'pin', 3 => 'phone'][$icon] ?? 'people', $x + 8, $y + 6, $img);
+            $this->draw_icon([1 => 'people', 2 => 'pin', 3 => 'phone'][$icon] ?? (int) $icon, $x + 8, $y + 6, $img);
             $ty += 15;
         }
         if ($t['title'] !== '') {

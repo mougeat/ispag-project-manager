@@ -40,14 +40,13 @@ class ISPAG_Price_List_Chapter_Pages {
                 'title' => [__('Title', 'creation-reservoir'), 1],
                 'text'  => [__('Text', 'creation-reservoir'), 5],
             ]],
-            'cards' => ['label' => __('Three numbered cards', 'creation-reservoir'), 'img' => 0, 'url' => false, 'n' => __('Card marks', 'creation-reservoir'),
-                'n_opts' => [0 => __('numbers 01, 02, 03', 'creation-reservoir'), 1 => __('icons: people, ruler and compass, check', 'creation-reservoir')], 'txt' => [
+            'cards' => ['label' => __('Three numbered cards', 'creation-reservoir'), 'img' => 0, 'url' => false, 'ic' => 3, 'txt' => [
                 'c1_title' => [__('Card 1 title', 'creation-reservoir'), 1], 'c1_text' => [__('Card 1 text', 'creation-reservoir'), 3],
                 'c2_title' => [__('Card 2 title', 'creation-reservoir'), 1], 'c2_text' => [__('Card 2 text', 'creation-reservoir'), 3],
                 'c3_title' => [__('Card 3 title', 'creation-reservoir'), 1], 'c3_text' => [__('Card 3 text', 'creation-reservoir'), 3],
             ]],
             'box' => ['label' => __('Box (title, text, link)', 'creation-reservoir'), 'img' => 1, 'url' => true, 'n' => __('Icon (a photo replaces it)', 'creation-reservoir'),
-                'n_opts' => [0 => __('none', 'creation-reservoir'), 1 => __('people', 'creation-reservoir'), 2 => __('pin', 'creation-reservoir'), 3 => __('phone', 'creation-reservoir')], 'txt' => [
+                'n_opts' => [0 => __('none', 'creation-reservoir')] + self::icon_library(), 'txt' => [
                 'title' => [__('Title', 'creation-reservoir'), 1],
                 'text'  => [__('Text', 'creation-reservoir'), 4],
                 'link'  => [__('Link text (framed, needs the link address)', 'creation-reservoir'), 1],
@@ -152,6 +151,44 @@ class ISPAG_Price_List_Chapter_Pages {
     }
 
     /**
+     * Bibliothèque d'icônes des cartes et des encadrés (dessinées au trait rouge dans le PDF, ISPAG_Price_List_Catalog_PDF::lib_icon).
+     * Les numéros sont enregistrés dans les blocs : ne jamais les renuméroter, ajouter les nouvelles à la fin.
+     */
+    public static function icon_library() {
+        return [
+            1  => __('people', 'creation-reservoir'),
+            2  => __('pin', 'creation-reservoir'),
+            3  => __('phone', 'creation-reservoir'),
+            4  => __('ruler and compass', 'creation-reservoir'),
+            5  => __('check', 'creation-reservoir'),
+            6  => __('truck', 'creation-reservoir'),
+            7  => __('wrench', 'creation-reservoir'),
+            8  => __('flame', 'creation-reservoir'),
+            9  => __('snowflake', 'creation-reservoir'),
+            10 => __('water drop', 'creation-reservoir'),
+            11 => __('clock', 'creation-reservoir'),
+            12 => __('shield', 'creation-reservoir'),
+            13 => __('gear', 'creation-reservoir'),
+            14 => __('screen', 'creation-reservoir'),
+            15 => __('tank', 'creation-reservoir'),
+            16 => __('leaf', 'creation-reservoir'),
+            17 => __('factory', 'creation-reservoir'),
+            18 => __('document', 'creation-reservoir'),
+        ];
+    }
+
+    /** Icônes des 3 cartes (0 = numéro) ; un ancien bloc réglé sur « icônes » (n = 1) vaut deux personnes, règle et compas, coche. */
+    public static function card_icons(array $b) {
+        if (isset($b['ic']) && is_array($b['ic'])) {
+            $lib = self::icon_library();
+            $out = [];
+            for ($j = 0; $j < 3; $j++) { $v = (int) ($b['ic'][$j] ?? 0); $out[] = isset($lib[$v]) ? $v : 0; }
+            return $out;
+        }
+        return (int) ($b['n'] ?? 0) === 1 ? [1, 4, 5] : [0, 0, 0];
+    }
+
+    /**
      * Blocs d'une page dans une langue, prêts à dessiner : [['kind', 'img', 'img2', 'url', 't' => [clé => texte]], …], dans l'ordre.
      * Un bloc sans aucun contenu dans cette langue (ni texte, ni image) est omis.
      */
@@ -173,6 +210,7 @@ class ISPAG_Price_List_Chapter_Pages {
             if ($kind === 'qr' && $url === '' && $exch_qr) $url = (string) (ISPAG_Price_List_Check::contact_links()['quote_exchanger'] ?? '');
             $out[] = ['kind' => $kind, 'img' => $img, 'img2' => $img2, 'url' => $url, 'half' => !empty($b['half']), 'w' => self::width_of($b), 'n' => (int) ($b['n'] ?? 0),
                       'pw' => (int) ($b['pw'] ?? 0), 'ph' => (int) ($b['ph'] ?? 0), 'crop' => self::clean_crop($b['crop'] ?? []), 't' => $t];
+            if ($kind === 'cards') $out[count($out) - 1]['ic'] = self::card_icons($b);
         }
         return $out;
     }
@@ -224,6 +262,7 @@ class ISPAG_Price_List_Chapter_Pages {
               'url' => esc_url_raw(trim((string) ($in['url'] ?? ''))), 'half' => false, 'w' => self::width_of($in), 'n' => max(0, min(20, (int) ($in['n'] ?? 0))),
               'pw' => ($pw = (int) ($in['pw'] ?? 0)) ? max(40, min($kind === 'hero' ? 110 : 186, $pw)) : 0,
               'ph' => ($ph = (int) ($in['ph'] ?? 0)) ? max(30, min(200, $ph)) : 0, 'crop' => self::clean_crop($in['crop'] ?? []), 'txt' => []];
+        if ($kind === 'cards') { $b['ic'] = self::card_icons(['ic' => (array) ($in['ic'] ?? [])]); $b['n'] = 0; }
         foreach (array_keys(self::LANGS) as $l) {
             foreach (self::TEXT_KEYS[$kind] as $k) {
                 // sanitize_textarea_field écrit « < » en « &lt; » : on garde le caractère (le texte est toujours échappé à l'affichage)
@@ -800,6 +839,16 @@ class ISPAG_Price_List_Chapter_Pages {
                 $opts .= '</select></label>';
             } else {
                 $opts .= '<label>' . esc_html($def['n']) . ' <input type="number" min="0" max="20" class="small-text" name="' . esc_attr($name) . '[n]" value="' . esc_attr((string) $cur) . '"></label>';
+            }
+        }
+        if (!empty($def['ic'])) {                                    // une icône au choix par carte (Cyril, 14.12.2026)
+            $cur_ic = self::card_icons($b);
+            for ($j = 0; $j < (int) $def['ic']; $j++) {
+                /* translators: %d: card number */
+                $opts .= '<label>' . esc_html(sprintf(__('Card %d mark', 'creation-reservoir'), $j + 1)) . ' <select name="' . esc_attr($name) . '[ic][' . $j . ']">'
+                    . '<option value="0">' . esc_html(sprintf('%02d', $j + 1)) . ' (' . esc_html__('number', 'creation-reservoir') . ')</option>';
+                foreach (self::icon_library() as $v => $l) $opts .= '<option value="' . (int) $v . '"' . selected($cur_ic[$j], (int) $v, false) . '>' . esc_html($l) . '</option>';
+                $opts .= '</select></label>';
             }
         }
         if ($def['url']) $opts .= '<label class="cpe-url">' . esc_html__('Link address', 'creation-reservoir') . ' <input type="url" name="' . esc_attr($name) . '[url]" value="' . esc_attr((string) ($b['url'] ?? '')) . '" placeholder="https://"></label>';
