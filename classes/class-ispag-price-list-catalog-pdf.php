@@ -269,7 +269,11 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $list = $this->pending_tech;
         $this->pending_tech = [];
         // Accessoires de la suite d'abord (après tous les tableaux de prix, ex. 4 bar puis 6 bar), puis les données techniques (Cyril, 12.12.2026)
+        // En-tête des pages qui suivent : nom du bloc (parent pour une suite 4 / 6 bar fusionnée, « ACCUMULATEUR D'ÉNERGIE » et non
+        // « … - 6 BAR ») au lieu du dernier chapitre imprimé (relecture 14.12.2026, G11)
+        $keep_running = $this->running_title;
         foreach ($this->merge_pending_accessories($list) as $a) {
+            if ($this->running_title !== '' && (string) $a[0] !== '') $this->running_title = (string) $a[0];
             $flow  = false;
             $first = true;
             foreach ($a[1] as $g) {
@@ -278,7 +282,11 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
                 $first = false;
             }
         }
-        foreach ($this->merge_same_tech($list) as $t) $this->tech_pages($t[0], $t[1], $t[2]);
+        foreach ($this->merge_same_tech($list) as $t) {
+            if ($this->running_title !== '' && (string) $t[0] !== '') $this->running_title = (string) $t[0];
+            $this->tech_pages($t[0], $t[1], $t[2]);
+        }
+        if ($this->running_title !== '') $this->running_title = $keep_running;
     }
 
     /**
