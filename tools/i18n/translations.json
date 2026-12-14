@@ -54097,5 +54097,23 @@
     "fr": "Changer le contact principal du deal",
     "de": "Hauptkontakt des Deals ändern",
     "it": "Cambiare il contatto principale del deal"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "%s also follows this project",
+    "msgid_plural": "",
+    "fr": "%s suit aussi ce projet",
+    "de": "%s betreut dieses Projekt ebenfalls",
+    "it": "%s segue anche questo progetto"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Noted: %s follows this project. The workflow continues with this contact.",
+    "msgid_plural": "",
+    "fr": "C'est noté : %s suit ce projet. Le workflow continue avec ce contact.",
+    "de": "Notiert: %s betreut dieses Projekt. Der Workflow läuft mit diesem Kontakt weiter.",
+    "it": "Annotato: %s segue questo progetto. Il workflow prosegue con questo contatto."
   }
 ]
