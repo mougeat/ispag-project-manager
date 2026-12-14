@@ -148,6 +148,8 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             $pdf->built = $built;
             $pdf->no_prices = !$with_prices;
             $pdf->even_chapters = (bool) $even_chapters;
+            $pdf->has_offer_form = !empty($data['end_pages']);
+            $pdf->has_cgv = (!empty($fixed['inside_back']) && $class !== self::class) || !empty($built['inside_back']);   // CGV : PDF fixe (lu par FPDI) ou page construite
             $pdf->setup($lang, $date);
             $pdf->use_logo($logo_id);
             $pdf->links_info = $links;
@@ -476,8 +478,10 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         while (($this->PageNo() + $n + 1) % 4 !== 0) $this->notes_page();
         if ($this->end_pages) {
             $this->running_title = '';
+            $this->mark_annex('x-offer', $this->PageNo() + 1);
             $this->render_chapter_pages($this->end_pages);
         }
+        $this->mark_annex('x-cgv', $this->PageNo() + 1);
         if ($inside_back !== '' && $this->fixed_page_count($inside_back)) $this->import_fixed($inside_back, true);
         $this->render_built('inside_back');
         $this->end_page($end_photo_id);
@@ -1141,8 +1145,64 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             }
             $this->Ln(4);
         }
+        $this->toc_annexes($pages);
         $this->toc_contact_block();
         $this->SetTextColor(0);
+    }
+
+    /** Annexes en fin de livret présentes dans cette liste (fixé avant la 1re passe, pour que les deux passes aient le même sommaire). */
+    public $has_offer_form = false;
+    public $has_cgv = false;
+
+    /** Page d'une annexe (« x-guide », « x-offer », « x-cgv ») pour le sommaire, avec son lien. */
+    protected function mark_annex($key, $page) {
+        $this->chapter_pages[$key] = $page;
+        if (isset($this->links[$key])) $this->SetLink($this->links[$key], 0, $page);
+    }
+
+    /**
+     * Sommaire, après les chapitres (relecture 14.12.2026, C10) : guide de choix, formulaire de demande d'offre et conditions générales,
+     * sous une rubrique « Annexes », avec leur numéro de page et un lien. Sobre seulement.
+     */
+    protected function toc_annexes(array $pages) {
+        if (!$this->clean) return;
+        $names = $this->lang === 'de'
+            ? ['x-guide' => 'Auswahlhilfe', 'x-offer' => 'Offertanfrage', 'x-cgv' => 'Allgemeine Geschäftsbedingungen', 'title' => 'Anhang']
+            : ['x-guide' => 'Guide de choix', 'x-offer' => 'Demande d\'offre', 'x-cgv' => 'Conditions générales', 'title' => 'Annexes'];
+        $items = [];
+        if (!empty(self::STRINGS[$this->lang]['guide'])) $items[] = 'x-guide';
+        if ($this->has_offer_form) $items[] = 'x-offer';
+        if ($this->has_cgv) $items[] = 'x-cgv';
+        if (!$items) return;
+        $w  = $this->usable_width();
+        $x0 = $this->lMargin;
+        $rh = 6.4;
+        if ($this->GetY() + 9 + $rh * count($items) > $this->PageBreakTrigger) { $this->AddPage(); $this->SetY(33); }
+        $this->SetFont(self::FONT, 'B', self::FS_SMALL);
+        $this->SetTextColor(...self::MID);
+        $label = $this->cleanStr(mb_strtoupper($names['title'], 'UTF-8'));
+        $y = $this->GetY();
+        $this->Cell($this->GetStringWidth($label) + 1, 6, $label, 0, 0, 'L');
+        $this->SetDrawColor(225, 227, 231);
+        $this->Line($x0 + $this->GetStringWidth($label) + 4, $y + 3, $x0 + $w, $y + 3);
+        $this->SetDrawColor(...self::LINE);
+        $this->SetY($y + 9);
+        foreach ($items as $key) {
+            $this->SetFont(self::FONT, 'B', self::FS_BODY);
+            $this->SetTextColor(0);
+            $this->links[$key] = $this->AddLink();
+            $name = $this->cleanStr($names[$key]);
+            $nw   = $this->GetStringWidth($name);
+            $y    = $this->GetY();
+            $num  = isset($pages[$key]) ? (string) $pages[$key] : '';
+            $this->SetX($x0);
+            $this->Cell($nw + 1, $rh, $name, 0, 0, 'L', false, $this->links[$key]);
+            $this->dots($x0 + $nw + 3, $x0 + $w - max(4, $this->GetStringWidth($num)) - 2, $y + $rh / 2 + 1.7);
+            $this->SetXY($x0 + $w - 12, $y);
+            $this->Cell(12, $rh, $num, 0, 1, 'R', false, $this->links[$key]);
+            $this->SetY($y + $rh);
+        }
+        $this->Ln(4);
     }
 
     /**
@@ -2006,6 +2066,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $g = self::STRINGS[$this->lang]['guide'] ?? null;
         if (!$g) return;
         $this->AddPage();
+        $this->mark_annex('x-guide', $this->PageNo());
         $w  = $this->usable_width();
         $x0 = $this->lMargin;
         // Même ouverture qu'un chapitre : sur-titre gris + court filet rouge, titre, texte d'introduction
