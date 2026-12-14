@@ -150,7 +150,7 @@ class ISPAG_Price_List_PDF extends ISPAG_PDF_Generator {
      * @param array $groups  En-tête de niveau 1 : [['label' => 'Hauteur < 2500 mm', 'span' => 3], …]
      * @param array $heads   En-tête de niveau 2 : ['130 mm', '160 mm', …] (une entrée par colonne de prix)
      * @param array $rows    [['label' => '500', 'cells' => [1873.0, null, …]], …] ; null = pas de prix (affiché « - »)
-     * @param array $subgroups Niveau intermédiaire facultatif (ex. isolant) : [['label' => 'Laine de roche', 'span' => 3], …]
+     * @param array $subgroups Niveau intermédiaire facultatif (ex. isolant) : [['label' => 'Laine minérale', 'span' => 3], …]
      * @param float $rh      Hauteur d'une ligne (mm)
      * @param string $first  Libellé de la première colonne (ex. « Litres », « Diamètre »)
      */

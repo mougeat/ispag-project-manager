@@ -212,7 +212,7 @@ class ISPAG_Public_Quote_Request {
             $type = $s($t['type']);
             $out[] = [
                 'kind'  => 'tank',
-                'title' => trim($type . ($volume ? ' ' . number_format_i18n($volume) . ' L' : '')),
+                'title' => self::french_title($type, $volume),
                 'qty'   => max(1, min(100, intval($t['qty'] ?? 1))),
                 'tank'  => array_filter([
                     'type'             => $type,
@@ -233,6 +233,17 @@ class ISPAG_Public_Quote_Request {
     }
 
     /**
+     * Titre de l'article de la quotation, toujours en français (décision de Cyril, 14.12.2026) : type traduit + volume.
+     * Le type reste envoyé au tank builder avec son libellé de base (anglais) ; seul le titre est traduit.
+     */
+    private static function french_title(string $type, $volume): string {
+        $switched = function_exists('switch_to_locale') && determine_locale() !== 'fr_FR' && switch_to_locale('fr_FR');
+        $title = trim(__($type, 'creation-reservoir') . ($volume ? ' ' . number_format_i18n($volume) . ' L' : ''));
+        if ($switched) restore_previous_locale();
+        return $title;
+    }
+
+    /**
      * Échangeurs envoyés → format attendu par ISPAG_Tank_AI_Builder (kind = exchanger ; clés du designer d'échangeurs, le reste est écarté là-bas).
      * La puissance est obligatoire ; la remarque n'a pas de colonne dans les données de l'échangeur : elle va dans la note et le mail.
      */
@@ -250,7 +261,7 @@ class ISPAG_Public_Quote_Request {
             $type = $s($e['type'] ?? '');
             $out[] = [
                 'kind'      => 'exchanger',
-                'title'     => trim(__('Plate heat exchanger', 'creation-reservoir') . ' ' . number_format_i18n($power, floor($power) == $power ? 0 : 1) . ' kW'),
+                'title'     => self::french_title('Plate heat exchanger', null) . ' ' . number_format_i18n($power, floor($power) == $power ? 0 : 1) . ' kW',   // titre en français, comme les réservoirs
                 'qty'       => max(1, min(100, intval($e['qty'] ?? 1))),
                 'type_label' => $types[$type] ?? '',
                 'comment'   => isset($e['comment']) ? sanitize_textarea_field((string) $e['comment']) : '',

@@ -4634,71 +4634,67 @@ msgstr "Utente non autorizzato a gestire gli ordini."
 msgid "Closed"
 msgstr "Chiuso"
 
-#: classes/class-ispag-public-quote-request.php:253
-msgid "Plate heat exchanger"
-msgstr "Scambiatore a piastre"
-
-#: classes/class-ispag-public-quote-request.php:434
+#: classes/class-ispag-public-quote-request.php:445
 msgid "Email"
 msgstr "E-mail"
 
-#: classes/class-ispag-public-quote-request.php:435
+#: classes/class-ispag-public-quote-request.php:446
 msgid "Phone"
 msgstr "Telefono"
 
-#: classes/class-ispag-public-quote-request.php:437
+#: classes/class-ispag-public-quote-request.php:448
 msgid "Location"
 msgstr "Luogo"
 
-#: classes/class-ispag-public-quote-request.php:438
+#: classes/class-ispag-public-quote-request.php:449
 msgid "Desired delivery"
 msgstr "Consegna desiderata"
 
-#: classes/class-ispag-public-quote-request.php:446
+#: classes/class-ispag-public-quote-request.php:457
 msgid "Tank %d"
 msgstr "Serbatoio %d"
 
-#: classes/class-ispag-public-quote-request.php:468
+#: classes/class-ispag-public-quote-request.php:479
 msgid "Exchanger %d"
 msgstr "Scambiatore %d"
 
-#: classes/class-ispag-public-quote-request.php:470
+#: classes/class-ispag-public-quote-request.php:481
 msgid "Primary"
 msgstr "Primario"
 
-#: classes/class-ispag-public-quote-request.php:470
+#: classes/class-ispag-public-quote-request.php:481
 msgid "Secondary"
 msgstr "Secondario"
 
-#: classes/class-ispag-public-quote-request.php:474
+#: classes/class-ispag-public-quote-request.php:485
 msgid "max. %s kPa"
 msgstr "max. %s kPa"
 
-#: classes/class-ispag-public-quote-request.php:493
+#: classes/class-ispag-public-quote-request.php:504
 msgid "Quote request from the website"
 msgstr "Richiesta d'offerta dal sito"
 
-#: classes/class-ispag-public-quote-request.php:508
+#: classes/class-ispag-public-quote-request.php:519
 msgid "📩 Quote request from the website: %s"
 msgstr "📩 Richiesta d'offerta dal sito: %s"
 
-#: classes/class-ispag-public-quote-request.php:509
+#: classes/class-ispag-public-quote-request.php:520
 msgid "%1$s (%2$s, %3$s) sent a quote request from the website."
 msgstr "%1$s (%2$s, %3$s) ha inviato una richiesta d'offerta dal sito."
 
-#: classes/class-ispag-public-quote-request.php:543
+#: classes/class-ispag-public-quote-request.php:554
 msgid "Your quote request at ISPAG"
 msgstr "La sua richiesta d'offerta presso ISPAG"
 
-#: classes/class-ispag-public-quote-request.php:544
+#: classes/class-ispag-public-quote-request.php:555
 msgid "Hello %s,"
 msgstr "Buongiorno %s,"
 
-#: classes/class-ispag-public-quote-request.php:545
+#: classes/class-ispag-public-quote-request.php:556
 msgid "We have received your quote request for the project \"%s\". Our team will study it and send you an offer by email."
 msgstr "Abbiamo ricevuto la sua richiesta d'offerta per il progetto «%s». Il nostro team la esaminerà e le invierà un'offerta per e-mail."
 
-#: classes/class-ispag-public-quote-request.php:546
+#: classes/class-ispag-public-quote-request.php:557
 msgid "Best regards, ISPAG"
 msgstr "Cordiali saluti, ISPAG"
 
@@ -5112,65 +5108,85 @@ msgstr "Come aggiungerli (2 minuti)"
 msgid "Create your <a href=\"%s\">application password</a> (name: iPhone) and copy it."
 msgstr "Create la vostra <a href=\"%s\">password per le applicazioni</a> (nome: iPhone) e copiatela."
 
-#: classes/class-ispag-warranty-cleanup.php:268
+#: classes/class-ispag-warranty-cleanup.php:384
 msgid "You do not have permission to do this."
 msgstr "Non hai l'autorizzazione per farlo."
-
-#: classes/class-ispag-warranty-cleanup.php:322
-msgid "Name"
-msgstr "Nome"
-
-#: classes/class-ispag-warranty-cleanup.php:333
-msgid "Removes warranty durations (e.g. \"5-year warranty\") from product descriptions, in every language: only the general terms and conditions state the warranty, and they are not changed here. Also fixes known spelling mistakes in names and descriptions (S235JR, magnésium, émaillé). Article references are never changed. Nothing is saved until you click \"Apply the checked changes\"."
-msgstr "Rimuove le durate di garanzia (ad es. « garanzia 5 anni ») dalle descrizioni dei prodotti, in tutte le lingue: solo le condizioni generali di vendita indicano la garanzia, e qui non vengono modificate. Corregge anche gli errori di ortografia noti nei nomi e nelle descrizioni (S235JR, magnésium, émaillé). I riferimenti degli articoli non vengono mai modificati. Nulla viene salvato finché non si clicca su « Applica le modifiche selezionate »."
-
-#: classes/class-ispag-warranty-cleanup.php:336
-msgid "%1$d text(s) updated, %2$d skipped (changed in the meantime)."
-msgstr "%1$d testo/i aggiornato/i, %2$d ignorato/i (modificato/i nel frattempo)."
-
-#: classes/class-ispag-warranty-cleanup.php:339
-msgid "%1$d text(s) restored, %2$d skipped (changed in the meantime)."
-msgstr "%1$d testo/i ripristinato/i, %2$d ignorato/i (modificato/i nel frattempo)."
-
-#: classes/class-ispag-warranty-cleanup.php:347
-msgid "Last run: %1$s, %2$d text(s) changed."
-msgstr "Ultima esecuzione: %1$s, %2$d testo/i modificato/i."
-
-#: classes/class-ispag-warranty-cleanup.php:348
-msgid "Undo last run"
-msgstr "Annulla l'ultima esecuzione"
-
-#: classes/class-ispag-warranty-cleanup.php:352
-msgid "Proposed changes (%d)"
-msgstr "Modifiche proposte (%d)"
-
-#: classes/class-ispag-warranty-cleanup.php:359
-msgid "After"
-msgstr "Dopo"
-
-#: classes/class-ispag-warranty-cleanup.php:359
-msgid "Before"
-msgstr "Prima"
-
-#: classes/class-ispag-warranty-cleanup.php:359
-msgid "Where"
-msgstr "Dove"
-
-#: classes/class-ispag-warranty-cleanup.php:369
-msgid "Apply the checked changes"
-msgstr "Applica le modifiche selezionate"
-
-#: classes/class-ispag-warranty-cleanup.php:373
-msgid "Still mentions a warranty: check by hand (%d)"
-msgstr "Menziona ancora una garanzia: da verificare a mano (%d)"
-
-#: classes/class-ispag-warranty-cleanup.php:377
-msgid "Text after the changes above"
-msgstr "Testo dopo le modifiche qui sopra"
 
 #: classes/class-ispag-warranty-cleanup.php:41
 msgid "Clean up product texts"
 msgstr "Pulisci i testi dei prodotti"
+
+#: classes/class-ispag-warranty-cleanup.php:439
+msgid "Price list built pages"
+msgstr "Pagine costruite del listino prezzi"
+
+#: classes/class-ispag-warranty-cleanup.php:440
+msgid "Company address"
+msgstr "Indirizzo dell'azienda"
+
+#: classes/class-ispag-warranty-cleanup.php:445
+msgid "Name"
+msgstr "Nome"
+
+#: classes/class-ispag-warranty-cleanup.php:455
+msgid "Removes warranty durations (e.g. \"5-year warranty\") from product descriptions, in every language: only the general terms and conditions state the warranty, and they are not changed here. Also fixes known spelling mistakes and wording in product names and descriptions, in the saved price list pages and in the company address (S235JR, magnésium, émaillé, Champ-Paccot, SUIVI DES PROJETS, laine minérale), and removes the sentences that cite the Italian ministry. Article references are never changed. Nothing is saved until you click \"Apply the checked changes\"."
+msgstr "Rimuove le durate di garanzia (ad es. « garanzia 5 anni ») dalle descrizioni dei prodotti, in tutte le lingue: solo le condizioni generali di vendita indicano la garanzia, e qui non vengono modificate. Corregge anche errori e terminologia nei nomi e nelle descrizioni dei prodotti, nelle pagine salvate del listino prezzi e nell'indirizzo dell'azienda (S235JR, magnésium, émaillé, Champ-Paccot, SUIVI DES PROJETS, lana minerale) e rimuove le frasi che citano il ministero italiano. I riferimenti degli articoli non vengono mai modificati. Nulla viene salvato finché non si clicca su « Applica le modifiche selezionate »."
+
+#: classes/class-ispag-warranty-cleanup.php:458
+msgid "%1$d text(s) updated, %2$d skipped (changed in the meantime)."
+msgstr "%1$d testo/i aggiornato/i, %2$d ignorato/i (modificato/i nel frattempo)."
+
+#: classes/class-ispag-warranty-cleanup.php:461
+msgid "%1$d text(s) restored, %2$d skipped (changed in the meantime)."
+msgstr "%1$d testo/i ripristinato/i, %2$d ignorato/i (modificato/i nel frattempo)."
+
+#: classes/class-ispag-warranty-cleanup.php:469
+msgid "Last run: %1$s, %2$d text(s) changed."
+msgstr "Ultima esecuzione: %1$s, %2$d testo/i modificato/i."
+
+#: classes/class-ispag-warranty-cleanup.php:470
+msgid "Undo last run"
+msgstr "Annulla l'ultima esecuzione"
+
+#: classes/class-ispag-warranty-cleanup.php:474
+msgid "Proposed changes (%d)"
+msgstr "Modifiche proposte (%d)"
+
+#: classes/class-ispag-warranty-cleanup.php:481
+msgid "After"
+msgstr "Dopo"
+
+#: classes/class-ispag-warranty-cleanup.php:481
+msgid "Before"
+msgstr "Prima"
+
+#: classes/class-ispag-warranty-cleanup.php:481
+msgid "Where"
+msgstr "Dove"
+
+#: classes/class-ispag-warranty-cleanup.php:491
+msgid "Apply the checked changes"
+msgstr "Applica le modifiche selezionate"
+
+#: classes/class-ispag-warranty-cleanup.php:495
+msgid "Check by hand (%d)"
+msgstr "Da verificare a mano (%d)"
+
+#: classes/class-ispag-warranty-cleanup.php:496
+msgid "Still mentions a ministry"
+msgstr "Cita ancora un ministero"
+
+#: classes/class-ispag-warranty-cleanup.php:496
+msgid "Still mentions a warranty"
+msgstr "Menziona ancora una garanzia"
+
+#: classes/class-ispag-warranty-cleanup.php:497
+msgid "The text would be empty: not changed"
+msgstr "Il testo sarebbe vuoto: non modificato"
+
+#: classes/class-ispag-warranty-cleanup.php:501
+msgid "Text after the changes above"
+msgstr "Testo dopo le modifiche qui sopra"
 
 #: classes/helpers/ispag-translations-support.php:10
 msgid "Customer order"
@@ -5318,7 +5334,7 @@ msgstr "Corpo scaldante a flangia"
 
 #: classes/helpers/ispag-translations-support.php:137
 msgid "rockwool insulation with Stucco sheet metal coat"
-msgstr "isolamento in lana di roccia con mantello in lamiera Aluman"
+msgstr "isolamento in lana minerale con mantello in lamiera Aluman"
 
 #: classes/helpers/ispag-translations-support.php:138
 msgid "polyester fiber fleece with polystyrene jacket"
@@ -5398,7 +5414,7 @@ msgstr "senza mantello"
 
 #: classes/helpers/ispag-translations-support.php:157
 msgid "rockwool insulation"
-msgstr "isolamento in lana di roccia"
+msgstr "isolamento in lana minerale"
 
 #: classes/helpers/ispag-translations-support.php:18
 msgid "Drawing"
