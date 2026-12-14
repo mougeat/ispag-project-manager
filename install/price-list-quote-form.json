@@ -153,19 +153,19 @@
     "txt": {
      "fr": {
       "title": "Exécutions et accès",
-      "lines": "Soudure sur site : largeur de passage :|mm\nIsolation laine de roche / manteau Aluman\nIsolation Armaflex / manteau Aluman"
+      "lines": "Soudure sur site : largeur de passage :|mm\nIsolation laine minérale / manteau Aluman\nIsolation Armaflex / manteau Aluman"
      },
      "de": {
       "title": "Ausführungen und Zugang",
-      "lines": "Schweissen vor Ort: Durchgangsbreite:|mm\nIsolation Steinwolle / Aluman-Mantel\nIsolation Armaflex / Aluman-Mantel"
+      "lines": "Schweissen vor Ort: Durchgangsbreite:|mm\nIsolation Mineralwolle / Aluman-Mantel\nIsolation Armaflex / Aluman-Mantel"
      },
      "it": {
       "title": "Esecuzioni e accesso",
-      "lines": "Saldatura in loco: larghezza di passaggio:|mm\nIsolamento lana di roccia / mantello Aluman\nIsolamento Armaflex / mantello Aluman"
+      "lines": "Saldatura in loco: larghezza di passaggio:|mm\nIsolamento lana minerale / mantello Aluman\nIsolamento Armaflex / mantello Aluman"
      },
      "en": {
       "title": "Design and access",
-      "lines": "On-site welding: access width:|mm\nRock wool insulation / Aluman jacket\nArmaflex insulation / Aluman jacket"
+      "lines": "On-site welding: access width:|mm\nMineral wool insulation / Aluman jacket\nArmaflex insulation / Aluman jacket"
      }
     },
     "half": true

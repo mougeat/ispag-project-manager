@@ -5092,65 +5092,85 @@ msgstr "Comment les ajouter (2 minutes)"
 msgid "Create your <a href=\"%s\">application password</a> (name: iPhone) and copy it."
 msgstr "Créez votre <a href=\"%s\">mot de passe d'application</a> (nom : iPhone) et copiez-le."
 
-#: classes/class-ispag-warranty-cleanup.php:268
+#: classes/class-ispag-warranty-cleanup.php:384
 msgid "You do not have permission to do this."
 msgstr "Vous n'avez pas le droit de faire cela."
-
-#: classes/class-ispag-warranty-cleanup.php:322
-msgid "Name"
-msgstr "Nom"
-
-#: classes/class-ispag-warranty-cleanup.php:333
-msgid "Removes warranty durations (e.g. \"5-year warranty\") from product descriptions, in every language: only the general terms and conditions state the warranty, and they are not changed here. Also fixes known spelling mistakes in names and descriptions (S235JR, magnésium, émaillé). Article references are never changed. Nothing is saved until you click \"Apply the checked changes\"."
-msgstr "Retire les durées de garantie (p. ex. « Garantie 5 ans ») des descriptions produits, dans toutes les langues : seules les conditions générales de vente indiquent la garantie, et elles ne sont pas modifiées ici. Corrige aussi les fautes connues dans les noms et les descriptions (S235JR, magnésium, émaillé). Les références d'article ne sont jamais modifiées. Rien n'est enregistré tant que vous n'avez pas cliqué sur « Appliquer les modifications cochées »."
-
-#: classes/class-ispag-warranty-cleanup.php:336
-msgid "%1$d text(s) updated, %2$d skipped (changed in the meantime)."
-msgstr "%1$d texte(s) mis à jour, %2$d ignoré(s) (modifié(s) entre-temps)."
-
-#: classes/class-ispag-warranty-cleanup.php:339
-msgid "%1$d text(s) restored, %2$d skipped (changed in the meantime)."
-msgstr "%1$d texte(s) rétabli(s), %2$d ignoré(s) (modifié(s) entre-temps)."
-
-#: classes/class-ispag-warranty-cleanup.php:347
-msgid "Last run: %1$s, %2$d text(s) changed."
-msgstr "Dernier passage : %1$s, %2$d texte(s) modifié(s)."
-
-#: classes/class-ispag-warranty-cleanup.php:348
-msgid "Undo last run"
-msgstr "Annuler le dernier passage"
-
-#: classes/class-ispag-warranty-cleanup.php:352
-msgid "Proposed changes (%d)"
-msgstr "Modifications proposées (%d)"
-
-#: classes/class-ispag-warranty-cleanup.php:359
-msgid "After"
-msgstr "Après"
-
-#: classes/class-ispag-warranty-cleanup.php:359
-msgid "Before"
-msgstr "Avant"
-
-#: classes/class-ispag-warranty-cleanup.php:359
-msgid "Where"
-msgstr "Où"
-
-#: classes/class-ispag-warranty-cleanup.php:369
-msgid "Apply the checked changes"
-msgstr "Appliquer les modifications cochées"
-
-#: classes/class-ispag-warranty-cleanup.php:373
-msgid "Still mentions a warranty: check by hand (%d)"
-msgstr "Parle encore de garantie : à vérifier à la main (%d)"
-
-#: classes/class-ispag-warranty-cleanup.php:377
-msgid "Text after the changes above"
-msgstr "Texte après les modifications ci-dessus"
 
 #: classes/class-ispag-warranty-cleanup.php:41
 msgid "Clean up product texts"
 msgstr "Nettoyer les textes produits"
+
+#: classes/class-ispag-warranty-cleanup.php:439
+msgid "Price list built pages"
+msgstr "Pages construites de la liste de prix"
+
+#: classes/class-ispag-warranty-cleanup.php:440
+msgid "Company address"
+msgstr "Adresse de l'entreprise"
+
+#: classes/class-ispag-warranty-cleanup.php:445
+msgid "Name"
+msgstr "Nom"
+
+#: classes/class-ispag-warranty-cleanup.php:455
+msgid "Removes warranty durations (e.g. \"5-year warranty\") from product descriptions, in every language: only the general terms and conditions state the warranty, and they are not changed here. Also fixes known spelling mistakes and wording in product names and descriptions, in the saved price list pages and in the company address (S235JR, magnésium, émaillé, Champ-Paccot, SUIVI DES PROJETS, laine minérale), and removes the sentences that cite the Italian ministry. Article references are never changed. Nothing is saved until you click \"Apply the checked changes\"."
+msgstr "Retire les durées de garantie (p. ex. « Garantie 5 ans ») des descriptions produits, dans toutes les langues : seules les conditions générales de vente indiquent la garantie, et elles ne sont pas modifiées ici. Corrige aussi les fautes et la terminologie dans les noms et descriptions des produits, dans les pages enregistrées de la liste de prix et dans l'adresse de l'entreprise (S235JR, magnésium, émaillé, Champ-Paccot, SUIVI DES PROJETS, laine minérale), et retire les phrases qui citent le ministère italien. Les références d'article ne sont jamais modifiées. Rien n'est enregistré tant que vous n'avez pas cliqué sur « Appliquer les modifications cochées »."
+
+#: classes/class-ispag-warranty-cleanup.php:458
+msgid "%1$d text(s) updated, %2$d skipped (changed in the meantime)."
+msgstr "%1$d texte(s) mis à jour, %2$d ignoré(s) (modifié(s) entre-temps)."
+
+#: classes/class-ispag-warranty-cleanup.php:461
+msgid "%1$d text(s) restored, %2$d skipped (changed in the meantime)."
+msgstr "%1$d texte(s) rétabli(s), %2$d ignoré(s) (modifié(s) entre-temps)."
+
+#: classes/class-ispag-warranty-cleanup.php:469
+msgid "Last run: %1$s, %2$d text(s) changed."
+msgstr "Dernier passage : %1$s, %2$d texte(s) modifié(s)."
+
+#: classes/class-ispag-warranty-cleanup.php:470
+msgid "Undo last run"
+msgstr "Annuler le dernier passage"
+
+#: classes/class-ispag-warranty-cleanup.php:474
+msgid "Proposed changes (%d)"
+msgstr "Modifications proposées (%d)"
+
+#: classes/class-ispag-warranty-cleanup.php:481
+msgid "After"
+msgstr "Après"
+
+#: classes/class-ispag-warranty-cleanup.php:481
+msgid "Before"
+msgstr "Avant"
+
+#: classes/class-ispag-warranty-cleanup.php:481
+msgid "Where"
+msgstr "Où"
+
+#: classes/class-ispag-warranty-cleanup.php:491
+msgid "Apply the checked changes"
+msgstr "Appliquer les modifications cochées"
+
+#: classes/class-ispag-warranty-cleanup.php:495
+msgid "Check by hand (%d)"
+msgstr "À vérifier à la main (%d)"
+
+#: classes/class-ispag-warranty-cleanup.php:496
+msgid "Still mentions a ministry"
+msgstr "Cite encore un ministère"
+
+#: classes/class-ispag-warranty-cleanup.php:496
+msgid "Still mentions a warranty"
+msgstr "Parle encore de garantie"
+
+#: classes/class-ispag-warranty-cleanup.php:497
+msgid "The text would be empty: not changed"
+msgstr "Le texte serait vide : non modifié"
+
+#: classes/class-ispag-warranty-cleanup.php:501
+msgid "Text after the changes above"
+msgstr "Texte après les modifications ci-dessus"
 
 #: classes/helpers/ispag-translations-support.php:10
 msgid "Customer order"
@@ -5298,7 +5318,7 @@ msgstr "Corps de chauffe à bride"
 
 #: classes/helpers/ispag-translations-support.php:137
 msgid "rockwool insulation with Stucco sheet metal coat"
-msgstr "isolation en laine de roche avec manteau en tôle Aluman"
+msgstr "isolation en laine minérale avec manteau en tôle Aluman"
 
 #: classes/helpers/ispag-translations-support.php:138
 msgid "polyester fiber fleece with polystyrene jacket"
@@ -5378,7 +5398,7 @@ msgstr "sans manteau"
 
 #: classes/helpers/ispag-translations-support.php:157
 msgid "rockwool insulation"
-msgstr "isolation en laine de roche"
+msgstr "isolation en laine minérale"
 
 #: classes/helpers/ispag-translations-support.php:18
 msgid "Drawing"
