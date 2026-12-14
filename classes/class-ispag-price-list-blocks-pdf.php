@@ -98,7 +98,8 @@ trait ISPAG_Price_List_Blocks_PDF {
         // 1. encadrés côte à côte
         for ($k = count($items) - 1; $k > 0 && $this->items_height($items) > $avail; $k--) {
             if (count($items[$k]) === 1 && count($items[$k - 1]) === 1 && in_array($items[$k][0]['kind'], self::HALF_KINDS, true) && in_array($items[$k - 1][0]['kind'], self::HALF_KINDS, true)
-                && $this->block_frac($items[$k][0]) >= 1 && $this->block_frac($items[$k - 1][0]) >= 1) {
+                && $this->block_frac($items[$k][0]) >= 1 && $this->block_frac($items[$k - 1][0]) >= 1
+                && !$this->multi_col($items[$k][0]) && !$this->multi_col($items[$k - 1][0])) {
                 array_splice($items, $k - 1, 2, [[['w' => 2] + $items[$k - 1][0], ['w' => 2] + $items[$k][0]]]);
                 $k--;
             }
@@ -112,6 +113,11 @@ trait ISPAG_Price_List_Blocks_PDF {
         // 3. page resserrée
         if ($over > 0) $this->blocks_tight = true;
         return $items;
+    }
+
+    /** Champs sur plusieurs colonnes : jamais mis côte à côte automatiquement (libellés coupés). */
+    protected function multi_col(array $b) {
+        return $b['kind'] === 'fields' && (int) ($b['n'] ?? 1) >= 2;
     }
 
     protected function items_height(array $items) {

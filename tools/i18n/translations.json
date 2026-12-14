@@ -53548,5 +53548,14 @@
     "fr": "mois",
     "de": "Monate",
     "it": "mesi"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "the plate heat exchanger pages (2 pages, photos to choose)",
+    "msgid_plural": "",
+    "fr": "les pages échangeurs à plaques (2 pages, photos à choisir)",
+    "de": "die Seiten Plattenwärmetauscher (2 Seiten, Fotos auszuwählen)",
+    "it": "le pagine scambiatori a piastre (2 pagine, foto da scegliere)"
   }
 ]

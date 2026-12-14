@@ -235,6 +235,15 @@ class ISPAG_Price_List_Chapter_Pages {
         return self::seed_file('price-list-presentation-page.json');
     }
 
+    /**
+     * Pages de départ « échangeurs à plaques » (proposition validée par Cyril le 14.12.2026) : présentation (titre, deux gammes en tableau,
+     * quatre services) et formulaire de demande de calcul. Textes du V02 resserrés ; DE, IT et EN traduits par Claude (à relire).
+     * Photos à choisir dans l'outil (gamme, échangeur brasé, échangeur vissé). Fichier install/price-list-exchanger-pages.json.
+     */
+    public static function seed_exchangers() {
+        return self::seed_file('price-list-exchanger-pages.json');
+    }
+
     private static function seed_file($name) {
         $file = dirname(__DIR__) . '/install/' . $name;
         $list = is_readable($file) ? json_decode((string) file_get_contents($file), true) : null;
@@ -307,6 +316,7 @@ class ISPAG_Price_List_Chapter_Pages {
             'quote_form'   => [__('the offer request form (1 page)', 'creation-reservoir'), 'seed_quote_form'],
             'presentation' => [__('the ISPAG presentation page (1 page)', 'creation-reservoir'), 'seed_presentation'],
             'start_page'   => [__('the "By your side" page with the map of sites (1 page)', 'creation-reservoir'), 'seed_start_page'],
+            'exchangers'   => [__('the plate heat exchanger pages (2 pages, photos to choose)', 'creation-reservoir'), 'seed_exchangers'],
         ];
     }
 
