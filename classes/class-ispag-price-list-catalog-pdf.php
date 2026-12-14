@@ -34,7 +34,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             'cap_other' => 'Ce tableau donne les combinaisons les plus économiques. D\'autres dimensions et configurations sont disponibles sur demande.',
             'title' => 'Liste de prix', 'valid' => 'Prix valables dès le %s', 'excl' => 'Prix en %s, hors TVA', 'toc' => 'Sommaire', 'page' => 'Page',
             'article' => 'Article', 'short' => 'Réf.', 'price' => 'Prix [%s]', 'volume' => 'Volume [l]', 'erp' => 'ErP', 'exchanger' => 'Surface [m²]', 'pressure' => 'Pression [bar]',
-            'power' => 'Puissance [kW]', 'immersion' => 'Immersion [mm]', 'exchanger_note' => 'Surface d\'échange : serpentin haut / serpentin bas.', 'accessories' => 'Accessoires', 'for' => 'Pour',
+            'power' => 'Puissance [kW]', 'immersion' => 'Immersion [mm]', 'exchanger_note' => 'Surface d\'échange : serpentin haut / serpentin bas.', 'erp_note' => 'ERP : classe d\'efficacité énergétique (directive ErP 2009/125/CE) ; « - » : au-delà de 2000 litres, pas de classe.', 'accessories' => 'Accessoires', 'for' => 'Pour',
             'material' => ['v4a' => 'Inox', 'v2a' => 'Inox 304', 'enamel' => 'Émaillé', 's235jr' => 'Acier', '' => 'Autres'],
             // Ligne « Matériau » des données techniques (désignation complète, d'après le badge matière du type)
             'material_full' => ['v4a' => 'Inox AISI 316L (1.4404)', 'v2a' => 'Inox AISI 304 (1.4301)', 'enamel' => 'Acier émaillé', 's235jr' => 'Acier S235JR'],
@@ -67,7 +67,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
             'cap_other' => 'Diese Tabelle zeigt die wirtschaftlichsten Kombinationen. Weitere Abmessungen und Ausführungen sind auf Anfrage erhältlich.',
             'title' => 'Preisliste', 'valid' => 'Preise gültig ab %s', 'excl' => 'Preise in %s, exkl. MwSt.', 'toc' => 'Inhalt', 'page' => 'Seite',
             'article' => 'Artikel', 'short' => 'Ref.', 'price' => 'Preis [%s]', 'volume' => 'Volumen [l]', 'erp' => 'ErP', 'exchanger' => 'Fläche [m²]', 'pressure' => 'Druck [bar]',
-            'power' => 'Leistung [kW]', 'immersion' => 'Eintauchtiefe [mm]', 'exchanger_note' => 'Wärmetauscherfläche: oberer / unterer Register.', 'accessories' => 'Zubehör', 'for' => 'Für',
+            'power' => 'Leistung [kW]', 'immersion' => 'Eintauchtiefe [mm]', 'exchanger_note' => 'Wärmetauscherfläche: oberer / unterer Register.', 'erp_note' => 'ERP: Energieeffizienzklasse (ErP-Richtlinie 2009/125/EG); « - »: über 2000 Liter keine Klasse.', 'accessories' => 'Zubehör', 'for' => 'Für',
             'material' => ['v4a' => 'Edelstahl', 'v2a' => 'Edelstahl 304', 'enamel' => 'Emailliert', 's235jr' => 'Stahl', '' => 'Andere'],
             'material_full' => ['v4a' => 'Edelstahl AISI 316L (1.4404)', 'v2a' => 'Edelstahl AISI 304 (1.4301)', 'enamel' => 'Stahl emailliert', 's235jr' => 'Stahl S235JR'],
             'notes_title' => ['TECHNISCHE', 'NOTIZEN'], 'notes_online' => 'ONLINE-KONFIGURATOR', 'notes_text' => 'Pläne und technische Datenblätter auf',
@@ -2306,6 +2306,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->SetTextColor(...self::MID);
         $this->SetFont(self::FONT, '', self::FS_SMALL);
         if ($has_both) $this->Cell(0, 5, $this->cleanStr($this->t('exchanger_note')), 0, 1, 'L');
+        $this->erp_note($columns);
         $this->SetTextColor(0);
         $this->Ln(3);
     }
@@ -2343,6 +2344,15 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
      */
     /** Tableaux d'accessoires en présentation sobre : lignes et en-tête plus bas pour tenir toutes les familles sur une page. */
     protected $compact_table = false;
+
+    /** La légende de la colonne ERP est imprimée une seule fois, sous le premier tableau qui a cette colonne (relecture 14.12.2026, G8). */
+    protected $erp_note_done = false;
+
+    protected function erp_note(array $columns) {
+        if ($this->erp_note_done || !in_array('erp', $columns, true)) return;
+        $this->erp_note_done = true;
+        $this->Cell(0, 5, $this->cleanStr($this->t('erp_note')), 0, 1, 'L');
+    }
 
     protected function article_table_clean(array $columns, array $rows, $indent, array $tech) {
         $tw = $this->usable_width() - $indent;
@@ -2469,6 +2479,7 @@ class ISPAG_Price_List_Catalog_PDF extends ISPAG_Price_List_PDF {
         $this->SetTextColor(...self::MID);
         $this->SetFont(self::FONT, '', self::FS_SMALL);
         if ($has_both) $this->Cell(0, 5, $this->cleanStr($this->t('exchanger_note')), 0, 1, 'L');
+        $this->erp_note($columns);
         $this->SetTextColor(0);
         $this->Ln($this->compact_table ? 1 : 5);
     }
