@@ -54133,5 +54133,14 @@
     "fr": "Livré en %d tronçons séparés, soudés sur place",
     "de": "Lieferung in %d separaten Schüssen, vor Ort verschweißt",
     "it": "Fornito in %d sezioni separate, saldate in loco"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Exchanger shipped separately, to be welded on site",
+    "msgid_plural": "",
+    "fr": "Échangeur livré séparément, à souder sur place",
+    "de": "Wärmetauscher separat geliefert, vor Ort zu verschweißen",
+    "it": "Scambiatore fornito separatamente, da saldare in loco"
   }
 ]
