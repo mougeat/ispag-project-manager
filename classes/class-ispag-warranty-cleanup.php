@@ -145,7 +145,52 @@ class ISPAG_Warranty_Cleanup {
             ['fr', '/(?<!\p{L})emaill(?=(?:é|ée|és|ées|age|ages)(?!\p{L}))/u', 'émaill'],
             // Accord vu dans les textes des soudures sur place : « Réalisation d'une soudures »
             ['fr', '/(?<!\p{L})(d[\'’]une|une) soudures(?!\p{L})/u', '$1 soudure'],
+            // Réponses de Cyril (14.12.2026) à la relecture : adresse « Champ-Paccot » partout (pas « Champs-paccot »)
+            ['*', '/(?<!\p{L})Champs?\s*-?\s*[Pp]accot(?!\p{L})/u', 'Champ-Paccot'],
+            // « SUIVIS DES PROJETS » → « SUIVI DES PROJETS » (R15)
+            ['fr', '/(?<!\p{L})SUIVIS(?= DES PROJETS(?!\p{L}))/u', 'SUIVI'],
+            ['fr', '/(?<!\p{L})([Ss])uivis(?= des projets(?!\p{L}))/u', '$1uivi'],
+            // Un seul terme : « laine minérale » (R22), et ses équivalents
+            ['fr', '/(?<!\p{L})LAINE DE ROCHE(?!\p{L})/u', 'LAINE MINÉRALE'],
+            ['fr', '/(?<!\p{L})([Ll])aine de roche(?!\p{L})/u', '$1aine minérale'],
+            ['de', '/(?<!\p{L})Steinwoll(?=\p{L})/u', 'Mineralwoll'],
+            ['de', '/(?<!\p{L})steinwoll(?=\p{L})/u', 'mineralwoll'],
+            ['it', '/(?<!\p{L})([Ll])ana di roccia(?!\p{L})/u', '$1ana minerale'],
+            ['en', '/(?<!\p{L})Rock ?wool(?!\p{L})/u', 'Mineral wool'],
+            ['en', '/(?<!\p{L})rock ?wool(?!\p{L})/u', 'mineral wool'],
         ];
+    }
+
+    /** Le texte cite-t-il un ministère (FR, IT, DE, EN) ? */
+    public static function mentions_ministry(string $text): bool {
+        return (bool) preg_match('/minist[eèé]r|ministero|ministerium|ministry/iu', $text);
+    }
+
+    /**
+     * Retire les phrases qui citent le ministère italien (Cyril, 14.12.2026 : « on enlève les mentions du ministère italien »).
+     * La phrase entière part (de la ponctuation précédente à la ponctuation suivante), une ligne vidée part aussi. Les retours à la ligne
+     * et les <br /> des descriptions d'articles servent de séparateurs.
+     * @return array{text:string, removed:string[]}
+     */
+    public static function strip_ministry(string $text): array {
+        if (!self::mentions_ministry($text)) return ['text' => $text, 'removed' => []];
+        $removed = [];
+        $parts = preg_split('/(\R|<br\s*\/?>)/iu', $text, -1, PREG_SPLIT_DELIM_CAPTURE);
+        $out = '';
+        for ($i = 0; $i < count($parts); $i += 2) {
+            $line = $parts[$i];
+            $delim = $parts[$i + 1] ?? '';
+            if (self::mentions_ministry($line)) {
+                $keep = [];
+                foreach (preg_split('/(?<=[.!?])\s+/u', $line) as $sentence) {
+                    if (self::mentions_ministry($sentence)) $removed[] = trim($sentence); else $keep[] = $sentence;
+                }
+                $line = implode(' ', $keep);
+                if (trim($line) === '') continue;   // ligne vidée : elle part avec son séparateur
+            }
+            $out .= $line . $delim;
+        }
+        return ['text' => rtrim($out), 'removed' => $removed];
     }
 
     /**
@@ -178,6 +223,44 @@ class ISPAG_Warranty_Cleanup {
     /** Colonnes JSON langue => texte (traductions saisies dans les tables de référence). */
     const I18N_FIELDS = ['description_i18n', 'type_i18n'];
 
+    /** Options parcourues : pages en blocs et pages construites de la liste de prix, adresse de l'entreprise (réglages). */
+    const OPTIONS = ['ispag_pl_chapter_pages', 'ispag_pl_built_pages', 'wpcb_companyAdress', 'wpcb_companyCity'];
+
+    /** Clés de texte des pages qui sont des titres (corrections d'orthographe seulement, jamais de phrase retirée). */
+    const TITLE_KEYS = ['title', 'accent', 'subtitle', 'head', 'c1_title', 'c2_title', 'c3_title', 's_title', 'c_title', 't1_title', 't2_title', 't3_title', 'link', 'sites'];
+
+    /** Lit une valeur au bout d'un chemin de clés ; null si absent. */
+    private static function dig($data, array $path) {
+        foreach ($path as $k) {
+            if (!is_array($data) || !array_key_exists($k, $data)) return null;
+            $data = $data[$k];
+        }
+        return $data;
+    }
+
+    /** Textes d'une option : [[chemin, langue, nom affiché], …]. Pages en blocs : [i]['blocks'][j]['txt'][langue][clé] ; pages construites : [i][langue][clé]. */
+    private static function option_texts(string $option, $value): array {
+        $out = [];
+        if (is_string($value)) return [[[], 'fr', $option]];
+        if (!is_array($value)) return [];
+        $langs = ['fr', 'de', 'it', 'en'];
+        foreach ($value as $i => $page) {
+            if (!is_array($page)) continue;
+            if ($option === 'ispag_pl_chapter_pages') {
+                foreach ((array) ($page['blocks'] ?? []) as $j => $b) {
+                    foreach ((array) ($b['txt'] ?? []) as $l => $keys) {
+                        foreach ((array) $keys as $k => $v) if (is_string($v)) $out[] = [[$i, 'blocks', $j, 'txt', $l, $k], (string) $l, (string) $k];
+                    }
+                }
+            } else {
+                foreach ($langs as $l) {
+                    foreach ((array) ($page[$l] ?? []) as $k => $v) if (is_string($v)) $out[] = [[$i, $l, $k], $l, (string) $k];
+                }
+            }
+        }
+        return $out;
+    }
+
     /**
      * Toutes les modifications proposées, et les textes qui parlent encore de garantie sans mention reconnue.
      * Chaque entrée : key (identifiant stable), source, id, name, field, lang, before, after, removed (garantie), fixes (orthographe).
@@ -187,25 +270,32 @@ class ISPAG_Warranty_Cleanup {
         global $wpdb;
         $changes = [];
         $manual  = [];
-        // $warranty : retirer aussi les mentions de garantie (descriptions seulement, pas les noms)
-        $add = function ($source, $id, $name, $field, $lang, $before, $warranty) use (&$changes, &$manual) {
+        // $mode : 'name' (orthographe seulement), 'text' (+ phrases du ministère), 'description' (+ mentions de garantie)
+        $add = function ($source, $id, $name, $field, $lang, $before, $mode, array $path = []) use (&$changes, &$manual) {
             $before = (string) $before;
-            if ($before === '') return;
-            $entry = ['key' => $source . ':' . $id . ':' . $field . ':' . $lang, 'source' => $source, 'id' => (int) $id, 'name' => (string) $name,
-                      'field' => $field, 'lang' => $lang, 'before' => $before, 'after' => $before, 'removed' => [], 'fixes' => []];
+            if (trim($before) === '') return;
+            $entry = ['key' => $source . ':' . $id . ':' . $field . ':' . $lang . ($path ? ':' . implode('.', $path) : ''), 'source' => $source, 'id' => (int) $id,
+                      'name' => (string) $name, 'field' => $field, 'lang' => $lang, 'path' => $path, 'before' => $before, 'after' => $before,
+                      'removed' => [], 'fixes' => [], 'reason' => ''];
             $text = $before;
-            if ($warranty) {
+            if ($mode === 'description') {
                 $r = self::strip($text);
-                // Un texte qui serait vidé entièrement (« Isolation garantie 5 ans » seul) n'est pas modifié : il va dans la liste à revoir à la main
-                if ($r['removed'] && trim($r['text']) === '') { $manual[] = $entry; return; }
                 $text = $r['text'];
                 $entry['removed'] = $r['removed'];
             }
+            if ($mode !== 'name') {
+                $r = self::strip_ministry($text);
+                $text = $r['text'];
+                $entry['removed'] = array_merge($entry['removed'], $r['removed']);
+            }
+            // Un texte qui serait vidé entièrement (« Isolation garantie 5 ans » seul) n'est pas modifié : il va dans la liste à revoir à la main
+            if ($entry['removed'] && trim($text) === '') { $entry['reason'] = 'empty'; $manual[] = $entry; return; }
             $s = self::fix_spelling($text, $lang === '' ? 'fr' : $lang);   // articles standard : saisis en français
             $entry['after'] = $s['text'];
             $entry['fixes'] = $s['fixes'];
             if ($entry['after'] !== $before) $changes[] = $entry;
-            if ($warranty && self::mentions_warranty($entry['after'])) $manual[] = $entry;
+            if ($mode === 'description' && self::mentions_warranty($entry['after'])) { $entry['reason'] = 'warranty'; $manual[] = $entry; }
+            elseif (self::mentions_ministry($entry['after'])) { $entry['reason'] = 'ministry'; $manual[] = $entry; }
         };
         $i18n = function ($raw) {
             $map = json_decode((string) $raw, true);
@@ -220,11 +310,11 @@ class ISPAG_Warranty_Cleanup {
             foreach ($rows as $r) {
                 // Le nom de base (colonne « type ») n'est pas corrigé : c'est aussi la clé des traductions gettext
                 if ($has_name) {
-                    foreach ($i18n($r->type_i18n ?? '') as $lang => $txt) $add('type', $r->Id, $r->type, 'type_i18n', (string) $lang, $txt, false);
+                    foreach ($i18n($r->type_i18n ?? '') as $lang => $txt) $add('type', $r->Id, $r->type, 'type_i18n', (string) $lang, $txt, 'name');
                 }
-                $add('type', $r->Id, $r->type, 'description', 'en', $r->description, true);
+                $add('type', $r->Id, $r->type, 'description', 'en', $r->description, 'description');
                 if ($has_desc) {
-                    foreach ($i18n($r->description_i18n ?? '') as $lang => $txt) $add('type', $r->Id, $r->type, 'description_i18n', (string) $lang, $txt, true);
+                    foreach ($i18n($r->description_i18n ?? '') as $lang => $txt) $add('type', $r->Id, $r->type, 'description_i18n', (string) $lang, $txt, 'description');
                 }
             }
         }
@@ -234,8 +324,19 @@ class ISPAG_Warranty_Cleanup {
             $rows = (array) $wpdb->get_results("SELECT Id, ref_article_ispag, TitreArticle, description_ispag FROM `{$articles}` ORDER BY Id ASC");
             foreach ($rows as $r) {
                 $name = trim((string) $r->ref_article_ispag . ' ' . (string) $r->TitreArticle);
-                $add('article', $r->Id, $name, 'TitreArticle', '', $r->TitreArticle, false);
-                $add('article', $r->Id, $name, 'description_ispag', '', $r->description_ispag, true);
+                $add('article', $r->Id, $name, 'TitreArticle', '', $r->TitreArticle, 'name');
+                $add('article', $r->Id, $name, 'description_ispag', '', $r->description_ispag, 'description');
+            }
+        }
+
+        // Pages de la liste de prix (enregistrées) et adresse de l'entreprise. Les pages de départ non enregistrées viennent des fichiers
+        // install/*.json, corrigés dans le code. Les CGV (PDF fixe) ne sont pas ici.
+        foreach (self::OPTIONS as $opt) {
+            $val = get_option($opt, null);
+            foreach (self::option_texts($opt, $val) as [$path, $lang, $key]) {
+                $txt = $path ? self::dig($val, $path) : $val;
+                $mode = (in_array($key, self::TITLE_KEYS, true) || !$path) ? 'name' : 'text';
+                $add('option', $path ? (int) $path[0] : 0, $opt . ($path ? ' · ' . $key : ''), $opt, $lang, $txt, $mode, $path);
             }
         }
         return ['changes' => $changes, 'manual' => $manual];
@@ -250,6 +351,21 @@ class ISPAG_Warranty_Cleanup {
         $tables  = ['type' => 'achats_type_prestations', 'article' => 'achats_articles'];
         $source = (string) ($c['source'] ?? '');
         $field  = (string) ($c['field'] ?? '');
+        if ($source === 'option') {
+            if (!in_array($field, self::OPTIONS, true)) return false;
+            $path = array_values((array) ($c['path'] ?? []));
+            $val = get_option($field, null);
+            if (!$path) {
+                if (!is_string($val) || $val !== $expected_before) return false;
+                return update_option($field, $value);
+            }
+            if (!is_array($val) || self::dig($val, $path) !== $expected_before) return false;
+            $ref = &$val;
+            foreach ($path as $k) $ref = &$ref[$k];
+            $ref = $value;
+            unset($ref);
+            return update_option($field, $val, false);
+        }
         if (!isset($allowed[$source]) || !in_array($field, $allowed[$source], true)) return false;
         $table = self::t($tables[$source]);
         $cur = $wpdb->get_var($wpdb->prepare("SELECT `{$field}` FROM `{$table}` WHERE Id = %d", $c['id']));
@@ -274,7 +390,7 @@ class ISPAG_Warranty_Cleanup {
         foreach ($scan['changes'] as $c) {
             if (!isset($selected[$c['key']])) continue;
             if (self::write($c, $c['before'], $c['after'])) {
-                $backup[] = ['source' => $c['source'], 'id' => $c['id'], 'field' => $c['field'], 'lang' => $c['lang'], 'before' => $c['before'], 'after' => $c['after']];
+                $backup[] = ['source' => $c['source'], 'id' => $c['id'], 'field' => $c['field'], 'lang' => $c['lang'], 'path' => $c['path'], 'before' => $c['before'], 'after' => $c['after']];
                 $done++;
             } else {
                 $skipped++;
@@ -318,9 +434,15 @@ class ISPAG_Warranty_Cleanup {
     }
 
     private static function label(array $c): string {
+        $lang = $c['lang'] !== '' ? strtoupper($c['lang']) : '';
+        if ($c['source'] === 'option') {
+            $names = ['ispag_pl_chapter_pages' => __('Price list pages', 'creation-reservoir'), 'ispag_pl_built_pages' => __('Price list built pages', 'creation-reservoir'),
+                      'wpcb_companyAdress' => __('Company address', 'creation-reservoir'), 'wpcb_companyCity' => __('Company address', 'creation-reservoir')];
+            $src = $names[$c['field']] ?? $c['field'];
+            return $src . (!empty($c['path']) ? ' #' . ((int) $c['id'] + 1) . ($lang !== '' ? ' · ' . $lang : '') : '');
+        }
         $src = $c['source'] === 'type' ? __('Article type', 'creation-reservoir') : __('Standard article', 'creation-reservoir');
         $what = in_array($c['field'], ['type_i18n', 'TitreArticle'], true) ? __('Name', 'creation-reservoir') : __('Description', 'creation-reservoir');
-        $lang = $c['lang'] !== '' ? strtoupper($c['lang']) : '';
         return $src . ' #' . $c['id'] . ' · ' . $what . ($lang !== '' ? ' · ' . $lang : '');
     }
 
@@ -330,7 +452,7 @@ class ISPAG_Warranty_Cleanup {
         $red   = 'background:#fde2e2;text-decoration:line-through';
         $green = 'background:#dcfce7';
         echo '<div class="wrap"><h1>' . esc_html__('Clean up product texts', 'creation-reservoir') . '</h1>';
-        echo '<p>' . esc_html__('Removes warranty durations (e.g. "5-year warranty") from product descriptions, in every language: only the general terms and conditions state the warranty, and they are not changed here. Also fixes known spelling mistakes in names and descriptions (S235JR, magnésium, émaillé). Article references are never changed. Nothing is saved until you click "Apply the checked changes".', 'creation-reservoir') . '</p>';
+        echo '<p>' . esc_html__('Removes warranty durations (e.g. "5-year warranty") from product descriptions, in every language: only the general terms and conditions state the warranty, and they are not changed here. Also fixes known spelling mistakes and wording in product names and descriptions, in the saved price list pages and in the company address (S235JR, magnésium, émaillé, Champ-Paccot, SUIVI DES PROJETS, laine minérale), and removes the sentences that cite the Italian ministry. Article references are never changed. Nothing is saved until you click "Apply the checked changes".', 'creation-reservoir') . '</p>';
 
         if (isset($_GET['done'])) {
             echo '<div class="notice notice-success"><p>' . esc_html(sprintf(__('%1$d text(s) updated, %2$d skipped (changed in the meantime).', 'creation-reservoir'), (int) $_GET['done'], (int) ($_GET['skipped'] ?? 0))) . '</p></div>';
@@ -370,13 +492,15 @@ class ISPAG_Warranty_Cleanup {
             echo '</form>';
         }
 
-        echo '<h2>' . esc_html(sprintf(__('Still mentions a warranty: check by hand (%d)', 'creation-reservoir'), count($scan['manual']))) . '</h2>';
+        echo '<h2>' . esc_html(sprintf(__('Check by hand (%d)', 'creation-reservoir'), count($scan['manual']))) . '</h2>';
+        $reasons = ['warranty' => __('Still mentions a warranty', 'creation-reservoir'), 'ministry' => __('Still mentions a ministry', 'creation-reservoir'),
+                    'empty' => __('The text would be empty: not changed', 'creation-reservoir')];
         if (!$scan['manual']) {
             echo '<p>' . esc_html__('None.', 'creation-reservoir') . '</p>';
         } else {
             echo '<table class="widefat striped"><thead><tr><th style="width:220px">' . esc_html__('Where', 'creation-reservoir') . '</th><th>' . esc_html__('Text after the changes above', 'creation-reservoir') . '</th></tr></thead><tbody>';
             foreach ($scan['manual'] as $c) {
-                echo '<tr><td><strong>' . esc_html(self::label($c)) . '</strong><br>' . esc_html($c['name']) . '</td><td>' . nl2br(esc_html($c['after'])) . '</td></tr>';
+                echo '<tr><td><strong>' . esc_html(self::label($c)) . '</strong><br>' . esc_html($c['name']) . '<br><em>' . esc_html($reasons[$c['reason']] ?? '') . '</em></td><td>' . nl2br(esc_html($c['after'])) . '</td></tr>';
             }
             echo '</tbody></table>';
         }

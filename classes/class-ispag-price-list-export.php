@@ -4,7 +4,7 @@ defined('ABSPATH') || exit;
 /**
  * Listes de prix de vente en PDF (ISPAG Settings → Price lists).
  *
- *  - Isolations (articles standards de type 2) : un tableau par produit (laine de roche, Armaflex…),
+ *  - Isolations (articles standards de type 2) : un tableau par produit (laine minérale, Armaflex…),
  *    litres × épaisseur, pour les cuves de hauteur < 2500 mm et de 2501 à 4500 mm.
  *  - Soudures sur place (type 3) : diamètre × matière × nombre de soudures.
  *
@@ -37,7 +37,7 @@ class ISPAG_Price_List_Export {
     /** Section « Price lists » de la page ISPAG Settings (formulaires GET indépendants du formulaire de réglages). */
     public static function render_section() {
         $kinds = [
-            'insulation' => ['Insulation price list', 'Rock wool and Armaflex insulation (article type 2): one table per product, litres × thickness, for tanks lower than 2500 mm and from 2501 to 4500 mm.'],
+            'insulation' => ['Insulation price list', 'Mineral wool and Armaflex insulation (article type 2): one table per product, litres × thickness, for tanks lower than 2500 mm and from 2501 to 4500 mm.'],
             'welding'    => ['On-site welding price list', 'On-site welding of tanks (article type 3): diameter × material × number of welds.'],
         ];
         echo '<h2>Price lists (PDF)</h2>';
@@ -286,9 +286,9 @@ class ISPAG_Price_List_Export {
         return preg_match('/(\d+)\s*mm/i', $clean, $m) ? (int) $m[1] : 0;
     }
 
-    /** Nom de l'isolant (« Laine de roche », « Armaflex »…) : mots-clés du libellé, sinon liste de conception. */
+    /** Nom de l'isolant (« Laine minérale », « Armaflex »…). « Laine de roche » est imprimé « Laine minérale » (terme unique, Cyril 14.12.2026) : mots-clés du libellé, sinon liste de conception. */
     private static function insulant_label(array $ins, $title) {
-        if (preg_match('/laine\s+de\s+roche/iu', $title)) return 'Laine de roche';
+        if (preg_match('/laine\s+(?:de\s+roche|min[ée]rale)/iu', $title)) return 'Laine minérale';
         if (preg_match('/armaflex/iu', $title)) return 'Armaflex';
         if (preg_match('/^Isolation\s+(.+?)\s+\d+\s*mm/iu', $title, $m)) return ucfirst(trim(explode('/', $m[1])[0]));
         $labels = self::conception_labels();

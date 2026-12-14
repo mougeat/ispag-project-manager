@@ -5359,9 +5359,9 @@
     "msgctxt": "",
     "msgid": "rockwool insulation with Stucco sheet metal coat",
     "msgid_plural": "",
-    "fr": "isolation en laine de roche avec manteau en tôle Aluman",
-    "de": "Steinwolldämmung mit Aluman-Blechmantel",
-    "it": "isolamento in lana di roccia con mantello in lamiera Aluman"
+    "fr": "isolation en laine minérale avec manteau en tôle Aluman",
+    "de": "Mineralwolldämmung mit Aluman-Blechmantel",
+    "it": "isolamento in lana minerale con mantello in lamiera Aluman"
   },
   {
     "domain": "creation-reservoir",
@@ -5539,9 +5539,9 @@
     "msgctxt": "",
     "msgid": "rockwool insulation",
     "msgid_plural": "",
-    "fr": "isolation en laine de roche",
-    "de": "Steinwolldämmung",
-    "it": "isolamento in lana di roccia"
+    "fr": "isolation en laine minérale",
+    "de": "Mineralwolldämmung",
+    "it": "isolamento in lana minerale"
   },
   {
     "domain": "creation-reservoir",
@@ -11488,9 +11488,9 @@
     "msgctxt": "",
     "msgid": "Rockwool",
     "msgid_plural": "",
-    "fr": "Laine de roche",
-    "de": "Steinwolle",
-    "it": "Lana di roccia"
+    "fr": "Laine minérale",
+    "de": "Mineralwolle",
+    "it": "Lana minerale"
   },
   {
     "domain": "ispag-crm",
@@ -52922,15 +52922,6 @@
   {
     "domain": "creation-reservoir",
     "msgctxt": "",
-    "msgid": "Still mentions a warranty: check by hand (%d)",
-    "msgid_plural": "",
-    "fr": "Parle encore de garantie : à vérifier à la main (%d)",
-    "de": "Erwähnt noch eine Garantie: von Hand prüfen (%d)",
-    "it": "Menziona ancora una garanzia: da verificare a mano (%d)"
-  },
-  {
-    "domain": "creation-reservoir",
-    "msgctxt": "",
     "msgid": "Text after the changes above",
     "msgid_plural": "",
     "fr": "Texte après les modifications ci-dessus",
@@ -52972,15 +52963,6 @@
     "fr": "Nettoyer les textes produits",
     "de": "Produkttexte bereinigen",
     "it": "Pulisci i testi dei prodotti"
-  },
-  {
-    "domain": "creation-reservoir",
-    "msgctxt": "",
-    "msgid": "Removes warranty durations (e.g. \"5-year warranty\") from product descriptions, in every language: only the general terms and conditions state the warranty, and they are not changed here. Also fixes known spelling mistakes in names and descriptions (S235JR, magnésium, émaillé). Article references are never changed. Nothing is saved until you click \"Apply the checked changes\".",
-    "msgid_plural": "",
-    "fr": "Retire les durées de garantie (p. ex. « Garantie 5 ans ») des descriptions produits, dans toutes les langues : seules les conditions générales de vente indiquent la garantie, et elles ne sont pas modifiées ici. Corrige aussi les fautes connues dans les noms et les descriptions (S235JR, magnésium, émaillé). Les références d'article ne sont jamais modifiées. Rien n'est enregistré tant que vous n'avez pas cliqué sur « Appliquer les modifications cochées ».",
-    "de": "Entfernt Garantiedauern (z. B. « 5 Jahre Garantie ») aus den Produktbeschreibungen in allen Sprachen: Nur die Allgemeinen Geschäftsbedingungen nennen die Garantie, und sie werden hier nicht geändert. Korrigiert auch bekannte Schreibfehler in Namen und Beschreibungen (S235JR, magnésium, émaillé). Artikelreferenzen werden nie geändert. Gespeichert wird erst, wenn Sie auf « Markierte Änderungen anwenden » klicken.",
-    "it": "Rimuove le durate di garanzia (ad es. « garanzia 5 anni ») dalle descrizioni dei prodotti, in tutte le lingue: solo le condizioni generali di vendita indicano la garanzia, e qui non vengono modificate. Corregge anche gli errori di ortografia noti nei nomi e nelle descrizioni (S235JR, magnésium, émaillé). I riferimenti degli articoli non vengono mai modificati. Nulla viene salvato finché non si clicca su « Applica le modifiche selezionate »."
   },
   {
     "domain": "creation-reservoir",
@@ -53647,5 +53629,68 @@
     "fr": "Centrer",
     "de": "Zentrieren",
     "it": "Centrare"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Check by hand (%d)",
+    "msgid_plural": "",
+    "fr": "À vérifier à la main (%d)",
+    "de": "Von Hand prüfen (%d)",
+    "it": "Da verificare a mano (%d)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Still mentions a warranty",
+    "msgid_plural": "",
+    "fr": "Parle encore de garantie",
+    "de": "Erwähnt noch eine Garantie",
+    "it": "Menziona ancora una garanzia"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Still mentions a ministry",
+    "msgid_plural": "",
+    "fr": "Cite encore un ministère",
+    "de": "Nennt noch ein Ministerium",
+    "it": "Cita ancora un ministero"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "The text would be empty: not changed",
+    "msgid_plural": "",
+    "fr": "Le texte serait vide : non modifié",
+    "de": "Der Text wäre leer: nicht geändert",
+    "it": "Il testo sarebbe vuoto: non modificato"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Price list built pages",
+    "msgid_plural": "",
+    "fr": "Pages construites de la liste de prix",
+    "de": "Erstellte Seiten der Preisliste",
+    "it": "Pagine costruite del listino prezzi"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Company address",
+    "msgid_plural": "",
+    "fr": "Adresse de l'entreprise",
+    "de": "Firmenadresse",
+    "it": "Indirizzo dell'azienda"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Removes warranty durations (e.g. \"5-year warranty\") from product descriptions, in every language: only the general terms and conditions state the warranty, and they are not changed here. Also fixes known spelling mistakes and wording in product names and descriptions, in the saved price list pages and in the company address (S235JR, magnésium, émaillé, Champ-Paccot, SUIVI DES PROJETS, laine minérale), and removes the sentences that cite the Italian ministry. Article references are never changed. Nothing is saved until you click \"Apply the checked changes\".",
+    "msgid_plural": "",
+    "fr": "Retire les durées de garantie (p. ex. « Garantie 5 ans ») des descriptions produits, dans toutes les langues : seules les conditions générales de vente indiquent la garantie, et elles ne sont pas modifiées ici. Corrige aussi les fautes et la terminologie dans les noms et descriptions des produits, dans les pages enregistrées de la liste de prix et dans l'adresse de l'entreprise (S235JR, magnésium, émaillé, Champ-Paccot, SUIVI DES PROJETS, laine minérale), et retire les phrases qui citent le ministère italien. Les références d'article ne sont jamais modifiées. Rien n'est enregistré tant que vous n'avez pas cliqué sur « Appliquer les modifications cochées ».",
+    "de": "Entfernt Garantiedauern (z. B. « 5 Jahre Garantie ») aus den Produktbeschreibungen in allen Sprachen: Nur die Allgemeinen Geschäftsbedingungen nennen die Garantie, und sie werden hier nicht geändert. Korrigiert auch Schreibfehler und Begriffe in Produktnamen und -beschreibungen, in den gespeicherten Seiten der Preisliste und in der Firmenadresse (S235JR, magnésium, émaillé, Champ-Paccot, SUIVI DES PROJETS, Mineralwolle) und entfernt die Sätze, die das italienische Ministerium nennen. Artikelreferenzen werden nie geändert. Gespeichert wird erst, wenn Sie auf « Markierte Änderungen anwenden » klicken.",
+    "it": "Rimuove le durate di garanzia (ad es. « garanzia 5 anni ») dalle descrizioni dei prodotti, in tutte le lingue: solo le condizioni generali di vendita indicano la garanzia, e qui non vengono modificate. Corregge anche errori e terminologia nei nomi e nelle descrizioni dei prodotti, nelle pagine salvate del listino prezzi e nell'indirizzo dell'azienda (S235JR, magnésium, émaillé, Champ-Paccot, SUIVI DES PROJETS, lana minerale) e rimuove le frasi che citano il ministero italiano. I riferimenti degli articoli non vengono mai modificati. Nulla viene salvato finché non si clicca su « Applica le modifiche selezionate »."
   }
 ]
