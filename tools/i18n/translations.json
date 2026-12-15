@@ -54745,5 +54745,32 @@
     "fr": "%d entreprises sont proposées : celles suivies par un département coché et celles des contacts proposés.",
     "de": "%d Firmen werden angeboten: die von einer angekreuzten Abteilung betreuten und die Firmen der angebotenen Kontakte.",
     "it": "%d aziende sono proposte: quelle seguite da un reparto selezionato e quelle dei contatti proposti."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Drop to attach to this article",
+    "msgid_plural": "",
+    "fr": "Déposez ici pour joindre à cet article",
+    "de": "Hier ablegen, um an diesen Artikel anzuhängen",
+    "it": "Rilascia qui per allegare a questo articolo"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Linked to the article",
+    "msgid_plural": "",
+    "fr": "Lié à l'article",
+    "de": "Verknüpft mit dem Artikel",
+    "it": "Collegato all'articolo"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "This line is not linked to a project article, so the full list of document types is shown.",
+    "msgid_plural": "",
+    "fr": "Cette ligne n'est liée à aucun article du projet : la liste complète des types de document est proposée.",
+    "de": "Diese Zeile ist mit keinem Projektartikel verknüpft: Die vollständige Liste der Dokumenttypen wird angezeigt.",
+    "it": "Questa riga non è collegata a nessun articolo del progetto: viene mostrato l'elenco completo dei tipi di documento."
   }
 ]
