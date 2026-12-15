@@ -280,6 +280,9 @@ if(class_exists('ISPAG_Projet_Repository')){
                     <?php endif; ?>
                 </div>
 
+                <?php // Actions groupées (articles cochés) : au-dessus des boutons du projet, visibles sans défiler. Emplacement rempli par ispag-project-datas-loader.js ?>
+                <div class="ispag-card ispag-bulk-actions"  data-deal-id="<?php echo esc_attr($deal_id); ?>" style="display:none;"></div>
+
                 <div class="ispag-card ispag-project-btn-card"  data-deal-id="<?php echo esc_attr($deal_id); ?>">
 
                     <?php if (class_exists('ISPAG_Capabilities') ? ISPAG_Capabilities::can_manage_project_actions() : $can_manage_order): // jamais pour un ingénieur / client ?>
@@ -295,9 +298,6 @@ if(class_exists('ISPAG_Projet_Repository')){
                     <div class="ispag-card" style="padding:10px 16px;"><?php echo ISPAG_Publishable_Projects::render_toggle($deal_id); ?></div>
                 <?php endif; ?>
 
-                <div class="ispag-card ispag-bulk-actions"  data-deal-id="<?php echo esc_attr($deal_id); ?>">
-
-                </div>
 
                  <?php
                 // echo $article_renderer->bulk_selected_article($deal_id, $project->isQotation);

@@ -118,12 +118,12 @@ jQuery(document).ready(function($) {
             .done(function (response) {
                 if (response.success) {
                     $card.append(response.data.html);
-                    // Bloc des actions groupées : remplace l'emplacement vide, ou l'ajoute sous la carte des boutons s'il n'y a pas d'emplacement.
+                    // Bloc des actions groupées : remplace l'emplacement vide, ou l'ajoute au-dessus de la carte des boutons s'il n'y a pas d'emplacement.
                     // S'il n'en vient pas du serveur, on garde l'existant (sans lui, « Tout sélectionner » ne fait plus rien) et on le signale.
                     var bulkHtml = String(response.data.bulk_html || '').replace(/^\s+|\s+$/g, '');
                     if (bulkHtml !== '') {
                         var $slot = $('.ispag-bulk-actions').first();
-                        if ($slot.length) $slot.replaceWith(bulkHtml); else $card.after(bulkHtml);
+                        if ($slot.length) $slot.replaceWith(bulkHtml); else $card.before(bulkHtml);
                     } else {
                         console.warn('[ISPAG] Actions groupées non fournies par le serveur (droit manquant ?)');
                     }
