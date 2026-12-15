@@ -54394,5 +54394,59 @@
     "fr": "Page du croquis : légende sous le croquis (un point par ligne, numéroté 1, 2, 3… comme les repères du croquis ; vide = pas de légende)",
     "de": "Skizzenseite: Legende unter der Skizze (ein Punkt pro Zeile, nummeriert 1, 2, 3… wie die Markierungen der Skizze; leer = keine Legende)",
     "it": "Pagina dello schizzo: legenda sotto lo schizzo (un punto per riga, numerato 1, 2, 3… come i riferimenti dello schizzo; vuoto = nessuna legenda)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "This project is linked to the deal:",
+    "msgid_plural": "",
+    "fr": "Ce projet est lié au deal :",
+    "de": "Dieses Projekt ist mit dem Deal verknüpft:",
+    "it": "Questo progetto è collegato al deal:"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Link the new version to this deal instead of the old one?",
+    "msgid_plural": "",
+    "fr": "Lier la nouvelle version à ce deal à la place de l'ancienne ?",
+    "de": "Die neue Version anstelle der alten mit diesem Deal verknüpfen?",
+    "it": "Collegare la nuova versione a questo deal al posto di quella vecchia?"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Yes, link the new version",
+    "msgid_plural": "",
+    "fr": "Oui, lier la nouvelle version",
+    "de": "Ja, neue Version verknüpfen",
+    "it": "Sì, collega la nuova versione"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "No, keep the old version linked",
+    "msgid_plural": "",
+    "fr": "Non, garder l'ancienne version liée",
+    "de": "Nein, alte Version verknüpft lassen",
+    "it": "No, mantieni collegata la vecchia versione"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Link a project",
+    "msgid_plural": "",
+    "fr": "Lier un projet",
+    "de": "Projekt verknüpfen",
+    "it": "Collega un progetto"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Link or remove a project",
+    "msgid_plural": "",
+    "fr": "Lier ou retirer un projet",
+    "de": "Projekt verknüpfen oder entfernen",
+    "it": "Collega o rimuovi un progetto"
   }
 ]

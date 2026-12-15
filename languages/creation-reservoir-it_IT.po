@@ -9,11 +9,11 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: creation-reservoir\n"
 
-#: classes/class-ispag-access-guard.php:118
+#: classes/class-ispag-access-guard.php:119
 msgid "Restricted access"
 msgstr "Accesso limitato"
 
-#: classes/class-ispag-access-guard.php:126
+#: classes/class-ispag-access-guard.php:127
 msgid "You do not have the necessary rights to view this page."
 msgstr "Non avete i diritti necessari per visualizzare questa pagina."
 
@@ -6445,174 +6445,190 @@ msgid "Duplication in progress..."
 msgstr "Duplicazione in corso..."
 
 #: includes/js-strings.php:37
+msgid "This project is linked to the deal:"
+msgstr "Questo progetto è collegato al deal:"
+
+#: includes/js-strings.php:38
+msgid "Link the new version to this deal instead of the old one?"
+msgstr "Collegare la nuova versione a questo deal al posto di quella vecchia?"
+
+#: includes/js-strings.php:39
+msgid "Yes, link the new version"
+msgstr "Sì, collega la nuova versione"
+
+#: includes/js-strings.php:40
+msgid "No, keep the old version linked"
+msgstr "No, mantieni collegata la vecchia versione"
+
+#: includes/js-strings.php:41
 msgid "Dupliquer le Projet 🔄"
 msgstr "Duplica il progetto 🔄"
 
-#: includes/js-strings.php:38
+#: includes/js-strings.php:42
 msgid "Error during update: "
 msgstr "Errore durante l'aggiornamento: "
 
-#: includes/js-strings.php:39
+#: includes/js-strings.php:43
 msgid "Error lors du changement de statut"
 msgstr "Errore durante il cambio di stato"
 
-#: includes/js-strings.php:40
+#: includes/js-strings.php:44
 msgid "Delete the %d selected articles? Their sub-articles are deleted with them. This cannot be undone."
 msgstr "Eliminare i %d articoli selezionati? I loro sotto-articoli vengono eliminati con essi. Questa azione è irreversibile."
 
-#: includes/js-strings.php:41
+#: includes/js-strings.php:45
 msgid "Error while deleting"
 msgstr "Errore durante l'eliminazione"
 
-#: includes/js-strings.php:42
+#: includes/js-strings.php:46
 msgid "Error while loading data."
 msgstr "Errore durante il caricamento dei dati."
 
-#: includes/js-strings.php:43
+#: includes/js-strings.php:47
 msgid "Error while loading the form."
 msgstr "Errore durante il caricamento del modulo."
 
-#: includes/js-strings.php:44
+#: includes/js-strings.php:48
 msgid "Error while loading the modal."
 msgstr "Errore durante il caricamento della finestra."
 
-#: includes/js-strings.php:46
+#: includes/js-strings.php:50
 msgid "Error while saving the technical data"
 msgstr "Errore durante il salvataggio dei dati tecnici"
 
-#: includes/js-strings.php:47
+#: includes/js-strings.php:51
 msgid "Error while updating the status: "
 msgstr "Errore durante l'aggiornamento dello stato: "
 
-#: includes/js-strings.php:48
+#: includes/js-strings.php:52
 msgid "Error: "
 msgstr "Errore: "
 
-#: includes/js-strings.php:49
+#: includes/js-strings.php:53
 msgid "Error: Invalid server response."
 msgstr "Errore: risposta del server non valida."
 
-#: includes/js-strings.php:50
+#: includes/js-strings.php:54
 msgid "Error: Missing article ID."
 msgstr "Errore: ID dell'articolo mancante."
 
-#: includes/js-strings.php:51
+#: includes/js-strings.php:55
 msgid "Error: Missing project ID."
 msgstr "Errore: ID del progetto mancante."
 
-#: includes/js-strings.php:52
+#: includes/js-strings.php:56
 msgid "Invalid phone number"
 msgstr "Numero di telefono non valido"
 
-#: includes/js-strings.php:54
+#: includes/js-strings.php:58
 msgid "Loading error."
 msgstr "Errore di caricamento."
 
-#: includes/js-strings.php:55
+#: includes/js-strings.php:59
 msgid "Download the draft email for \"%s\" and mark this step as done?"
 msgstr "Scaricare la bozza di e-mail «%s» e convalidare questa fase?"
 
-#: includes/js-strings.php:56
+#: includes/js-strings.php:60
 msgid "Download and validate"
 msgstr "Scarica e convalida"
 
-#: includes/js-strings.php:57
+#: includes/js-strings.php:61
 msgid "The email is ready with its attachments. Tap the button, then choose Mail (or your email app). The recipient and subject are shown below: copy them if the app does not fill them in."
 msgstr "L'e-mail è pronta, con i suoi allegati. Premete il pulsante, poi scegliete Mail (o la vostra app di posta). Il destinatario e l'oggetto sono indicati qui sotto: copiateli se l'app non li compila."
 
-#: includes/js-strings.php:58
+#: includes/js-strings.php:62
 msgid "The email is ready. The attachments will be downloaded, then your email app will open."
 msgstr "L'e-mail è pronta. Gli allegati verranno scaricati, poi si aprirà la vostra app di posta."
 
-#: includes/js-strings.php:59
+#: includes/js-strings.php:63
 msgid "To:"
 msgstr "A:"
 
-#: includes/js-strings.php:60
+#: includes/js-strings.php:64
 msgid "Cc:"
 msgstr "Cc:"
 
-#: includes/js-strings.php:61
+#: includes/js-strings.php:65
 msgid "Subject:"
 msgstr "Oggetto:"
 
-#: includes/js-strings.php:62
+#: includes/js-strings.php:66
 msgid "Attachments:"
 msgstr "Allegati:"
 
-#: includes/js-strings.php:63
+#: includes/js-strings.php:67
 msgid "Share the email"
 msgstr "Condividi l'e-mail"
 
-#: includes/js-strings.php:64
+#: includes/js-strings.php:68
 msgid "Open the email"
 msgstr "Apri l'e-mail"
 
-#: includes/js-strings.php:65
+#: includes/js-strings.php:69
 msgid "The email draft could not be created. Please try again."
 msgstr "Non è stato possibile creare la bozza e-mail. Riprovate."
 
-#: includes/js-strings.php:66
+#: includes/js-strings.php:70
 msgid "Network error during update."
 msgstr "Errore di rete durante l'aggiornamento."
 
-#: includes/js-strings.php:67
+#: includes/js-strings.php:71
 msgid "Network error. Please try again."
 msgstr "Errore di rete. Riprovate."
 
-#: includes/js-strings.php:68
+#: includes/js-strings.php:72
 msgid "Network or server error."
 msgstr "Errore di rete o del server."
 
-#: includes/js-strings.php:69
+#: includes/js-strings.php:73
 msgid "No article selected"
 msgstr "Nessun articolo selezionato"
 
-#: includes/js-strings.php:70
+#: includes/js-strings.php:74
 msgid "Please select at least one parameter to update."
 msgstr "Selezionate almeno un parametro da aggiornare."
 
-#: includes/js-strings.php:71
+#: includes/js-strings.php:75
 msgid "Please wait..."
 msgstr "Attendere..."
 
-#: includes/js-strings.php:72
+#: includes/js-strings.php:76
 msgid "Project duplicated ✔️"
 msgstr "Progetto duplicato ✔️"
 
-#: includes/js-strings.php:73
+#: includes/js-strings.php:77
 msgid "Search for an engineering office..."
 msgstr "Cerca uno studio di ingegneria..."
 
-#: includes/js-strings.php:75
+#: includes/js-strings.php:79
 msgid "Server error"
 msgstr "Errore del server"
 
-#: includes/js-strings.php:76
+#: includes/js-strings.php:80
 msgid "Tank updated successfully!"
 msgstr "Serbatoio aggiornato con successo!"
 
-#: includes/js-strings.php:77
+#: includes/js-strings.php:81
 msgid "Taper le nom de l'entreprise ou l'ID..."
 msgstr "Digitate il nome dell'azienda o l'ID..."
 
-#: includes/js-strings.php:78
+#: includes/js-strings.php:82
 msgid "Move the article \"%s\" from the group \"%s\" to the group \"%s\"?"
 msgstr "Spostare l'articolo «%s» dal gruppo «%s» al gruppo «%s»?"
 
-#: includes/js-strings.php:79
+#: includes/js-strings.php:83
 msgid "Its sub-articles move with it."
 msgstr "Anche i relativi sotto-articoli vengono spostati."
 
-#: includes/js-strings.php:80
+#: includes/js-strings.php:84
 msgid "Move"
 msgstr "Sposta"
 
-#: includes/js-strings.php:82
+#: includes/js-strings.php:86
 msgid "Unknown error"
 msgstr "Errore sconosciuto"
 
-#: includes/js-strings.php:83
+#: includes/js-strings.php:87
 msgid "❌ Network error"
 msgstr "❌ Errore di rete"
 
