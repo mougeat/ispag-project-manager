@@ -54727,5 +54727,23 @@
       "su %d ordine",
       "su %d ordini"
     ]
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Include companies (phone, e-mail, address, website, logo)",
+    "msgid_plural": "",
+    "fr": "Inclure les entreprises (téléphone, e-mail, adresse, site web, logo)",
+    "de": "Firmen einschliessen (Telefon, E-Mail, Adresse, Website, Logo)",
+    "it": "Includi le aziende (telefono, e-mail, indirizzo, sito web, logo)"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "%d companies are offered: those followed by a checked department and those of the offered contacts.",
+    "msgid_plural": "",
+    "fr": "%d entreprises sont proposées : celles suivies par un département coché et celles des contacts proposés.",
+    "de": "%d Firmen werden angeboten: die von einer angekreuzten Abteilung betreuten und die Firmen der angebotenen Kontakte.",
+    "it": "%d aziende sono proposte: quelle seguite da un reparto selezionato e quelle dei contatti proposti."
   }
 ]
