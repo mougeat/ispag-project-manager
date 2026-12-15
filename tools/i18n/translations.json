@@ -54772,5 +54772,59 @@
     "fr": "Cette ligne n'est liée à aucun article du projet : la liste complète des types de document est proposée.",
     "de": "Diese Zeile ist mit keinem Projektartikel verknüpft: Die vollständige Liste der Dokumenttypen wird angezeigt.",
     "it": "Questa riga non è collegata a nessun articolo del progetto: viene mostrato l'elenco completo dei tipi di documento."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Whose records",
+    "msgid_plural": "",
+    "fr": "Pour qui",
+    "de": "Für wen",
+    "it": "Per chi"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Shared",
+    "msgid_plural": "",
+    "fr": "Commun",
+    "de": "Gemeinsam",
+    "it": "Comune"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "A shared workflow takes the records of everyone. A personal workflow only takes the records whose owner is one of the chosen people (deal owner, or one of the owners of the contact or company); records without an owner stay out. A record you enrol by hand always enters.",
+    "msgid_plural": "",
+    "fr": "Un workflow commun prend les fiches de tout le monde. Un workflow personnel ne prend que les fiches dont le responsable est une des personnes choisies (responsable du deal, ou un des responsables du contact ou de l'entreprise) ; les fiches sans responsable n'y entrent pas. Une fiche inscrite à la main y entre toujours.",
+    "de": "Ein gemeinsamer Workflow nimmt die Datensätze aller auf. Ein persönlicher Workflow nimmt nur Datensätze auf, deren Verantwortlicher eine der gewählten Personen ist (Verantwortlicher des Deals oder einer der Verantwortlichen des Kontakts bzw. der Firma); Datensätze ohne Verantwortlichen bleiben draussen. Ein von Hand eingetragener Datensatz wird immer aufgenommen.",
+    "it": "Un workflow comune prende le schede di tutti. Un workflow personale prende solo le schede il cui responsabile è una delle persone scelte (responsabile del deal, o uno dei responsabili del contatto o dell'azienda); le schede senza responsabile restano fuori. Una scheda iscritta a mano entra sempre."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Shared: everyone's records",
+    "msgid_plural": "",
+    "fr": "Commun : les fiches de tout le monde",
+    "de": "Gemeinsam: die Datensätze aller",
+    "it": "Comune: le schede di tutti"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Personal: only the records of",
+    "msgid_plural": "",
+    "fr": "Personnel : seulement les fiches de",
+    "de": "Persönlich: nur die Datensätze von",
+    "it": "Personale: solo le schede di"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Only for",
+    "msgid_plural": "",
+    "fr": "Seulement pour",
+    "de": "Nur für",
+    "it": "Solo per"
   }
 ]
