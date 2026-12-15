@@ -54448,5 +54448,284 @@
     "fr": "Lier ou retirer un projet",
     "de": "Projekt verknüpfen oder entfernen",
     "it": "Collega o rimuovi un progetto"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Stats",
+    "msgid_plural": "",
+    "fr": "Stats",
+    "de": "Statistik",
+    "it": "Statistiche"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "%1$d won / %2$d lost",
+    "msgid_plural": "",
+    "fr": "%1$d gagnées / %2$d perdues",
+    "de": "%1$d gewonnen / %2$d verloren",
+    "it": "%1$d vinte / %2$d perse"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "%1$s vs %2$s at this date in %3$d",
+    "msgid_plural": "",
+    "fr": "%1$s par rapport à %2$s à la même date en %3$d",
+    "de": "%1$s gegenüber %2$s zum gleichen Datum %3$d",
+    "it": "%1$s rispetto a %2$s alla stessa data nel %3$d"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "%d day",
+    "msgid_plural": "%d days",
+    "fr": [
+      "%d jour",
+      "%d jours"
+    ],
+    "de": [
+      "%d Tag",
+      "%d Tage"
+    ],
+    "it": [
+      "%d giorno",
+      "%d giorni"
+    ]
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "%d offer",
+    "msgid_plural": "%d offers",
+    "fr": [
+      "%d offre",
+      "%d offres"
+    ],
+    "de": [
+      "%d Angebot",
+      "%d Angebote"
+    ],
+    "it": [
+      "%d offerta",
+      "%d offerte"
+    ]
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "%d to date",
+    "msgid_plural": "",
+    "fr": "%d à ce jour",
+    "de": "%d bis heute",
+    "it": "%d ad oggi"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Amounts excl. VAT. An offer counts in the year of its first offer, an order in the year of its first order document, revenue in the year of the invoice or progress invoice.",
+    "msgid_plural": "",
+    "fr": "Montants HT. Une offre compte dans l'année de sa première offre, une commande dans l'année de son premier document de commande, le CA dans l'année de la facture ou de la situation.",
+    "de": "Beträge exkl. MWST. Ein Angebot zählt im Jahr seines ersten Angebots, ein Auftrag im Jahr seines ersten Auftragsdokuments, der Umsatz im Jahr der Rechnung oder Teilrechnung.",
+    "it": "Importi IVA esclusa. Un'offerta conta nell'anno della sua prima offerta, un ordine nell'anno del suo primo documento d'ordine, il fatturato nell'anno della fattura o della fattura d'acconto."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Average order",
+    "msgid_plural": "",
+    "fr": "Commande moyenne",
+    "de": "Durchschnittlicher Auftrag",
+    "it": "Ordine medio"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Hit rate",
+    "msgid_plural": "",
+    "fr": "Taux de réussite",
+    "de": "Erfolgsquote",
+    "it": "Tasso di successo"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Last deal",
+    "msgid_plural": "",
+    "fr": "Dernière affaire",
+    "de": "Letztes Geschäft",
+    "it": "Ultimo affare"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Last order: %s",
+    "msgid_plural": "",
+    "fr": "Dernière commande : %s",
+    "de": "Letzter Auftrag: %s",
+    "it": "Ultimo ordine: %s"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Median",
+    "msgid_plural": "",
+    "fr": "Médiane",
+    "de": "Median",
+    "it": "Mediana"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Most active contacts",
+    "msgid_plural": "",
+    "fr": "Contacts les plus actifs",
+    "de": "Aktivste Kontakte",
+    "it": "Contatti più attivi"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "No offer, order or invoice recorded for this company yet.",
+    "msgid_plural": "",
+    "fr": "Aucune offre, commande ou facture enregistrée pour cette entreprise.",
+    "de": "Für diese Firma ist noch kein Angebot, Auftrag oder keine Rechnung erfasst.",
+    "it": "Nessuna offerta, ordine o fattura registrati per questa azienda."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Nothing at this date in %d",
+    "msgid_plural": "",
+    "fr": "Rien à la même date en %d",
+    "de": "Nichts zum gleichen Datum %d",
+    "it": "Niente alla stessa data nel %d"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Offered amount",
+    "msgid_plural": "",
+    "fr": "Montant offert",
+    "de": "Angebotener Betrag",
+    "it": "Importo offerto"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Offers",
+    "msgid_plural": "",
+    "fr": "Offres",
+    "de": "Angebote",
+    "it": "Offerte"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Offers turned into orders",
+    "msgid_plural": "",
+    "fr": "Offres transformées en commandes",
+    "de": "In Aufträge umgewandelte Angebote",
+    "it": "Offerte trasformate in ordini"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Ordered amount",
+    "msgid_plural": "",
+    "fr": "Montant commandé",
+    "de": "Bestellter Betrag",
+    "it": "Importo ordinato"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Orders",
+    "msgid_plural": "",
+    "fr": "Commandes",
+    "de": "Aufträge",
+    "it": "Ordini"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Reason not given",
+    "msgid_plural": "",
+    "fr": "Motif non indiqué",
+    "de": "Grund nicht angegeben",
+    "it": "Motivo non indicato"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Relationship since",
+    "msgid_plural": "",
+    "fr": "Client depuis",
+    "de": "Kunde seit",
+    "it": "Cliente dal"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Share of the offers written that year that became an order",
+    "msgid_plural": "",
+    "fr": "Part des offres rédigées cette année-là qui sont devenues une commande",
+    "de": "Anteil der in diesem Jahr erstellten Angebote, die zu einem Auftrag wurden",
+    "it": "Quota delle offerte redatte quell'anno diventate un ordine"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Time from offer to order",
+    "msgid_plural": "",
+    "fr": "Délai offre → commande",
+    "de": "Dauer Angebot → Auftrag",
+    "it": "Tempo offerta → ordine"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Why offers were lost",
+    "msgid_plural": "",
+    "fr": "Pourquoi les offres ont été perdues",
+    "de": "Warum Angebote verloren gingen",
+    "it": "Perché le offerte sono state perse"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Year by year",
+    "msgid_plural": "",
+    "fr": "Année par année",
+    "de": "Jahr für Jahr",
+    "it": "Anno per anno"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "in progress",
+    "msgid_plural": "",
+    "fr": "en cours",
+    "de": "laufend",
+    "it": "in corso"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "over %d order",
+    "msgid_plural": "over %d orders",
+    "fr": [
+      "sur %d commande",
+      "sur %d commandes"
+    ],
+    "de": [
+      "über %d Auftrag",
+      "über %d Aufträge"
+    ],
+    "it": [
+      "su %d ordine",
+      "su %d ordini"
+    ]
   }
 ]
