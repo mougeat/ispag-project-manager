@@ -28,6 +28,28 @@ jQuery(document).ready(function($) {
             return;
         }
 
+        // Projet lié à un deal du CRM (workflow « lier au projet ») : la nouvelle version doit-elle prendre la place de l'ancienne ?
+        var relinkDeals = 0;
+        var linked = [];
+        try {
+            var r = await $.post(ispag_ajax.ajax_url, { action: 'ispag_duplicate_project_deals', security: ispag_ajax.nonce, deal_id: dealId });
+            if (r && r.success && r.data && r.data.deals) linked = r.data.deals;
+        } catch (err) { linked = []; }   // la vérification n'empêche pas la duplication
+        if (linked.length) {
+            var esc = function (t) { return $('<div>').text(t).html(); };
+            var names = linked.map(function (d) { return '<strong>' + esc(d.name) + '</strong>'; }).join('<br>');
+            var relink = await ispagConfirm(
+                esc(ispagT('This project is linked to the deal:')) + '<br>' + names + '<br><br>' +
+                esc(ispagT('Link the new version to this deal instead of the old one?')),
+                {
+                    labelOk: ispagT('Yes, link the new version'),
+                    labelCancel: ispagT('No, keep the old version linked'),
+                    danger: false,
+                }
+            );
+            relinkDeals = relink === true ? 1 : 0;
+        }
+
         // 1. Mise à jour de l'interface utilisateur (UI)
         button.prop('disabled', true).text(ispagT('Duplication in progress...'));
         statusElement.text(ispagT('Please wait...')).css('color', 'orange');
@@ -39,7 +61,8 @@ jQuery(document).ready(function($) {
             data: {
                 action: 'ispag_duplicate_project', // L'action WordPress
                 security: ispag_ajax.nonce,        // Le nonce de sécurité
-                deal_id: dealId 
+                deal_id: dealId,
+                relink_deals: relinkDeals
             },
             success: function(response) {
                 // LIGNE DE LOG CRUCIALE : Affiche la réponse JSON complète du serveur

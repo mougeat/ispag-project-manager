@@ -145,43 +145,43 @@ msgstr "Die Statusänderung konnte nicht gespeichert werden."
 msgid "Invalid request."
 msgstr "Ungültige Anfrage."
 
-#: classes/class-ispag-replicate-project.php:59
+#: classes/class-ispag-replicate-project.php:60
 msgid "Please select an action."
 msgstr "Bitte wählen Sie eine Aktion aus."
 
-#: classes/class-ispag-replicate-project.php:60
+#: classes/class-ispag-replicate-project.php:61
 msgid "Please select at least one contact."
 msgstr "Bitte wählen Sie mindestens einen Kontakt aus."
 
-#: classes/class-ispag-replicate-project.php:61
+#: classes/class-ispag-replicate-project.php:62
 msgid "Are you sure you want to delete the selected contacts?"
 msgstr "Möchten Sie die ausgewählten Kontakte wirklich löschen?"
 
-#: classes/class-ispag-replicate-project.php:62
+#: classes/class-ispag-replicate-project.php:63
 msgid "A - High"
 msgstr "A - Hoch"
 
-#: classes/class-ispag-replicate-project.php:63
+#: classes/class-ispag-replicate-project.php:64
 msgid "B - Medium"
 msgstr "B - Mittel"
 
-#: classes/class-ispag-replicate-project.php:64
+#: classes/class-ispag-replicate-project.php:65
 msgid "C - Low"
 msgstr "C - Tief"
 
-#: classes/class-ispag-replicate-project.php:65
+#: classes/class-ispag-replicate-project.php:66
 msgid "Company ID"
 msgstr "Unternehmens-ID"
 
-#: classes/class-ispag-replicate-project.php:66
+#: classes/class-ispag-replicate-project.php:67
 msgid "-- Select owner --"
 msgstr "-- Verantwortlichen auswählen --"
 
-#: classes/class-ispag-replicate-project.php:67
+#: classes/class-ispag-replicate-project.php:68
 msgid "Preparing"
 msgstr "Vorbereitung"
 
-#: classes/class-ispag-replicate-project.php:68
+#: classes/class-ispag-replicate-project.php:69
 msgid "Prepare meeting"
 msgstr "Besprechung vorbereiten"
 

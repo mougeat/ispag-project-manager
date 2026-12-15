@@ -43,6 +43,7 @@ class ISPAG_Access_Guard {
             // Duplication
             'ispag_duplicate_article'             => 'manage_order',
             'ispag_duplicate_project'             => 'manage_order',
+            'ispag_duplicate_project_deals'       => 'manage_order',
         ]);
     }
 

@@ -34,6 +34,7 @@ class ISPAG_Replicate_Project {
         }
         add_action('ispag_replicate_project', [self::$instance, 'replicate_project_action'], 10, 2);
         add_action('wp_ajax_ispag_duplicate_project', [self::$instance, 'ajax_duplicate_project']);
+        add_action('wp_ajax_ispag_duplicate_project_deals', [self::$instance, 'ajax_linked_deals']);
         add_filter('ispag_render_duplicate_button', [self::$instance, 'render_duplicate_button'], 10, 2);
         add_action('wp_enqueue_scripts', [self::$instance, 'enqueue_scripts']);
     }
@@ -82,6 +83,53 @@ class ISPAG_Replicate_Project {
         $status_html = sprintf('<span id="ispag-status-%d" style="margin-left: 10px;"></span>', esc_attr($deal_id));
         
         return $button_html . $status_html; // Correction d'affichage propre au lieu d'un echo direct
+    }
+
+    /**
+     * Deals du CRM liés à ce projet (table de liaison deal ↔ projet du plugin ispag-crm, remplie par le workflow « lier au projet »).
+     * @return array [['key' => référence du deal, 'name' => nom du deal], …] — vide si le plugin CRM n'est pas actif
+     */
+    public static function linked_deals($project_id) {
+        if (!class_exists('ISPAG_Deal_Project_Link') || (int) $project_id <= 0) return [];
+        global $wpdb;
+        ISPAG_Deal_Project_Link::ensure_table();
+        $keys = (array) $wpdb->get_col($wpdb->prepare(
+            'SELECT deal_group_ref FROM ' . ISPAG_Deal_Project_Link::table() . " WHERE project_hubspot_deal_id = %d AND status = 'linked'", (int) $project_id
+        ));
+        $out = [];
+        foreach ($keys as $key) {
+            $deal = ISPAG_Deal_Project_Link::get_deal((string) $key);
+            $out[] = ['key' => (string) $key, 'name' => $deal ? trim(wp_strip_all_tags(stripslashes((string) $deal->project_name))) : (string) $key];
+        }
+        return $out;
+    }
+
+    /** Avant la duplication : le bouton demande si le projet est lié à un deal, pour proposer de lier la nouvelle version à sa place. */
+    public function ajax_linked_deals() {
+        if ( ! check_ajax_referer( 'ispag_duplicate_nonce', 'security', false ) ) {
+            wp_send_json_error( ['message' => 'Security error.'] );
+        }
+        if ( ! ISPAG_Capabilities::can_manage_project_actions() ) {
+            wp_send_json_error( ['message' => 'Permission denied.'] );
+        }
+        wp_send_json_success( ['deals' => self::linked_deals( isset($_POST['deal_id']) ? intval($_POST['deal_id']) : 0 )] );
+    }
+
+    /**
+     * Les deals liés à l'ancienne version sont liés à la nouvelle, et l'ancienne version leur est retirée.
+     * Le lien déclenche les mêmes suites qu'une liaison faite sur la page de liaison (workflow en attente relancé, entreprise / contacts alignés).
+     * @return int nombre de deals reliés
+     */
+    private function move_deal_links($old_project_id, $new_project_id) {
+        if (!class_exists('ISPAG_Deal_Project_Link')) return 0;
+        $n = 0;
+        foreach (self::linked_deals($old_project_id) as $d) {
+            if (ISPAG_Deal_Project_Link::link($d['key'], (int) $new_project_id, 'replicate')) {
+                ISPAG_Deal_Project_Link::unlink($d['key'], (int) $old_project_id);
+                $n++;
+            }
+        }
+        return $n;
     }
 
     public function ajax_duplicate_project() {
@@ -144,6 +192,11 @@ class ISPAG_Replicate_Project {
                 'message' => $error_message,
                 'new_deal_id' => $new_deal_id
             ] );
+        }
+
+        // 6. Deal(s) du CRM : la nouvelle version prend la place de l'ancienne si l'utilisateur l'a demandé
+        if ( ! empty( $_POST['relink_deals'] ) ) {
+            $this->move_deal_links( $deal_id, $new_deal_id );
         }
 
         // Redirection finale en cas de succès total
