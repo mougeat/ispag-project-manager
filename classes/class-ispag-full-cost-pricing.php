@@ -209,7 +209,7 @@ class ISPAG_Full_Cost_Pricing {
         return is_numeric($v) && (float) $v > 0 ? (float) $v : 0.0;
     }
 
-    private static function transport_supplier_ids() {
+    public static function transport_supplier_ids() {
         return class_exists('ISPAG_Achat_Settings') ? array_map('intval', (array) ISPAG_Achat_Settings::transport_supplier_ids()) : [];
     }
 

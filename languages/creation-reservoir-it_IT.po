@@ -4814,6 +4814,74 @@ msgstr "Altro"
 msgid "Enamel"
 msgstr "Smalto"
 
+#: classes/class-ispag-reseller-pricing.php:116
+msgid "This project is already an order: the price can no longer be changed here."
+msgstr "Questo progetto è già un ordine: il prezzo non può più essere modificato qui."
+
+#: classes/class-ispag-reseller-pricing.php:130
+msgid "Price calculation unavailable."
+msgstr "Calcolo del prezzo non disponibile."
+
+#: classes/class-ispag-reseller-pricing.php:134
+msgid "No price could be calculated for this tank. ISPAG will send you a price."
+msgstr "Non è stato possibile calcolare un prezzo per questo serbatoio. ISPAG vi invierà un prezzo."
+
+#: classes/class-ispag-reseller-pricing.php:199
+msgid "Some items of this tank have no price yet: ISPAG will complete the price when validating it."
+msgstr "Alcuni elementi di questo serbatoio non hanno ancora un prezzo: ISPAG completerà il prezzo al momento della convalida."
+
+#: classes/class-ispag-reseller-pricing.php:227
+msgid "Save failed."
+msgstr "Salvataggio non riuscito."
+
+#: classes/class-ispag-reseller-pricing.php:241
+msgid "Nothing to validate."
+msgstr "Niente da convalidare."
+
+#: classes/class-ispag-reseller-pricing.php:257
+msgid "Reseller price to validate (indicative). Click to validate it."
+msgstr "Prezzo rivenditore da convalidare (indicativo). Cliccate per convalidarlo."
+
+#: classes/class-ispag-reseller-pricing.php:258
+msgid "Reseller price to validate (indicative)"
+msgstr "Prezzo rivenditore da convalidare (indicativo)"
+
+#: classes/class-ispag-reseller-pricing.php:263
+msgid "Reseller price validated"
+msgstr "Prezzo rivenditore convalidato"
+
+#: classes/class-ispag-reseller-pricing.php:293
+msgid "Your purchase price (indicative, excl. VAT)"
+msgstr "Il vostro prezzo d'acquisto (indicativo, IVA esclusa)"
+
+#: classes/class-ispag-reseller-pricing.php:299
+msgid "Price reported, waiting for validation by ISPAG."
+msgstr "Prezzo riportato, in attesa di convalida da parte di ISPAG."
+
+#: classes/class-ispag-reseller-pricing.php:301
+msgid "Price validated by ISPAG."
+msgstr "Prezzo convalidato da ISPAG."
+
+#: classes/class-ispag-reseller-pricing.php:305
+msgid "Calculate my price"
+msgstr "Calcola il mio prezzo"
+
+#: classes/class-ispag-reseller-pricing.php:306
+msgid "Report the price to the article"
+msgstr "Riporta il prezzo nell'articolo"
+
+#: classes/class-ispag-reseller-pricing.php:308
+msgid "Calculated on the saved tank (dimensions, connections, insulation, welding): save your changes first. Indicative price until ISPAG validates it."
+msgstr "Calcolato sul serbatoio salvato (dimensioni, attacchi, isolamento, saldatura): salvate prima le vostre modifiche. Prezzo indicativo fino alla convalida di ISPAG."
+
+#: classes/class-ispag-reseller-pricing.php:317
+msgid "Gross price %1$s, your discount %2$s %%"
+msgstr "Prezzo lordo %1$s, il vostro sconto %2$s %%"
+
+#: classes/class-ispag-reseller-pricing.php:99
+msgid "Save the tank first, then calculate the price."
+msgstr "Salvate prima il serbatoio, poi calcolate il prezzo."
+
 #: classes/class-ispag-settings.php:272
 msgid "API key (BREVO_API_KEY)"
 msgstr "Chiave API (BREVO_API_KEY)"
@@ -5824,91 +5892,91 @@ msgstr "Classificazione"
 msgid "Master article"
 msgstr "Articolo principale"
 
-#: classes/templates/render-article-block.php:101
+#: classes/templates/render-article-block.php:105
 msgid "Purchase not requested yet"
 msgstr "Acquisto non ancora richiesto"
 
-#: classes/templates/render-article-block.php:109
+#: classes/templates/render-article-block.php:113
 msgid "Check drawing for validation"
 msgstr "Verificare il disegno per la convalida"
 
-#: classes/templates/render-article-block.php:111
+#: classes/templates/render-article-block.php:115
 msgid "Drawing to be approved"
 msgstr "Disegno da approvare"
-
-#: classes/templates/render-article-block.php:127
-msgid "Intervention carried out"
-msgstr "Intervento eseguito"
-
-#: classes/templates/render-article-block.php:127
-msgid "Planned intervention"
-msgstr "Intervento previsto"
 
 #: classes/templates/render-article-block.php:13
 msgid "Manual price: forced by hand, not calculated"
 msgstr "Prezzo manuale: forzato a mano, non calcolato"
 
-#: classes/templates/render-article-block.php:138
+#: classes/templates/render-article-block.php:131
+msgid "Intervention carried out"
+msgstr "Intervento eseguito"
+
+#: classes/templates/render-article-block.php:131
+msgid "Planned intervention"
+msgstr "Intervento previsto"
+
+#: classes/templates/render-article-block.php:142
 msgid "Gross unit price"
 msgstr "Prezzo unitario lordo"
 
-#: classes/templates/render-article-block.php:138
+#: classes/templates/render-article-block.php:142
 msgid "gross"
 msgstr "lordo"
 
-#: classes/templates/render-article-block.php:140
+#: classes/templates/render-article-block.php:144
 msgid "pcs"
 msgstr "pz"
 
-#: classes/templates/render-article-block.php:151
+#: classes/templates/render-article-block.php:155
 msgid "Not counted"
 msgstr "Non conteggiata"
 
-#: classes/templates/render-article-block.php:153
+#: classes/templates/render-article-block.php:157
 msgid "Indicative price: only an offer from ISPAG gives a valid price."
 msgstr "Prezzo indicativo: solo un'offerta di ISPAG dà un prezzo valido."
 
-#: classes/templates/render-article-block.php:153
+#: classes/templates/render-article-block.php:157
 msgid "indicative"
 msgstr "indicativo"
 
-#: classes/templates/render-article-block.php:161
+#: classes/templates/render-article-block.php:165
 msgid "See product"
 msgstr "Vedi il prodotto"
 
-#: classes/templates/render-article-block.php:164
+#: classes/templates/render-article-block.php:168
 msgid "Edit product"
 msgstr "Modifica il prodotto"
-
-#: classes/templates/render-article-block.php:168
-msgid "More actions"
-msgstr "Altre azioni"
 
 #: classes/templates/render-article-block.php:17
 msgid "Full-cost formula (new calculation, test)"
 msgstr "Formula a costo pieno (nuovo calcolo, test)"
 
-#: classes/templates/render-article-block.php:191
+#: classes/templates/render-article-block.php:172
+msgid "More actions"
+msgstr "Altre azioni"
+
+#: classes/templates/render-article-block.php:195
 msgid "Download usermanueal"
 msgstr "Scarica il manuale d'uso"
 
-#: classes/templates/render-article-block.php:203
+#: classes/templates/render-article-block.php:207
 msgid "Count in the total"
 msgstr "Conteggia nel totale"
 
-#: classes/templates/render-article-block.php:203
+#: classes/templates/render-article-block.php:207
 msgid "Set as variant"
 msgstr "Imposta come variante"
 
-#: classes/templates/render-article-block.php:60
+#: classes/templates/render-article-block.php:64
 msgid "Drag to another group to move this article"
 msgstr "Trascinare in un altro gruppo per spostare questo articolo"
 
-#: classes/templates/render-article-block.php:66
+#: classes/templates/render-article-block.php:70
 msgid "Not visible to customer"
 msgstr "Non visibile al cliente"
 
-#: classes/templates/render-article-block.php:85
+#: classes/templates/render-article-block.php:89
 msgid "Standard"
 msgstr "Standard"
 
