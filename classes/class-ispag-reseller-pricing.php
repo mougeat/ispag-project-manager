@@ -133,9 +133,9 @@ class ISPAG_Reseller_Pricing {
             return new WP_Error('forbidden', __('Unauthorized', 'creation-reservoir'));
         }
         $user_id  = get_current_user_id();
-        $company  = (int) get_user_meta($user_id, 'ispag_company_id', true);
-        $is_owner = ISPAG_Projet_Repository::is_user_project_owner((int) $a->hubspot_deal_id, $user_id)
-            || ($company > 0 && (int) $deal->AssociatedCompanyID === $company);
+        $companies = class_exists('ISPAG_Crm_Reseller') ? ISPAG_Crm_Reseller::companies_of_user($user_id) : [(int) get_user_meta($user_id, 'ispag_company_id', true)];
+        $is_owner  = ISPAG_Projet_Repository::is_user_project_owner((int) $a->hubspot_deal_id, $user_id)
+            || in_array((int) $deal->AssociatedCompanyID, array_filter(array_map('intval', $companies)), true);
         if (!$is_owner) {
             return new WP_Error('forbidden', __('Unauthorized', 'creation-reservoir'));
         }
