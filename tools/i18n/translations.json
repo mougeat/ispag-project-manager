@@ -55411,5 +55411,77 @@
     "fr": "Première erreur : %s",
     "de": "Erster Fehler: %s",
     "it": "Primo errore: %s"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Brevo cleanup stopped",
+    "msgid_plural": "",
+    "fr": "Nettoyage Brevo arrêté",
+    "de": "Brevo-Bereinigung gestoppt",
+    "it": "Pulizia Brevo interrotta"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Brevo cleanup finished",
+    "msgid_plural": "",
+    "fr": "Nettoyage Brevo terminé",
+    "de": "Brevo-Bereinigung abgeschlossen",
+    "it": "Pulizia Brevo terminata"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "%d addresses not processed.",
+    "msgid_plural": "",
+    "fr": "%d adresses non traitées.",
+    "de": "%d Adressen nicht verarbeitet.",
+    "it": "%d indirizzi non trattati."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Deactivation running in the background: %1$d done, %2$d remaining.",
+    "msgid_plural": "",
+    "fr": "Désactivation en cours en arrière-plan : %1$d faites, %2$d restantes.",
+    "de": "Deaktivierung läuft im Hintergrund: %1$d erledigt, %2$d verbleibend.",
+    "it": "Disattivazione in corso in background: %1$d fatte, %2$d rimanenti."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "You can close this page: you will get a notification on your phone when it is finished.",
+    "msgid_plural": "",
+    "fr": "Vous pouvez fermer cette page : vous recevrez une notification sur votre téléphone une fois terminé.",
+    "de": "Sie können diese Seite schliessen: Sie erhalten eine Benachrichtigung auf Ihr Telefon, sobald es fertig ist.",
+    "it": "Potete chiudere questa pagina: riceverete una notifica sul telefono al termine."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Process a batch now",
+    "msgid_plural": "",
+    "fr": "Traiter une tranche maintenant",
+    "de": "Jetzt einen Durchgang verarbeiten",
+    "it": "Elabora ora un blocco"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Stopped: every address of the first batch failed. %d addresses not processed.",
+    "msgid_plural": "",
+    "fr": "Arrêté : toutes les adresses de la première tranche ont échoué. %d adresses non traitées.",
+    "de": "Gestoppt: Alle Adressen des ersten Durchgangs sind fehlgeschlagen. %d Adressen nicht verarbeitet.",
+    "it": "Interrotto: tutti gli indirizzi del primo blocco non sono riusciti. %d indirizzi non trattati."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "The deactivation of addresses in Brevo, run in the background, is finished.",
+    "msgid_plural": "",
+    "fr": "La désactivation des adresses dans Brevo, lancée en arrière-plan, est terminée.",
+    "de": "Die im Hintergrund laufende Deaktivierung von Adressen in Brevo ist abgeschlossen.",
+    "it": "La disattivazione degli indirizzi in Brevo, eseguita in background, è terminata."
   }
 ]
