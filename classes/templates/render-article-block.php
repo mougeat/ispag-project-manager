@@ -17,6 +17,10 @@ if ($can_view_prices && class_exists('ISPAG_Change_Notifier') && ISPAG_Change_No
         $price_flags .= '<i class="fas fa-calculator ispag-price-flag ispag-price-flag--fullcost" style="color:#7c3aed;margin-right:4px" title="' . esc_attr__('Full-cost formula (new calculation, test)', 'creation-reservoir') . '" aria-label="' . esc_attr__('Full-cost formula (new calculation, test)', 'creation-reservoir') . '"></i>';
     }
 }
+// Prix revendeur reporté par le client (à valider / validé) : pastille pour l'équipe ISPAG, clic = valider
+if ($can_view_prices && current_user_can('manage_order') && class_exists('ISPAG_Reseller_Pricing') && ISPAG_Reseller_Pricing::has_column()) {
+    $price_flags .= ISPAG_Reseller_Pricing::line_flag($article);
+}
 // Bureaux d'ingénieurs : prix brut (avant rabais) des lignes cuve et isolation seulement, sans total ni marge
 $show_gross_only = !$can_view_prices && current_user_can('view_tank_gross_price') && in_array((int) $article->Type, [1, 2], true);
 

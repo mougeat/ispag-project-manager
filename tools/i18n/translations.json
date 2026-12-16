@@ -55483,5 +55483,158 @@
     "fr": "La désactivation des adresses dans Brevo, lancée en arrière-plan, est terminée.",
     "de": "Die im Hintergrund laufende Deaktivierung von Adressen in Brevo ist abgeschlossen.",
     "it": "La disattivazione degli indirizzi in Brevo, eseguita in background, è terminata."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "All contacts of this company can calculate their purchase price of custom tanks (indicative until ISPAG validates it).",
+    "msgid_plural": "",
+    "fr": "Tous les contacts de cette entreprise peuvent calculer leur prix d'achat des réservoirs sur mesure (indicatif jusqu'à la validation d'ISPAG).",
+    "de": "Alle Kontakte dieses Unternehmens können ihren Einkaufspreis für Sonderspeicher berechnen (unverbindlich bis zur Freigabe durch ISPAG).",
+    "it": "Tutti i contatti di questa azienda possono calcolare il loro prezzo d'acquisto dei serbatoi su misura (indicativo fino alla convalida di ISPAG)."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Save the tank first, then calculate the price.",
+    "msgid_plural": "",
+    "fr": "Enregistrez d'abord le réservoir, puis calculez le prix.",
+    "de": "Speichern Sie zuerst den Speicher und berechnen Sie dann den Preis.",
+    "it": "Salvate prima il serbatoio, poi calcolate il prezzo."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "This project is already an order: the price can no longer be changed here.",
+    "msgid_plural": "",
+    "fr": "Ce projet est déjà une commande : le prix ne peut plus être modifié ici.",
+    "de": "Dieses Projekt ist bereits eine Bestellung: Der Preis kann hier nicht mehr geändert werden.",
+    "it": "Questo progetto è già un ordine: il prezzo non può più essere modificato qui."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Price calculation unavailable.",
+    "msgid_plural": "",
+    "fr": "Calcul du prix indisponible.",
+    "de": "Preisberechnung nicht verfügbar.",
+    "it": "Calcolo del prezzo non disponibile."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "No price could be calculated for this tank. ISPAG will send you a price.",
+    "msgid_plural": "",
+    "fr": "Aucun prix n'a pu être calculé pour ce réservoir. ISPAG vous enverra un prix.",
+    "de": "Für diesen Speicher konnte kein Preis berechnet werden. ISPAG sendet Ihnen einen Preis.",
+    "it": "Non è stato possibile calcolare un prezzo per questo serbatoio. ISPAG vi invierà un prezzo."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Some items of this tank have no price yet: ISPAG will complete the price when validating it.",
+    "msgid_plural": "",
+    "fr": "Certains éléments de ce réservoir n'ont pas encore de prix : ISPAG complétera le prix en le validant.",
+    "de": "Einige Elemente dieses Speichers haben noch keinen Preis: ISPAG ergänzt den Preis bei der Freigabe.",
+    "it": "Alcuni elementi di questo serbatoio non hanno ancora un prezzo: ISPAG completerà il prezzo al momento della convalida."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Nothing to validate.",
+    "msgid_plural": "",
+    "fr": "Rien à valider.",
+    "de": "Nichts freizugeben.",
+    "it": "Niente da convalidare."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Reseller price to validate (indicative). Click to validate it.",
+    "msgid_plural": "",
+    "fr": "Prix revendeur à valider (indicatif). Cliquez pour le valider.",
+    "de": "Wiederverkäuferpreis freizugeben (unverbindlich). Zum Freigeben klicken.",
+    "it": "Prezzo rivenditore da convalidare (indicativo). Cliccate per convalidarlo."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Reseller price to validate (indicative)",
+    "msgid_plural": "",
+    "fr": "Prix revendeur à valider (indicatif)",
+    "de": "Wiederverkäuferpreis freizugeben (unverbindlich)",
+    "it": "Prezzo rivenditore da convalidare (indicativo)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Reseller price validated",
+    "msgid_plural": "",
+    "fr": "Prix revendeur validé",
+    "de": "Wiederverkäuferpreis freigegeben",
+    "it": "Prezzo rivenditore convalidato"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Your purchase price (indicative, excl. VAT)",
+    "msgid_plural": "",
+    "fr": "Votre prix d'achat (indicatif, HT)",
+    "de": "Ihr Einkaufspreis (unverbindlich, exkl. MwSt.)",
+    "it": "Il vostro prezzo d'acquisto (indicativo, IVA esclusa)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Price reported, waiting for validation by ISPAG.",
+    "msgid_plural": "",
+    "fr": "Prix reporté, en attente de validation par ISPAG.",
+    "de": "Preis übernommen, wartet auf Freigabe durch ISPAG.",
+    "it": "Prezzo riportato, in attesa di convalida da parte di ISPAG."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Price validated by ISPAG.",
+    "msgid_plural": "",
+    "fr": "Prix validé par ISPAG.",
+    "de": "Preis von ISPAG freigegeben.",
+    "it": "Prezzo convalidato da ISPAG."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Calculate my price",
+    "msgid_plural": "",
+    "fr": "Calculer mon prix",
+    "de": "Meinen Preis berechnen",
+    "it": "Calcola il mio prezzo"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Report the price to the article",
+    "msgid_plural": "",
+    "fr": "Reporter le prix dans l'article",
+    "de": "Preis in den Artikel übernehmen",
+    "it": "Riporta il prezzo nell'articolo"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Calculated on the saved tank (dimensions, connections, insulation, welding): save your changes first. Indicative price until ISPAG validates it.",
+    "msgid_plural": "",
+    "fr": "Calculé sur le réservoir enregistré (dimensions, piquages, isolation, soudure) : enregistrez d'abord vos modifications. Prix indicatif jusqu'à la validation d'ISPAG.",
+    "de": "Berechnet auf dem gespeicherten Speicher (Abmessungen, Anschlüsse, Isolation, Schweissung): Speichern Sie zuerst Ihre Änderungen. Unverbindlicher Preis bis zur Freigabe durch ISPAG.",
+    "it": "Calcolato sul serbatoio salvato (dimensioni, attacchi, isolamento, saldatura): salvate prima le vostre modifiche. Prezzo indicativo fino alla convalida di ISPAG."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Gross price %1$s, your discount %2$s %%",
+    "msgid_plural": "",
+    "fr": "Prix brut %1$s, votre rabais %2$s %%",
+    "de": "Bruttopreis %1$s, Ihr Rabatt %2$s %%",
+    "it": "Prezzo lordo %1$s, il vostro sconto %2$s %%"
   }
 ]

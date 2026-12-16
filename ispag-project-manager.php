@@ -124,6 +124,7 @@ add_action('init', function () {
     ISPAG_Article_Pricing::init();
     ISPAG_Currency_Rate::init();   // taux EUR → CHF (réglage + récupération mensuelle)
     ISPAG_Full_Cost_Pricing::init();   // prix « coût complet » : calcul de test, administrateurs seulement
+    ISPAG_Reseller_Pricing::init();    // prix revendeur : calcul par le revendeur, report dans l'article, validation ISPAG
     ISPAG_Project_status_btn::init();
     ISPAG_Invoice_Settings::init();
     ISPAG_Offer_PDF_Settings::init();
