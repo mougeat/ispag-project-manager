@@ -55303,5 +55303,68 @@
     "fr": "Dernier contact accepté par Brevo : %s",
     "de": "Letzter von Brevo angenommener Kontakt: %s",
     "it": "Ultimo contatto accettato da Brevo: %s"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Reason",
+    "msgid_plural": "",
+    "fr": "Motif",
+    "de": "Grund",
+    "it": "Motivo"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "in the CRM, no owner",
+    "msgid_plural": "",
+    "fr": "dans le CRM, sans owner",
+    "de": "im CRM, ohne Owner",
+    "it": "nel CRM, senza owner"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "not in the CRM",
+    "msgid_plural": "",
+    "fr": "absent du CRM",
+    "de": "nicht im CRM",
+    "it": "assente dal CRM"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "addresses to remove from Brevo",
+    "msgid_plural": "",
+    "fr": "adresses à retirer de Brevo",
+    "de": "aus Brevo zu entfernende Adressen",
+    "it": "indirizzi da togliere da Brevo"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Every active Brevo contact is a CRM contact with an owner.",
+    "msgid_plural": "",
+    "fr": "Tous les contacts Brevo actifs sont des contacts du CRM avec un owner.",
+    "de": "Alle aktiven Brevo-Kontakte sind CRM-Kontakte mit Owner.",
+    "it": "Tutti i contatti Brevo attivi sono contatti del CRM con un owner."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "This contact has no owner in the CRM: it is not synchronised with Brevo.",
+    "msgid_plural": "",
+    "fr": "Ce contact n'a pas d'owner dans le CRM : il n'est pas synchronisé avec Brevo.",
+    "de": "Dieser Kontakt hat im CRM keinen Owner: Er wird nicht mit Brevo synchronisiert.",
+    "it": "Questo contatto non ha un owner nel CRM: non è sincronizzato con Brevo."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "The synchronisation sends the CRM contacts to Brevo every night. Only contacts with an owner are sent. This list shows the Brevo contacts whose address is no longer in the CRM (old address, deleted contact, contact added in Brevo) or whose CRM contact has no owner. Nothing is deactivated automatically: tick the addresses, then confirm. Deactivating means unsubscribing (blacklist) in Brevo: the contact and its history are kept.",
+    "msgid_plural": "",
+    "fr": "La synchronisation envoie chaque nuit les contacts du CRM vers Brevo. Seuls les contacts avec un owner sont envoyés. Cette liste montre les contacts Brevo dont l'adresse n'est plus dans le CRM (ancienne adresse, contact supprimé, contact ajouté dans Brevo) ou dont le contact du CRM n'a pas d'owner. Rien n'est désactivé automatiquement : cochez les adresses, puis confirmez. Désactiver signifie désinscrire (blacklist) dans Brevo : le contact et son historique sont gardés.",
+    "de": "Die Synchronisation überträgt jede Nacht die CRM-Kontakte an Brevo. Nur Kontakte mit Owner werden übertragen. Diese Liste zeigt die Brevo-Kontakte, deren Adresse nicht mehr im CRM ist (alte Adresse, gelöschter Kontakt, in Brevo hinzugefügter Kontakt) oder deren CRM-Kontakt keinen Owner hat. Nichts wird automatisch deaktiviert: Adressen ankreuzen, dann bestätigen. Deaktivieren heisst in Brevo abmelden (Blacklist): Kontakt und Verlauf bleiben erhalten.",
+    "it": "La sincronizzazione invia ogni notte i contatti del CRM a Brevo. Vengono inviati solo i contatti con un owner. Questo elenco mostra i contatti Brevo il cui indirizzo non è più nel CRM (vecchio indirizzo, contatto eliminato, contatto aggiunto in Brevo) o il cui contatto del CRM non ha un owner. Nulla viene disattivato automaticamente: selezionare gli indirizzi, poi confermare. Disattivare significa disiscrivere (blacklist) in Brevo: il contatto e la sua cronologia sono mantenuti."
   }
 ]
