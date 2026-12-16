@@ -881,6 +881,13 @@ class ISPAG_Ajax_Handler
             }
         }
 
+        // Revendeur, toujours sans fournisseur : TML (décision du 16.12.2026), sinon aucun prix ne se calcule
+        if (empty($supplier_id) && !$article_id && class_exists('ISPAG_Reseller_Pricing') && ISPAG_Reseller_Pricing::is_reseller())
+        {
+            $fallback = (int) apply_filters('ispag_reseller_fallback_supplier', 0);
+            if ($fallback > 0) $supplier_id = $fallback;
+        }
+
         if ($supplier_id !== null)
         {
             $data['IdFournisseur'] = $supplier_id;

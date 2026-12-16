@@ -85,7 +85,11 @@ class ISPAG_Detail_Page
         wp_enqueue_script('ispag-project-datas-loader', plugin_dir_url(__FILE__) . '../assets/js/ispag-project-datas-loader.js', [], @filemtime(plugin_dir_path(__FILE__) . '../assets/js/ispag-project-datas-loader.js') ?: false, true);
         wp_enqueue_script('ispag-text-copy', plugin_dir_url(__FILE__) . '../assets/js/text_copy.js', [], false, true);
 
-        if (current_user_can('display_sales_prices'))
+        // Les prix (classe .fields-prices) sont masqués par la CSS tant que ce script ne les rend pas visibles :
+        // il faut donc aussi le charger pour un revendeur (ses prix) et un bureau d'ingénieurs (prix brut indicatif)
+        if (current_user_can('display_sales_prices')
+            || current_user_can('view_tank_gross_price')
+            || (class_exists('ISPAG_Reseller_Pricing') && ISPAG_Reseller_Pricing::is_reseller()))
         {
             wp_enqueue_script('ispag-price-visibility', plugin_dir_url(__FILE__) . '../assets/js/price-visibility.js', ['ispag-detail-display'], false, true);
             // self::$logger->log_user_action('detail_page', 'gps_position_script_enqueued', [], $user_id);
