@@ -313,8 +313,8 @@ class ISPAG_Reseller_Pricing {
                 <?php endif; ?>
             </div>
             <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
-                <button type="button" class="button ispag-rp-calc"><?php esc_html_e('Calculate my price', 'creation-reservoir'); ?></button>
-                <button type="button" class="button button-primary ispag-rp-report"><?php esc_html_e('Report the price to the article', 'creation-reservoir'); ?></button>
+                <?php // Un seul bouton : le calcul inscrit le prix dans l'article (décision de Cyril, 16.12.2026) ?>
+                <button type="button" class="button button-primary ispag-rp-report"><?php esc_html_e('Calculate my price', 'creation-reservoir'); ?></button>
             </div>
             <small style="display:block;color:#666;margin-top:8px;"><?php esc_html_e('Calculated on the saved tank (dimensions, connections, insulation, welding): save your changes first. Indicative price until ISPAG validates it.', 'creation-reservoir'); ?></small>
         </div>

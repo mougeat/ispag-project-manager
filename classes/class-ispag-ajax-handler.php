@@ -836,6 +836,12 @@ class ISPAG_Ajax_Handler
             'invoiced' => isset($post_data['invoiced']) ? time() : null,
             'is_manual_price' => isset($_POST['is_manual_price']) ? 1 : 0,
         ];
+        // Hors équipe qui voit les prix (ingénieur, revendeur…) : la fenêtre n'a pas de champs de prix. Une modification ne doit donc
+        // pas remettre le prix, le rabais et le « prix manuel » à zéro (le prix revendeur inscrit serait effacé à l'enregistrement).
+        if ($article_id && !current_user_can('display_sales_prices'))
+        {
+            unset($data['sales_price'], $data['discount'], $data['is_manual_price']);
+        }
         // Contrôle : la date de livraison ne peut pas précéder le départ usine
         if (self::dates_conflict($data['TimestampDateDeLivraison'], $data['TimestampDateDeLivraisonFin']))
         {
