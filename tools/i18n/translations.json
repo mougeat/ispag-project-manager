@@ -54826,5 +54826,347 @@
     "fr": "Seulement pour",
     "de": "Nur für",
     "it": "Solo per"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Brevo: addresses not in the CRM",
+    "msgid_plural": "",
+    "fr": "Brevo : adresses absentes du CRM",
+    "de": "Brevo: Adressen, die nicht im CRM sind",
+    "it": "Brevo: indirizzi assenti dal CRM"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Brevo cleanup",
+    "msgid_plural": "",
+    "fr": "Nettoyage Brevo",
+    "de": "Brevo-Bereinigung",
+    "it": "Pulizia Brevo"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "%1$d addresses deactivated in Brevo, %2$d failed.",
+    "msgid_plural": "",
+    "fr": "%1$d adresses désactivées dans Brevo, %2$d en échec.",
+    "de": "%1$d Adressen in Brevo deaktiviert, %2$d fehlgeschlagen.",
+    "it": "%1$d indirizzi disattivati in Brevo, %2$d non riusciti."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "%d addresses will be kept in Brevo.",
+    "msgid_plural": "",
+    "fr": "%d adresses seront gardées dans Brevo.",
+    "de": "%d Adressen bleiben in Brevo.",
+    "it": "%d indirizzi saranno mantenuti in Brevo."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "%d addresses reactivated in Brevo.",
+    "msgid_plural": "",
+    "fr": "%d adresses réactivées dans Brevo.",
+    "de": "%d Adressen in Brevo reaktiviert.",
+    "it": "%d indirizzi riattivati in Brevo."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Only %d addresses are handled at a time: submit again for the next ones.",
+    "msgid_plural": "",
+    "fr": "Seules %d adresses sont traitées à la fois : validez à nouveau pour les suivantes.",
+    "de": "Es werden jeweils nur %d Adressen verarbeitet: für die nächsten erneut absenden.",
+    "it": "Vengono trattati solo %d indirizzi alla volta: inviare di nuovo per i successivi."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "The synchronisation sends the CRM contacts to Brevo every night. This list shows the Brevo contacts whose address is no longer in the CRM (old address, deleted contact, contact added in Brevo). Nothing is deactivated automatically: tick the addresses, then confirm. Deactivating means unsubscribing (blacklist) in Brevo: the contact and its history are kept.",
+    "msgid_plural": "",
+    "fr": "La synchronisation envoie chaque nuit les contacts du CRM vers Brevo. Cette liste montre les contacts Brevo dont l'adresse n'est plus dans le CRM (ancienne adresse, contact supprimé, contact ajouté dans Brevo). Rien n'est désactivé automatiquement : cochez les adresses, puis confirmez. Désactiver signifie désinscrire (blacklist) dans Brevo : le contact et son historique sont gardés.",
+    "de": "Die Synchronisation überträgt jede Nacht die CRM-Kontakte an Brevo. Diese Liste zeigt die Brevo-Kontakte, deren Adresse nicht mehr im CRM ist (alte Adresse, gelöschter Kontakt, in Brevo hinzugefügter Kontakt). Nichts wird automatisch deaktiviert: Adressen ankreuzen, dann bestätigen. Deaktivieren heisst in Brevo abmelden (Blacklist): Kontakt und Verlauf bleiben erhalten.",
+    "it": "La sincronizzazione invia ogni notte i contatti del CRM a Brevo. Questo elenco mostra i contatti Brevo il cui indirizzo non è più nel CRM (vecchio indirizzo, contatto eliminato, contatto aggiunto in Brevo). Nulla viene disattivato automaticamente: selezionare gli indirizzi, poi confermare. Disattivare significa disiscrivere (blacklist) in Brevo: il contatto e la sua cronologia sono mantenuti."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "List computed on %s.",
+    "msgid_plural": "",
+    "fr": "Liste calculée le %s.",
+    "de": "Liste berechnet am %s.",
+    "it": "Elenco calcolato il %s."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Recompute now",
+    "msgid_plural": "",
+    "fr": "Recalculer maintenant",
+    "de": "Jetzt neu berechnen",
+    "it": "Ricalcola ora"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "addresses not in the CRM",
+    "msgid_plural": "",
+    "fr": "adresses absentes du CRM",
+    "de": "Adressen nicht im CRM",
+    "it": "indirizzi assenti dal CRM"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "contacts in Brevo",
+    "msgid_plural": "",
+    "fr": "contacts dans Brevo",
+    "de": "Kontakte in Brevo",
+    "it": "contatti in Brevo"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Created in Brevo",
+    "msgid_plural": "",
+    "fr": "Créé dans Brevo",
+    "de": "In Brevo erstellt",
+    "it": "Creato in Brevo"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Last change in Brevo",
+    "msgid_plural": "",
+    "fr": "Dernière modification dans Brevo",
+    "de": "Letzte Änderung in Brevo",
+    "it": "Ultima modifica in Brevo"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Lists",
+    "msgid_plural": "",
+    "fr": "Listes",
+    "de": "Listen",
+    "it": "Liste"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Deactivate the ticked addresses in Brevo (blacklist)",
+    "msgid_plural": "",
+    "fr": "Désactiver les adresses cochées dans Brevo (blacklist)",
+    "de": "Angekreuzte Adressen in Brevo deaktivieren (Blacklist)",
+    "it": "Disattivare in Brevo gli indirizzi selezionati (blacklist)"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Keep the ticked addresses in Brevo and stop proposing them",
+    "msgid_plural": "",
+    "fr": "Garder les adresses cochées dans Brevo et ne plus les proposer",
+    "de": "Angekreuzte Adressen in Brevo behalten und nicht mehr vorschlagen",
+    "it": "Mantenere in Brevo gli indirizzi selezionati e non proporli più"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "I checked the ticked addresses",
+    "msgid_plural": "",
+    "fr": "J'ai vérifié les adresses cochées",
+    "de": "Ich habe die angekreuzten Adressen geprüft",
+    "it": "Ho verificato gli indirizzi selezionati"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Every active Brevo contact is in the CRM.",
+    "msgid_plural": "",
+    "fr": "Tous les contacts Brevo actifs sont dans le CRM.",
+    "de": "Alle aktiven Brevo-Kontakte sind im CRM.",
+    "it": "Tutti i contatti Brevo attivi sono nel CRM."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Last deactivation",
+    "msgid_plural": "",
+    "fr": "Dernière désactivation",
+    "de": "Letzte Deaktivierung",
+    "it": "Ultima disattivazione"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "%1$d addresses, on %2$s.",
+    "msgid_plural": "",
+    "fr": "%1$d adresses, le %2$s.",
+    "de": "%1$d Adressen, am %2$s.",
+    "it": "%1$d indirizzi, il %2$s."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Reactivate the addresses of the last deactivation",
+    "msgid_plural": "",
+    "fr": "Réactiver les adresses de la dernière désactivation",
+    "de": "Adressen der letzten Deaktivierung reaktivieren",
+    "it": "Riattivare gli indirizzi dell'ultima disattivazione"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Addresses kept in Brevo",
+    "msgid_plural": "",
+    "fr": "Adresses gardées dans Brevo",
+    "de": "In Brevo behaltene Adressen",
+    "it": "Indirizzi mantenuti in Brevo"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Propose the ticked addresses again",
+    "msgid_plural": "",
+    "fr": "Proposer à nouveau les adresses cochées",
+    "de": "Angekreuzte Adressen wieder vorschlagen",
+    "it": "Proporre di nuovo gli indirizzi selezionati"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "renamed in Brevo",
+    "msgid_plural": "",
+    "fr": "renommé dans Brevo",
+    "de": "in Brevo umbenannt",
+    "it": "rinominato in Brevo"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "renamed in Brevo, stays unsubscribed",
+    "msgid_plural": "",
+    "fr": "renommé dans Brevo, reste désinscrit",
+    "de": "in Brevo umbenannt, bleibt abgemeldet",
+    "it": "rinominato in Brevo, resta disiscritto"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "old address not in Brevo",
+    "msgid_plural": "",
+    "fr": "ancienne adresse absente de Brevo",
+    "de": "alte Adresse nicht in Brevo",
+    "it": "vecchio indirizzo assente da Brevo"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "new address already in Brevo: old one listed above",
+    "msgid_plural": "",
+    "fr": "nouvelle adresse déjà dans Brevo : l'ancienne figure dans la liste ci-dessus",
+    "de": "neue Adresse bereits in Brevo: die alte steht in der Liste oben",
+    "it": "nuovo indirizzo già in Brevo: il vecchio figura nell'elenco sopra"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Brevo error (see the log)",
+    "msgid_plural": "",
+    "fr": "erreur Brevo (voir le journal)",
+    "de": "Brevo-Fehler (siehe Protokoll)",
+    "it": "errore Brevo (vedi il registro)"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "E-mail changes sent to Brevo",
+    "msgid_plural": "",
+    "fr": "Changements d'e-mail envoyés à Brevo",
+    "de": "An Brevo übermittelte E-Mail-Änderungen",
+    "it": "Modifiche e-mail inviate a Brevo"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Check one contact",
+    "msgid_plural": "",
+    "fr": "Vérifier un contact",
+    "de": "Einen Kontakt prüfen",
+    "it": "Verificare un contatto"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Sends one CRM contact to Brevo now and shows the answer of Brevo.",
+    "msgid_plural": "",
+    "fr": "Envoie tout de suite un contact du CRM à Brevo et affiche la réponse de Brevo.",
+    "de": "Überträgt sofort einen CRM-Kontakt an Brevo und zeigt die Antwort von Brevo.",
+    "it": "Invia subito un contatto del CRM a Brevo e mostra la risposta di Brevo."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Synchronise this contact now",
+    "msgid_plural": "",
+    "fr": "Synchroniser ce contact maintenant",
+    "de": "Diesen Kontakt jetzt synchronisieren",
+    "it": "Sincronizza ora questo contatto"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "No CRM contact with the address %s.",
+    "msgid_plural": "",
+    "fr": "Aucun contact du CRM avec l'adresse %s.",
+    "de": "Kein CRM-Kontakt mit der Adresse %s.",
+    "it": "Nessun contatto del CRM con l'indirizzo %s."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Administrators are not synchronised with Brevo.",
+    "msgid_plural": "",
+    "fr": "Les administrateurs ne sont pas synchronisés avec Brevo.",
+    "de": "Administratoren werden nicht mit Brevo synchronisiert.",
+    "it": "Gli amministratori non sono sincronizzati con Brevo."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "The Brevo synchronisation is not loaded.",
+    "msgid_plural": "",
+    "fr": "La synchronisation Brevo n'est pas chargée.",
+    "de": "Die Brevo-Synchronisation ist nicht geladen.",
+    "it": "La sincronizzazione Brevo non è caricata."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Sent to Brevo, without phone number: Brevo refused the number.",
+    "msgid_plural": "",
+    "fr": "Envoyé à Brevo, sans numéro de téléphone : Brevo a refusé le numéro.",
+    "de": "An Brevo übermittelt, ohne Telefonnummer: Brevo hat die Nummer abgelehnt.",
+    "it": "Inviato a Brevo, senza numero di telefono: Brevo ha rifiutato il numero."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Sent to Brevo.",
+    "msgid_plural": "",
+    "fr": "Envoyé à Brevo.",
+    "de": "An Brevo übermittelt.",
+    "it": "Inviato a Brevo."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Brevo refused the contact.",
+    "msgid_plural": "",
+    "fr": "Brevo a refusé le contact.",
+    "de": "Brevo hat den Kontakt abgelehnt.",
+    "it": "Brevo ha rifiutato il contatto."
   }
 ]
