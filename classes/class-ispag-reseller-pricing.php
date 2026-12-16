@@ -36,14 +36,41 @@ class ISPAG_Reseller_Pricing {
         add_action('wp_ajax_ispag_reseller_report_price', [self::class, 'ajax_report']);
         add_action('wp_ajax_ispag_reseller_validate_price', [self::class, 'ajax_validate']);
         add_action('ispag_render_reseller_price_block', [self::class, 'render_block']);
+        add_action('wp_enqueue_scripts', [self::class, 'enqueue_script']);
+    }
+
+    /** Employé ISPAG (administrateur, ou manage_order sans rôle ingénieur / client). */
+    public static function is_staff($user_id = 0) {
+        $user_id = (int) ($user_id ?: get_current_user_id());
+        return class_exists('ISPAG_Change_Notifier') ? ISPAG_Change_Notifier::is_ispag_member($user_id) : user_can($user_id, 'manage_options');
+    }
+
+    /**
+     * Script du bloc revendeur et de la pastille de validation. Fichier séparé : la fenêtre article est injectée par innerHTML,
+     * qui n'exécute pas les <script> en ligne.
+     */
+    public static function enqueue_script() {
+        if (!is_user_logged_in() || (!self::is_reseller() && !self::is_staff())) return;
+        $file = plugin_dir_path(__FILE__) . '../assets/js/reseller-price.js';
+        wp_enqueue_script('ispag-reseller-price', plugin_dir_url(__FILE__) . '../assets/js/reseller-price.js', [], file_exists($file) ? filemtime($file) : false, true);
+        wp_localize_script('ispag-reseller-price', 'ispagResellerPrice', [
+            'ajax_url' => admin_url('admin-ajax.php'),
+            'nonce'    => wp_create_nonce(self::NONCE),
+            'texts'    => [
+                'discount'  => __('Gross price %1$s, your discount %2$s %%', 'creation-reservoir'),
+                'pending'   => __('Price reported, waiting for validation by ISPAG.', 'creation-reservoir'),
+                'save'      => __('Save the tank first, then calculate the price.', 'creation-reservoir'),
+                'validated' => __('Reseller price validated', 'creation-reservoir'),
+            ],
+        ]);
     }
 
     // ------------------------------------------------------------------ qui
 
-    /** Contact d'une entreprise revendeur (filtre d'ispag-crm) ; jamais un utilisateur interne (manage_order). */
+    /** Contact d'une entreprise revendeur (filtre d'ispag-crm) ; jamais un employé ISPAG (un ingénieur ou un client l'est, même avec manage_order). */
     public static function is_reseller($user_id = 0) {
         $user_id = (int) ($user_id ?: get_current_user_id());
-        if ($user_id <= 0 || user_can($user_id, 'manage_order')) return false;
+        if ($user_id <= 0 || self::is_staff($user_id)) return false;
         return (bool) apply_filters('ispag_user_is_reseller', false, $user_id);
     }
 
@@ -236,7 +263,7 @@ class ISPAG_Reseller_Pricing {
 
     public static function ajax_validate() {
         check_ajax_referer(self::NONCE, 'nonce');
-        if (!current_user_can('manage_order')) wp_send_json_error(['message' => __('Unauthorized', 'creation-reservoir')], 403);
+        if (!current_user_can('manage_order') || !self::is_staff()) wp_send_json_error(['message' => __('Unauthorized', 'creation-reservoir')], 403);
         $id = absint($_POST['article_id'] ?? 0);
         if (!$id || self::status($id) !== self::STATUS_PENDING) wp_send_json_error(['message' => __('Nothing to validate.', 'creation-reservoir')]);
         global $wpdb;
@@ -255,9 +282,8 @@ class ISPAG_Reseller_Pricing {
         if ($status < 0) $status = self::status((int) $article->Id);
         if ($status === self::STATUS_PENDING) {
             $label = __('Reseller price to validate (indicative). Click to validate it.', 'creation-reservoir');
-            if (!current_user_can('manage_order')) $label = __('Reseller price to validate (indicative)', 'creation-reservoir');
-            return '<i class="fas fa-user-tag ispag-price-flag ispag-reseller-validate" role="button" tabindex="0" style="color:#dc2626;margin-right:4px;cursor:pointer" data-article-id="' . (int) $article->Id . '" data-nonce="' . esc_attr(wp_create_nonce(self::NONCE)) . '" title="' . esc_attr($label) . '" aria-label="' . esc_attr($label) . '"></i>'
-                . self::validate_script();
+            if (!self::is_staff()) $label = __('Reseller price to validate (indicative)', 'creation-reservoir');
+            return '<i class="fas fa-user-tag ispag-price-flag ispag-reseller-validate" role="button" tabindex="0" style="color:#dc2626;margin-right:4px;cursor:pointer" data-article-id="' . (int) $article->Id . '" title="' . esc_attr($label) . '" aria-label="' . esc_attr($label) . '"></i>';
         }
         if ($status === self::STATUS_VALIDATED) {
             $label = __('Reseller price validated', 'creation-reservoir');
@@ -266,29 +292,14 @@ class ISPAG_Reseller_Pricing {
         return '';
     }
 
-    private static function validate_script() {
-        static $done = false;
-        if ($done || !current_user_can('manage_order')) return '';
-        $done = true;
-        $url = esc_js(admin_url('admin-ajax.php'));
-        $ok  = esc_js(__('Reseller price validated', 'creation-reservoir'));
-        return "<script>(function(){if(window.ispagResellerValidate)return;window.ispagResellerValidate=1;"
-            . "function go(el){var b=new URLSearchParams({action:'ispag_reseller_validate_price',nonce:el.dataset.nonce,article_id:el.dataset.articleId});"
-            . "fetch('{$url}',{method:'POST',credentials:'same-origin',body:b}).then(function(r){return r.json();}).then(function(res){"
-            . "if(!res.success)throw new Error((res.data&&res.data.message)||'Error');el.classList.remove('fa-user-tag','ispag-reseller-validate');el.classList.add('fa-user-check');el.style.color='#16a34a';el.style.cursor='';el.title='{$ok}';"
-            . "}).catch(function(e){if(window.ispagAlert)ispagAlert(e.message);});}"
-            . "document.addEventListener('click',function(e){var el=e.target.closest&&e.target.closest('.ispag-reseller-validate');if(el){e.preventDefault();e.stopPropagation();go(el);}},true);"
-            . "})();</script>";
-    }
 
     /** Bloc « Votre prix d'achat » de la fenêtre réservoir (revendeur seulement). */
     public static function render_block($article_id) {
         if (!self::is_reseller()) return;
         $article_id = (int) $article_id;
         $status = $article_id > 0 ? self::status($article_id) : 0;
-        $nonce  = wp_create_nonce(self::NONCE);
         ?>
-        <div id="ispag-reseller-price" class="detail-block" data-article-id="<?php echo $article_id; ?>" data-nonce="<?php echo esc_attr($nonce); ?>"
+        <div id="ispag-reseller-price" class="detail-block" data-article-id="<?php echo $article_id; ?>"
              style="margin-top:20px;padding:14px;border:1px solid #f0c9c9;background:#fff5f5;border-radius:var(--ispag-btn-border-radius,6px);">
             <h4 style="margin:0 0 8px;color:var(--ispag-red);"><?php esc_html_e('Your purchase price (indicative, excl. VAT)', 'creation-reservoir'); ?></h4>
             <div class="ispag-rp-result" style="font-size:20px;font-weight:700;color:var(--ispag-red,#c0392b);">---</div>
@@ -307,47 +318,6 @@ class ISPAG_Reseller_Pricing {
             </div>
             <small style="display:block;color:#666;margin-top:8px;"><?php esc_html_e('Calculated on the saved tank (dimensions, connections, insulation, welding): save your changes first. Indicative price until ISPAG validates it.', 'creation-reservoir'); ?></small>
         </div>
-        <script>
-        (function () {
-            var box = document.getElementById('ispag-reseller-price');
-            if (!box || box.dataset.ready) return;
-            box.dataset.ready = '1';
-            var url = '<?php echo esc_js(admin_url('admin-ajax.php')); ?>';
-            var T = {
-                discount: '<?php echo esc_js(__('Gross price %1$s, your discount %2$s %%', 'creation-reservoir')); ?>',
-                pending: '<?php echo esc_js(__('Price reported, waiting for validation by ISPAG.', 'creation-reservoir')); ?>',
-                save: '<?php echo esc_js(__('Save the tank first, then calculate the price.', 'creation-reservoir')); ?>'
-            };
-            function fmt(v, c) { return c + ' ' + new Intl.NumberFormat('de-CH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v); }
-            function call(action) {
-                var id = box.dataset.articleId || (document.getElementById('current-editing-article-id') || {}).value || '';
-                var msg = box.querySelector('.ispag-rp-msg');
-                msg.textContent = '';
-                if (!id || id === '0') { msg.textContent = T.save; return; }
-                box.querySelectorAll('button').forEach(function (b) { b.disabled = true; });
-                fetch(url, { method: 'POST', credentials: 'same-origin', body: new URLSearchParams({ action: action, nonce: box.dataset.nonce, article_id: id }) })
-                    .then(function (r) { return r.json(); })
-                    .then(function (res) {
-                        if (!res.success) throw new Error((res.data && res.data.message) || 'Error');
-                        var d = res.data;
-                        box.querySelector('.ispag-rp-result').textContent = fmt(d.net, d.currency);
-                        box.querySelector('.ispag-rp-detail').textContent = d.discount > 0 ? T.discount.replace('%1$s', fmt(d.gross, d.currency)).replace('%2$s', d.discount).replace('%%', '%') : '';
-                        if (d.warning) msg.textContent = d.warning;
-                        if (action === 'ispag_reseller_report_price') {
-                            var st = document.createElement('span');
-                            st.style.color = '#b45309';
-                            st.textContent = T.pending;
-                            box.querySelector('.ispag-rp-status').replaceChildren(st);
-                        }
-                    })
-                    .catch(function (e) { msg.textContent = e.message; })
-                    .finally(function () { box.querySelectorAll('button').forEach(function (b) { b.disabled = false; }); });
-            }
-            box.querySelector('.ispag-rp-calc').addEventListener('click', function () { call('ispag_reseller_price'); });
-            box.querySelector('.ispag-rp-report').addEventListener('click', function () { call('ispag_reseller_report_price'); });
-            if (box.dataset.articleId && box.dataset.articleId !== '0') call('ispag_reseller_price');
-        })();
-        </script>
         <?php
     }
 }
