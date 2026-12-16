@@ -55222,5 +55222,86 @@
     "fr": "Utilisée par le CRM : synchronisation nocturne des contacts, e-mails envoyés par Brevo, nettoyage Brevo. Enregistrée dans la base de données ; jamais réaffichée.",
     "de": "Wird vom CRM verwendet: nächtliche Kontaktsynchronisation, über Brevo versandte E-Mails, Brevo-Bereinigung. In der Datenbank gespeichert; wird nie wieder angezeigt.",
     "it": "Usata dal CRM: sincronizzazione notturna dei contatti, e-mail inviate tramite Brevo, pulizia Brevo. Salvata nella banca dati; mai più visualizzata."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "The Brevo API key is missing: no contact is sent to Brevo. Enter it in ISPAG Settings → E-mailing (Brevo).",
+    "msgid_plural": "",
+    "fr": "La clé API Brevo manque : aucun contact n'est envoyé à Brevo. Saisissez-la dans ISPAG Settings → E-mailing (Brevo).",
+    "de": "Der Brevo-API-Schlüssel fehlt: Es werden keine Kontakte an Brevo übermittelt. Bitte unter ISPAG Settings → E-Mailing (Brevo) eingeben.",
+    "it": "Manca la chiave API Brevo: nessun contatto viene inviato a Brevo. Inserirla in ISPAG Settings → E-mailing (Brevo)."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "No contact has been sent to Brevo since %s. The Brevo contacts are out of date.",
+    "msgid_plural": "",
+    "fr": "Aucun contact n'a été envoyé à Brevo depuis le %s. Les contacts de Brevo ne sont plus à jour.",
+    "de": "Seit %s wurde kein Kontakt an Brevo übermittelt. Die Brevo-Kontakte sind nicht mehr aktuell.",
+    "it": "Nessun contatto è stato inviato a Brevo dal %s. I contatti di Brevo non sono più aggiornati."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "No contact has been sent to Brevo for more than 36 hours. The Brevo contacts are out of date.",
+    "msgid_plural": "",
+    "fr": "Aucun contact n'a été envoyé à Brevo depuis plus de 36 heures. Les contacts de Brevo ne sont plus à jour.",
+    "de": "Seit mehr als 36 Stunden wurde kein Kontakt an Brevo übermittelt. Die Brevo-Kontakte sind nicht mehr aktuell.",
+    "it": "Da più di 36 ore nessun contatto è stato inviato a Brevo. I contatti di Brevo non sono più aggiornati."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Last error: %s",
+    "msgid_plural": "",
+    "fr": "Dernière erreur : %s",
+    "de": "Letzter Fehler: %s",
+    "it": "Ultimo errore: %s"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "The last Brevo synchronisation failed for every contact (%1$d). Last error: %2$s",
+    "msgid_plural": "",
+    "fr": "La dernière synchronisation Brevo a échoué pour tous les contacts (%1$d). Dernière erreur : %2$s",
+    "de": "Die letzte Brevo-Synchronisation ist für alle Kontakte fehlgeschlagen (%1$d). Letzter Fehler: %2$s",
+    "it": "L'ultima sincronizzazione Brevo non è riuscita per nessun contatto (%1$d). Ultimo errore: %2$s"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Brevo synchronisation is not working",
+    "msgid_plural": "",
+    "fr": "La synchronisation Brevo ne fonctionne pas",
+    "de": "Die Brevo-Synchronisation funktioniert nicht",
+    "it": "La sincronizzazione Brevo non funziona"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Brevo synchronisation alerts",
+    "msgid_plural": "",
+    "fr": "Alertes de synchronisation Brevo",
+    "de": "Warnungen zur Brevo-Synchronisation",
+    "it": "Avvisi di sincronizzazione Brevo"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "The CRM contacts are no longer sent to Brevo (missing API key, errors, synchronisation stopped).",
+    "msgid_plural": "",
+    "fr": "Les contacts du CRM ne sont plus envoyés à Brevo (clé API manquante, erreurs, synchronisation arrêtée).",
+    "de": "Die CRM-Kontakte werden nicht mehr an Brevo übermittelt (fehlender API-Schlüssel, Fehler, Synchronisation gestoppt).",
+    "it": "I contatti del CRM non vengono più inviati a Brevo (chiave API mancante, errori, sincronizzazione ferma)."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Last contact accepted by Brevo: %s",
+    "msgid_plural": "",
+    "fr": "Dernier contact accepté par Brevo : %s",
+    "de": "Letzter von Brevo angenommener Kontakt: %s",
+    "it": "Ultimo contatto accettato da Brevo: %s"
   }
 ]
