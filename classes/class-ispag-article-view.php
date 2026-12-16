@@ -41,7 +41,7 @@ class ISPAG_Article_View {
     /** Données normalisées d'un article de projet. */
     public static function from_project($article) {
         $is_staff        = current_user_can('manage_order');
-        $show_prices     = current_user_can('display_sales_prices')
+        $show_prices     = (current_user_can('display_sales_prices') || (class_exists('ISPAG_Reseller_Pricing') && ISPAG_Reseller_Pricing::is_reseller()))   // revendeur : ses propres prix
             && !(isset($_COOKIE['ispag_allow_prices']) && $_COOKIE['ispag_allow_prices'] === 'false'); // affichés par défaut, masqués seulement après « Masquer les prix »
         $fmt = function ($ts) { return $ts ? date('d.m.Y', (int) $ts) : '-'; };
 
