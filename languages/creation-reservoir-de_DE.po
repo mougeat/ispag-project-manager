@@ -4814,6 +4814,30 @@ msgstr "Andere"
 msgid "Enamel"
 msgstr "Emaille"
 
+#: classes/class-ispag-settings.php:272
+msgid "API key (BREVO_API_KEY)"
+msgstr "API-Schlüssel (BREVO_API_KEY)"
+
+#: classes/class-ispag-settings.php:272
+msgid "E-mailing (Brevo)"
+msgstr "E-Mailing (Brevo)"
+
+#: classes/class-ispag-settings.php:274
+msgid "The key is defined by the server (environment variable or wp-config.php) and takes priority; it cannot be changed here."
+msgstr "Der Schlüssel ist auf dem Server definiert (Umgebungsvariable oder wp-config.php) und hat Vorrang; er kann hier nicht geändert werden."
+
+#: classes/class-ispag-settings.php:277
+msgid "Key saved — leave empty to keep it"
+msgstr "Schlüssel gespeichert — leer lassen, um ihn zu behalten"
+
+#: classes/class-ispag-settings.php:279
+msgid "Remove the saved key"
+msgstr "Gespeicherten Schlüssel entfernen"
+
+#: classes/class-ispag-settings.php:281
+msgid "Used by the CRM: nightly contact synchronisation, e-mails sent through Brevo, Brevo cleanup. Stored in the database; never displayed again."
+msgstr "Wird vom CRM verwendet: nächtliche Kontaktsynchronisation, über Brevo versandte E-Mails, Brevo-Bereinigung. In der Datenbank gespeichert; wird nie wieder angezeigt."
+
 #: classes/class-ispag-site-work-alerts.php:84
 msgid "tank not delivered: %s"
 msgstr "Tank nicht geliefert: %s"

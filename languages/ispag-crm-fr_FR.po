@@ -185,7 +185,7 @@ msgstr "Préparation"
 msgid "Prepare meeting"
 msgstr "Préparer la réunion"
 
-#: classes/class-ispag-settings.php:315
+#: classes/class-ispag-settings.php:348
 msgid "Save"
 msgstr "Enregistrer"
 
@@ -237,7 +237,7 @@ msgstr "Masquer les prix"
 msgid "You do not have the necessary rights to view this order."
 msgstr "Vous n'avez pas les droits nécessaires pour voir cette commande."
 
-#: page-templates/page-project-detail-viewer.php:286
+#: page-templates/page-project-detail-viewer.php:289
 msgid "To purchase"
 msgstr "Vers achats"
 
