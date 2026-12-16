@@ -167,11 +167,11 @@ $classification_row_html = ob_get_clean();
         <div class="ispag-art-card detail-block">
             <h3><span class="dashicons dashicons-cart"></span> <?= __('Pricing', 'creation-reservoir') ?></h3>
             <ul class="info-list">
-                <li><strong><?= __('Gross unit price', 'creation-reservoir') ?></strong> <span><?= esc_html(number_format((float) $article->prix_total_calculé, 2, '.', ' ') . ' ' . get_option('wpcb_currency')) ?></span></li>
+                <li><strong><?= __('Gross unit price', 'creation-reservoir') ?></strong> <span class="ispag-rp-card-gross"><?= esc_html(number_format((float) $article->prix_total_calculé, 2, '.', ' ') . ' ' . get_option('wpcb_currency')) ?></span></li>
                 <?php if ((float) $article->discount > 0 && empty($article->IdArticleMaster)): ?>
                 <li><strong><?= __('Discount', 'creation-reservoir') ?></strong> <span><?= esc_html(number_format((float) $article->discount, 2, '.', ' ')) ?> %</span></li>
                 <?php endif; ?>
-                <li><strong><?= __('Net unit price', 'creation-reservoir') ?></strong> <span><?= esc_html(number_format((float) $article->prix_net_calculé, 2, '.', ' ') . ' ' . get_option('wpcb_currency')) ?></span></li>
+                <li><strong><?= __('Net unit price', 'creation-reservoir') ?></strong> <span class="ispag-rp-card-net"><?= esc_html(number_format((float) $article->prix_net_calculé, 2, '.', ' ') . ' ' . get_option('wpcb_currency')) ?></span></li>
             </ul>
         </div>
         <?php endif; ?>

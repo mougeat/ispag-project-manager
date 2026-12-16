@@ -1,6 +1,7 @@
 /**
  * Prix revendeur (voir ISPAG_Reseller_Pricing) :
- *  - bloc « Votre prix d'achat » de la fenêtre réservoir : calcul à l'ouverture, boutons Calculer / Reporter ;
+ *  - bloc « Votre prix d'achat » de la fenêtre réservoir : calcul affiché à l'ouverture (sans rien enregistrer) ;
+ *    le bouton « Calculer mon prix » recalcule et inscrit le prix dans l'article (en attente de validation ISPAG) ;
  *  - pastille « prix revendeur à valider » de la page projet (équipe ISPAG) : clic = valider.
  * Délégation d'événements et MutationObserver : la fenêtre article est injectée par innerHTML (scripts en ligne non exécutés).
  */
@@ -52,6 +53,11 @@
                 st.style.color = '#b45309';
                 st.textContent = T.pending || '';
                 box.querySelector('.ispag-rp-status').replaceChildren(st);
+                // Le prix est inscrit dans l'article : carte « Tarification » de la fenêtre et liste des articles à jour
+                var num = function (v) { return new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false }).format(v) + ' ' + d.currency; };
+                document.querySelectorAll('.ispag-rp-card-gross').forEach(function (el) { el.textContent = num(d.gross); });
+                document.querySelectorAll('.ispag-rp-card-net').forEach(function (el) { el.textContent = num(d.net); });
+                if (typeof window.reloadArticleList === 'function') window.reloadArticleList(true);
             }
         }).catch(function (e) {
             msg.textContent = e.message;
