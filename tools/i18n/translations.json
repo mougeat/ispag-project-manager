@@ -55366,5 +55366,50 @@
     "fr": "La synchronisation envoie chaque nuit les contacts du CRM vers Brevo. Seuls les contacts avec un owner sont envoyés. Cette liste montre les contacts Brevo dont l'adresse n'est plus dans le CRM (ancienne adresse, contact supprimé, contact ajouté dans Brevo) ou dont le contact du CRM n'a pas d'owner. Rien n'est désactivé automatiquement : cochez les adresses, puis confirmez. Désactiver signifie désinscrire (blacklist) dans Brevo : le contact et son historique sont gardés.",
     "de": "Die Synchronisation überträgt jede Nacht die CRM-Kontakte an Brevo. Nur Kontakte mit Owner werden übertragen. Diese Liste zeigt die Brevo-Kontakte, deren Adresse nicht mehr im CRM ist (alte Adresse, gelöschter Kontakt, in Brevo hinzugefügter Kontakt) oder deren CRM-Kontakt keinen Owner hat. Nichts wird automatisch deaktiviert: Adressen ankreuzen, dann bestätigen. Deaktivieren heisst in Brevo abmelden (Blacklist): Kontakt und Verlauf bleiben erhalten.",
     "it": "La sincronizzazione invia ogni notte i contatti del CRM a Brevo. Vengono inviati solo i contatti con un owner. Questo elenco mostra i contatti Brevo il cui indirizzo non è più nel CRM (vecchio indirizzo, contatto eliminato, contatto aggiunto in Brevo) o il cui contatto del CRM non ha un owner. Nulla viene disattivato automaticamente: selezionare gli indirizzi, poi confermare. Disattivare significa disiscrivere (blacklist) in Brevo: il contatto e la sua cronologia sono mantenuti."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Deactivation in progress: %1$d done, %2$d remaining. Keep this page open.",
+    "msgid_plural": "",
+    "fr": "Désactivation en cours : %1$d faites, %2$d restantes. Gardez cette page ouverte.",
+    "de": "Deaktivierung läuft: %1$d erledigt, %2$d verbleibend. Diese Seite offen lassen.",
+    "it": "Disattivazione in corso: %1$d fatte, %2$d rimanenti. Tenere aperta questa pagina."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Errors: %1$d. First error: %2$s",
+    "msgid_plural": "",
+    "fr": "Erreurs : %1$d. Première erreur : %2$s",
+    "de": "Fehler: %1$d. Erster Fehler: %2$s",
+    "it": "Errori: %1$d. Primo errore: %2$s"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Continue",
+    "msgid_plural": "",
+    "fr": "Continuer",
+    "de": "Fortfahren",
+    "it": "Continua"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Every address failed so far: the automatic continuation is stopped. Check the error above.",
+    "msgid_plural": "",
+    "fr": "Toutes les adresses ont échoué jusqu'ici : l'enchaînement automatique est arrêté. Vérifiez l'erreur ci-dessus.",
+    "de": "Bisher sind alle Adressen fehlgeschlagen: Die automatische Fortsetzung ist gestoppt. Bitte den Fehler oben prüfen.",
+    "it": "Finora tutti gli indirizzi non sono riusciti: la continuazione automatica è ferma. Verificare l'errore qui sopra."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "First error: %s",
+    "msgid_plural": "",
+    "fr": "Première erreur : %s",
+    "de": "Erster Fehler: %s",
+    "it": "Primo errore: %s"
   }
 ]
