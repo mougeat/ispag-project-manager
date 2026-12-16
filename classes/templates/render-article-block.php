@@ -22,7 +22,9 @@ if ($can_view_prices && class_exists('ISPAG_Reseller_Pricing') && ISPAG_Reseller
     $price_flags .= ISPAG_Reseller_Pricing::line_flag($article);
 }
 // Bureaux d'ingénieurs : prix brut (avant rabais) des lignes cuve et isolation seulement, sans total ni marge
-$show_gross_only = !$can_view_prices && current_user_can('view_tank_gross_price') && in_array((int) $article->Type, [1, 2], true);
+// Revendeur : ses propres prix (prix brut, rabais, net, total de la ligne), sans pastilles ni marges
+$reseller_view = !$can_view_prices && class_exists('ISPAG_Reseller_Pricing') && ISPAG_Reseller_Pricing::is_reseller();
+$show_gross_only = !$can_view_prices && !$reseller_view && current_user_can('view_tank_gross_price') && in_array((int) $article->Type, [1, 2], true);
 
 // Plan : chargé pour les cuves par le dépôt d'articles ; pour les autres produits (standard, accessoires…) on le cherche ici, en simple consultation
 if (!isset($article->last_drawing_url) && (int) $article->Type !== 1) {
@@ -138,12 +140,12 @@ $is_variant = !empty($article->is_variant);   // variante : ni dans le prix de v
 
     <?php if(!$is_qotation): ?>
     <div class="ispag-article-prices">
-        <?php if ($can_view_prices): ?>
+        <?php if ($can_view_prices || $reseller_view): ?>
             <div class="ispag-article-gross fields-prices" title="<?php echo esc_attr__('Gross unit price', 'creation-reservoir'); ?>"><?php echo $price_flags; ?><?php echo $prix_brut; ?> <small><?php esc_html_e('gross', 'creation-reservoir'); ?></small></div>
         <?php endif; ?>
         <div class="ispag-article-qty"><b><?php echo $qty; ?></b> <?php esc_html_e('pcs', 'creation-reservoir'); ?></div>
         <div class="fields-prices">
-        <?php if ($can_view_prices): ?>
+        <?php if ($can_view_prices || $reseller_view): ?>
             <!-- AFFICHAGE DU DETAILS DE PRIX D'UNE CUVE -->
             <input type="hidden" name="tank-bare-price" id="tank-bare-price-<?php echo $article->Id; ?>">
             <input type="hidden" name="tank-accessories-price" id="tank-acc-price-<?php echo $article->Id; ?>">
