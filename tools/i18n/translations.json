@@ -55168,5 +55168,59 @@
     "fr": "Brevo a refusé le contact.",
     "de": "Brevo hat den Kontakt abgelehnt.",
     "it": "Brevo ha rifiutato il contatto."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "E-mailing (Brevo)",
+    "msgid_plural": "",
+    "fr": "E-mailing (Brevo)",
+    "de": "E-Mailing (Brevo)",
+    "it": "E-mailing (Brevo)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "API key (BREVO_API_KEY)",
+    "msgid_plural": "",
+    "fr": "Clé API (BREVO_API_KEY)",
+    "de": "API-Schlüssel (BREVO_API_KEY)",
+    "it": "Chiave API (BREVO_API_KEY)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "The key is defined by the server (environment variable or wp-config.php) and takes priority; it cannot be changed here.",
+    "msgid_plural": "",
+    "fr": "La clé est définie par le serveur (variable d'environnement ou wp-config.php) et a la priorité ; elle ne peut pas être modifiée ici.",
+    "de": "Der Schlüssel ist auf dem Server definiert (Umgebungsvariable oder wp-config.php) und hat Vorrang; er kann hier nicht geändert werden.",
+    "it": "La chiave è definita dal server (variabile d'ambiente o wp-config.php) e ha la priorità; non può essere modificata qui."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Key saved — leave empty to keep it",
+    "msgid_plural": "",
+    "fr": "Clé enregistrée — laisser vide pour la garder",
+    "de": "Schlüssel gespeichert — leer lassen, um ihn zu behalten",
+    "it": "Chiave salvata — lasciare vuoto per mantenerla"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Remove the saved key",
+    "msgid_plural": "",
+    "fr": "Supprimer la clé enregistrée",
+    "de": "Gespeicherten Schlüssel entfernen",
+    "it": "Rimuovere la chiave salvata"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Used by the CRM: nightly contact synchronisation, e-mails sent through Brevo, Brevo cleanup. Stored in the database; never displayed again.",
+    "msgid_plural": "",
+    "fr": "Utilisée par le CRM : synchronisation nocturne des contacts, e-mails envoyés par Brevo, nettoyage Brevo. Enregistrée dans la base de données ; jamais réaffichée.",
+    "de": "Wird vom CRM verwendet: nächtliche Kontaktsynchronisation, über Brevo versandte E-Mails, Brevo-Bereinigung. In der Datenbank gespeichert; wird nie wieder angezeigt.",
+    "it": "Usata dal CRM: sincronizzazione notturna dei contatti, e-mail inviate tramite Brevo, pulizia Brevo. Salvata nella banca dati; mai più visualizzata."
   }
 ]

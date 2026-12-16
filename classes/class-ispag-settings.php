@@ -22,6 +22,7 @@ class ISPAG_Settings {
     const OPT_REDIRECT = 'ispag_settings_redirect';
     const OPT_LOG_MAILBOX = 'ispag_log_mailbox';
     const OPT_MISTRAL  = 'ispag_mistral_api_key';
+    const OPT_BREVO    = 'ispag_brevo_api_key';   // lue aussi directement par ispag-crm (synchro contacts, mailer, nettoyage Brevo)
     const COEF_ROOT    = 'wpcb_sales_coef';
     /** Coefficients lus explicitement par le code (ne peuvent pas être supprimés). */
     const COEF_LOCKED  = ['wpcb_sales_coef_low', 'wpcb_sales_coef_offre_revendeur'];
@@ -89,6 +90,25 @@ class ISPAG_Settings {
     /** La clé vient-elle de l'environnement / de wp-config (non modifiable ici) ? */
     private static function mistral_key_is_external() {
         $name = 'CRM_MISTRAL_API_KEY';
+        return !empty(getenv($name)) || !empty($_ENV[$name]) || !empty($_SERVER[$name]) || defined($name);
+    }
+
+    /**
+     * Clé API Brevo (BREVO_API_KEY) : getenv() / $_ENV / $_SERVER / constante wp-config d'abord (elles priment),
+     * puis la valeur saisie dans « ISPAG Settings ».
+     */
+    public static function brevo_api_key() {
+        $name = 'BREVO_API_KEY';
+        $key  = getenv($name);
+        if (empty($key) && !empty($_ENV[$name]))    $key = $_ENV[$name];
+        if (empty($key) && !empty($_SERVER[$name])) $key = $_SERVER[$name];
+        if (empty($key) && defined($name))          $key = constant($name);
+        if (empty($key))                            $key = get_option(self::OPT_BREVO, '');
+        return is_string($key) ? trim($key) : '';
+    }
+
+    private static function brevo_key_is_external() {
+        $name = 'BREVO_API_KEY';
         return !empty(getenv($name)) || !empty($_ENV[$name]) || !empty($_SERVER[$name]) || defined($name);
     }
 
@@ -249,6 +269,19 @@ class ISPAG_Settings {
         }
         echo '</td></tr></table>';
 
+        echo '<h2>' . esc_html__('E-mailing (Brevo)', 'creation-reservoir') . '</h2><table class="form-table"><tr><th scope="row"><label for="ispag_brevo_api_key">' . esc_html__('API key (BREVO_API_KEY)', 'creation-reservoir') . '</label></th><td>';
+        if (self::brevo_key_is_external()) {
+            echo '<p><em>' . esc_html__('The key is defined by the server (environment variable or wp-config.php) and takes priority; it cannot be changed here.', 'creation-reservoir') . '</em></p>';
+        } else {
+            $has = get_option(self::OPT_BREVO, '') !== '';
+            echo '<input class="regular-text" type="password" id="ispag_brevo_api_key" name="ispag_brevo_api_key" autocomplete="new-password" placeholder="' . esc_attr($has ? __('Key saved — leave empty to keep it', 'creation-reservoir') : '') . '">';
+            if ($has) {
+                echo ' <label><input type="checkbox" name="ispag_brevo_remove" value="1"> ' . esc_html__('Remove the saved key', 'creation-reservoir') . '</label>';
+            }
+            echo '<p class="description">' . esc_html__('Used by the CRM: nightly contact synchronisation, e-mails sent through Brevo, Brevo cleanup. Stored in the database; never displayed again.', 'creation-reservoir') . '</p>';
+        }
+        echo '</td></tr></table>';
+
         echo '<h2>Sales coefficients</h2><p>Sales price = purchase price × coefficient. The <strong>Standard</strong> coefficient is required; '
             . 'you can add others (they appear in the coefficient selector of each project).</p>';
         echo '<table class="widefat striped" style="max-width:640px" id="ispag-coef-table"><thead><tr><th>Name</th><th>Option</th><th>Coefficient</th><th></th></tr></thead><tbody>';
@@ -364,6 +397,12 @@ class ISPAG_Settings {
             delete_option(self::OPT_MISTRAL);
         } elseif (isset($_POST['ispag_mistral_api_key']) && trim((string) wp_unslash($_POST['ispag_mistral_api_key'])) !== '') {
             update_option(self::OPT_MISTRAL, trim(sanitize_text_field(wp_unslash($_POST['ispag_mistral_api_key']))), false);
+        }
+
+        if (!empty($_POST['ispag_brevo_remove'])) {
+            delete_option(self::OPT_BREVO);
+        } elseif (isset($_POST['ispag_brevo_api_key']) && trim((string) wp_unslash($_POST['ispag_brevo_api_key'])) !== '') {
+            update_option(self::OPT_BREVO, trim(sanitize_text_field(wp_unslash($_POST['ispag_brevo_api_key']))), false);
         }
 
         // Coefficients : racine obligatoire, les autres recréés d'après le formulaire
