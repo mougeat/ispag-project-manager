@@ -55636,5 +55636,14 @@
     "fr": "Prix brut %1$s, votre rabais %2$s %%",
     "de": "Bruttopreis %1$s, Ihr Rabatt %2$s %%",
     "it": "Prezzo lordo %1$s, il vostro sconto %2$s %%"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Some items have no price yet: the price is incomplete.",
+    "msgid_plural": "",
+    "fr": "Certains éléments n'ont pas encore de prix : le prix est incomplet.",
+    "de": "Einige Elemente haben noch keinen Preis: Der Preis ist unvollständig.",
+    "it": "Alcuni elementi non hanno ancora un prezzo: il prezzo è incompleto."
   }
 ]

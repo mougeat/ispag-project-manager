@@ -4814,73 +4814,73 @@ msgstr "Andere"
 msgid "Enamel"
 msgstr "Emaille"
 
-#: classes/class-ispag-reseller-pricing.php:116
+#: classes/class-ispag-reseller-pricing.php:143
 msgid "This project is already an order: the price can no longer be changed here."
 msgstr "Dieses Projekt ist bereits eine Bestellung: Der Preis kann hier nicht mehr geändert werden."
 
-#: classes/class-ispag-reseller-pricing.php:130
+#: classes/class-ispag-reseller-pricing.php:157
 msgid "Price calculation unavailable."
 msgstr "Preisberechnung nicht verfügbar."
 
-#: classes/class-ispag-reseller-pricing.php:134
+#: classes/class-ispag-reseller-pricing.php:161
 msgid "No price could be calculated for this tank. ISPAG will send you a price."
 msgstr "Für diesen Speicher konnte kein Preis berechnet werden. ISPAG sendet Ihnen einen Preis."
 
-#: classes/class-ispag-reseller-pricing.php:199
+#: classes/class-ispag-reseller-pricing.php:226
 msgid "Some items of this tank have no price yet: ISPAG will complete the price when validating it."
 msgstr "Einige Elemente dieses Speichers haben noch keinen Preis: ISPAG ergänzt den Preis bei der Freigabe."
 
-#: classes/class-ispag-reseller-pricing.php:227
+#: classes/class-ispag-reseller-pricing.php:254
 msgid "Save failed."
 msgstr "Speichern fehlgeschlagen."
 
-#: classes/class-ispag-reseller-pricing.php:241
+#: classes/class-ispag-reseller-pricing.php:268
 msgid "Nothing to validate."
 msgstr "Nichts freizugeben."
 
-#: classes/class-ispag-reseller-pricing.php:257
+#: classes/class-ispag-reseller-pricing.php:284
 msgid "Reseller price to validate (indicative). Click to validate it."
 msgstr "Wiederverkäuferpreis freizugeben (unverbindlich). Zum Freigeben klicken."
 
-#: classes/class-ispag-reseller-pricing.php:258
+#: classes/class-ispag-reseller-pricing.php:285
 msgid "Reseller price to validate (indicative)"
 msgstr "Wiederverkäuferpreis freizugeben (unverbindlich)"
 
-#: classes/class-ispag-reseller-pricing.php:263
-msgid "Reseller price validated"
-msgstr "Wiederverkäuferpreis freigegeben"
-
-#: classes/class-ispag-reseller-pricing.php:293
+#: classes/class-ispag-reseller-pricing.php:304
 msgid "Your purchase price (indicative, excl. VAT)"
 msgstr "Ihr Einkaufspreis (unverbindlich, exkl. MwSt.)"
 
-#: classes/class-ispag-reseller-pricing.php:299
-msgid "Price reported, waiting for validation by ISPAG."
-msgstr "Preis übernommen, wartet auf Freigabe durch ISPAG."
-
-#: classes/class-ispag-reseller-pricing.php:301
+#: classes/class-ispag-reseller-pricing.php:312
 msgid "Price validated by ISPAG."
 msgstr "Preis von ISPAG freigegeben."
 
-#: classes/class-ispag-reseller-pricing.php:305
+#: classes/class-ispag-reseller-pricing.php:316
 msgid "Calculate my price"
 msgstr "Meinen Preis berechnen"
 
-#: classes/class-ispag-reseller-pricing.php:306
+#: classes/class-ispag-reseller-pricing.php:317
 msgid "Report the price to the article"
 msgstr "Preis in den Artikel übernehmen"
 
-#: classes/class-ispag-reseller-pricing.php:308
+#: classes/class-ispag-reseller-pricing.php:319
 msgid "Calculated on the saved tank (dimensions, connections, insulation, welding): save your changes first. Indicative price until ISPAG validates it."
 msgstr "Berechnet auf dem gespeicherten Speicher (Abmessungen, Anschlüsse, Isolation, Schweissung): Speichern Sie zuerst Ihre Änderungen. Unverbindlicher Preis bis zur Freigabe durch ISPAG."
 
-#: classes/class-ispag-reseller-pricing.php:317
+#: classes/class-ispag-reseller-pricing.php:60
 msgid "Gross price %1$s, your discount %2$s %%"
 msgstr "Bruttopreis %1$s, Ihr Rabatt %2$s %%"
 
-#: classes/class-ispag-reseller-pricing.php:99
+#: classes/class-ispag-reseller-pricing.php:61
+msgid "Price reported, waiting for validation by ISPAG."
+msgstr "Preis übernommen, wartet auf Freigabe durch ISPAG."
+
+#: classes/class-ispag-reseller-pricing.php:62
 msgid "Save the tank first, then calculate the price."
 msgstr "Speichern Sie zuerst den Speicher und berechnen Sie dann den Preis."
+
+#: classes/class-ispag-reseller-pricing.php:63
+msgid "Reseller price validated"
+msgstr "Wiederverkäuferpreis freigegeben"
 
 #: classes/class-ispag-settings.php:272
 msgid "API key (BREVO_API_KEY)"
