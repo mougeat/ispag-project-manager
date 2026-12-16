@@ -55645,5 +55645,113 @@
     "fr": "Certains éléments n'ont pas encore de prix : le prix est incomplet.",
     "de": "Einige Elemente haben noch keinen Preis: Der Preis ist unvollständig.",
     "it": "Alcuni elementi non hanno ancora un prezzo: il prezzo è incompleto."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Repair: CRM contacts with an owner blacklisted by mistake",
+    "msgid_plural": "",
+    "fr": "Réparation : contacts du CRM avec responsable blacklistés à tort",
+    "de": "Reparatur: irrtümlich gesperrte CRM-Kontakte mit Owner",
+    "it": "Riparazione: contatti del CRM con owner messi in blacklist per errore"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Lists the Brevo contacts unsubscribed since the chosen date whose CRM contact has an owner. Each one is checked before being re-subscribed: a contact who unsubscribed himself stays unsubscribed.",
+    "msgid_plural": "",
+    "fr": "Liste les contacts Brevo désinscrits depuis la date choisie dont le contact du CRM a un responsable. Chacun est vérifié avant réinscription : un contact qui s'est désinscrit lui-même reste désinscrit.",
+    "de": "Listet die seit dem gewählten Datum abgemeldeten Brevo-Kontakte, deren CRM-Kontakt einen Owner hat. Jeder wird vor der Wiederanmeldung geprüft: Wer sich selbst abgemeldet hat, bleibt abgemeldet.",
+    "it": "Elenca i contatti Brevo disiscritti dalla data scelta il cui contatto del CRM ha un owner. Ognuno viene verificato prima della reiscrizione: chi si è disiscritto da solo resta disiscritto."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Re-subscription running in the background: %1$d re-subscribed, %2$d remaining.",
+    "msgid_plural": "",
+    "fr": "Réinscription en cours en arrière-plan : %1$d réinscrits, %2$d restants.",
+    "de": "Wiederanmeldung läuft im Hintergrund: %1$d wieder angemeldet, %2$d verbleibend.",
+    "it": "Reiscrizione in corso in background: %1$d reiscritti, %2$d rimanenti."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Unsubscribed since",
+    "msgid_plural": "",
+    "fr": "Désinscrits depuis le",
+    "de": "Abgemeldet seit",
+    "it": "Disiscritti dal"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Find the contacts to re-subscribe",
+    "msgid_plural": "",
+    "fr": "Chercher les contacts à réinscrire",
+    "de": "Wieder anzumeldende Kontakte suchen",
+    "it": "Cercare i contatti da reiscrivere"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "No CRM contact with an owner is blacklisted since this date.",
+    "msgid_plural": "",
+    "fr": "Aucun contact du CRM avec responsable n'est blacklisté depuis cette date.",
+    "de": "Seit diesem Datum ist kein CRM-Kontakt mit Owner gesperrt.",
+    "it": "Nessun contatto del CRM con owner è in blacklist da questa data."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "%1$d CRM contacts with an owner were unsubscribed since %2$s.",
+    "msgid_plural": "",
+    "fr": "%1$d contacts du CRM avec responsable ont été désinscrits depuis le %2$s.",
+    "de": "%1$d CRM-Kontakte mit Owner wurden seit %2$s abgemeldet.",
+    "it": "%1$d contatti del CRM con owner sono stati disiscritti dal %2$s."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Show the addresses",
+    "msgid_plural": "",
+    "fr": "Afficher les adresses",
+    "de": "Adressen anzeigen",
+    "it": "Mostra gli indirizzi"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "I checked the list: re-subscribe these contacts in Brevo (except those who unsubscribed themselves)",
+    "msgid_plural": "",
+    "fr": "J'ai vérifié la liste : réinscrire ces contacts dans Brevo (sauf ceux qui se sont désinscrits eux-mêmes)",
+    "de": "Ich habe die Liste geprüft: diese Kontakte in Brevo wieder anmelden (ausser denen, die sich selbst abgemeldet haben)",
+    "it": "Ho verificato l'elenco: reiscrivere questi contatti in Brevo (tranne quelli che si sono disiscritti da soli)"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Re-subscribe",
+    "msgid_plural": "",
+    "fr": "Réinscrire",
+    "de": "Wieder anmelden",
+    "it": "Reiscrivere"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Re-subscription finished: %1$d re-subscribed, %2$d unsubscribed themselves (left unsubscribed), %3$d without trace of unsubscription by the API (left as is), %4$d failed.",
+    "msgid_plural": "",
+    "fr": "Réinscription terminée : %1$d réinscrits, %2$d désinscrits par eux-mêmes (laissés désinscrits), %3$d sans trace de désinscription par l'API (laissés tels quels), %4$d en échec.",
+    "de": "Wiederanmeldung abgeschlossen: %1$d wieder angemeldet, %2$d selbst abgemeldet (bleiben abgemeldet), %3$d ohne Spur einer Abmeldung über die API (unverändert), %4$d fehlgeschlagen.",
+    "it": "Reiscrizione terminata: %1$d reiscritti, %2$d disiscritti da soli (lasciati disiscritti), %3$d senza traccia di disiscrizione tramite API (lasciati così), %4$d non riusciti."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Brevo re-subscription finished",
+    "msgid_plural": "",
+    "fr": "Réinscription Brevo terminée",
+    "de": "Brevo-Wiederanmeldung abgeschlossen",
+    "it": "Reiscrizione Brevo terminata"
   }
 ]
