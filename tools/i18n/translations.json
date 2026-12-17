@@ -54830,6 +54830,33 @@
   {
     "domain": "ispag-crm",
     "msgctxt": "",
+    "msgid": "You can only open your own workflows.",
+    "msgid_plural": "",
+    "fr": "Vous ne pouvez ouvrir que vos propres workflows.",
+    "de": "Sie können nur Ihre eigenen Workflows öffnen.",
+    "it": "Puoi aprire solo i tuoi workflow."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Your own workflows. They only take the records you are responsible for.",
+    "msgid_plural": "",
+    "fr": "Vos propres workflows. Ils ne prennent que les fiches dont vous êtes responsable.",
+    "de": "Ihre eigenen Workflows. Sie erfassen nur die Datensätze, für die Sie verantwortlich sind.",
+    "it": "I tuoi workflow. Prendono solo le schede di cui sei responsabile."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Personal workflow: it only takes the records you are responsible for. Only an administrator can make a shared workflow.",
+    "msgid_plural": "",
+    "fr": "Workflow personnel : il ne prend que les fiches dont vous êtes responsable. Seul un administrateur peut créer un workflow commun.",
+    "de": "Persönlicher Workflow: Er erfasst nur die Datensätze, für die Sie verantwortlich sind. Nur ein Administrator kann einen gemeinsamen Workflow erstellen.",
+    "it": "Workflow personale: prende solo le schede di cui sei responsabile. Solo un amministratore può creare un workflow comune."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
     "msgid": "Brevo: addresses not in the CRM",
     "msgid_plural": "",
     "fr": "Brevo : adresses absentes du CRM",
