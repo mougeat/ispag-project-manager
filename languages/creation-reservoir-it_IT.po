@@ -1077,35 +1077,39 @@ msgstr "Conferma la fine dei lavori"
 msgid "Invalid signature."
 msgstr "Firma non valida."
 
-#: classes/class-ispag-detail-page.php:1001
+#: classes/class-ispag-detail-page.php:1002
+msgid "Waiting drawing modification"
+msgstr "In attesa di modifica del disegno"
+
+#: classes/class-ispag-detail-page.php:1007
 msgid "Waiting drawing approval"
 msgstr "In attesa di approvazione del disegno"
 
-#: classes/class-ispag-detail-page.php:1006
+#: classes/class-ispag-detail-page.php:1012
 msgid "In production"
 msgstr "In produzione"
 
-#: classes/class-ispag-detail-page.php:1014
+#: classes/class-ispag-detail-page.php:1020
 msgid "To be delivered"
 msgstr "Da consegnare"
 
-#: classes/class-ispag-detail-page.php:1019
+#: classes/class-ispag-detail-page.php:1025
 msgid "Waiting"
 msgstr "In attesa"
 
-#: classes/class-ispag-detail-page.php:1176
+#: classes/class-ispag-detail-page.php:1182
 msgid "Error while updating project"
 msgstr "Errore durante l'aggiornamento del progetto"
 
-#: classes/class-ispag-detail-page.php:1256
+#: classes/class-ispag-detail-page.php:1262
 msgid "Delete project"
 msgstr "Elimina il progetto"
 
-#: classes/class-ispag-detail-page.php:1277
+#: classes/class-ispag-detail-page.php:1283
 msgid "Project Id missing"
 msgstr "ID del progetto mancante"
 
-#: classes/class-ispag-detail-page.php:1288
+#: classes/class-ispag-detail-page.php:1294
 msgid "Project successfully deleted"
 msgstr "Progetto eliminato con successo"
 
@@ -1113,15 +1117,15 @@ msgstr "Progetto eliminato con successo"
 msgid "Variant: not counted in the total"
 msgstr "Variante: non conteggiata nel totale"
 
-#: classes/class-ispag-detail-page.php:1306
+#: classes/class-ispag-detail-page.php:1312
 msgid "Anonymous"
 msgstr "Anonimo"
 
-#: classes/class-ispag-detail-page.php:1320
+#: classes/class-ispag-detail-page.php:1326
 msgid "Modifications to Article #%d by %s (Project: %s)"
 msgstr "Modifiche all'articolo n. %d da parte di %s (progetto: %s)"
 
-#: classes/class-ispag-detail-page.php:1327
+#: classes/class-ispag-detail-page.php:1333
 msgid "%s has modified an article (Article #%d, Deal #%s).%sHere are the changes:%s"
 msgstr "%s ha modificato un articolo (articolo n. %d, trattativa n. %s).%sEcco le modifiche:%s"
 
@@ -1169,13 +1173,13 @@ msgstr "Sono state apportate delle modifiche. Chiudere comunque"
 msgid "Would you delete this project"
 msgstr "Volete eliminare questo progetto"
 
-#: classes/class-ispag-detail-page.php:1516
-msgid "Project tracking: %s"
-msgstr "Monitoraggio del progetto: %s"
-
 #: classes/class-ispag-detail-page.php:152
 msgid "Error while deleting this project"
 msgstr "Errore durante l'eliminazione di questo progetto"
+
+#: classes/class-ispag-detail-page.php:1522
+msgid "Project tracking: %s"
+msgstr "Monitoraggio del progetto: %s"
 
 #: classes/class-ispag-detail-page.php:153
 msgid "Would you generate purchase request ?"
@@ -1225,19 +1229,19 @@ msgstr "Più tardi"
 msgid "Start analyses"
 msgstr "Avvia le analisi"
 
-#: classes/class-ispag-detail-page.php:1664
-msgid "Triggers email sending"
-msgstr "Attiva l'invio di un'e-mail"
-
-#: classes/class-ispag-detail-page.php:1668
-msgid "Automatic step"
-msgstr "Fase automatica"
-
 #: classes/class-ispag-detail-page.php:167
 msgid "The AI will analyze the document in the background. You can continue navigating the CRM; a push notification will inform you once processing is complete."
 msgstr "L'IA analizzerà il documento in background. Potete continuare a navigare nel CRM; una notifica push vi informerà al termine dell'elaborazione."
 
-#: classes/class-ispag-detail-page.php:1671
+#: classes/class-ispag-detail-page.php:1670
+msgid "Triggers email sending"
+msgstr "Attiva l'invio di un'e-mail"
+
+#: classes/class-ispag-detail-page.php:1674
+msgid "Automatic step"
+msgstr "Fase automatica"
+
+#: classes/class-ispag-detail-page.php:1677
 msgid "Realized on: "
 msgstr "Realizzato il: "
 
@@ -1249,13 +1253,13 @@ msgstr "Elaborazione IA"
 msgid "Generating"
 msgstr "Generazione in corso"
 
-#: classes/class-ispag-detail-page.php:1694
-msgid "No phase defined for this project"
-msgstr "Nessuna fase definita per questo progetto"
-
 #: classes/class-ispag-detail-page.php:170
 msgid "Sketch"
 msgstr "Schizzo"
+
+#: classes/class-ispag-detail-page.php:1700
+msgid "No phase defined for this project"
+msgstr "Nessuna fase definita per questo progetto"
 
 #: classes/class-ispag-detail-page.php:172
 msgid "Download"
@@ -1313,13 +1317,13 @@ msgstr "Modifica rilevata"
 msgid "Reason for the modification"
 msgstr "Motivo della modifica"
 
-#: classes/class-ispag-detail-page.php:1864
-msgid "Generate purchase request"
-msgstr "Genera la richiesta d'acquisto"
-
 #: classes/class-ispag-detail-page.php:187
 msgid "Correction following the supplier's feedback..."
 msgstr "Correzione in seguito al riscontro del fornitore..."
+
+#: classes/class-ispag-detail-page.php:1870
+msgid "Generate purchase request"
+msgstr "Genera la richiesta d'acquisto"
 
 #: classes/class-ispag-detail-page.php:188
 msgid "Please enter a reason before confirming."
@@ -1329,23 +1333,23 @@ msgstr "Inserite un motivo prima di confermare."
 msgid "you are modifying"
 msgstr "state modificando"
 
-#: classes/class-ispag-detail-page.php:1929
+#: classes/class-ispag-detail-page.php:1935
 msgid "Send final invoice"
 msgstr "Invia la fattura finale"
 
-#: classes/class-ispag-detail-page.php:1939
+#: classes/class-ispag-detail-page.php:1945
 msgid "Send partial invoice request"
 msgstr "Invia la richiesta di fattura parziale"
 
-#: classes/class-ispag-detail-page.php:2115
+#: classes/class-ispag-detail-page.php:2121
 msgid "No items selected"
 msgstr "Nessun articolo selezionato"
 
-#: classes/class-ispag-detail-page.php:2126
+#: classes/class-ispag-detail-page.php:2132
 msgid "Check the delivery information: it is used for this document only."
 msgstr "Verificate le informazioni di consegna: servono solo per questo documento."
 
-#: classes/class-ispag-detail-page.php:2155
+#: classes/class-ispag-detail-page.php:2161
 msgid "Generate the delivery note"
 msgstr "Genera la bolla di consegna"
 
@@ -1397,43 +1401,51 @@ msgstr "Apri la scheda azienda"
 msgid "Subscribers"
 msgstr "Abbonati"
 
-#: classes/class-ispag-detail-page.php:789
+#: classes/class-ispag-detail-page.php:791
 msgid "Collapse / expand"
 msgstr "Comprimi / espandi"
 
-#: classes/class-ispag-detail-page.php:801
+#: classes/class-ispag-detail-page.php:803
 msgid "%d variant"
 msgid_plural "%d variants"
 msgstr[0] "%d variante"
 msgstr[1] "%d varianti"
 
-#: classes/class-ispag-detail-page.php:801
+#: classes/class-ispag-detail-page.php:803
 msgid "Not counted in the total sales price, nor its purchases in the project costs"
 msgstr "Non conteggiata nel prezzo di vendita totale, e i suoi acquisti non sono conteggiati nei costi del progetto"
 
-#: classes/class-ispag-detail-page.php:890
+#: classes/class-ispag-detail-page.php:807
+msgid "Excluding RPLP and VAT"
+msgstr "Escl. TTPCP e IVA"
+
+#: classes/class-ispag-detail-page.php:808
+msgid "Gross"
+msgstr "Lordo"
+
+#: classes/class-ispag-detail-page.php:809
+msgid "Net excl. RPLP"
+msgstr "Netto escl. TTPCP"
+
+#: classes/class-ispag-detail-page.php:896
 msgid "ISPAG Compliance Analysis"
 msgstr "Analisi di conformità ISPAG"
 
-#: classes/class-ispag-detail-page.php:912
+#: classes/class-ispag-detail-page.php:918
 msgid "Invoiced"
 msgstr "Fatturato"
 
-#: classes/class-ispag-detail-page.php:912
+#: classes/class-ispag-detail-page.php:918
 msgid "Not invoiced"
 msgstr "Non fatturato"
 
-#: classes/class-ispag-detail-page.php:984
+#: classes/class-ispag-detail-page.php:990
 msgid "Delivered"
 msgstr "Consegnato"
 
-#: classes/class-ispag-detail-page.php:989
+#: classes/class-ispag-detail-page.php:995
 msgid "In delivery"
 msgstr "In consegna"
-
-#: classes/class-ispag-detail-page.php:996
-msgid "Waiting drawing modification"
-msgstr "In attesa di modifica del disegno"
 
 #: classes/class-ispag-document-analyser.php:475
 msgid "ISPAG AI ANALYSIS REPORT"
