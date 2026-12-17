@@ -14,7 +14,7 @@ defined('ABSPATH') || exit;
  */
 class ISPAG_Capabilities {
 
-    const REGISTRY_VERSION = 11;
+    const REGISTRY_VERSION = 12;
     const OPT_MEMBER_SYNC  = 'ispag_member_rights_synced';
     const OPT_VERSION      = 'ispag_caps_registry_version';
     const PAGE             = 'ispag-rights';
@@ -52,6 +52,7 @@ class ISPAG_Capabilities {
             'export_publishable_projects'                => ['Read publishable projects (API)', 'Project Manager', 'Read-only API returning an anonymised summary and the photos of the projects marked “Publishable” (for drafting posts). Grant it to a dedicated account only.', 9, [], null],
             'export_management_briefing'                 => ['Read the Monday management briefing (API)', 'Project Manager', 'Read-only API returning the weekly sales figures (offers written, orders, conversion rate) and the open offers to follow up, for the Monday briefing routine. Amounts included, no margins. Grant it to a dedicated API account (user profile), never to a role.', 9, [], null],
             'edit_stats'                                 => ['Edit statistics goals', 'Dashboard', 'Type the annual goals and the credit notes of the monthly report.', 5],
+            'use_full_cost_pricing'                      => ['Choose the full-cost price', 'Project Manager', 'Switch project lines to the full-cost formula (purchase + customs + transport × coefficient): button under the comparison in the Project Dashboard and “Full-cost formula” box in the article window. Without it, sales can only compare.', 12],
         ];
     }
 

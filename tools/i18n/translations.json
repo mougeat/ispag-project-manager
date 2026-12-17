@@ -55780,5 +55780,23 @@
     "fr": "Envoyé à Brevo, sans les champs refusés par Brevo : %s",
     "de": "An Brevo übermittelt, ohne die von Brevo abgelehnten Felder: %s",
     "it": "Inviato a Brevo, senza i campi rifiutati da Brevo: %s"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Hide the table",
+    "msgid_plural": "",
+    "fr": "Masquer le tableau",
+    "de": "Tabelle ausblenden",
+    "it": "Nascondi la tabella"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Show the table",
+    "msgid_plural": "",
+    "fr": "Afficher le tableau",
+    "de": "Tabelle anzeigen",
+    "it": "Mostra la tabella"
   }
 ]
