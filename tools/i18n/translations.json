@@ -55834,5 +55834,32 @@
     "fr": "%d contacts du CRM avec responsable sont blacklistés dans Brevo : ils sont vérifiés et réinscrits automatiquement en tâche de fond, sauf ceux qui se sont désinscrits eux-mêmes.",
     "de": "%d CRM-Kontakte mit Verantwortlichem sind in Brevo gesperrt: Sie werden im Hintergrund automatisch geprüft und wieder angemeldet, ausser jene, die sich selbst abgemeldet haben.",
     "it": "%d contatti del CRM con responsabile sono nella blacklist di Brevo: vengono verificati e reiscritti automaticamente in background, tranne quelli che si sono disiscritti da soli."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Gross",
+    "msgid_plural": "",
+    "fr": "Brut",
+    "de": "Brutto",
+    "it": "Lordo"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Net excl. RPLP",
+    "msgid_plural": "",
+    "fr": "Net hors RPLP",
+    "de": "Netto ohne LSVA",
+    "it": "Netto escl. TTPCP"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Excluding RPLP and VAT",
+    "msgid_plural": "",
+    "fr": "Hors RPLP et TVA",
+    "de": "Ohne LSVA und MWST",
+    "it": "Escl. TTPCP e IVA"
   }
 ]
