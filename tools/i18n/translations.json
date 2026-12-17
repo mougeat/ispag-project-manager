@@ -55753,5 +55753,32 @@
     "fr": "Réinscription Brevo terminée",
     "de": "Brevo-Wiederanmeldung abgeschlossen",
     "it": "Reiscrizione Brevo terminata"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Contacts refused by Brevo",
+    "msgid_plural": "",
+    "fr": "Contacts refusés par Brevo",
+    "de": "Von Brevo abgelehnte Kontakte",
+    "it": "Contatti rifiutati da Brevo"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Last refusals during the synchronisation, with the answer of Brevo.",
+    "msgid_plural": "",
+    "fr": "Derniers refus pendant la synchronisation, avec la réponse de Brevo.",
+    "de": "Letzte Ablehnungen während der Synchronisation, mit der Antwort von Brevo.",
+    "it": "Ultimi rifiuti durante la sincronizzazione, con la risposta di Brevo."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Sent to Brevo, without the fields refused by Brevo: %s",
+    "msgid_plural": "",
+    "fr": "Envoyé à Brevo, sans les champs refusés par Brevo : %s",
+    "de": "An Brevo übermittelt, ohne die von Brevo abgelehnten Felder: %s",
+    "it": "Inviato a Brevo, senza i campi rifiutati da Brevo: %s"
   }
 ]
