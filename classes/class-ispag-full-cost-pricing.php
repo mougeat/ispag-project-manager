@@ -2,7 +2,7 @@
 defined('ABSPATH') || exit;
 
 /**
- * Prix de vente « coût complet » : calcul de TEST, visible des administrateurs seulement.
+ * Prix de vente « coût complet » : calcul de TEST. Choix de la formule : droit use_full_cost_pricing ; comparaison seule : rôle « vente_ispag ».
  *
  * Le prix officiel (clients, offres, PDF, tableau de bord) reste l'ancien calcul de ISPAG_Article_Pricing.
  * Ce calcul n'est jamais enregistré : il n'est exécuté que sur demande (bouton du bloc « Project Dashboard »),
@@ -115,12 +115,12 @@ class ISPAG_Full_Cost_Pricing {
         return self::$active || self::flagged($article_id);
     }
 
-    /** Administrateurs seulement (filtre ispag_full_cost_preview_allowed pour changer). */
+    /** Choisir la formule coût complet : droit use_full_cost_pricing (page ISPAG Rights ; donné à l'administrateur à l'ajout). Filtre ispag_full_cost_preview_allowed gardé. */
     public static function can_preview() {
-        return (bool) apply_filters('ispag_full_cost_preview_allowed', current_user_can('manage_options'));
+        return (bool) apply_filters('ispag_full_cost_preview_allowed', current_user_can('use_full_cost_pricing'));
     }
 
-    /** Comparaison (lecture seule) : administrateurs et rôle « vente_ispag ». L'application des prix reste réservée à can_preview(). */
+    /** Comparaison (lecture seule) : droit use_full_cost_pricing et rôle « vente_ispag ». L'application des prix reste réservée à can_preview(). */
     public static function can_compare() {
         if (self::can_preview()) {
             return true;
@@ -601,7 +601,7 @@ class ISPAG_Full_Cost_Pricing {
         return $h;
     }
 
-    /** Bloc affiché dans le « Project Dashboard » (administrateurs seulement), résultat chargé sur demande. */
+    /** Bloc affiché dans le « Project Dashboard » (droit use_full_cost_pricing ou vendeurs), résultat chargé sur demande, repliable sans recharger. */
     public static function render_block($deal_id) {
         if (!self::can_compare() || (int) $deal_id <= 0) {
             return '';
@@ -609,7 +609,11 @@ class ISPAG_Full_Cost_Pricing {
         return '<div class="ispag-fullcost-preview" style="grid-column:1/-1;border-top:1px dashed #ccc;padding-top:8px">'
             . '<strong>' . esc_html__('Full-cost price (test)', 'creation-reservoir') . '</strong> '
             . '<button type="button" class="button ispag-fullcost-run" data-deal="' . (int) $deal_id . '" data-nonce="' . esc_attr(wp_create_nonce(self::NONCE)) . '" data-url="' . esc_url(admin_url('admin-ajax.php')) . '">'
-            . esc_html__('Compare with the current calculation', 'creation-reservoir') . '</button>'
+            . esc_html__('Compare with the current calculation', 'creation-reservoir') . '</button> '
+            . '<button type="button" class="button ispag-fullcost-toggle" style="display:none" aria-expanded="true"'
+            . ' data-hide="' . esc_attr__('Hide the table', 'creation-reservoir') . '"'
+            . ' data-show="' . esc_attr__('Show the table', 'creation-reservoir') . '">'
+            . esc_html__('Hide the table', 'creation-reservoir') . '</button>'
             . '<div class="ispag-fullcost-result"></div></div>';
     }
 

@@ -65,11 +65,11 @@ msgstr "Der Lieferschein wurde von <strong>%s</strong> unterschrieben. Das unter
 msgid "%d article(s) marked as delivered."
 msgstr "%d Artikel als geliefert markiert."
 
-#: classes/class-ispag-detail-page.php:440
+#: classes/class-ispag-detail-page.php:444
 msgid "To home"
 msgstr "Zur Startseite"
 
-#: classes/class-ispag-detail-page.php:469
+#: classes/class-ispag-detail-page.php:473
 msgid "No registered activity"
 msgstr "Keine erfasste Aktivität"
 
@@ -189,11 +189,11 @@ msgstr "Besprechung vorbereiten"
 msgid "Save"
 msgstr "Speichern"
 
-#: ispag-project-manager.php:410
+#: ispag-project-manager.php:412
 msgid "AI Analysis..."
 msgstr "KI-Analyse..."
 
-#: ispag-project-manager.php:411
+#: ispag-project-manager.php:413
 msgid "Loading…"
 msgstr "Wird geladen…"
 

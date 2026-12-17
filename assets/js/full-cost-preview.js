@@ -1,4 +1,4 @@
-/* Comparaison « coût complet » (test, administrateurs) : charge le résultat sur demande, puis applique les prix cochés. */
+/* Comparaison « coût complet » (test) : charge le résultat sur demande, le replie / déplie sans recharger, puis applique les prix cochés. */
 (function () {
     if (window.ispagFullCostPreviewBound) { return; }
     window.ispagFullCostPreviewBound = true;
@@ -7,9 +7,26 @@
         return fetch(url, { method: 'POST', credentials: 'same-origin', body: data }).then(function (r) { return r.json(); });
     }
 
+    // Replie / déplie le tableau déjà chargé (aucun appel au serveur)
+    function setOpen(toggle, box, open) {
+        if (!toggle || !box) { return; }
+        box.style.display = open ? '' : 'none';
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.textContent = toggle.getAttribute(open ? 'data-hide' : 'data-show');
+    }
+
     document.addEventListener('click', function (e) {
         var target = e.target;
         if (!target || !target.closest) { return; }
+
+        // 0) Replier / déplier
+        var tog = target.closest('.ispag-fullcost-toggle');
+        if (tog) {
+            e.preventDefault();
+            var tbox = tog.parentNode.querySelector('.ispag-fullcost-result');
+            setOpen(tog, tbox, tog.getAttribute('aria-expanded') !== 'true');
+            return;
+        }
 
         // 1) Comparaison
         var btn = target.closest('.ispag-fullcost-run');
@@ -23,12 +40,15 @@
             data.append('security', btn.getAttribute('data-nonce'));
             data.append('deal_id', btn.getAttribute('data-deal'));
 
+            var toggle = btn.parentNode.querySelector('.ispag-fullcost-toggle');
             btn.disabled = true;
+            box.style.display = '';
             box.textContent = '…';
             post(btn.getAttribute('data-url'), data)
                 .then(function (res) {
                     if (res && res.success && res.data) {
                         box.innerHTML = res.data.html;
+                        if (toggle) { toggle.style.display = ''; setOpen(toggle, box, true); }
                     } else {
                         box.textContent = (res && res.data && res.data.message) ? res.data.message : 'Error';
                     }
