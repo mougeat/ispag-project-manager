@@ -804,9 +804,15 @@ class ISPAG_Detail_Page
             }
             if (current_user_can('display_sales_prices')) {
                 $currency = esc_html(get_option('wpcb_currency'));
+                // Net hors RPLP en avant ; brut et rabais du groupe en petit dessous (rabais masqué s'il est nul)
+                $group_discount = $group_total_gross > 0 ? (1 - $group_total / $group_total_gross) * 100 : 0;
+                $sub = esc_html__('gross', 'creation-reservoir') . ' ' . number_format($group_total_gross, 2, '.', ' ');
+                if ($group_discount >= 0.05) {
+                    $sub .= ' · ' . esc_html__('discount', 'creation-reservoir') . ' −' . rtrim(rtrim(number_format($group_discount, 1, '.', ''), '0'), '.') . ' %';
+                }
                 echo '<span class="ispag-group-total fields-prices" title="' . esc_attr__('Excluding RPLP and VAT', 'creation-reservoir') . '">'
-                    . '<span class="ispag-group-total-gross"><small>' . esc_html__('Gross', 'creation-reservoir') . '</small> ' . number_format($group_total_gross, 2, '.', ' ') . ' ' . $currency . '</span>'
-                    . '<span class="ispag-group-total-net"><small>' . esc_html__('Net excl. RPLP', 'creation-reservoir') . '</small> ' . number_format($group_total, 2, '.', ' ') . ' ' . $currency . '</span>'
+                    . '<span class="ispag-group-total-net">' . number_format($group_total, 2, '.', ' ') . ' ' . $currency . ' <small>' . esc_html__('net excl. RPLP', 'creation-reservoir') . '</small></span>'
+                    . '<span class="ispag-group-total-sub">' . $sub . '</span>'
                     . '</span>';
             }
             echo '<button type="button" class="ispag-btn-copy-group" data-target="' . esc_attr($id) . '">📋</button>';

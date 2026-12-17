@@ -55861,5 +55861,23 @@
     "fr": "Hors RPLP et TVA",
     "de": "Ohne LSVA und MWST",
     "it": "Escl. TTPCP e IVA"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "net excl. RPLP",
+    "msgid_plural": "",
+    "fr": "net hors RPLP",
+    "de": "netto ohne LSVA",
+    "it": "netto escl. TTPCP"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "discount",
+    "msgid_plural": "",
+    "fr": "rabais",
+    "de": "Rabatt",
+    "it": "sconto"
   }
 ]
