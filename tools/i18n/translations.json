@@ -55825,5 +55825,14 @@
     "fr": "Afficher le tableau",
     "de": "Tabelle anzeigen",
     "it": "Mostra la tabella"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "%d CRM contacts with an owner are blacklisted in Brevo: they are checked and re-subscribed automatically in the background, except those who unsubscribed themselves.",
+    "msgid_plural": "",
+    "fr": "%d contacts du CRM avec responsable sont blacklistés dans Brevo : ils sont vérifiés et réinscrits automatiquement en tâche de fond, sauf ceux qui se sont désinscrits eux-mêmes.",
+    "de": "%d CRM-Kontakte mit Verantwortlichem sind in Brevo gesperrt: Sie werden im Hintergrund automatisch geprüft und wieder angemeldet, ausser jene, die sich selbst abgemeldet haben.",
+    "it": "%d contatti del CRM con responsabile sono nella blacklist di Brevo: vengono verificati e reiscritti automaticamente in background, tranne quelli che si sono disiscritti da soli."
   }
 ]
