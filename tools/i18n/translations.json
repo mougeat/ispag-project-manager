@@ -55897,5 +55897,14 @@
     "fr": "Coût complet : %s",
     "de": "Vollkosten: %s",
     "it": "Costo completo: %s"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Sub-articles included: %s",
+    "msgid_plural": "",
+    "fr": "dont sous-articles : %s",
+    "de": "davon Unterartikel: %s",
+    "it": "di cui sotto-articoli: %s"
   }
 ]

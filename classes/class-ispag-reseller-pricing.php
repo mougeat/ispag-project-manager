@@ -165,12 +165,7 @@ class ISPAG_Reseller_Pricing {
         $deal_id = (int) $wpdb->get_var($wpdb->prepare('SELECT hubspot_deal_id FROM ' . self::articles_table() . ' WHERE Id = %d', $article_id));
         $tank    = self::tank_price((float) $p['net'], (int) $p['supplier_id'], (float) $p['volume'], $deal_id)['price'];
 
-        // Sous-articles (soudure sur site, isolation sur site, accessoires…) : prix du projet, sans rabais, × quantité
-        $subs = 0.0;
-        $pricing = new ISPAG_Article_Pricing();
-        foreach ((array) $wpdb->get_results($wpdb->prepare('SELECT Id, Qty FROM ' . self::articles_table() . ' WHERE IdArticleMaster = %d', $article_id)) as $sub) {
-            $subs += (float) $pricing->calculate_total_sales_price((int) $sub->Id) * max(1, (int) $sub->Qty);
-        }
+        $subs = self::sub_articles_total($article_id);
 
         $gross    = round($tank + $subs, 0);
         $discount = (float) apply_filters('ispag_get_project_discount', null, $deal_id);
@@ -237,11 +232,26 @@ class ISPAG_Reseller_Pricing {
         ];
     }
 
-    /** Filtre ispag_full_cost_tank_price : $args = [net, supplier_id, volume, deal_id]. */
+    /** Sous-articles d'un réservoir (soudure sur site, isolation sur site, accessoires…) : prix du projet, sans rabais, × quantité. */
+    public static function sub_articles_total($article_id) {
+        global $wpdb;
+        $subs = 0.0;
+        if ((int) $article_id <= 0 || !class_exists('ISPAG_Article_Pricing')) return $subs;
+        $pricing = new ISPAG_Article_Pricing();
+        foreach ((array) $wpdb->get_results($wpdb->prepare('SELECT Id, Qty FROM ' . self::articles_table() . ' WHERE IdArticleMaster = %d', (int) $article_id)) as $sub) {
+            $subs += (float) $pricing->calculate_total_sales_price((int) $sub->Id) * max(1, (int) $sub->Qty);
+        }
+        return $subs;
+    }
+
+    /** Filtre ispag_full_cost_tank_price : $args = [net, supplier_id, volume, deal_id, article_id]. */
     public static function filter_tank_price($value, $args) {
         $a = (array) $args;
         if ((float) ($a['net'] ?? 0) <= 0) return $value;
-        return self::tank_price((float) $a['net'], (int) ($a['supplier_id'] ?? 0), (float) ($a['volume'] ?? 0), (int) ($a['deal_id'] ?? 0));
+        $r = self::tank_price((float) $a['net'], (int) ($a['supplier_id'] ?? 0), (float) ($a['volume'] ?? 0), (int) ($a['deal_id'] ?? 0));
+        // Avec article_id : sous-articles du réservoir enregistré, comme le prix du partenaire (décision de Cyril du 18.12.2026)
+        $r['subs'] = self::sub_articles_total((int) ($a['article_id'] ?? 0));
+        return $r;
     }
 
     /** Réponse envoyée au navigateur du revendeur : uniquement son prix. */
