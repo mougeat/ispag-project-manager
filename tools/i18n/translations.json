@@ -55906,5 +55906,23 @@
     "fr": "dont sous-articles : %s",
     "de": "davon Unterartikel: %s",
     "it": "di cui sotto-articoli: %s"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "All deals",
+    "msgid_plural": "",
+    "fr": "Toutes les transactions",
+    "de": "Alle Deals",
+    "it": "Tutte le trattative"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Company but no contact",
+    "msgid_plural": "",
+    "fr": "Entreprise sans contact",
+    "de": "Firma ohne Kontakt",
+    "it": "Azienda senza contatto"
   }
 ]
