@@ -37,6 +37,7 @@ class ISPAG_Reseller_Pricing {
         add_action('wp_ajax_ispag_reseller_validate_price', [self::class, 'ajax_validate']);
         add_action('ispag_render_reseller_price_block', [self::class, 'render_block']);
         add_action('wp_enqueue_scripts', [self::class, 'enqueue_script']);
+        add_filter('ispag_full_cost_tank_price', [self::class, 'filter_tank_price'], 10, 2);
     }
 
     /** Employé ISPAG (administrateur, ou manage_order sans rôle ingénieur / client). */
@@ -161,40 +162,8 @@ class ISPAG_Reseller_Pricing {
             return new WP_Error('no_price', __('No price could be calculated for this tank. ISPAG will send you a price.', 'creation-reservoir'));
         }
 
-        // Coût complet du réservoir (comme la formule « coût complet », mais pour ce réservoir seul : pas encore de commande fournisseur)
-        $currency = strtoupper(trim((string) $wpdb->get_var($wpdb->prepare(
-            "SELECT meta_value FROM {$wpdb->prefix}ispag_companies_meta WHERE company_id = %d AND meta_key = 'ispag_supplier_currency' ORDER BY meta_id DESC LIMIT 1",
-            (int) $p['supplier_id']
-        ))));
-        if ($currency === '') $currency = 'CHF';
-        $purchase  = (float) $p['net'];
-        $converted = false;
-        if ($currency === 'EUR' && class_exists('ISPAG_Currency_Rate') && ISPAG_Currency_Rate::is_active()) {
-            $purchase  = ISPAG_Currency_Rate::convert($purchase, 'EUR');
-            $converted = true;
-        }
-        $customs   = $currency === 'EUR' ? $purchase * ISPAG_Full_Cost_Pricing::customs_rate() / 100 : 0.0;
-        $transport = 0.0;
-        if ($p['volume'] > 0 && in_array((int) $p['supplier_id'], ISPAG_Full_Cost_Pricing::transport_supplier_ids(), true)) {
-            $transport = max(ceil($p['volume'] / 1000) * ISPAG_Full_Cost_Pricing::transport_rate(), ISPAG_Full_Cost_Pricing::transport_minimum((int) $p['supplier_id']));
-            if ($currency === 'EUR' && class_exists('ISPAG_Currency_Rate')) {
-                $transport = ISPAG_Currency_Rate::convert($transport, 'EUR');
-            }
-        }
-        $full = $purchase + $customs + $transport;
-
-        // Coefficient du projet (repris de l'entreprise) par rapport au coefficient standard, comme le calcul des lignes
-        $deal_id      = (int) $wpdb->get_var($wpdb->prepare('SELECT hubspot_deal_id FROM ' . self::articles_table() . ' WHERE Id = %d', $article_id));
-        $project_coef = (float) $wpdb->get_var($wpdb->prepare("SELECT sales_coef FROM {$wpdb->prefix}achats_liste_commande WHERE hubspot_deal_id = %d", $deal_id));
-        $std_coef     = (float) get_option('wpcb_sales_coef');
-        $ratio        = ($project_coef > 0 && $std_coef > 0) ? $project_coef / $std_coef : 1.0;
-
-        $tank = $full * ISPAG_Full_Cost_Pricing::coef() * $ratio;
-        // Plancher de marge (pas pour un coût en EUR non converti : il serait surévalué)
-        $margin = ISPAG_Full_Cost_Pricing::min_margin();
-        if ($margin > 0 && !($currency === 'EUR' && !$converted)) {
-            $tank = max($tank, $full / (1 - $margin / 100));
-        }
+        $deal_id = (int) $wpdb->get_var($wpdb->prepare('SELECT hubspot_deal_id FROM ' . self::articles_table() . ' WHERE Id = %d', $article_id));
+        $tank    = self::tank_price((float) $p['net'], (int) $p['supplier_id'], (float) $p['volume'], $deal_id)['price'];
 
         // Sous-articles (soudure sur site, isolation sur site, accessoires…) : prix du projet, sans rabais, × quantité
         $subs = 0.0;
@@ -212,6 +181,67 @@ class ISPAG_Reseller_Pricing {
             'net'        => round($gross * (1 - $discount / 100), 2),
             'incomplete' => (int) $p['incomplete'],
         ];
+    }
+
+    /**
+     * Prix de vente d'un réservoir seul, nouvelle formule (partenaires et ISPAG, décision de Cyril du 18.12.2026) :
+     *   coût complet = prix d'achat net du simulateur + dédouanement (fournisseur en EUR) + transport (fournisseur à transport
+     *                  automatique, tranches de 1000 L entamées, au moins le minimum du fournisseur : ce réservoir seul)
+     *   prix         = coût complet × coefficient « coût complet » × (coefficient du projet ÷ coefficient standard),
+     *                  jamais sous le plancher de marge.
+     * Aussi servi au tank-builder par le filtre ispag_full_cost_tank_price (prix indicatif de la fenêtre réservoir).
+     * @return array{price:float,full:float,purchase:float,customs:float,transport:float,ratio:float,floor_applied:bool}
+     */
+    public static function tank_price($net, $supplier_id, $volume, $deal_id = 0) {
+        global $wpdb;
+        $currency = strtoupper(trim((string) $wpdb->get_var($wpdb->prepare(
+            "SELECT meta_value FROM {$wpdb->prefix}ispag_companies_meta WHERE company_id = %d AND meta_key = 'ispag_supplier_currency' ORDER BY meta_id DESC LIMIT 1",
+            (int) $supplier_id
+        ))));
+        if ($currency === '') $currency = 'CHF';
+        $purchase  = (float) $net;
+        $converted = false;
+        if ($currency === 'EUR' && class_exists('ISPAG_Currency_Rate') && ISPAG_Currency_Rate::is_active()) {
+            $purchase  = ISPAG_Currency_Rate::convert($purchase, 'EUR');
+            $converted = true;
+        }
+        $customs   = $currency === 'EUR' ? $purchase * ISPAG_Full_Cost_Pricing::customs_rate() / 100 : 0.0;
+        $transport = 0.0;
+        if ($volume > 0 && in_array((int) $supplier_id, ISPAG_Full_Cost_Pricing::transport_supplier_ids(), true)) {
+            $transport = max(ceil($volume / 1000) * ISPAG_Full_Cost_Pricing::transport_rate(), ISPAG_Full_Cost_Pricing::transport_minimum((int) $supplier_id));
+            if ($currency === 'EUR' && class_exists('ISPAG_Currency_Rate')) {
+                $transport = ISPAG_Currency_Rate::convert($transport, 'EUR');
+            }
+        }
+        $full = $purchase + $customs + $transport;
+
+        // Coefficient du projet (repris de l'entreprise) par rapport au coefficient standard, comme le calcul des lignes
+        $ratio = 1.0;
+        if ((int) $deal_id > 0) {
+            $project_coef = (float) $wpdb->get_var($wpdb->prepare("SELECT sales_coef FROM {$wpdb->prefix}achats_liste_commande WHERE hubspot_deal_id = %d", (int) $deal_id));
+            $std_coef     = (float) get_option('wpcb_sales_coef');
+            if ($project_coef > 0 && $std_coef > 0) $ratio = $project_coef / $std_coef;
+        }
+
+        $price = $full * ISPAG_Full_Cost_Pricing::coef() * $ratio;
+        // Plancher de marge (pas pour un coût en EUR non converti : il serait surévalué)
+        $floor_applied = false;
+        $margin = ISPAG_Full_Cost_Pricing::min_margin();
+        if ($margin > 0 && !($currency === 'EUR' && !$converted)) {
+            $floor = $full / (1 - $margin / 100);
+            if ($floor > $price) { $price = $floor; $floor_applied = true; }
+        }
+        return [
+            'price' => $price, 'full' => $full, 'purchase' => $purchase, 'customs' => $customs,
+            'transport' => $transport, 'ratio' => $ratio, 'floor_applied' => $floor_applied,
+        ];
+    }
+
+    /** Filtre ispag_full_cost_tank_price : $args = [net, supplier_id, volume, deal_id]. */
+    public static function filter_tank_price($value, $args) {
+        $a = (array) $args;
+        if ((float) ($a['net'] ?? 0) <= 0) return $value;
+        return self::tank_price((float) $a['net'], (int) ($a['supplier_id'] ?? 0), (float) ($a['volume'] ?? 0), (int) ($a['deal_id'] ?? 0));
     }
 
     /** Réponse envoyée au navigateur du revendeur : uniquement son prix. */

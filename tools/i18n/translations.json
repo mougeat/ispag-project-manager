@@ -55879,5 +55879,23 @@
     "fr": "rabais",
     "de": "Rabatt",
     "it": "sconto"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Old calculation: %s",
+    "msgid_plural": "",
+    "fr": "Ancien calcul : %s",
+    "de": "Alte Berechnung: %s",
+    "it": "Vecchio calcolo: %s"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Full cost: %s",
+    "msgid_plural": "",
+    "fr": "Coût complet : %s",
+    "de": "Vollkosten: %s",
+    "it": "Costo completo: %s"
   }
 ]
