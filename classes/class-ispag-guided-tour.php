@@ -99,7 +99,7 @@ class ISPAG_Guided_Tour {
                 'title' => __('The project list', 'creation-reservoir'),
                 'steps' => [
                     ['sel' => '#ispag-projects-search', 'title' => __('Search', 'creation-reservoir'),
-                     'text' => __('Type a project name, number or customer, then press Enter or click Filter / Search.', 'creation-reservoir')],
+                     'text' => __('Type a project name, number or customer: the list filters as you type.', 'creation-reservoir')],
                     ['sel' => '#ispag-projects-creator-filter', 'title' => __('Filter by creator', 'creation-reservoir'),
                      'text' => __('Show only the projects created by one person.', 'creation-reservoir')],
                     ['sel' => '.ispag-project-table', 'title' => __('Your projects', 'creation-reservoir'),
