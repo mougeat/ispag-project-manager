@@ -55928,6 +55928,141 @@
   {
     "domain": "creation-reservoir",
     "msgctxt": "",
+    "msgid": "— unchanged —",
+    "msgid_plural": "",
+    "fr": "— inchangé —",
+    "de": "— unverändert —",
+    "it": "— invariato —"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Delete purchases and their articles",
+    "msgid_plural": "",
+    "fr": "Supprimer les achats et leurs articles",
+    "de": "Einkäufe und ihre Artikel löschen",
+    "it": "Elimina gli acquisti e i loro articoli"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "No purchase selected",
+    "msgid_plural": "",
+    "fr": "Aucun achat sélectionné",
+    "de": "Kein Einkauf ausgewählt",
+    "it": "Nessun acquisto selezionato"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "%d purchase deleted",
+    "msgid_plural": "%d purchases deleted",
+    "fr": [
+      "%d achat supprimé",
+      "%d achats supprimés"
+    ],
+    "de": [
+      "%d Einkauf gelöscht",
+      "%d Einkäufe gelöscht"
+    ],
+    "it": [
+      "%d acquisto eliminato",
+      "%d acquisti eliminati"
+    ]
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "%d article",
+    "msgid_plural": "%d articles",
+    "fr": [
+      "%d article",
+      "%d articles"
+    ],
+    "de": [
+      "%d Artikel",
+      "%d Artikel"
+    ],
+    "it": [
+      "%d articolo",
+      "%d articoli"
+    ]
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "%d purchase not deleted: only purchase requests, RFQs and sent orders can be deleted.",
+    "msgid_plural": "%d purchases not deleted: only purchase requests, RFQs and sent orders can be deleted.",
+    "fr": [
+      "%d achat non supprimé : seules les demandes d'achat, les demandes de prix et les commandes envoyées peuvent être supprimées.",
+      "%d achats non supprimés : seules les demandes d'achat, les demandes de prix et les commandes envoyées peuvent être supprimées."
+    ],
+    "de": [
+      "%d Einkauf nicht gelöscht: Nur Bestellanforderungen, Preisanfragen und versendete Bestellungen können gelöscht werden.",
+      "%d Einkäufe nicht gelöscht: Nur Bestellanforderungen, Preisanfragen und versendete Bestellungen können gelöscht werden."
+    ],
+    "it": [
+      "%d acquisto non eliminato: si possono eliminare solo le richieste d'acquisto, le richieste di offerta e gli ordini inviati.",
+      "%d acquisti non eliminati: si possono eliminare solo le richieste d'acquisto, le richieste di offerta e gli ordini inviati."
+    ]
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Nothing to apply: choose a state or a manager",
+    "msgid_plural": "",
+    "fr": "Rien à appliquer : choisissez un état ou un responsable",
+    "de": "Nichts anzuwenden: Wählen Sie einen Status oder einen Verantwortlichen",
+    "it": "Niente da applicare: scegliete uno stato o un responsabile"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "%d purchase updated",
+    "msgid_plural": "%d purchases updated",
+    "fr": [
+      "%d achat modifié",
+      "%d achats modifiés"
+    ],
+    "de": [
+      "%d Einkauf geändert",
+      "%d Einkäufe geändert"
+    ],
+    "it": [
+      "%d acquisto modificato",
+      "%d acquisti modificati"
+    ]
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "%d selected",
+    "msgid_plural": "",
+    "fr": "%d sélectionné(s)",
+    "de": "%d ausgewählt",
+    "it": "%d selezionato/i"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Choose a state or a manager first.",
+    "msgid_plural": "",
+    "fr": "Choisissez d'abord un état ou un responsable.",
+    "de": "Wählen Sie zuerst einen Status oder einen Verantwortlichen.",
+    "it": "Scegliete prima uno stato o un responsabile."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Delete the %d selected purchases and all their articles? This cannot be undone.",
+    "msgid_plural": "",
+    "fr": "Supprimer les %d achats sélectionnés et tous leurs articles ? Cette action est irréversible.",
+    "de": "Die %d ausgewählten Einkäufe und alle ihre Artikel löschen? Dies kann nicht rückgängig gemacht werden.",
+    "it": "Eliminare i %d acquisti selezionati e tutti i loro articoli? Questa operazione è irreversibile."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
     "msgid": "Current gross price",
     "msgid_plural": "",
     "fr": "Prix brut actuel",
