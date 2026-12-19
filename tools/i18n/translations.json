@@ -23114,11 +23114,11 @@
   {
     "domain": "creation-reservoir",
     "msgctxt": "",
-    "msgid": "Type a project name, number or customer, then press Enter or click Filter / Search.",
+    "msgid": "Type a project name, number or customer: the list filters as you type.",
     "msgid_plural": "",
-    "fr": "Saisissez un nom de projet, un numéro ou un client, puis appuyez sur Entrée ou cliquez sur Filtrer / Rechercher.",
-    "de": "Geben Sie einen Projektnamen, eine Nummer oder einen Kunden ein und drücken Sie Enter oder klicken Sie auf Filtern / Suchen.",
-    "it": "Digitate il nome di un progetto, un numero o un cliente, poi premete Invio o fate clic su Filtra / Cerca."
+    "fr": "Saisissez un nom de projet, un numéro ou un client : la liste se filtre pendant la saisie.",
+    "de": "Geben Sie einen Projektnamen, eine Nummer oder einen Kunden ein: Die Liste wird während der Eingabe gefiltert.",
+    "it": "Digitate il nome di un progetto, un numero o un cliente: l'elenco si filtra durante la digitazione."
   },
   {
     "domain": "creation-reservoir",
