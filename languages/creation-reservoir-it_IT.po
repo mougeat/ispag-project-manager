@@ -1420,8 +1420,8 @@ msgid "Not counted in the total sales price, nor its purchases in the project co
 msgstr "Non conteggiata nel prezzo di vendita totale, e i suoi acquisti non sono conteggiati nei costi del progetto"
 
 #: classes/class-ispag-detail-page.php:809
-msgid "gross"
-msgstr "lordo"
+msgid "net excl. RPLP"
+msgstr "netto escl. TTPCP"
 
 #: classes/class-ispag-detail-page.php:811
 msgid "discount"
@@ -1432,8 +1432,8 @@ msgid "Excluding RPLP and VAT"
 msgstr "Escl. TTPCP e IVA"
 
 #: classes/class-ispag-detail-page.php:814
-msgid "net excl. RPLP"
-msgstr "netto escl. TTPCP"
+msgid "gross"
+msgstr "lordo"
 
 #: classes/class-ispag-detail-page.php:902
 msgid "ISPAG Compliance Analysis"
@@ -1824,8 +1824,8 @@ msgid "Search"
 msgstr "Cerca"
 
 #: classes/class-ispag-guided-tour.php:102
-msgid "Type a project name, number or customer, then press Enter or click Filter / Search."
-msgstr "Digitate il nome di un progetto, un numero o un cliente, poi premete Invio o fate clic su Filtra / Cerca."
+msgid "Type a project name, number or customer: the list filters as you type."
+msgstr "Digitate il nome di un progetto, un numero o un cliente: l'elenco si filtra durante la digitazione."
 
 #: classes/class-ispag-guided-tour.php:103
 msgid "Filter by creator"
@@ -4838,67 +4838,67 @@ msgstr "Altro"
 msgid "Enamel"
 msgstr "Smalto"
 
-#: classes/class-ispag-reseller-pricing.php:143
+#: classes/class-ispag-reseller-pricing.php:144
 msgid "This project is already an order: the price can no longer be changed here."
 msgstr "Questo progetto è già un ordine: il prezzo non può più essere modificato qui."
 
-#: classes/class-ispag-reseller-pricing.php:157
+#: classes/class-ispag-reseller-pricing.php:158
 msgid "Price calculation unavailable."
 msgstr "Calcolo del prezzo non disponibile."
 
-#: classes/class-ispag-reseller-pricing.php:161
+#: classes/class-ispag-reseller-pricing.php:162
 msgid "No price could be calculated for this tank. ISPAG will send you a price."
 msgstr "Non è stato possibile calcolare un prezzo per questo serbatoio. ISPAG vi invierà un prezzo."
 
-#: classes/class-ispag-reseller-pricing.php:226
+#: classes/class-ispag-reseller-pricing.php:266
 msgid "Some items of this tank have no price yet: ISPAG will complete the price when validating it."
 msgstr "Alcuni elementi di questo serbatoio non hanno ancora un prezzo: ISPAG completerà il prezzo al momento della convalida."
 
-#: classes/class-ispag-reseller-pricing.php:254
+#: classes/class-ispag-reseller-pricing.php:294
 msgid "Save failed."
 msgstr "Salvataggio non riuscito."
 
-#: classes/class-ispag-reseller-pricing.php:268
+#: classes/class-ispag-reseller-pricing.php:308
 msgid "Nothing to validate."
 msgstr "Niente da convalidare."
 
-#: classes/class-ispag-reseller-pricing.php:284
+#: classes/class-ispag-reseller-pricing.php:324
 msgid "Reseller price to validate (indicative). Click to validate it."
 msgstr "Prezzo rivenditore da convalidare (indicativo). Cliccate per convalidarlo."
 
-#: classes/class-ispag-reseller-pricing.php:285
+#: classes/class-ispag-reseller-pricing.php:325
 msgid "Reseller price to validate (indicative)"
 msgstr "Prezzo rivenditore da convalidare (indicativo)"
 
-#: classes/class-ispag-reseller-pricing.php:304
+#: classes/class-ispag-reseller-pricing.php:344
 msgid "Your purchase price (indicative, excl. VAT)"
 msgstr "Il vostro prezzo d'acquisto (indicativo, IVA esclusa)"
 
-#: classes/class-ispag-reseller-pricing.php:312
+#: classes/class-ispag-reseller-pricing.php:352
 msgid "Price validated by ISPAG."
 msgstr "Prezzo convalidato da ISPAG."
 
-#: classes/class-ispag-reseller-pricing.php:317
+#: classes/class-ispag-reseller-pricing.php:357
 msgid "Calculate my price"
 msgstr "Calcola il mio prezzo"
 
-#: classes/class-ispag-reseller-pricing.php:319
+#: classes/class-ispag-reseller-pricing.php:359
 msgid "Calculated on the saved tank (dimensions, connections, insulation, welding): save your changes first. Indicative price until ISPAG validates it."
 msgstr "Calcolato sul serbatoio salvato (dimensioni, attacchi, isolamento, saldatura): salvate prima le vostre modifiche. Prezzo indicativo fino alla convalida di ISPAG."
 
-#: classes/class-ispag-reseller-pricing.php:60
+#: classes/class-ispag-reseller-pricing.php:61
 msgid "Gross price %1$s, your discount %2$s %%"
 msgstr "Prezzo lordo %1$s, il vostro sconto %2$s %%"
 
-#: classes/class-ispag-reseller-pricing.php:61
+#: classes/class-ispag-reseller-pricing.php:62
 msgid "Price reported, waiting for validation by ISPAG."
 msgstr "Prezzo riportato, in attesa di convalida da parte di ISPAG."
 
-#: classes/class-ispag-reseller-pricing.php:62
+#: classes/class-ispag-reseller-pricing.php:63
 msgid "Save the tank first, then calculate the price."
 msgstr "Salvate prima il serbatoio, poi calcolate il prezzo."
 
-#: classes/class-ispag-reseller-pricing.php:63
+#: classes/class-ispag-reseller-pricing.php:64
 msgid "Reseller price validated"
 msgstr "Prezzo rivenditore convalidato"
 

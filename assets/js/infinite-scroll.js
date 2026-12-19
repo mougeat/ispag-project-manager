@@ -134,13 +134,11 @@ document.addEventListener('DOMContentLoaded', function () {
                 loadProjects(true);
             }, 500);
         });
-        // La recherche se fait en tapant (sans recharger la page) : Entrée ne doit ni envoyer un formulaire ni recharger la page ;
-        // elle lance seulement la recherche tout de suite, sans attendre la fin du délai de frappe.
+        // La recherche se fait déjà en tapant : Entrée ne fait rien (ni envoi de formulaire, ni rechargement de la page ou de la liste)
         searchInput.addEventListener('keydown', function(e) {
-            if (e.key === 'Enter') {
+            if (e.key === 'Enter' || e.keyCode === 13) {
                 e.preventDefault();
-                clearTimeout(debounceTimer);
-                loadProjects(true);
+                e.stopPropagation();
             }
         });
     }
