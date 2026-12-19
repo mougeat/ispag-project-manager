@@ -56194,5 +56194,50 @@
     "fr": "Prix brut : %s",
     "de": "Bruttopreis: %s",
     "it": "Prezzo lordo: %s"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "%d purchase not deleted: only purchase requests, RFQs, sent orders and canceled orders can be deleted.",
+    "msgid_plural": "%d purchases not deleted: only purchase requests, RFQs, sent orders and canceled orders can be deleted.",
+    "fr": [
+      "%d achat non supprimé : seules les demandes d'achat, les demandes de prix, les commandes envoyées et les commandes annulées peuvent être supprimées.",
+      "%d achats non supprimés : seules les demandes d'achat, les demandes de prix, les commandes envoyées et les commandes annulées peuvent être supprimées."
+    ],
+    "de": [
+      "%d Einkauf nicht gelöscht: Nur Bestellanforderungen, Preisanfragen, versendete und stornierte Bestellungen können gelöscht werden.",
+      "%d Einkäufe nicht gelöscht: Nur Bestellanforderungen, Preisanfragen, versendete und stornierte Bestellungen können gelöscht werden."
+    ],
+    "it": [
+      "%d acquisto non eliminato: si possono eliminare solo le richieste d'acquisto, le richieste di offerta, gli ordini inviati e gli ordini annullati.",
+      "%d acquisti non eliminati: si possono eliminare solo le richieste d'acquisto, le richieste di offerta, gli ordini inviati e gli ordini annullati."
+    ]
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "This purchase can no longer be deleted.",
+    "msgid_plural": "",
+    "fr": "Cet achat ne peut plus être supprimé.",
+    "de": "Dieser Einkauf kann nicht mehr gelöscht werden.",
+    "it": "Questo acquisto non può più essere eliminato."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Deletion failed",
+    "msgid_plural": "",
+    "fr": "La suppression a échoué",
+    "de": "Löschen fehlgeschlagen",
+    "it": "Eliminazione non riuscita"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Invalid ID",
+    "msgid_plural": "",
+    "fr": "Identifiant invalide",
+    "de": "Ungültige ID",
+    "it": "ID non valido"
   }
 ]
