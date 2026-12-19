@@ -56086,5 +56086,113 @@
     "fr": "Corriger : %s est chiffreur",
     "de": "Korrigieren: %s ist Kalkulator",
     "it": "Correggi: %s è un preventivista"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Current gross price",
+    "msgid_plural": "",
+    "fr": "Prix brut actuel",
+    "de": "Aktueller Bruttopreis",
+    "it": "Prezzo lordo attuale"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Full-cost gross price",
+    "msgid_plural": "",
+    "fr": "Prix brut coût complet",
+    "de": "Bruttopreis Vollkosten",
+    "it": "Prezzo lordo a costo completo"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Use the formula",
+    "msgid_plural": "",
+    "fr": "Utiliser la formule",
+    "de": "Formel verwenden",
+    "it": "Usa la formula"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Gross prices per unit, before the customer discount, sub-articles included.",
+    "msgid_plural": "",
+    "fr": "Prix bruts unitaires, avant la remise client, sous-articles compris.",
+    "de": "Bruttopreise pro Stück, vor dem Kundenrabatt, inklusive Unterartikel.",
+    "it": "Prezzi lordi unitari, prima dello sconto cliente, sotto-articoli inclusi."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Purchase: %s",
+    "msgid_plural": "",
+    "fr": "Achat : %s",
+    "de": "Einkauf: %s",
+    "it": "Acquisto: %s"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Customs clearance: %s",
+    "msgid_plural": "",
+    "fr": "Dédouanement : %s",
+    "de": "Verzollung: %s",
+    "it": "Sdoganamento: %s"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Transport: %s",
+    "msgid_plural": "",
+    "fr": "Transport : %s",
+    "de": "Transport: %s",
+    "it": "Trasporto: %s"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Coefficient: %s",
+    "msgid_plural": "",
+    "fr": "Coefficient : %s",
+    "de": "Koeffizient: %s",
+    "it": "Coefficiente: %s"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Project coefficient: %s",
+    "msgid_plural": "",
+    "fr": "Coefficient du projet : %s",
+    "de": "Projektkoeffizient: %s",
+    "it": "Coefficiente del progetto: %s"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Sub-articles: %s",
+    "msgid_plural": "",
+    "fr": "Sous-articles : %s",
+    "de": "Unterartikel: %s",
+    "it": "Sotto-articoli: %s"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Never below full cost ÷ (1 − %s %%)",
+    "msgid_plural": "",
+    "fr": "Jamais sous coût complet ÷ (1 − %s %%)",
+    "de": "Nie unter Vollkosten ÷ (1 − %s %%)",
+    "it": "Mai sotto il costo completo ÷ (1 − %s %%)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Gross price: %s",
+    "msgid_plural": "",
+    "fr": "Prix brut : %s",
+    "de": "Bruttopreis: %s",
+    "it": "Prezzo lordo: %s"
   }
 ]
