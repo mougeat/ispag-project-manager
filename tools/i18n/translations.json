@@ -56374,5 +56374,41 @@
     "fr": "Relevé à la marge minimale : %s",
     "de": "Auf die Mindestmarge angehoben: %s",
     "it": "Portato al margine minimo: %s"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Handled by",
+    "msgid_plural": "",
+    "fr": "Dossier suivi par",
+    "de": "Betreut von",
+    "it": "Pratica seguita da"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Handled by",
+    "msgid_plural": "",
+    "fr": "Dossier suivi par",
+    "de": "Betreut von",
+    "it": "Pratica seguita da"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Handled by: everyone",
+    "msgid_plural": "",
+    "fr": "Dossier suivi par : tous",
+    "de": "Betreut von: alle",
+    "it": "Pratica seguita da: tutti"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "person handling the file",
+    "msgid_plural": "",
+    "fr": "personne qui suit le dossier",
+    "de": "betreuende Person",
+    "it": "persona che segue la pratica"
   }
 ]

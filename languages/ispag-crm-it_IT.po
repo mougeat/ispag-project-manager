@@ -185,7 +185,7 @@ msgstr "Preparazione"
 msgid "Prepare meeting"
 msgstr "Prepara la riunione"
 
-#: classes/class-ispag-settings.php:348
+#: classes/class-ispag-settings.php:349
 msgid "Save"
 msgstr "Salva"
 
@@ -214,8 +214,8 @@ msgid "Unknown"
 msgstr "Sconosciuto"
 
 #: page-templates/page-project-detail-viewer.php:224
-msgid "Project Manager"
-msgstr "Capoprogetto"
+msgid "Handled by"
+msgstr "Pratica seguita da"
 
 #: page-templates/page-project-detail-viewer.php:237
 msgid "Next step"

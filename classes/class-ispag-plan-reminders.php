@@ -348,7 +348,7 @@ class ISPAG_Plan_Reminders {
                 <input type="number" min="0" step="1" required style="width:80px" name="<?php echo esc_attr($name); ?>[after]" value="<?php echo esc_attr($r['after']); ?>">
             </td>
             <td><label><input type="checkbox" name="<?php echo esc_attr($name); ?>[customer]" value="1" <?php checked($r['customer']); ?>> <?php esc_html_e('Customer (e-mail)', 'creation-reservoir'); ?></label></td>
-            <td><label><input type="checkbox" name="<?php echo esc_attr($name); ?>[manager]" value="1" <?php checked($r['manager']); ?>> <?php esc_html_e('Project manager', 'creation-reservoir'); ?></label><br>
+            <td><label><input type="checkbox" name="<?php echo esc_attr($name); ?>[manager]" value="1" <?php checked($r['manager']); ?>> <?php esc_html_e('Handled by', 'creation-reservoir'); ?></label><br>
                 <label><input type="checkbox" name="<?php echo esc_attr($name); ?>[creator]" value="1" <?php checked($r['creator']); ?>> <?php esc_html_e('Project creator', 'creation-reservoir'); ?></label></td>
             <td>
                 <?php foreach (self::CHANNELS as $key => $label): ?>
