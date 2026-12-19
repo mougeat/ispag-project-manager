@@ -56061,6 +56061,33 @@
     "it": "Eliminare i %d acquisti selezionati e tutti i loro articoli? Questa operazione è irreversibile."
   },
   {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "E-mails the deal owner two buttons: the main contact is an estimator, or a project manager. Pauses until answered; the answer sets the role of the contact in the CRM (Estimator or Customer) and is asked once per contact",
+    "msgid_plural": "",
+    "fr": "Envoie au responsable du deal un e-mail avec deux boutons : le contact principal est un chiffreur, ou un chef de projet. Met en pause jusqu'à la réponse ; la réponse fixe le rôle du contact dans le CRM (Chiffreur ou Client) et n'est demandée qu'une fois par contact",
+    "de": "Sendet dem Deal-Verantwortlichen eine E-Mail mit zwei Schaltflächen: Der Hauptkontakt ist Kalkulator oder Projektleiter. Pausiert bis zur Antwort; die Antwort setzt die Rolle des Kontakts im CRM (Kalkulator oder Kunde) und wird pro Kontakt nur einmal gefragt",
+    "it": "Invia al responsabile del deal un'e-mail con due pulsanti: il contatto principale è un preventivista o un capoprogetto. Mette in pausa fino alla risposta; la risposta imposta il ruolo del contatto nel CRM (Preventivista o Cliente) e viene chiesta una sola volta per contatto"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Correct: %s is the project manager",
+    "msgid_plural": "",
+    "fr": "Corriger : %s est le chef de projet",
+    "de": "Korrigieren: %s ist der Projektleiter",
+    "it": "Correggi: %s è il capoprogetto"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Correct: %s is an estimator",
+    "msgid_plural": "",
+    "fr": "Corriger : %s est chiffreur",
+    "de": "Korrigieren: %s ist Kalkulator",
+    "it": "Correggi: %s è un preventivista"
+  },
+  {
     "domain": "creation-reservoir",
     "msgctxt": "",
     "msgid": "Current gross price",
