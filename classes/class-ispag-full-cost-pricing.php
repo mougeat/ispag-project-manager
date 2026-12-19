@@ -450,18 +450,16 @@ class ISPAG_Full_Cost_Pricing {
             $est_customs   += $b['customs'] * $old['qty'];
             $est_transport += $b['transport'] * $old['qty'];
             [$eligible, $reason] = self::eligibility($id);
-            $gross_old = 0.0;
-            $gross_new = 0.0;
             if ($eligible && !empty($b['error'])) {
                 $eligible = false;
                 $reason   = 'error';
             } elseif ($eligible && $b['full'] <= 0) {
                 $eligible = false;
                 $reason   = 'no-purchase';
-            } elseif ($eligible) {
-                $gross_old = self::gross_total($id, false);
-                $gross_new = self::gross_total($id, true);
             }
+            // Prix brut ancien / nouveau de chaque ligne (seul le prix brut est comparé, décision de Cyril du 18.12.2026)
+            $gross_old = self::gross_total($id, false);
+            $gross_new = $eligible ? self::gross_total($id, true) : $gross_old;
             $rows[] = [
                 'id'        => (int) $id,
                 'eligible'  => $eligible,
@@ -496,6 +494,63 @@ class ISPAG_Full_Cost_Pricing {
             'rows'          => $rows,
             'errors'        => array_keys($errors),
         ];
+    }
+
+    /** Montant pour le détail au survol (texte brut, pas de HTML). */
+    private static function num($v) {
+        return number_format_i18n((float) $v, 2);
+    }
+
+    /**
+     * Détail du nouveau calcul, une étape par ligne (texte du « title » de l'icône calculatrice).
+     * @param array $p purchase, currency, converted, original, customs, transport, full, coef, ratio, project_coef, std_coef, subs, total
+     */
+    public static function detail_text(array $p) {
+        $cur = (string) ($p['currency'] ?? '');
+        $l   = [__('Full-cost formula (new calculation, test)', 'creation-reservoir')];
+        $l[] = sprintf(__('Purchase: %s', 'creation-reservoir'), self::num($p['purchase'] ?? 0) . ($cur !== '' ? ' ' . $cur : '')
+            . (!empty($p['converted']) ? ' (' . self::num($p['original'] ?? 0) . ' EUR)' : ''));
+        $l[] = '+ ' . sprintf(__('Customs clearance: %s', 'creation-reservoir'), self::num($p['customs'] ?? 0));
+        $l[] = '+ ' . sprintf(__('Transport: %s', 'creation-reservoir'), self::num($p['transport'] ?? 0));
+        $l[] = '= ' . sprintf(__('Full cost: %s', 'creation-reservoir'), self::num($p['full'] ?? 0));
+        $l[] = '× ' . sprintf(__('Coefficient: %s', 'creation-reservoir'), number_format_i18n((float) ($p['coef'] ?? self::coef()), 2));
+        $ratio = (float) ($p['ratio'] ?? 1);
+        if (abs($ratio - 1) > 0.0001) {
+            $l[] = '× ' . sprintf(__('Project coefficient: %s', 'creation-reservoir'),
+                number_format_i18n((float) ($p['project_coef'] ?? 0), 2) . ' / ' . number_format_i18n((float) ($p['std_coef'] ?? 0), 2));
+        }
+        if ((float) ($p['subs'] ?? 0) > 0) {
+            $l[] = '+ ' . sprintf(__('Sub-articles: %s', 'creation-reservoir'), self::num($p['subs']));
+        }
+        if (self::min_margin() > 0) {
+            $l[] = sprintf(__('Never below full cost ÷ (1 − %s %%)', 'creation-reservoir'), number_format_i18n(self::min_margin(), 0));
+        }
+        if (isset($p['total']) && (float) $p['total'] > 0) {
+            $l[] = '= ' . sprintf(__('Gross price: %s', 'creation-reservoir'), self::num($p['total']));
+        }
+        return implode("\n", $l);
+    }
+
+    /** Icône calculatrice avec le détail du calcul au survol. */
+    public static function calculator_icon($detail, $style = 'color:#7c3aed;margin-right:4px') {
+        return '<i class="fas fa-calculator ispag-price-flag ispag-price-flag--fullcost" style="' . esc_attr($style) . '" title="' . esc_attr($detail)
+            . '" aria-label="' . esc_attr($detail) . '"></i>';
+    }
+
+    /** Détail du nouveau calcul d'une ligne de projet (achat réel de la commande fournisseur). */
+    public static function line_detail($article_id, $total = null) {
+        global $wpdb;
+        $b = self::breakdown($article_id);
+        $deal_id = (int) $wpdb->get_var($wpdb->prepare('SELECT hubspot_deal_id FROM ' . self::articles_table() . ' WHERE Id = %d', (int) $article_id));
+        $project = (float) $wpdb->get_var($wpdb->prepare("SELECT sales_coef FROM {$wpdb->prefix}achats_liste_commande WHERE hubspot_deal_id = %d", $deal_id));
+        $std     = (float) get_option('wpcb_sales_coef');
+        if ($project <= 0) $project = $std;
+        $subs = class_exists('ISPAG_Reseller_Pricing') ? ISPAG_Reseller_Pricing::sub_articles_total((int) $article_id) : 0.0;
+        if ($total === null) $total = (float) apply_filters('ispag_calculate_total_sales_price', (int) $article_id, 'default');
+        return self::detail_text($b + [
+            'coef' => self::coef(), 'ratio' => $std > 0 ? $project / $std : 1.0, 'project_coef' => $project, 'std_coef' => $std,
+            'subs' => $subs, 'total' => $total,
+        ]);
     }
 
     private static function money($v) {
@@ -543,10 +598,10 @@ class ISPAG_Full_Cost_Pricing {
             . '<th>' . esc_html__('Purchase', 'creation-reservoir') . '</th>'
             . '<th>' . esc_html__('Customs clearance', 'creation-reservoir') . '</th>'
             . '<th>' . esc_html__('Transport', 'creation-reservoir') . '</th>'
-            . '<th>' . esc_html__('Current net price', 'creation-reservoir') . '</th>'
-            . '<th>' . esc_html__('Full-cost net price', 'creation-reservoir') . '</th>'
+            . '<th>' . esc_html__('Current gross price', 'creation-reservoir') . '</th>'
+            . '<th>' . esc_html__('Full-cost gross price', 'creation-reservoir') . '</th>'
             . '<th>%</th>'
-            . '<th>' . esc_html__('Use the formula (new gross price)', 'creation-reservoir') . '</th></tr></thead><tbody>';
+            . '<th>' . esc_html__('Use the formula', 'creation-reservoir') . '</th></tr></thead><tbody>';
         $reasons    = [
             'manual'      => __('Manual price', 'creation-reservoir'),
             'flagged'     => __('Full-cost formula active', 'creation-reservoir'),
@@ -557,11 +612,11 @@ class ISPAG_Full_Cost_Pricing {
         $applicable = 0;
         $can_apply = self::can_preview();   // les vendeurs comparent seulement
         foreach ($d['rows'] as $r) {
-            $pct = $r['old'] > 0 ? (($r['new'] - $r['old']) / $r['old']) * 100 : null;
+            $pct = $r['gross_old'] > 0 ? (($r['gross_new'] - $r['gross_old']) / $r['gross_old']) * 100 : null;
             if ($r['eligible'] && $r['gross_new'] > 0 && !$can_apply) {
-                $apply_cell = self::money($r['gross_new']);
+                $apply_cell = '–';
             } elseif ($r['eligible'] && $r['gross_new'] > 0) {
-                $apply_cell = '<label><input type="checkbox" class="ispag-fullcost-pick" value="' . (int) $r['id'] . '" checked> ' . self::money($r['gross_new']) . '</label>';
+                $apply_cell = '<label><input type="checkbox" class="ispag-fullcost-pick" value="' . (int) $r['id'] . '" checked> ' . esc_html__('Yes', 'creation-reservoir') . '</label>';
                 $applicable++;
             } elseif ($r['eligible']) {
                 $apply_cell = '–';
@@ -571,7 +626,8 @@ class ISPAG_Full_Cost_Pricing {
             $h .= '<tr><td>' . esc_html($r['title']) . '</td><td>' . (int) $r['qty'] . '</td>'
                 . '<td>' . self::money($r['purchase']) . ($r['currency'] !== '' ? ' ' . esc_html($r['currency']) : '') . ($r['converted'] ? ' <small>(' . self::money($r['original']) . ' EUR)</small>' : '') . '</td>'
                 . '<td>' . self::money($r['customs']) . '</td><td>' . self::money($r['transport']) . '</td>'
-                . '<td>' . self::money($r['old']) . '</td><td>' . self::money($r['new']) . '</td>'
+                . '<td>' . self::money($r['gross_old']) . '</td><td>' . self::money($r['gross_new'])
+                . ($r['eligible'] && $r['gross_new'] > 0 ? ' ' . self::calculator_icon(self::line_detail((int) $r['id'], $r['gross_new'])) : '') . '</td>'
                 . '<td>' . ($pct === null ? '–' : esc_html(number_format_i18n($pct, 1)) . ' %') . '</td>'
                 . '<td>' . $apply_cell . '</td></tr>';
         }
@@ -588,7 +644,7 @@ class ISPAG_Full_Cost_Pricing {
         }
 
         $h .= '<p class="description" style="margin:4px 0">'
-            . esc_html__('Net prices are per unit, after the customer discount. The gross price is before the customer discount and includes the sub-articles.', 'creation-reservoir') . '</p>';
+            . esc_html__('Gross prices per unit, before the customer discount, sub-articles included.', 'creation-reservoir') . '</p>';
         $h .= '<p class="description" style="margin:4px 0">'
             . sprintf(
                 /* translators: 1: coefficient, 2: customs rate in %, 3: transport rate per 1000 L, 4: EUR to CHF rate */

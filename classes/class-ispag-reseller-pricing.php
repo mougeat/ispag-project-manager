@@ -211,11 +211,12 @@ class ISPAG_Reseller_Pricing {
         $full = $purchase + $customs + $transport;
 
         // Coefficient du projet (repris de l'entreprise) par rapport au coefficient standard, comme le calcul des lignes
-        $ratio = 1.0;
+        $ratio        = 1.0;
+        $std_coef     = (float) get_option('wpcb_sales_coef');
+        $project_coef = $std_coef;
         if ((int) $deal_id > 0) {
-            $project_coef = (float) $wpdb->get_var($wpdb->prepare("SELECT sales_coef FROM {$wpdb->prefix}achats_liste_commande WHERE hubspot_deal_id = %d", (int) $deal_id));
-            $std_coef     = (float) get_option('wpcb_sales_coef');
-            if ($project_coef > 0 && $std_coef > 0) $ratio = $project_coef / $std_coef;
+            $c = (float) $wpdb->get_var($wpdb->prepare("SELECT sales_coef FROM {$wpdb->prefix}achats_liste_commande WHERE hubspot_deal_id = %d", (int) $deal_id));
+            if ($c > 0 && $std_coef > 0) { $project_coef = $c; $ratio = $c / $std_coef; }
         }
 
         $price = $full * ISPAG_Full_Cost_Pricing::coef() * $ratio;
@@ -229,6 +230,8 @@ class ISPAG_Reseller_Pricing {
         return [
             'price' => $price, 'full' => $full, 'purchase' => $purchase, 'customs' => $customs,
             'transport' => $transport, 'ratio' => $ratio, 'floor_applied' => $floor_applied,
+            'currency' => $converted ? 'CHF' : $currency, 'converted' => $converted, 'original' => (float) $net,
+            'coef' => ISPAG_Full_Cost_Pricing::coef(), 'project_coef' => $project_coef, 'std_coef' => $std_coef,
         ];
     }
 
@@ -251,6 +254,8 @@ class ISPAG_Reseller_Pricing {
         $r = self::tank_price((float) $a['net'], (int) ($a['supplier_id'] ?? 0), (float) ($a['volume'] ?? 0), (int) ($a['deal_id'] ?? 0));
         // Avec article_id : sous-articles du réservoir enregistré, comme le prix du partenaire (décision de Cyril du 18.12.2026)
         $r['subs'] = self::sub_articles_total((int) ($a['article_id'] ?? 0));
+        // Détail du calcul au survol de la calculatrice (fenêtre réservoir, équipe ISPAG)
+        $r['detail'] = ISPAG_Full_Cost_Pricing::detail_text($r + ['total' => $r['price'] + $r['subs']]);
         return $r;
     }
 

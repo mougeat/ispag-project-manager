@@ -1679,143 +1679,187 @@ msgstr "Keine Gruppe"
 msgid "No title"
 msgstr "Kein Titel"
 
-#: classes/class-ispag-full-cost-pricing.php:522
+#: classes/class-ispag-full-cost-pricing.php:510
+msgid "Full-cost formula (new calculation, test)"
+msgstr "Vollkosten-Formel (neue Berechnung, Test)"
+
+#: classes/class-ispag-full-cost-pricing.php:511
+msgid "Purchase: %s"
+msgstr "Einkauf: %s"
+
+#: classes/class-ispag-full-cost-pricing.php:513
+msgid "Customs clearance: %s"
+msgstr "Verzollung: %s"
+
+#: classes/class-ispag-full-cost-pricing.php:514
+msgid "Transport: %s"
+msgstr "Transport: %s"
+
+#: classes/class-ispag-full-cost-pricing.php:515
+msgid "Full cost: %s"
+msgstr "Vollkosten: %s"
+
+#: classes/class-ispag-full-cost-pricing.php:516
+msgid "Coefficient: %s"
+msgstr "Koeffizient: %s"
+
+#: classes/class-ispag-full-cost-pricing.php:519
+msgid "Project coefficient: %s"
+msgstr "Projektkoeffizient: %s"
+
+#: classes/class-ispag-full-cost-pricing.php:523
+msgid "Sub-articles: %s"
+msgstr "Unterartikel: %s"
+
+#: classes/class-ispag-full-cost-pricing.php:526
+msgid "Never below full cost ÷ (1 − %s %%)"
+msgstr "Nie unter Vollkosten ÷ (1 − %s %%)"
+
+#: classes/class-ispag-full-cost-pricing.php:529
+msgid "Gross price: %s"
+msgstr "Bruttopreis: %s"
+
+#: classes/class-ispag-full-cost-pricing.php:577
 msgid "Database error: the amounts below are not reliable."
 msgstr "Datenbankfehler: Die folgenden Beträge sind nicht zuverlässig."
 
-#: classes/class-ispag-full-cost-pricing.php:527
+#: classes/class-ispag-full-cost-pricing.php:582
 msgid "Current calculation"
 msgstr "Aktuelle Berechnung"
 
-#: classes/class-ispag-full-cost-pricing.php:527
+#: classes/class-ispag-full-cost-pricing.php:582
 msgid "Full-cost calculation"
 msgstr "Vollkostenberechnung"
 
-#: classes/class-ispag-full-cost-pricing.php:528
+#: classes/class-ispag-full-cost-pricing.php:583
 msgid "Total Sales"
 msgstr "Gesamtverkauf"
 
-#: classes/class-ispag-full-cost-pricing.php:529
+#: classes/class-ispag-full-cost-pricing.php:584
 msgid "Total Cost"
 msgstr "Gesamtkosten"
 
-#: classes/class-ispag-full-cost-pricing.php:530
+#: classes/class-ispag-full-cost-pricing.php:585
 msgid "Project Gain"
 msgstr "Projektgewinn"
 
-#: classes/class-ispag-full-cost-pricing.php:531
+#: classes/class-ispag-full-cost-pricing.php:586
 msgid "Margin %"
 msgstr "Marge %"
 
-#: classes/class-ispag-full-cost-pricing.php:535
+#: classes/class-ispag-full-cost-pricing.php:590
 msgid "Estimated (full-cost calculation)"
 msgstr "Geschätzt (Vollkostenberechnung)"
 
-#: classes/class-ispag-full-cost-pricing.php:535
+#: classes/class-ispag-full-cost-pricing.php:590
 msgid "Real (purchase order lines)"
 msgstr "Tatsächlich (Zeilen der Lieferantenbestellungen)"
 
-#: classes/class-ispag-full-cost-pricing.php:536
+#: classes/class-ispag-full-cost-pricing.php:591
 msgid "Transport"
 msgstr "Transport"
 
-#: classes/class-ispag-full-cost-pricing.php:537
+#: classes/class-ispag-full-cost-pricing.php:592
 msgid "Customs clearance"
 msgstr "Verzollung"
 
-#: classes/class-ispag-full-cost-pricing.php:541
+#: classes/class-ispag-full-cost-pricing.php:596
 msgid "Article"
 msgstr "Artikel"
 
-#: classes/class-ispag-full-cost-pricing.php:542
+#: classes/class-ispag-full-cost-pricing.php:597
 msgid "Qty"
 msgstr "Menge"
 
-#: classes/class-ispag-full-cost-pricing.php:543
+#: classes/class-ispag-full-cost-pricing.php:598
 msgid "Purchase"
 msgstr "Einkauf"
 
-#: classes/class-ispag-full-cost-pricing.php:546
-msgid "Current net price"
-msgstr "Aktueller Nettopreis"
+#: classes/class-ispag-full-cost-pricing.php:601
+msgid "Current gross price"
+msgstr "Aktueller Bruttopreis"
 
-#: classes/class-ispag-full-cost-pricing.php:547
-msgid "Full-cost net price"
-msgstr "Vollkosten-Nettopreis"
+#: classes/class-ispag-full-cost-pricing.php:602
+msgid "Full-cost gross price"
+msgstr "Bruttopreis Vollkosten"
 
-#: classes/class-ispag-full-cost-pricing.php:549
-msgid "Use the formula (new gross price)"
-msgstr "Formel verwenden (neuer Bruttopreis)"
+#: classes/class-ispag-full-cost-pricing.php:604
+msgid "Use the formula"
+msgstr "Formel verwenden"
 
-#: classes/class-ispag-full-cost-pricing.php:551
+#: classes/class-ispag-full-cost-pricing.php:606
 msgid "Manual price"
 msgstr "Manueller Preis"
 
-#: classes/class-ispag-full-cost-pricing.php:552
+#: classes/class-ispag-full-cost-pricing.php:607
 msgid "Full-cost formula active"
 msgstr "Vollkosten-Formel aktiv"
 
-#: classes/class-ispag-full-cost-pricing.php:553
+#: classes/class-ispag-full-cost-pricing.php:608
 msgid "Sub-article"
 msgstr "Unterartikel"
 
-#: classes/class-ispag-full-cost-pricing.php:554
+#: classes/class-ispag-full-cost-pricing.php:609
 msgid "Standard article"
 msgstr "Standardartikel"
 
-#: classes/class-ispag-full-cost-pricing.php:555
+#: classes/class-ispag-full-cost-pricing.php:610
 msgid "No purchase price"
 msgstr "Kein Einkaufspreis"
 
-#: classes/class-ispag-full-cost-pricing.php:585
+#: classes/class-ispag-full-cost-pricing.php:619
+msgid "Yes"
+msgstr "Ja"
+
+#: classes/class-ispag-full-cost-pricing.php:641
 msgid "Switch %d line(s) to the full-cost formula? Their price changes everywhere (project dashboard, offers, PDF); sub-articles stay added. Untick “Full-cost formula” in the article window to go back."
 msgstr "%d Zeile(n) auf die Vollkosten-Formel umstellen? Ihr Preis ändert sich überall (Projekt-Dashboard, Angebote, PDF); Unterartikel werden weiterhin addiert. Zum Zurückgehen „Vollkosten-Formel“ im Artikelfenster abwählen."
 
-#: classes/class-ispag-full-cost-pricing.php:586
+#: classes/class-ispag-full-cost-pricing.php:642
 msgid "No line selected."
 msgstr "Keine Zeile ausgewählt."
 
-#: classes/class-ispag-full-cost-pricing.php:587
+#: classes/class-ispag-full-cost-pricing.php:643
 msgid "Use the full-cost formula on the selected lines"
 msgstr "Vollkosten-Formel für die gewählten Zeilen verwenden"
 
-#: classes/class-ispag-full-cost-pricing.php:591
-msgid "Net prices are per unit, after the customer discount. The gross price is before the customer discount and includes the sub-articles."
-msgstr "Die Nettopreise gelten pro Stück, nach Kundenrabatt. Der Bruttopreis gilt vor Kundenrabatt und enthält die Unterartikel."
+#: classes/class-ispag-full-cost-pricing.php:647
+msgid "Gross prices per unit, before the customer discount, sub-articles included."
+msgstr "Bruttopreise pro Stück, vor dem Kundenrabatt, inklusive Unterartikel."
 
-#: classes/class-ispag-full-cost-pricing.php:595
+#: classes/class-ispag-full-cost-pricing.php:651
 msgid "Parameters used: coefficient %1$s, customs %2$s %%, transport %3$s per started 1000 L, EUR → CHF rate %4$s (1 = no conversion). Standard-price and manual-price articles are identical in both calculations."
 msgstr "Verwendete Parameter: Koeffizient %1$s, Verzollung %2$s %%, Transport %3$s pro angefangene 1000 L, Kurs EUR → CHF %4$s (1 = keine Umrechnung). Standardpreis- und manuelle Preisartikel sind in beiden Berechnungen identisch."
 
-#: classes/class-ispag-full-cost-pricing.php:610
+#: classes/class-ispag-full-cost-pricing.php:666
 msgid "Full-cost price (test)"
 msgstr "Vollkostenpreis (Test)"
 
-#: classes/class-ispag-full-cost-pricing.php:612
+#: classes/class-ispag-full-cost-pricing.php:668
 msgid "Compare with the current calculation"
 msgstr "Mit der aktuellen Berechnung vergleichen"
 
-#: classes/class-ispag-full-cost-pricing.php:614
+#: classes/class-ispag-full-cost-pricing.php:670
 msgid "Hide the table"
 msgstr "Tabelle ausblenden"
 
-#: classes/class-ispag-full-cost-pricing.php:615
+#: classes/class-ispag-full-cost-pricing.php:671
 msgid "Show the table"
 msgstr "Tabelle anzeigen"
 
-#: classes/class-ispag-full-cost-pricing.php:631
+#: classes/class-ispag-full-cost-pricing.php:687
 msgid "You do not have the necessary rights for this action."
 msgstr "Sie haben nicht die erforderlichen Rechte für diese Aktion."
 
-#: classes/class-ispag-full-cost-pricing.php:684
+#: classes/class-ispag-full-cost-pricing.php:740
 msgid "No line was switched (lines not eligible)."
 msgstr "Keine Zeile umgestellt (Zeilen nicht zulässig)."
 
-#: classes/class-ispag-full-cost-pricing.php:690
+#: classes/class-ispag-full-cost-pricing.php:746
 msgid "%d line(s) now use the full-cost formula. Reload the page to see the new prices."
 msgstr "%d Zeile(n) verwenden jetzt die Vollkosten-Formel. Laden Sie die Seite neu, um die neuen Preise zu sehen."
 
-#: classes/class-ispag-full-cost-pricing.php:703
+#: classes/class-ispag-full-cost-pricing.php:759
 msgid "No project specified."
 msgstr "Kein Projekt angegeben."
 
@@ -3964,10 +4008,6 @@ msgstr "Zum Ändern klicken"
 msgid "No"
 msgstr "Nein"
 
-#: classes/class-ispag-price-list-chapter-pages.php:744
-msgid "Yes"
-msgstr "Ja"
-
 #: classes/class-ispag-price-list-chapter-pages.php:746
 msgid "Edit"
 msgstr "Bearbeiten"
@@ -4850,39 +4890,39 @@ msgstr "Preisberechnung nicht verfügbar."
 msgid "No price could be calculated for this tank. ISPAG will send you a price."
 msgstr "Für diesen Speicher konnte kein Preis berechnet werden. ISPAG sendet Ihnen einen Preis."
 
-#: classes/class-ispag-reseller-pricing.php:266
+#: classes/class-ispag-reseller-pricing.php:271
 msgid "Some items of this tank have no price yet: ISPAG will complete the price when validating it."
 msgstr "Einige Elemente dieses Speichers haben noch keinen Preis: ISPAG ergänzt den Preis bei der Freigabe."
 
-#: classes/class-ispag-reseller-pricing.php:294
+#: classes/class-ispag-reseller-pricing.php:299
 msgid "Save failed."
 msgstr "Speichern fehlgeschlagen."
 
-#: classes/class-ispag-reseller-pricing.php:308
+#: classes/class-ispag-reseller-pricing.php:313
 msgid "Nothing to validate."
 msgstr "Nichts freizugeben."
 
-#: classes/class-ispag-reseller-pricing.php:324
+#: classes/class-ispag-reseller-pricing.php:329
 msgid "Reseller price to validate (indicative). Click to validate it."
 msgstr "Wiederverkäuferpreis freizugeben (unverbindlich). Zum Freigeben klicken."
 
-#: classes/class-ispag-reseller-pricing.php:325
+#: classes/class-ispag-reseller-pricing.php:330
 msgid "Reseller price to validate (indicative)"
 msgstr "Wiederverkäuferpreis freizugeben (unverbindlich)"
 
-#: classes/class-ispag-reseller-pricing.php:344
+#: classes/class-ispag-reseller-pricing.php:349
 msgid "Your purchase price (indicative, excl. VAT)"
 msgstr "Ihr Einkaufspreis (unverbindlich, exkl. MwSt.)"
 
-#: classes/class-ispag-reseller-pricing.php:352
+#: classes/class-ispag-reseller-pricing.php:357
 msgid "Price validated by ISPAG."
 msgstr "Preis von ISPAG freigegeben."
 
-#: classes/class-ispag-reseller-pricing.php:357
+#: classes/class-ispag-reseller-pricing.php:362
 msgid "Calculate my price"
 msgstr "Meinen Preis berechnen"
 
-#: classes/class-ispag-reseller-pricing.php:359
+#: classes/class-ispag-reseller-pricing.php:364
 msgid "Calculated on the saved tank (dimensions, connections, insulation, welding): save your changes first. Indicative price until ISPAG validates it."
 msgstr "Berechnet auf dem gespeicherten Speicher (Abmessungen, Anschlüsse, Isolation, Schweissung): Speichern Sie zuerst Ihre Änderungen. Unverbindlicher Preis bis zur Freigabe durch ISPAG."
 
@@ -5912,15 +5952,15 @@ msgstr "Klassifizierung"
 msgid "Master article"
 msgstr "Stammartikel"
 
-#: classes/templates/render-article-block.php:107
+#: classes/templates/render-article-block.php:108
 msgid "Purchase not requested yet"
 msgstr "Einkauf noch nicht angefordert"
 
-#: classes/templates/render-article-block.php:115
+#: classes/templates/render-article-block.php:116
 msgid "Check drawing for validation"
 msgstr "Zeichnung zur Freigabe prüfen"
 
-#: classes/templates/render-article-block.php:117
+#: classes/templates/render-article-block.php:118
 msgid "Drawing to be approved"
 msgstr "Zeichnung zu genehmigen"
 
@@ -5928,71 +5968,67 @@ msgstr "Zeichnung zu genehmigen"
 msgid "Manual price: forced by hand, not calculated"
 msgstr "Manueller Preis: von Hand festgelegt, nicht berechnet"
 
-#: classes/templates/render-article-block.php:133
+#: classes/templates/render-article-block.php:134
 msgid "Intervention carried out"
 msgstr "Durchgeführter Einsatz"
 
-#: classes/templates/render-article-block.php:133
+#: classes/templates/render-article-block.php:134
 msgid "Planned intervention"
 msgstr "Geplanter Einsatz"
 
-#: classes/templates/render-article-block.php:144
+#: classes/templates/render-article-block.php:145
 msgid "Gross unit price"
 msgstr "Brutto-Einzelpreis"
 
-#: classes/templates/render-article-block.php:146
+#: classes/templates/render-article-block.php:147
 msgid "pcs"
 msgstr "Stk."
 
-#: classes/templates/render-article-block.php:157
+#: classes/templates/render-article-block.php:158
 msgid "Not counted"
 msgstr "Nicht gezählt"
 
-#: classes/templates/render-article-block.php:159
+#: classes/templates/render-article-block.php:160
 msgid "Indicative price: only an offer from ISPAG gives a valid price."
 msgstr "Richtpreis: nur ein Angebot von ISPAG liefert einen gültigen Preis."
 
-#: classes/templates/render-article-block.php:159
+#: classes/templates/render-article-block.php:160
 msgid "indicative"
 msgstr "unverbindlich"
 
-#: classes/templates/render-article-block.php:167
+#: classes/templates/render-article-block.php:168
 msgid "See product"
 msgstr "Produkt ansehen"
 
-#: classes/templates/render-article-block.php:17
-msgid "Full-cost formula (new calculation, test)"
-msgstr "Vollkosten-Formel (neue Berechnung, Test)"
-
-#: classes/templates/render-article-block.php:170
+#: classes/templates/render-article-block.php:171
 msgid "Edit product"
 msgstr "Produkt bearbeiten"
 
-#: classes/templates/render-article-block.php:174
+#: classes/templates/render-article-block.php:175
 msgid "More actions"
 msgstr "Weitere Aktionen"
 
-#: classes/templates/render-article-block.php:197
+#: classes/templates/render-article-block.php:198
 msgid "Download usermanueal"
 msgstr "Bedienungsanleitung herunterladen"
 
-#: classes/templates/render-article-block.php:209
+#: classes/templates/render-article-block.php:210
 msgid "Count in the total"
 msgstr "Im Total berücksichtigen"
 
-#: classes/templates/render-article-block.php:209
+#: classes/templates/render-article-block.php:210
 msgid "Set as variant"
 msgstr "Als Variante festlegen"
 
-#: classes/templates/render-article-block.php:66
+#: classes/templates/render-article-block.php:67
 msgid "Drag to another group to move this article"
 msgstr "Zu einer anderen Gruppe ziehen, um diesen Artikel zu verschieben"
 
-#: classes/templates/render-article-block.php:72
+#: classes/templates/render-article-block.php:73
 msgid "Not visible to customer"
 msgstr "Für den Kunden nicht sichtbar"
 
-#: classes/templates/render-article-block.php:91
+#: classes/templates/render-article-block.php:92
 msgid "Standard"
 msgstr "Standard"
 

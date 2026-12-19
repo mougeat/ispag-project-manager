@@ -13,8 +13,9 @@ if ($can_view_prices && class_exists('ISPAG_Change_Notifier') && ISPAG_Change_No
         $price_flags .= '<i class="fas fa-lock ispag-price-flag ispag-price-flag--manual" style="color:#d97706;margin-right:4px" title="' . esc_attr__('Manual price: forced by hand, not calculated', 'creation-reservoir') . '" aria-label="' . esc_attr__('Manual price: forced by hand, not calculated', 'creation-reservoir') . '"></i>';
     }
     // Le prix manuel garde la priorité : la formule n'est signalée que si elle est réellement utilisée
-    if (!$flag_manual && class_exists('ISPAG_Full_Cost_Pricing') && ISPAG_Full_Cost_Pricing::can_preview() && ISPAG_Full_Cost_Pricing::flagged($article->Id)) {
-        $price_flags .= '<i class="fas fa-calculator ispag-price-flag ispag-price-flag--fullcost" style="color:#7c3aed;margin-right:4px" title="' . esc_attr__('Full-cost formula (new calculation, test)', 'creation-reservoir') . '" aria-label="' . esc_attr__('Full-cost formula (new calculation, test)', 'creation-reservoir') . '"></i>';
+    // Calculatrice visible par toute l'équipe ISPAG, détail du calcul au survol (décision de Cyril du 18.12.2026)
+    if (!$flag_manual && class_exists('ISPAG_Full_Cost_Pricing') && ISPAG_Full_Cost_Pricing::flagged($article->Id)) {
+        $price_flags .= ISPAG_Full_Cost_Pricing::calculator_icon(ISPAG_Full_Cost_Pricing::line_detail((int) $article->Id, (float) ($article->prix_total_calculé ?? 0)));
     }
 }
 // Prix revendeur reporté par le client (à valider / validé) : pastille pour l'équipe ISPAG, clic = valider
