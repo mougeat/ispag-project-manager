@@ -199,11 +199,11 @@ class ISPAG_Project_Manager {
             $html .= '</span>';
         }
 
-        // Filtre par chef de projet
+        // Filtre « Dossier suivi par »
         if(current_user_can('manage_order')){
             $html .='<span class="ispag-kanban-filter-wrapper">';
             $html .= '<select name="filter_creator" id="ispag-projects-creator-filter">';
-            $html .= '<option value="all">' . __('All project managers', 'creation-reservoir') . '</option>';
+            $html .= '<option value="all">' . __('Handled by: everyone', 'creation-reservoir') . '</option>';
             foreach ($creators as $creator) {
                 $selected = (isset($_GET['filter_creator']) && $_GET['filter_creator'] == $creator->ID) ? 'selected' : '';
                 $html .= '<option value="' . esc_attr($creator->ID) . '" ' . $selected . '>' . esc_html($creator->display_name) . '</option>';
@@ -944,9 +944,9 @@ function render_fast_project_row($p, $is_quotation, $index = 0) {
         $html .= '<small class="project-number">#' . esc_html($p->NumCommande) . '</small>';
         $html .= ' | ';
     }
-    // Chef de projet (et non le créateur de l'offre)
+    // Dossier suivi par (chef de projet, et non le créateur de l'offre)
     if ($can_manage && !empty($p->project_manager_name)) {
-        $html .= '<small class="creator-name">' . __('Project manager', 'creation-reservoir') . ' : ' . esc_html($p->project_manager_name) . '</small>';
+        $html .= '<small class="creator-name">' . __('Handled by', 'creation-reservoir') . ' : ' . esc_html($p->project_manager_name) . '</small>';
     }
     $html .= '</td>';
 

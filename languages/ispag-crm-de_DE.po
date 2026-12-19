@@ -214,8 +214,8 @@ msgid "Unknown"
 msgstr "Unbekannt"
 
 #: page-templates/page-project-detail-viewer.php:224
-msgid "Project Manager"
-msgstr "Projektleiter"
+msgid "Handled by"
+msgstr "Betreut von"
 
 #: page-templates/page-project-detail-viewer.php:237
 msgid "Next step"

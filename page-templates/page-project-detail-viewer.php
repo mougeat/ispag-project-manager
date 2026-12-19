@@ -221,7 +221,7 @@ if(class_exists('ISPAG_Projet_Repository')){
                             ?>
                             <p>
                                 
-                                <?php echo __('Project Manager', 'ispag-crm'); ?> : 
+                                <?php echo __('Handled by', 'ispag-crm'); ?> : 
                                 <span
                                     class="ispag-editable-field"
                                     data-type="select"

@@ -4543,8 +4543,8 @@ msgid "Closed"
 msgstr "Chiusi"
 
 #: classes/class-ispag-project-manager.php:206
-msgid "All project managers"
-msgstr "Tutti i capiprogetto"
+msgid "Handled by: everyone"
+msgstr "Pratica seguita da: tutti"
 
 #: classes/class-ispag-project-manager.php:216
 msgid "Filter / Search"
@@ -4587,8 +4587,8 @@ msgid "All projects are loaded"
 msgstr "Tutti i progetti sono caricati"
 
 #: classes/class-ispag-project-manager.php:949
-msgid "Project manager"
-msgstr "Capoprogetto"
+msgid "Handled by"
+msgstr "Pratica seguita da"
 
 #: classes/class-ispag-project-phase-display.php:143
 msgid "Product"
