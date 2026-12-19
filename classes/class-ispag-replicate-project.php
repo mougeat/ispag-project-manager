@@ -351,9 +351,13 @@ class ISPAG_Replicate_Project {
             unset($row['id'], $row['Id']);
 
             $row['hubspot_deal_id'] = $new_deal_id;
-            $row['created_at'] = date('Y-m-d H:i:s');
+            $row['created_at'] = current_time('mysql');
 
-            if($copy_price && isset($row['sales_price']) && $row['sales_price'] == 0 && class_exists('ISPAG_Article_Pricing')){
+            // Article d'un fournisseur « nouvelle règle » (ISPAG Settings) : prix non figé, recalculé avec la formule coût complet
+            // à partir de l'achat dupliqué (décision de Cyril du 19.12.2026). Les autres gardent l'ancien prix figé comme avant.
+            $by_rule = class_exists('ISPAG_Full_Cost_Pricing')
+                && ISPAG_Full_Cost_Pricing::rule_matches($row['IdFournisseur'] ?? 0, $row['created_at'], $row['IdArticleStandard'] ?? 0);
+            if($copy_price && !$by_rule && isset($row['sales_price']) && $row['sales_price'] == 0 && class_exists('ISPAG_Article_Pricing')){
                 $pricing = new ISPAG_Article_Pricing();
                 $row['sales_price'] = $pricing->calculate_sales_price($article_id);
                 $row['is_manual_price'] = 1;

@@ -12,6 +12,8 @@ class ISPAG_Article_Pricing {
     /** Dernier prix total calculé (réutilisé pour le prix net demandé juste après, voir calculate_net_unit_price). */
     private static $last_total = null;
     private const LOG_NAME = 'article_pricing';
+    /** Étapes du dernier calcul de prix brut (détail au survol) : base, sous-articles, coefficient du projet, plancher. */
+    private static $last_parts = [];
 
     /** @var ISPAG_Logger Instance du logger. */
     private $logger;
@@ -449,6 +451,102 @@ class ISPAG_Article_Pricing {
     }
 
 
+    /**
+     * Détail du calcul de l'ancienne règle pour un article non standard (prix unitaire avant sous-articles et coefficient du projet).
+     * @return array{purchase:float,original:float,converted:bool,fee:float,after_fee:float,coef:float,transport:float,volume_m3:float,price:float}
+     */
+    public function current_rule_breakdown($article_id, $coef_type = 'default') {
+        $original = (float) $this->get_purchase_price($article_id);
+        $out = ['purchase' => $original, 'original' => $original, 'converted' => false, 'fee' => 0.0, 'after_fee' => $original, 'coef' => $this->get_coef($coef_type), 'transport' => 0.0, 'volume_m3' => 0.0, 'price' => 0.0];
+        if ($original <= 0) return $out;
+        $purchase = $original;
+        if (class_exists('ISPAG_Currency_Rate')) {
+            $purchase = (float) ISPAG_Currency_Rate::convert_article_purchase($article_id, $original);
+            $out['converted'] = abs($purchase - $original) > 0.0001;
+        }
+        $out['purchase'] = $purchase;
+        $fee = (float) get_option('wpcb_custom_fee');
+        $after = $purchase;
+        if ($fee > 0 && $fee < 100) {
+            $after = $purchase / (1 - $fee / 100);
+            $out['fee'] = $fee;
+        }
+        $out['after_fee'] = $after;
+        $price = $after * $out['coef'];
+        if ($price < 6000) {
+            $m3 = $this->get_tank_volume_m3($article_id);
+            if ($m3 !== null && $m3 > 0) {
+                $out['volume_m3'] = $m3;
+                $out['transport'] = $m3 * 400;
+                $price += $out['transport'];
+            }
+        }
+        $out['price'] = round($price, 2);
+        return $out;
+    }
+
+    private static function n($v) { return number_format_i18n((float) $v, 2); }
+
+    /**
+     * Détail du prix brut d'une ligne au survol (équipe ISPAG seulement), quelle que soit la règle : texte brut, une étape par ligne.
+     * Prix manuel et prix de liste : simple mention.
+     */
+    public function price_detail($article_id, $coef_type = 'default') {
+        $a = $this->wpdb->get_row($this->wpdb->prepare(
+            "SELECT Id, is_manual_price, IdArticleStandard, IdArticleMaster FROM {$this->table_articles} WHERE Id = %d", (int) $article_id
+        ));
+        if (!$a) return '';
+        if ((int) $a->is_manual_price === 1) {
+            return __('Manual price: forced by hand, not calculated', 'creation-reservoir');
+        }
+        if ((int) $a->IdArticleMaster > 0 && $this->line_percent($a->Id) > 0) {
+            return sprintf(__('%s %% of the price of the main article', 'creation-reservoir'), number_format_i18n($this->line_percent($a->Id), 1));
+        }
+        $standard = (int) $a->IdArticleStandard > 0 && (int) $a->IdArticleStandard !== 595;
+        if ($standard && (float) $this->get_standard_price($a->IdArticleStandard, $a->Id) > 0) {
+            return __('List price (standard article)', 'creation-reservoir');
+        }
+
+        // Prix brut réel de la ligne (et ses étapes : sous-articles, coefficient du projet, plancher)
+        self::forget_last_total();
+        $total = (float) $this->calculate_total_sales_price((int) $article_id, $coef_type);
+        $parts = ((self::$last_parts['id'] ?? 0) === (int) $article_id && isset(self::$last_parts['with_subs'])) ? self::$last_parts : [];
+
+        if (class_exists('ISPAG_Full_Cost_Pricing') && ISPAG_Full_Cost_Pricing::applies($article_id)) {
+            return ISPAG_Full_Cost_Pricing::line_detail((int) $article_id, $total);
+        }
+
+        $b = $this->current_rule_breakdown($article_id, $coef_type);
+        if ($b['original'] <= 0) {
+            return __('No purchase price: the sales price cannot be calculated yet.', 'creation-reservoir');
+        }
+        $l   = [__('Current calculation (former rule)', 'creation-reservoir')];
+        $l[] = sprintf(__('Purchase: %s', 'creation-reservoir'), self::n($b['purchase']) . ($b['converted'] ? ' (' . self::n($b['original']) . ' EUR)' : ''));
+        if ($b['fee'] > 0) {
+            $l[] = '÷ ' . sprintf(__('(1 − customs clearance %1$s %%) = %2$s', 'creation-reservoir'), number_format_i18n($b['fee'], 1), self::n($b['after_fee']));
+        }
+        $l[] = '× ' . sprintf(__('Coefficient: %s', 'creation-reservoir'), number_format_i18n($b['coef'], 2));
+        if ($b['transport'] > 0) {
+            $l[] = '+ ' . sprintf(__('Transport: %1$s m³ × 400 = %2$s (price below 6000)', 'creation-reservoir'), number_format_i18n($b['volume_m3'], 2), self::n($b['transport']));
+        }
+        $l[] = '= ' . sprintf(__('Unit price: %s', 'creation-reservoir'), self::n($b['price']));
+        if ($parts) {
+            $subs = (float) $parts['with_subs'] - (float) $b['price'];
+            if (abs($subs) > 0.005) {
+                $l[] = '+ ' . sprintf(__('Sub-articles: %s', 'creation-reservoir'), self::n($subs));
+            }
+            if ((float) $parts['std_coef'] > 0 && abs((float) $parts['project_coef'] - (float) $parts['std_coef']) > 0.0001) {
+                $l[] = '× ' . sprintf(__('Project coefficient: %s', 'creation-reservoir'),
+                    number_format_i18n((float) $parts['project_coef'], 2) . ' / ' . number_format_i18n((float) $parts['std_coef'], 2));
+            }
+            if ((float) $parts['floor'] > 0) {
+                $l[] = sprintf(__('Raised to the minimum margin: %s', 'creation-reservoir'), self::n($parts['floor']));
+            }
+        }
+        $l[] = '= ' . sprintf(__('Gross price: %s', 'creation-reservoir'), self::n($total));
+        return implode("\n", $l);
+    }
+
     public static function forget_last_total() { self::$last_total = null; }
 
     /** Le prix brut de l'article, avec mémoire du dernier résultat (voir calculate_net_unit_price). */
@@ -517,6 +615,7 @@ class ISPAG_Article_Pricing {
         $coef_standard = floatval(get_option('wpcb_sales_coef'));
 
         // 3. Si prix manuel, retourner directement
+        self::$last_parts = ['id' => (int) $article_id];
         if ($article->is_manual_price == 1) {
             $this->logger->log_user_action(self::LOG_NAME, 'manual_price_for_article', ['article_id' => $article_id, 'sales_price' => $article->sales_price], $user_id);
             return round(floatval($article->sales_price), 0);
@@ -568,6 +667,7 @@ class ISPAG_Article_Pricing {
         }
 
         // 6. Appliquer le coefficient du projet UNE SEULE FOIS
+        $parts = ['id' => (int) $article_id, 'with_subs' => $total, 'project_coef' => (float) $coef, 'std_coef' => $coef_standard, 'floor' => 0.0];
         $nouveau_prix_vente = $total * ($coef / $coef_standard);
         // Plancher de marge (réglage « Minimum margin ») : jamais sous coût complet ÷ (1 − marge minimale), quel que soit le coefficient du projet
         if (class_exists('ISPAG_Full_Cost_Pricing')) {
@@ -575,8 +675,10 @@ class ISPAG_Article_Pricing {
             if ($floor > $nouveau_prix_vente) {
                 $this->logger->log_user_action(self::LOG_NAME, 'margin_floor_applied', ['article_id' => $article_id, 'price' => $nouveau_prix_vente, 'floor' => $floor], $user_id);
                 $nouveau_prix_vente = $floor;
+                $parts['floor'] = $floor;
             }
         }
+        self::$last_parts = $parts;
         $this->logger->log_user_action(self::LOG_NAME, 'project_coef_applied', ['total_before_coef' => $total, 'coef' => $coef, 'nouveau_prix_vente' => $nouveau_prix_vente], $user_id);
 
         return round($nouveau_prix_vente, 0);
