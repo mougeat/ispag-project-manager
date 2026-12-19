@@ -60,7 +60,7 @@ class ISPAG_Capabilities {
     public static function roles() {
         return [
             'vente_ispag'   => 'Sales ISPAG',
-            'client'        => 'Customer',
+            'client'        => 'Project manager',   // slug « client » gardé ; libellé « Chef de projet » depuis le 19.12.2026 (voir relabel_roles)
             'membre_ispag'  => 'ISPAG Member',
             'achat_ispag'   => 'Purchasing ISPAG',
             'ingenieur'     => 'Engineer',
@@ -69,7 +69,30 @@ class ISPAG_Capabilities {
         ];
     }
 
+    /**
+     * Libellés affichés des rôles, traduits dans la langue de l'utilisateur, à la place du nom enregistré en base
+     * (le rôle « client » s'affiche « Chef de projet » sur la fiche contact, dans les listes et dans l'administration).
+     * Le slug ne change pas : rien d'autre (droits, workflows, Brevo) n'est touché.
+     */
+    public static function display_labels() {
+        return ['client' => __('Project manager', 'creation-reservoir')];
+    }
+
+    /** Applique les libellés ci-dessus aux rôles chargés (après le chargement des traductions). */
+    public static function relabel_roles($wp_roles = null) {
+        if (!did_action('init')) return;   // traductions pas encore chargées : on attend init
+        $wp_roles = $wp_roles instanceof WP_Roles ? $wp_roles : wp_roles();
+        foreach (self::display_labels() as $slug => $label) {
+            if (!isset($wp_roles->roles[$slug])) continue;
+            $wp_roles->roles[$slug]['name'] = $label;
+            $wp_roles->role_names[$slug] = $label;
+        }
+    }
+
     public static function init() {
+        add_action('init', [self::class, 'relabel_roles'], 1);
+        add_action('wp_roles_init', [self::class, 'relabel_roles']);   // rôles rechargés plus tard (changement de site, de langue…)
+        add_action('change_locale', function () { self::relabel_roles(); });
         add_action('init', [self::class, 'maybe_install'], 5);
         add_action('admin_menu', [self::class, 'menu'], 20);
         add_action('admin_post_ispag_save_rights', [self::class, 'handle_save']);
