@@ -56239,5 +56239,140 @@
     "fr": "Identifiant invalide",
     "de": "Ungültige ID",
     "it": "ID non valido"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "New price rule: in force from",
+    "msgid_plural": "",
+    "fr": "Nouvelle règle de prix : en vigueur dès le",
+    "de": "Neue Preisregel: gültig ab",
+    "it": "Nuova regola di prezzo: in vigore dal"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Articles created on or after this date (new article, duplicated article, duplicated project) and bought from a supplier ticked below are calculated with the full-cost formula, for all customers. Articles created before keep their price. Standard articles (price list) and manual prices are not affected.",
+    "msgid_plural": "",
+    "fr": "Les articles créés à partir de cette date (nouvel article, article dupliqué, projet dupliqué) et achetés chez un fournisseur coché ci-dessous sont calculés avec la formule coût complet, pour tous les clients. Les articles créés avant gardent leur prix. Les articles standard (liste de prix) et les prix manuels ne sont pas concernés.",
+    "de": "Artikel, die ab diesem Datum erstellt werden (neuer Artikel, duplizierter Artikel, dupliziertes Projekt) und bei einem unten angekreuzten Lieferanten gekauft werden, werden für alle Kunden mit der Vollkostenformel berechnet. Vorher erstellte Artikel behalten ihren Preis. Standardartikel (Preisliste) und manuelle Preise sind nicht betroffen.",
+    "it": "Gli articoli creati a partire da questa data (nuovo articolo, articolo duplicato, progetto duplicato) e acquistati presso un fornitore selezionato qui sotto sono calcolati con la formula del costo completo, per tutti i clienti. Gli articoli creati prima mantengono il loro prezzo. Gli articoli standard (listino) e i prezzi manuali non sono interessati."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "New price rule: suppliers",
+    "msgid_plural": "",
+    "fr": "Nouvelle règle de prix : fournisseurs",
+    "de": "Neue Preisregel: Lieferanten",
+    "it": "Nuova regola di prezzo: fornitori"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "No supplier found.",
+    "msgid_plural": "",
+    "fr": "Aucun fournisseur trouvé.",
+    "de": "Kein Lieferant gefunden.",
+    "it": "Nessun fornitore trovato."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "The supplier chosen on the article is read at each calculation: changing it changes the rule. Each sub-article follows its own supplier and creation date.",
+    "msgid_plural": "",
+    "fr": "Le fournisseur choisi sur l'article est relu à chaque calcul : le changer change la règle. Chaque sous-article suit son propre fournisseur et sa propre date de création.",
+    "de": "Der am Artikel gewählte Lieferant wird bei jeder Berechnung neu gelesen: Wird er geändert, ändert sich die Regel. Jeder Unterartikel folgt seinem eigenen Lieferanten und Erstellungsdatum.",
+    "it": "Il fornitore scelto sull'articolo viene riletto a ogni calcolo: cambiarlo cambia la regola. Ogni sotto-articolo segue il proprio fornitore e la propria data di creazione."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "New price rule (full-cost formula): supplier %1$s, article created on %2$s",
+    "msgid_plural": "",
+    "fr": "Nouvelle règle de prix (formule coût complet) : fournisseur %1$s, article créé le %2$s",
+    "de": "Neue Preisregel (Vollkostenformel): Lieferant %1$s, Artikel erstellt am %2$s",
+    "it": "Nuova regola di prezzo (formula del costo completo): fornitore %1$s, articolo creato il %2$s"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "New price rule (supplier)",
+    "msgid_plural": "",
+    "fr": "Nouvelle règle de prix (fournisseur)",
+    "de": "Neue Preisregel (Lieferant)",
+    "it": "Nuova regola di prezzo (fornitore)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "%s %% of the price of the main article",
+    "msgid_plural": "",
+    "fr": "%s %% du prix de l'article principal",
+    "de": "%s %% des Preises des Hauptartikels",
+    "it": "%s %% del prezzo dell'articolo principale"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "List price (standard article)",
+    "msgid_plural": "",
+    "fr": "Prix de liste (article standard)",
+    "de": "Listenpreis (Standardartikel)",
+    "it": "Prezzo di listino (articolo standard)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "No purchase price: the sales price cannot be calculated yet.",
+    "msgid_plural": "",
+    "fr": "Pas de prix d'achat : le prix de vente ne peut pas encore être calculé.",
+    "de": "Kein Einkaufspreis: Der Verkaufspreis kann noch nicht berechnet werden.",
+    "it": "Nessun prezzo d'acquisto: il prezzo di vendita non può ancora essere calcolato."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Current calculation (former rule)",
+    "msgid_plural": "",
+    "fr": "Calcul actuel (ancienne règle)",
+    "de": "Aktuelle Berechnung (bisherige Regel)",
+    "it": "Calcolo attuale (regola precedente)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "(1 − customs clearance %1$s %%) = %2$s",
+    "msgid_plural": "",
+    "fr": "(1 − dédouanement %1$s %%) = %2$s",
+    "de": "(1 − Verzollung %1$s %%) = %2$s",
+    "it": "(1 − sdoganamento %1$s %%) = %2$s"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Transport: %1$s m³ × 400 = %2$s (price below 6000)",
+    "msgid_plural": "",
+    "fr": "Transport : %1$s m³ × 400 = %2$s (prix inférieur à 6000)",
+    "de": "Transport: %1$s m³ × 400 = %2$s (Preis unter 6000)",
+    "it": "Trasporto: %1$s m³ × 400 = %2$s (prezzo inferiore a 6000)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Unit price: %s",
+    "msgid_plural": "",
+    "fr": "Prix unitaire : %s",
+    "de": "Stückpreis: %s",
+    "it": "Prezzo unitario: %s"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Raised to the minimum margin: %s",
+    "msgid_plural": "",
+    "fr": "Relevé à la marge minimale : %s",
+    "de": "Auf die Mindestmarge angehoben: %s",
+    "it": "Portato al margine minimo: %s"
   }
 ]

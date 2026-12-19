@@ -7,6 +7,7 @@ $can_view_prices = current_user_can('display_sales_prices');
 
 // Pastilles à côté du prix (équipe ISPAG seulement) : prix forcé à la main ; formule « coût complet » (administrateurs, phase de test)
 $price_flags = '';
+$price_detail = '';
 if ($can_view_prices && class_exists('ISPAG_Change_Notifier') && ISPAG_Change_Notifier::is_ispag_member(get_current_user_id())) {
     $flag_manual = (int) ($article->is_manual_price ?? 0) === 1;
     if ($flag_manual) {
@@ -14,8 +15,12 @@ if ($can_view_prices && class_exists('ISPAG_Change_Notifier') && ISPAG_Change_No
     }
     // Le prix manuel garde la priorité : la formule n'est signalée que si elle est réellement utilisée
     // Calculatrice visible par toute l'équipe ISPAG, détail du calcul au survol (décision de Cyril du 18.12.2026)
+    // Détail du calcul au survol du prix brut, quelle que soit la règle (décision de Cyril du 19.12.2026, membres ISPAG seulement)
+    if (class_exists('ISPAG_Article_Pricing')) {
+        $price_detail = (new ISPAG_Article_Pricing())->price_detail((int) $article->Id);
+    }
     if (!$flag_manual && class_exists('ISPAG_Full_Cost_Pricing') && ISPAG_Full_Cost_Pricing::flagged($article->Id)) {
-        $price_flags .= ISPAG_Full_Cost_Pricing::calculator_icon(ISPAG_Full_Cost_Pricing::line_detail((int) $article->Id, (float) ($article->prix_total_calculé ?? 0)));
+        $price_flags .= ISPAG_Full_Cost_Pricing::calculator_icon($price_detail !== '' ? $price_detail : ISPAG_Full_Cost_Pricing::line_detail((int) $article->Id, (float) ($article->prix_total_calculé ?? 0)));
     }
 }
 // Prix revendeur reporté par le client (à valider / validé) : pastille pour l'équipe ISPAG, clic = valider
@@ -142,7 +147,7 @@ $is_variant = !empty($article->is_variant);   // variante : ni dans le prix de v
     <?php if(!$is_qotation): ?>
     <div class="ispag-article-prices">
         <?php if ($can_view_prices || $reseller_view): ?>
-            <div class="ispag-article-gross fields-prices" title="<?php echo esc_attr__('Gross unit price', 'creation-reservoir'); ?>"><?php echo $price_flags; ?><?php echo $prix_brut; ?> <small><?php esc_html_e('gross', 'creation-reservoir'); ?></small></div>
+            <div class="ispag-article-gross fields-prices" title="<?php echo esc_attr($price_detail !== '' ? __('Gross unit price', 'creation-reservoir') . "\n\n" . $price_detail : __('Gross unit price', 'creation-reservoir')); ?>"><?php echo $price_flags; ?><?php echo $prix_brut; ?> <small><?php esc_html_e('gross', 'creation-reservoir'); ?></small></div>
         <?php endif; ?>
         <div class="ispag-article-qty"><b><?php echo $qty; ?></b> <?php esc_html_e('pcs', 'creation-reservoir'); ?></div>
         <div class="fields-prices">

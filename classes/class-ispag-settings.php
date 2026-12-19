@@ -247,6 +247,7 @@ class ISPAG_Settings {
             self::row($key, $def, get_option($key, $def[2]), $states);
         }
         echo '</table>';
+        ISPAG_Full_Cost_Pricing::render_rule_settings();
 
         echo '<h2>E-mails</h2><table class="form-table">';
         foreach (self::mail_fields() as $key => $def) {
@@ -391,6 +392,7 @@ class ISPAG_Settings {
             update_option($key, $val);
         }
 
+        ISPAG_Full_Cost_Pricing::save_rule_settings();
         ISPAG_Price_List_Online::save_settings();
 
         if (!empty($_POST['ispag_mistral_remove'])) {

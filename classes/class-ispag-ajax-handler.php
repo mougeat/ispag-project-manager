@@ -1562,6 +1562,8 @@ class ISPAG_Ajax_Handler
         unset($row['Id']);
         $row['sales_price'] = 0;
         $row['DemandeAchatOk'] = null;
+        // Nouvel article : date de création du jour (prix de liste du jour, règle de prix par fournisseur en vigueur — décision de Cyril du 19.12.2026)
+        if (array_key_exists('created_at', $row)) $row['created_at'] = current_time('mysql');
 
         $inserted = $wpdb->insert($table, $row);
         self::$logger->log_db_change('ajax_handler', $table, 'INSERT_DUPLICATE', ['data' => $row, 'result' => $inserted], $user_id);

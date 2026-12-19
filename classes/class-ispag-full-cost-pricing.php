@@ -93,21 +93,123 @@ class ISPAG_Full_Cost_Pricing {
         return (int) $wpdb->get_var($wpdb->prepare("SELECT use_full_cost FROM " . self::articles_table() . " WHERE Id = %d", (int) $article_id)) === 1;
     }
 
-    /** Ligne calculée avec la formule coût complet : case cochée sur la ligne ou sur son article principal (les sous-articles suivent). */
+    /**
+     * Ligne calculée avec la formule coût complet : case cochée sur la ligne ou sur son article principal (les sous-articles suivent),
+     * ou règle de prix par fournisseur (voir by_rule : chaque ligne selon son propre fournisseur et sa propre date de création).
+     */
     public static function flagged($article_id) {
         global $wpdb;
         $id = (int) $article_id;
-        if (self::$forced || $id <= 0 || !self::has_column()) {
+        if (self::$forced || $id <= 0) {
             return false;
         }
         if (!isset(self::$flag_cache[$id])) {
-            $r = $wpdb->get_row($wpdb->prepare(
-                "SELECT d.use_full_cost AS own, m.use_full_cost AS master FROM " . self::articles_table() . " d
-                 LEFT JOIN " . self::articles_table() . " m ON m.Id = d.IdArticleMaster WHERE d.Id = %d", $id
-            ));
-            self::$flag_cache[$id] = $r && ((int) $r->own === 1 || (int) $r->master === 1);
+            $ticked = false;
+            if (self::has_column()) {
+                $r = $wpdb->get_row($wpdb->prepare(
+                    "SELECT d.use_full_cost AS own, m.use_full_cost AS master FROM " . self::articles_table() . " d
+                     LEFT JOIN " . self::articles_table() . " m ON m.Id = d.IdArticleMaster WHERE d.Id = %d", $id
+                ));
+                $ticked = $r && ((int) $r->own === 1 || (int) $r->master === 1);
+            }
+            self::$flag_cache[$id] = $ticked || self::by_rule($id);
         }
         return self::$flag_cache[$id];
+    }
+
+    // ------------------------------------------------------------------ règle de prix par fournisseur (1er janvier 2027)
+
+    const OPT_RULE_SUPPLIERS = 'ispag_full_cost_rule_suppliers';
+    const OPT_RULE_FROM      = 'ispag_full_cost_rule_from';
+    const DEFAULT_RULE_FROM  = '2027-01-01';
+
+    /** Mémoire de by_rule() pour la durée de la requête. */
+    private static $rule_cache = [];
+
+    /**
+     * Fournisseurs dont les articles créés à partir de la date d'entrée en vigueur suivent la formule coût complet (décision de Cyril du 18.12.2026 :
+     * TML pour tout le monde, Diem et les autres gardent l'ancien calcul). Tant que le réglage n'a jamais été enregistré : les fournisseurs
+     * dont le nom contient « TML ».
+     * @return int[]
+     */
+    public static function rule_supplier_ids() {
+        static $ids = null;
+        if ($ids !== null) return $ids;
+        $saved = get_option(self::OPT_RULE_SUPPLIERS, null);
+        if (is_array($saved)) {
+            return $ids = array_values(array_filter(array_map('intval', $saved)));
+        }
+        global $wpdb;
+        $found = $wpdb->get_col("SELECT Id FROM {$wpdb->prefix}ispag_companies WHERE isSupplier = 1 AND company_name LIKE '%TML%'");
+        return $ids = array_values(array_filter(array_map('intval', (array) $found)));
+    }
+
+    /** Date d'entrée en vigueur (AAAA-MM-JJ) : les articles créés ce jour-là ou après suivent la règle. */
+    public static function rule_from() {
+        $v = trim((string) get_option(self::OPT_RULE_FROM, self::DEFAULT_RULE_FROM));
+        return preg_match('/^\d{4}-\d{2}-\d{2}$/', $v) ? $v : self::DEFAULT_RULE_FROM;
+    }
+
+    /** Les données d'une ligne (fournisseur, date de création, standard) tombent-elles sous la règle ? */
+    public static function rule_matches($supplier_id, $created_at, $standard_id) {
+        $standard_id = (int) $standard_id;
+        if ($standard_id > 0 && $standard_id !== 595) return false;              // articles standard (prix de liste) : jamais
+        if (!in_array((int) $supplier_id, self::rule_supplier_ids(), true)) return false;
+        $date = substr((string) $created_at, 0, 10);
+        return $date !== '' && $date > '1971' && $date >= self::rule_from();      // article créé avant la date : il garde son prix
+    }
+
+    /** La ligne suit-elle la règle de prix par fournisseur ? Fournisseur relu à chaque calcul (changer TML pour Diem repasse à l'ancien calcul). */
+    public static function by_rule($article_id) {
+        global $wpdb;
+        $id = (int) $article_id;
+        if ($id <= 0) return false;
+        if (!isset(self::$rule_cache[$id])) {
+            $r = $wpdb->get_row($wpdb->prepare(
+                "SELECT IdFournisseur, created_at, IdArticleStandard FROM " . self::articles_table() . " WHERE Id = %d", $id
+            ));
+            self::$rule_cache[$id] = $r ? self::rule_matches($r->IdFournisseur, $r->created_at, $r->IdArticleStandard) : false;
+        }
+        return self::$rule_cache[$id];
+    }
+
+    /** Nom du fournisseur (détail au survol). */
+    public static function supplier_name($supplier_id) {
+        global $wpdb;
+        return (string) $wpdb->get_var($wpdb->prepare("SELECT company_name FROM {$wpdb->prefix}ispag_companies WHERE Id = %d", (int) $supplier_id));
+    }
+
+    /** Réglages de la règle (section « Full-cost sales price » d'ISPAG Settings). */
+    public static function render_rule_settings() {
+        global $wpdb;
+        $suppliers = (array) $wpdb->get_results("SELECT Id, company_name FROM {$wpdb->prefix}ispag_companies WHERE isSupplier = 1 AND company_name IS NOT NULL AND company_name <> '' ORDER BY company_name ASC");
+        $chosen    = self::rule_supplier_ids();
+        echo '<table class="form-table">';
+        echo '<tr><th scope="row"><label for="' . esc_attr(self::OPT_RULE_FROM) . '">' . esc_html__('New price rule: in force from', 'creation-reservoir') . '</label></th><td>'
+            . '<input type="date" name="' . esc_attr(self::OPT_RULE_FROM) . '" id="' . esc_attr(self::OPT_RULE_FROM) . '" value="' . esc_attr(self::rule_from()) . '">'
+            . '<p class="description">' . esc_html__('Articles created on or after this date (new article, duplicated article, duplicated project) and bought from a supplier ticked below are calculated with the full-cost formula, for all customers. Articles created before keep their price. Standard articles (price list) and manual prices are not affected.', 'creation-reservoir') . '</p></td></tr>';
+        echo '<tr><th scope="row">' . esc_html__('New price rule: suppliers', 'creation-reservoir') . '</th><td>'
+            . '<input type="hidden" name="ispag_rule_suppliers_sent" value="1">'
+            . '<div style="max-height:220px;overflow:auto;border:1px solid #ccd0d4;padding:6px 10px;background:#fff;max-width:420px">';
+        foreach ($suppliers as $s) {
+            echo '<label style="display:block"><input type="checkbox" name="' . esc_attr(self::OPT_RULE_SUPPLIERS) . '[]" value="' . (int) $s->Id . '"'
+                . checked(in_array((int) $s->Id, $chosen, true), true, false) . '> ' . esc_html($s->company_name) . '</label>';
+        }
+        if (!$suppliers) echo '<em>' . esc_html__('No supplier found.', 'creation-reservoir') . '</em>';
+        echo '</div><p class="description">' . esc_html__('The supplier chosen on the article is read at each calculation: changing it changes the rule. Each sub-article follows its own supplier and creation date.', 'creation-reservoir') . '</p></td></tr>';
+        echo '</table>';
+    }
+
+    /** Enregistrement des réglages de la règle (appelé par ISPAG_Settings::handle_save). */
+    public static function save_rule_settings() {
+        if (isset($_POST[self::OPT_RULE_FROM])) {
+            $d = sanitize_text_field(wp_unslash($_POST[self::OPT_RULE_FROM]));
+            if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $d)) update_option(self::OPT_RULE_FROM, $d);
+        }
+        if (!empty($_POST['ispag_rule_suppliers_sent'])) {
+            $ids = array_values(array_unique(array_filter(array_map('absint', (array) ($_POST[self::OPT_RULE_SUPPLIERS] ?? [])))));
+            update_option(self::OPT_RULE_SUPPLIERS, $ids);   // tableau vide = aucun fournisseur (le repli « TML » ne joue plus)
+        }
     }
 
     /** Lu par ISPAG_Article_Pricing::calculate_sales_price() : formule coût complet pour cette ligne ? */
@@ -337,7 +439,7 @@ class ISPAG_Full_Cost_Pricing {
     private static function eligibility($article_id) {
         global $wpdb;
         $a = $wpdb->get_row($wpdb->prepare(
-            "SELECT Id, hubspot_deal_id, sales_price, is_manual_price, IdArticleMaster, IdArticleStandard" . (self::has_column() ? ', use_full_cost' : ', 0 AS use_full_cost') . " FROM " . self::articles_table() . " WHERE Id = %d",
+            "SELECT Id, hubspot_deal_id, sales_price, is_manual_price, IdArticleMaster, IdArticleStandard, IdFournisseur, created_at" . (self::has_column() ? ', use_full_cost' : ', 0 AS use_full_cost') . " FROM " . self::articles_table() . " WHERE Id = %d",
             (int) $article_id
         ));
         if (!$a) {
@@ -352,6 +454,9 @@ class ISPAG_Full_Cost_Pricing {
         }
         if ((int) $a->IdArticleStandard > 0 && (int) $a->IdArticleStandard !== 595) {
             return [false, 'standard', $deal];
+        }
+        if (self::rule_matches($a->IdFournisseur, $a->created_at, $a->IdArticleStandard)) {
+            return [false, 'rule', $deal];
         }
         if ((int) $a->use_full_cost === 1) {
             return [false, 'flagged', $deal];
@@ -507,7 +612,7 @@ class ISPAG_Full_Cost_Pricing {
      */
     public static function detail_text(array $p) {
         $cur = (string) ($p['currency'] ?? '');
-        $l   = [__('Full-cost formula (new calculation, test)', 'creation-reservoir')];
+        $l   = [isset($p['heading']) && $p['heading'] !== '' ? (string) $p['heading'] : __('Full-cost formula (new calculation, test)', 'creation-reservoir')];
         $l[] = sprintf(__('Purchase: %s', 'creation-reservoir'), self::num($p['purchase'] ?? 0) . ($cur !== '' ? ' ' . $cur : '')
             . (!empty($p['converted']) ? ' (' . self::num($p['original'] ?? 0) . ' EUR)' : ''));
         $l[] = '+ ' . sprintf(__('Customs clearance: %s', 'creation-reservoir'), self::num($p['customs'] ?? 0));
@@ -531,6 +636,20 @@ class ISPAG_Full_Cost_Pricing {
         return implode("\n", $l);
     }
 
+    /** Première ligne du détail : pourquoi la ligne est calculée avec la formule coût complet. */
+    public static function rule_heading($article_id) {
+        global $wpdb;
+        if (!self::by_rule($article_id)) return '';
+        $r = $wpdb->get_row($wpdb->prepare('SELECT IdFournisseur, created_at FROM ' . self::articles_table() . ' WHERE Id = %d', (int) $article_id));
+        if (!$r) return '';
+        return sprintf(
+            /* translators: 1: supplier name, 2: creation date of the article */
+            __('New price rule (full-cost formula): supplier %1$s, article created on %2$s', 'creation-reservoir'),
+            self::supplier_name((int) $r->IdFournisseur),
+            date_i18n(get_option('date_format'), strtotime(substr((string) $r->created_at, 0, 10)))
+        );
+    }
+
     /** Icône calculatrice avec le détail du calcul au survol. */
     public static function calculator_icon($detail, $style = 'color:#7c3aed;margin-right:4px') {
         return '<i class="fas fa-calculator ispag-price-flag ispag-price-flag--fullcost" style="' . esc_attr($style) . '" title="' . esc_attr($detail)
@@ -548,6 +667,7 @@ class ISPAG_Full_Cost_Pricing {
         $subs = class_exists('ISPAG_Reseller_Pricing') ? ISPAG_Reseller_Pricing::sub_articles_total((int) $article_id) : 0.0;
         if ($total === null) $total = (float) apply_filters('ispag_calculate_total_sales_price', (int) $article_id, 'default');
         return self::detail_text($b + [
+            'heading' => self::rule_heading((int) $article_id),
             'coef' => self::coef(), 'ratio' => $std > 0 ? $project / $std : 1.0, 'project_coef' => $project, 'std_coef' => $std,
             'subs' => $subs, 'total' => $total,
         ]);
@@ -605,6 +725,7 @@ class ISPAG_Full_Cost_Pricing {
         $reasons    = [
             'manual'      => __('Manual price', 'creation-reservoir'),
             'flagged'     => __('Full-cost formula active', 'creation-reservoir'),
+            'rule'        => __('New price rule (supplier)', 'creation-reservoir'),
             'sub-article' => __('Sub-article', 'creation-reservoir'),
             'standard'    => __('Standard article', 'creation-reservoir'),
             'no-purchase' => __('No purchase price', 'creation-reservoir'),
