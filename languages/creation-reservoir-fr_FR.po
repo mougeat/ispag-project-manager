@@ -349,27 +349,27 @@ msgstr "Prix manuel : forcé à la main, non calculé"
 msgid "%s %% of the price of the main article"
 msgstr "%s %% du prix de l'article principal"
 
-#: classes/class-ispag-article-pricing.php:507
-msgid "List price (standard article)"
-msgstr "Prix de liste (article standard)"
+#: classes/class-ispag-article-pricing.php:515
+msgid "List price (standard article): %s"
+msgstr "Prix de liste (article standard) : %s"
 
-#: classes/class-ispag-article-pricing.php:521
+#: classes/class-ispag-article-pricing.php:527
 msgid "No purchase price: the sales price cannot be calculated yet."
 msgstr "Pas de prix d'achat : le prix de vente ne peut pas encore être calculé."
 
-#: classes/class-ispag-article-pricing.php:523
+#: classes/class-ispag-article-pricing.php:529
 msgid "Current calculation (former rule)"
 msgstr "Calcul actuel (ancienne règle)"
 
-#: classes/class-ispag-article-pricing.php:526
+#: classes/class-ispag-article-pricing.php:532
 msgid "(1 − customs clearance %1$s %%) = %2$s"
 msgstr "(1 − dédouanement %1$s %%) = %2$s"
 
-#: classes/class-ispag-article-pricing.php:530
+#: classes/class-ispag-article-pricing.php:536
 msgid "Transport: %1$s m³ × 400 = %2$s (price below 6000)"
 msgstr "Transport : %1$s m³ × 400 = %2$s (prix inférieur à 6000)"
 
-#: classes/class-ispag-article-pricing.php:532
+#: classes/class-ispag-article-pricing.php:538
 msgid "Unit price: %s"
 msgstr "Prix unitaire : %s"
 
