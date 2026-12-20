@@ -2058,8 +2058,41 @@ document.addEventListener('scroll', function () { if (Date.now() - ispagMoreOpen
 $(document).on('click', function (e) {
     if (!$(e.target).closest('.ispag-more').length) { ispagCloseMoreMenus(); }
 });
+// Détail du calcul du prix : au toucher (iPad, pas de survol) ou au clic, sans ouvrir la fenêtre de l'article
+function ispagClosePriceDetail() { $('.ispag-price-detail-pop').remove(); }
+$(document).on('click', '.ispag-price-detail-toggle, .ispag-price-flag--fullcost', function (e) {
+    if ($(e.target).closest('.ispag-reseller-validate').length) { return; }
+    e.preventDefault();
+    e.stopPropagation();
+    const $el = $(this).closest('.ispag-price-detail-toggle').length ? $(this).closest('.ispag-price-detail-toggle') : $(this);
+    const wasOpen = $el.hasClass('is-detail-open');
+    ispagClosePriceDetail();
+    $('.is-detail-open').removeClass('is-detail-open');
+    if (wasOpen) { return; }
+    const text = $el.attr('data-price-detail') || $el.attr('title') || $el.attr('aria-label') || '';
+    if (!text) { return; }
+    $el.addClass('is-detail-open');
+    const $pop = $('<div class="ispag-price-detail-pop" role="dialog"></div>').text(text).appendTo('body');
+    const r = this.getBoundingClientRect();
+    const pw = $pop.outerWidth(), ph = $pop.outerHeight();
+    const left = Math.max(8, Math.min(r.right - pw, window.innerWidth - pw - 8));
+    const top = (r.bottom + ph + 8 > window.innerHeight && r.top - ph - 6 > 0) ? r.top - ph - 6 : r.bottom + 6;
+    $pop.css({ top: top + 'px', left: left + 'px' });
+});
+$(document).on('keydown', '.ispag-price-detail-toggle', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $(this).trigger('click'); }
+    if (e.key === 'Escape') { ispagClosePriceDetail(); $('.is-detail-open').removeClass('is-detail-open'); }
+});
+$(document).on('click', function (e) {
+    if (!$(e.target).closest('.ispag-price-detail-pop').length) { ispagClosePriceDetail(); $('.is-detail-open').removeClass('is-detail-open'); }
+});
+document.addEventListener('scroll', function (e) {
+    const pop = document.querySelector('.ispag-price-detail-pop');
+    if (pop && !(e.target instanceof Node && pop.contains(e.target))) { ispagClosePriceDetail(); $('.is-detail-open').removeClass('is-detail-open'); }
+}, true);
+
 $(document).on('click', '.ispag-article--row', function (e) {
-    if ($(e.target).closest('a, button, input, select, textarea, label, .ispag-more, .ispag-loading-overlay, .ispag-product-modal').length) { return; }
+    if ($(e.target).closest('a, button, input, select, textarea, label, .ispag-more, .ispag-loading-overlay, .ispag-product-modal, .ispag-price-detail-toggle, .ispag-price-flag, .ispag-price-detail-pop').length) { return; }
     $(this).find('.ispag-btn-view').first().trigger('click');
 });
 
