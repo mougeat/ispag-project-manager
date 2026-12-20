@@ -56797,5 +56797,176 @@
     "fr": "À demander aussi : %s.",
     "de": "Ebenfalls fragen: %s.",
     "it": "Chiedere anche: %s."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Back to the deal",
+    "msgid_plural": "",
+    "fr": "Retour au deal",
+    "de": "Zurück zum Deal",
+    "it": "Torna al deal"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Card %d",
+    "msgid_plural": "",
+    "fr": "Fiche %d",
+    "de": "Karte %d",
+    "it": "Scheda %d"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Edit the cards",
+    "msgid_plural": "",
+    "fr": "Modifier les fiches",
+    "de": "Karten bearbeiten",
+    "it": "Modifica le schede"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Internal note (shown as « say it, do not write it »)",
+    "msgid_plural": "",
+    "fr": "Note interne (affichée « à dire, pas à écrire »)",
+    "de": "Interne Notiz (angezeigt als « sagen, nicht schreiben »)",
+    "it": "Nota interna (mostrata come « da dire, non da scrivere »)"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Internal: say it, do not write it",
+    "msgid_plural": "",
+    "fr": "Interne : à dire, pas à écrire",
+    "de": "Intern: sagen, nicht schreiben",
+    "it": "Interno: da dire, non da scrivere"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "No objection card in this language yet.",
+    "msgid_plural": "",
+    "fr": "Aucune fiche objection dans cette langue pour l'instant.",
+    "de": "Noch keine Einwandkarte in dieser Sprache.",
+    "it": "Ancora nessuna scheda obiezione in questa lingua."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Objection cards",
+    "msgid_plural": "",
+    "fr": "Fiches objection",
+    "de": "Einwandkarten",
+    "it": "Schede obiezione"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Objection",
+    "msgid_plural": "",
+    "fr": "Objection",
+    "de": "Einwand",
+    "it": "Obiezione"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Proof (optional)",
+    "msgid_plural": "",
+    "fr": "Preuve (facultative)",
+    "de": "Nachweis (optional)",
+    "it": "Prova (facoltativa)"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Proof",
+    "msgid_plural": "",
+    "fr": "Preuve",
+    "de": "Nachweis",
+    "it": "Prova"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Question to ask",
+    "msgid_plural": "",
+    "fr": "Question à poser",
+    "de": "Zu stellende Frage",
+    "it": "Domanda da porre"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Sales objections",
+    "msgid_plural": "",
+    "fr": "Objections commerciales",
+    "de": "Verkaufseinwände",
+    "it": "Obiezioni commerciali"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Short answer",
+    "msgid_plural": "",
+    "fr": "Réponse courte",
+    "de": "Kurze Antwort",
+    "it": "Risposta breve"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Objection cards: question to ask, short answer, proof",
+    "msgid_plural": "",
+    "fr": "Fiches objection : question à poser, réponse courte, preuve",
+    "de": "Einwandkarten: zu stellende Frage, kurze Antwort, Nachweis",
+    "it": "Schede obiezione: domanda da porre, risposta breve, prova"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "New card",
+    "msgid_plural": "",
+    "fr": "Nouvelle fiche",
+    "de": "Neue Karte",
+    "it": "Nuova scheda"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Objections",
+    "msgid_plural": "",
+    "fr": "Objections",
+    "de": "Einwände",
+    "it": "Obiezioni"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Cards shown to salespeople on the « Objections » page (button on each deal, works on iPad). French or German depending on the language of the deal's company. A card without a title in a language is not shown in that language. Leave the last empty card to add a new one.",
+    "msgid_plural": "",
+    "fr": "Fiches affichées aux commerciaux sur la page « Objections » (bouton sur chaque deal, utilisable sur iPad). En français ou en allemand selon la langue de l'entreprise du deal. Une fiche sans titre dans une langue n'est pas affichée dans cette langue. Remplissez la dernière fiche vide pour en ajouter une.",
+    "de": "Karten für die Verkäufer auf der Seite « Einwände » (Schaltfläche auf jedem Deal, auf dem iPad nutzbar). Französisch oder Deutsch je nach Sprache der Firma des Deals. Eine Karte ohne Titel in einer Sprache wird in dieser Sprache nicht angezeigt. Füllen Sie die letzte leere Karte aus, um eine neue hinzuzufügen.",
+    "it": "Schede mostrate ai venditori nella pagina « Obiezioni » (pulsante su ogni deal, utilizzabile su iPad). In francese o in tedesco secondo la lingua dell'azienda del deal. Una scheda senza titolo in una lingua non viene mostrata in quella lingua. Compilate l'ultima scheda vuota per aggiungerne una."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Delete this card",
+    "msgid_plural": "",
+    "fr": "Supprimer cette fiche",
+    "de": "Diese Karte löschen",
+    "it": "Elimina questa scheda"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Open the page",
+    "msgid_plural": "",
+    "fr": "Ouvrir la page",
+    "de": "Seite öffnen",
+    "it": "Apri la pagina"
   }
 ]
