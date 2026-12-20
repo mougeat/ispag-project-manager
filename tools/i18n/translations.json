@@ -56410,5 +56410,32 @@
     "fr": "personne qui suit le dossier",
     "de": "betreuende Person",
     "it": "persona che segue la pratica"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Raised to the floor (minimum margin %1$s %%): %2$s",
+    "msgid_plural": "",
+    "fr": "Relevé au plancher (marge min. %1$s %%) : %2$s",
+    "de": "Auf Mindestpreis angehoben (Mindestmarge %1$s %%): %2$s",
+    "it": "Alzato al prezzo minimo (margine min. %1$s %%): %2$s"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Floor not applied: purchase in EUR",
+    "msgid_plural": "",
+    "fr": "Plancher non appliqué : achat en EUR",
+    "de": "Mindestpreis nicht angewendet: Einkauf in EUR",
+    "it": "Prezzo minimo non applicato: acquisto in EUR"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Rounded to the franc (before: %s)",
+    "msgid_plural": "",
+    "fr": "Arrondi au franc (avant : %s)",
+    "de": "Auf ganze Franken gerundet (vorher: %s)",
+    "it": "Arrotondato al franco (prima: %s)"
   }
 ]

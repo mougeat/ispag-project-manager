@@ -255,7 +255,11 @@ class ISPAG_Reseller_Pricing {
         // Avec article_id : sous-articles du réservoir enregistré, comme le prix du partenaire (décision de Cyril du 18.12.2026)
         $r['subs'] = self::sub_articles_total((int) ($a['article_id'] ?? 0));
         // Détail du calcul au survol de la calculatrice (fenêtre réservoir, équipe ISPAG)
-        $r['detail'] = ISPAG_Full_Cost_Pricing::detail_text($r + ['total' => $r['price'] + $r['subs']]);
+        $r['detail'] = ISPAG_Full_Cost_Pricing::detail_text($r + [
+            'total' => $r['price'] + $r['subs'],
+            'floor' => !empty($r['floor_applied']) ? $r['price'] : 0,
+            'floor_skipped_eur' => ($r['currency'] ?? '') === 'EUR',
+        ]);
         return $r;
     }
 

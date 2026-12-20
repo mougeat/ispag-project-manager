@@ -539,8 +539,8 @@ class ISPAG_Article_Pricing {
                 $l[] = '× ' . sprintf(__('Project coefficient: %s', 'creation-reservoir'),
                     number_format_i18n((float) $parts['project_coef'], 2) . ' / ' . number_format_i18n((float) $parts['std_coef'], 2));
             }
-            if ((float) $parts['floor'] > 0) {
-                $l[] = sprintf(__('Raised to the minimum margin: %s', 'creation-reservoir'), self::n($parts['floor']));
+            if (class_exists('ISPAG_Full_Cost_Pricing')) {
+                $l = array_merge($l, ISPAG_Full_Cost_Pricing::floor_and_rounding_lines($parts, $total));
             }
         }
         $l[] = '= ' . sprintf(__('Gross price: %s', 'creation-reservoir'), self::n($total));
@@ -548,6 +548,11 @@ class ISPAG_Article_Pricing {
     }
 
     public static function forget_last_total() { self::$last_total = null; }
+
+    /** Étapes du dernier calcul de prix brut d'une ligne (sous-articles, coefficient du projet, plancher, arrondi), [] si autre ligne. */
+    public static function last_parts_for($article_id) {
+        return ((self::$last_parts['id'] ?? 0) === (int) $article_id && isset(self::$last_parts['with_subs'])) ? self::$last_parts : [];
+    }
 
     /** Le prix brut de l'article, avec mémoire du dernier résultat (voir calculate_net_unit_price). */
     /**
@@ -678,6 +683,9 @@ class ISPAG_Article_Pricing {
                 $parts['floor'] = $floor;
             }
         }
+        // Plancher non appliqué parce qu'un coût est en EUR sans taux de change (mention dans le détail du prix)
+        if (class_exists('ISPAG_Full_Cost_Pricing')) $parts['floor_skipped_eur'] = ISPAG_Full_Cost_Pricing::floor_skipped_eur($article_id, (array) $secondaires);
+        $parts['unrounded'] = (float) $nouveau_prix_vente;
         self::$last_parts = $parts;
         $this->logger->log_user_action(self::LOG_NAME, 'project_coef_applied', ['total_before_coef' => $total, 'coef' => $coef, 'nouveau_prix_vente' => $nouveau_prix_vente], $user_id);
 
