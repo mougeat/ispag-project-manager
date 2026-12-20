@@ -147,7 +147,7 @@ $is_variant = !empty($article->is_variant);   // variante : ni dans le prix de v
     <?php if(!$is_qotation): ?>
     <div class="ispag-article-prices">
         <?php if ($can_view_prices || $reseller_view): ?>
-            <div class="ispag-article-gross fields-prices" title="<?php echo esc_attr($price_detail !== '' ? __('Gross unit price', 'creation-reservoir') . "\n\n" . $price_detail : __('Gross unit price', 'creation-reservoir')); ?>"><?php echo $price_flags; ?><?php echo $prix_brut; ?> <small><?php esc_html_e('gross', 'creation-reservoir'); ?></small></div>
+            <div class="ispag-article-gross fields-prices<?php echo $price_detail !== '' ? ' ispag-price-detail-toggle' : ''; ?>" title="<?php echo esc_attr($price_detail !== '' ? __('Gross unit price', 'creation-reservoir') . "\n\n" . $price_detail : __('Gross unit price', 'creation-reservoir')); ?>"<?php if ($price_detail !== ''): ?> role="button" tabindex="0" data-price-detail="<?php echo esc_attr(__('Gross unit price', 'creation-reservoir') . "\n\n" . $price_detail); ?>"<?php endif; ?>><?php echo $price_flags; ?><?php echo $prix_brut; ?> <small><?php esc_html_e('gross', 'creation-reservoir'); ?></small></div>
         <?php endif; ?>
         <div class="ispag-article-qty"><b><?php echo $qty; ?></b> <?php esc_html_e('pcs', 'creation-reservoir'); ?></div>
         <div class="fields-prices">
