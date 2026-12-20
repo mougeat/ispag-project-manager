@@ -56563,5 +56563,239 @@
     "fr": "L'offre est envoyée : saisissez la date d'adjudication, ou cochez « Date inconnue ».",
     "de": "Das Angebot ist versendet: tragen Sie das Vergabedatum ein oder kreuzen Sie « Datum unbekannt » an.",
     "it": "L'offerta è inviata: inserite la data di aggiudicazione, oppure spuntate « Data sconosciuta »."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "decision maker",
+    "msgid_plural": "",
+    "fr": "décideur",
+    "de": "Entscheider",
+    "it": "decisore"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "budget",
+    "msgid_plural": "",
+    "fr": "budget",
+    "de": "Budget",
+    "it": "budget"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "competitors",
+    "msgid_plural": "",
+    "fr": "concurrents",
+    "de": "Mitbewerber",
+    "it": "concorrenti"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "commissioning",
+    "msgid_plural": "",
+    "fr": "mise en service",
+    "de": "Inbetriebnahme",
+    "it": "messa in servizio"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "the estimator",
+    "msgid_plural": "",
+    "fr": "le chiffreur",
+    "de": "den Kalkulator",
+    "it": "il preventivista"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "the project manager",
+    "msgid_plural": "",
+    "fr": "le chef de projet",
+    "de": "den Projektleiter",
+    "it": "il capo progetto"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Qualify before sending the offer",
+    "msgid_plural": "",
+    "fr": "Qualifier avant d'envoyer l'offre",
+    "de": "Vor dem Versand des Angebots qualifizieren",
+    "it": "Qualificare prima di inviare l'offerta"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Ask who decides, the award date, the budget and which competitors are quoting. An offer sent without these answers is hard to follow up.",
+    "msgid_plural": "",
+    "fr": "Demandez qui décide, la date d'adjudication, le budget et quels concurrents chiffrent. Une offre envoyée sans ces réponses est difficile à relancer.",
+    "de": "Fragen Sie, wer entscheidet, das Vergabedatum, das Budget und welche Mitbewerber anbieten. Ein Angebot ohne diese Antworten lässt sich schwer nachfassen.",
+    "it": "Chiedete chi decide, la data di aggiudicazione, il budget e quali concorrenti fanno un'offerta. Un'offerta inviata senza queste risposte è difficile da seguire."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Identify the project manager",
+    "msgid_plural": "",
+    "fr": "Identifier le chef de projet",
+    "de": "Projektleiter ermitteln",
+    "it": "Identificare il capo progetto"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "The job is awarded but nobody is in contact with us: ask %s for the name and phone number of the project manager at the installer who won.",
+    "msgid_plural": "",
+    "fr": "Le marché est adjugé mais personne n'est en contact avec nous : demandez à %s le nom et le téléphone du chef de projet de l'installateur retenu.",
+    "de": "Der Auftrag ist vergeben, aber niemand ist mit uns in Kontakt: fragen Sie %s nach Name und Telefonnummer des Projektleiters beim beauftragten Installateur.",
+    "it": "L'appalto è aggiudicato ma nessuno è in contatto con noi: chiedete a %s il nome e il telefono del capo progetto dell'installatore scelto."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Get the order date",
+    "msgid_plural": "",
+    "fr": "Obtenir la date de commande",
+    "de": "Bestelldatum erfragen",
+    "it": "Ottenere la data dell'ordine"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Call %s and ask when the order will be placed. Remind them: delivery 4 to 5 weeks after the drawings are approved, so the order must come early enough for the commissioning date.",
+    "msgid_plural": "",
+    "fr": "Appelez %s et demandez quand la commande sera passée. Rappelez-lui : livraison 4 à 5 semaines après la validation des plans, la commande doit donc arriver assez tôt pour la mise en service.",
+    "de": "Rufen Sie %s an und fragen Sie, wann bestellt wird. Erinnern Sie daran: Lieferung 4 bis 5 Wochen nach Freigabe der Pläne, die Bestellung muss also früh genug für die Inbetriebnahme kommen.",
+    "it": "Chiamate %s e chiedete quando sarà passato l'ordine. Ricordate: consegna 4-5 settimane dopo l'approvazione dei piani, quindi l'ordine deve arrivare abbastanza presto per la messa in servizio."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Award date passed: call",
+    "msgid_plural": "",
+    "fr": "Date d'adjudication dépassée : appeler",
+    "de": "Vergabedatum überschritten: anrufen",
+    "it": "Data di aggiudicazione superata: chiamare"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "The award date (%1$s) is past. Call %2$s and ask who got the job and what was decided. Do not mark the offer lost without asking.",
+    "msgid_plural": "",
+    "fr": "La date d'adjudication (%1$s) est dépassée. Appelez %2$s et demandez qui a obtenu le marché et ce qui a été décidé. Ne classez pas l'offre perdue sans avoir posé la question.",
+    "de": "Das Vergabedatum (%1$s) ist überschritten. Rufen Sie %2$s an und fragen Sie, wer den Auftrag erhalten hat und was entschieden wurde. Markieren Sie das Angebot nicht als verloren, ohne nachzufragen.",
+    "it": "La data di aggiudicazione (%1$s) è superata. Chiamate %2$s e chiedete chi ha ottenuto l'appalto e cosa è stato deciso. Non segnate l'offerta come persa senza chiedere."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Call before the award",
+    "msgid_plural": "",
+    "fr": "Appeler avant l'adjudication",
+    "de": "Vor der Vergabe anrufen",
+    "it": "Chiamare prima dell'aggiudicazione"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "The award is on %1$s. Call %2$s now: are we still in the running, and what would make the difference?",
+    "msgid_plural": "",
+    "fr": "L'adjudication est le %1$s. Appelez %2$s maintenant : sommes-nous toujours en lice, et qu'est-ce qui ferait la différence ?",
+    "de": "Die Vergabe ist am %1$s. Rufen Sie %2$s jetzt an: Sind wir noch im Rennen, und was würde den Unterschied machen?",
+    "it": "L'aggiudicazione è il %1$s. Chiamate %2$s adesso: siamo ancora in gara, e cosa farebbe la differenza?"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Plan the follow-up call",
+    "msgid_plural": "",
+    "fr": "Planifier l'appel de relance",
+    "de": "Nachfassanruf planen",
+    "it": "Pianificare la chiamata di follow-up"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Award expected on %1$s. Plan a call to %2$s around %3$s to confirm we are still in the running.",
+    "msgid_plural": "",
+    "fr": "Adjudication prévue le %1$s. Planifiez un appel à %2$s vers le %3$s pour confirmer que nous sommes toujours en lice.",
+    "de": "Vergabe am %1$s erwartet. Planen Sie um den %3$s einen Anruf bei %2$s, um zu bestätigen, dass wir noch im Rennen sind.",
+    "it": "Aggiudicazione prevista il %1$s. Pianificate una chiamata a %2$s verso il %3$s per confermare che siamo ancora in gara."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Ask for the award date",
+    "msgid_plural": "",
+    "fr": "Demander la date d'adjudication",
+    "de": "Vergabedatum erfragen",
+    "it": "Chiedere la data di aggiudicazione"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "No award date yet: ask %s when the job will be awarded, then enter it in the Qualification card (or tick « Date unknown »).",
+    "msgid_plural": "",
+    "fr": "Pas encore de date d'adjudication : demandez à %s quand le marché sera adjugé, puis saisissez-la dans la carte Qualification (ou cochez « Date inconnue »).",
+    "de": "Noch kein Vergabedatum: fragen Sie %s, wann vergeben wird, und tragen Sie es in der Karte Qualifizierung ein (oder kreuzen Sie « Datum unbekannt » an).",
+    "it": "Ancora nessuna data di aggiudicazione: chiedete a %s quando sarà aggiudicato l'appalto, poi inseritela nella scheda Qualifica (o spuntate « Data sconosciuta »)."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Offer expired: call",
+    "msgid_plural": "",
+    "fr": "Offre échue : appeler",
+    "de": "Angebot abgelaufen: anrufen",
+    "it": "Offerta scaduta: chiamare"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Award date unknown and the offer expired on %1$s. Call %2$s: where does the project stand, should we update the offer? Do not mark it lost without asking.",
+    "msgid_plural": "",
+    "fr": "Date d'adjudication inconnue et offre échue le %1$s. Appelez %2$s : où en est le projet, faut-il mettre l'offre à jour ? Ne la classez pas perdue sans avoir posé la question.",
+    "de": "Vergabedatum unbekannt und Angebot am %1$s abgelaufen. Rufen Sie %2$s an: Wo steht das Projekt, sollen wir das Angebot aktualisieren? Nicht als verloren markieren, ohne nachzufragen.",
+    "it": "Data di aggiudicazione sconosciuta e offerta scaduta il %1$s. Chiamate %2$s: a che punto è il progetto, dobbiamo aggiornare l'offerta? Non segnatela come persa senza chiedere."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Call before the offer expires",
+    "msgid_plural": "",
+    "fr": "Appeler avant l'échéance de l'offre",
+    "de": "Vor Ablauf des Angebots anrufen",
+    "it": "Chiamare prima della scadenza dell'offerta"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Award date unknown. The offer is valid until %1$s: call %2$s before then and ask again for the award date.",
+    "msgid_plural": "",
+    "fr": "Date d'adjudication inconnue. L'offre est valable jusqu'au %1$s : appelez %2$s avant et redemandez la date d'adjudication.",
+    "de": "Vergabedatum unbekannt. Das Angebot ist bis %1$s gültig: rufen Sie %2$s vorher an und fragen Sie erneut nach dem Vergabedatum.",
+    "it": "Data di aggiudicazione sconosciuta. L'offerta è valida fino al %1$s: chiamate %2$s prima e chiedete di nuovo la data di aggiudicazione."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Award date unknown: call %s and ask again.",
+    "msgid_plural": "",
+    "fr": "Date d'adjudication inconnue : appelez %s et redemandez-la.",
+    "de": "Vergabedatum unbekannt: rufen Sie %s an und fragen Sie erneut.",
+    "it": "Data di aggiudicazione sconosciuta: chiamate %s e chiedete di nuovo."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Also ask: %s.",
+    "msgid_plural": "",
+    "fr": "À demander aussi : %s.",
+    "de": "Ebenfalls fragen: %s.",
+    "it": "Chiedere anche: %s."
   }
 ]
