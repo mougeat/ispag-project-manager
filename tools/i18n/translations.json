@@ -56446,5 +56446,122 @@
     "fr": "Prix de liste (article standard) : %s",
     "de": "Listenpreis (Standardartikel): %s",
     "it": "Prezzo di listino (articolo standard): %s"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Award date",
+    "msgid_plural": "",
+    "fr": "Date d'adjudication",
+    "de": "Vergabedatum",
+    "it": "Data di aggiudicazione"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Award date is past: update it or move the deal",
+    "msgid_plural": "",
+    "fr": "La date d'adjudication est dépassée : mettez-la à jour ou déplacez le deal",
+    "de": "Das Vergabedatum ist überschritten: aktualisieren Sie es oder verschieben Sie den Deal",
+    "it": "La data di aggiudicazione è superata: aggiornatela o spostate il deal"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Award date missing: enter it in the Qualification card, or tick « Date unknown »",
+    "msgid_plural": "",
+    "fr": "Date d'adjudication manquante : saisissez-la dans la carte Qualification, ou cochez « Date inconnue »",
+    "de": "Vergabedatum fehlt: tragen Sie es in der Karte Qualifizierung ein oder kreuzen Sie « Datum unbekannt » an",
+    "it": "Data di aggiudicazione mancante: inseritela nella scheda Qualifica, oppure spuntate « Data sconosciuta »"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Qualification",
+    "msgid_plural": "",
+    "fr": "Qualification",
+    "de": "Qualifizierung",
+    "it": "Qualifica"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Date unknown",
+    "msgid_plural": "",
+    "fr": "Date inconnue",
+    "de": "Datum unbekannt",
+    "it": "Data sconosciuta"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Decision maker",
+    "msgid_plural": "",
+    "fr": "Décideur",
+    "de": "Entscheider",
+    "it": "Decisore"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "— Not in the CRM / not known —",
+    "msgid_plural": "",
+    "fr": "— Pas dans le CRM / inconnu —",
+    "de": "— Nicht im CRM / unbekannt —",
+    "it": "— Non nel CRM / sconosciuto —"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Name and company, if not in the CRM",
+    "msgid_plural": "",
+    "fr": "Nom et entreprise, s'il n'est pas dans le CRM",
+    "de": "Name und Firma, falls nicht im CRM",
+    "it": "Nome e azienda, se non è nel CRM"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Target commissioning",
+    "msgid_plural": "",
+    "fr": "Mise en service visée",
+    "de": "Geplante Inbetriebnahme",
+    "it": "Messa in servizio prevista"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Customer budget (CHF)",
+    "msgid_plural": "",
+    "fr": "Budget du client (CHF)",
+    "de": "Budget des Kunden (CHF)",
+    "it": "Budget del cliente (CHF)"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Competitors in the running",
+    "msgid_plural": "",
+    "fr": "Concurrents en lice",
+    "de": "Mitbewerber im Rennen",
+    "it": "Concorrenti in gara"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Budget must be an amount in CHF",
+    "msgid_plural": "",
+    "fr": "Le budget doit être un montant en CHF",
+    "de": "Das Budget muss ein Betrag in CHF sein",
+    "it": "Il budget deve essere un importo in CHF"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "The offer is sent: enter the award date, or tick « Date unknown ».",
+    "msgid_plural": "",
+    "fr": "L'offre est envoyée : saisissez la date d'adjudication, ou cochez « Date inconnue ».",
+    "de": "Das Angebot ist versendet: tragen Sie das Vergabedatum ein oder kreuzen Sie « Datum unbekannt » an.",
+    "it": "L'offerta è inviata: inserite la data di aggiudicazione, oppure spuntate « Data sconosciuta »."
   }
 ]
