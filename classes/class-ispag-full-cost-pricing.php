@@ -284,6 +284,40 @@ class ISPAG_Full_Cost_Pricing {
         return $cost > 0 ? $cost / (1 - $margin / 100) : 0.0;
     }
 
+    /** Vrai si le plancher n'a pas pu s'appliquer parce qu'un coût (article ou sous-article) est en EUR sans taux de change. */
+    public static function floor_skipped_eur($article_id, array $sub_rows = []) {
+        if (self::min_margin() <= 0) return false;
+        $ids = [(int) $article_id];
+        foreach ($sub_rows as $sub) $ids[] = (int) $sub->Id;
+        foreach ($ids as $id) {
+            $b = self::breakdown($id);
+            if (empty($b['error']) && $b['full'] > 0 && $b['currency'] === 'EUR') return true;
+        }
+        return false;
+    }
+
+    /**
+     * Lignes du détail après le calcul : plancher de marge (seulement s'il a relevé le prix, ou s'il n'a pas pu s'appliquer)
+     * et arrondi au franc (seulement s'il change le montant). Décision de Cyril du 20.12.2026.
+     * @param array $p floor (montant du plancher appliqué, 0 sinon), floor_skipped_eur, unrounded (prix avant arrondi)
+     */
+    public static function floor_and_rounding_lines(array $p, $total) {
+        $l = [];
+        $margin = self::min_margin();
+        // Étapes d'un autre calcul que ce prix (tableau de comparaison…) : ignorées
+        $unrounded = isset($p['unrounded']) && abs(round((float) $p['unrounded'], 0) - (float) $total) < 0.005 ? (float) $p['unrounded'] : null;
+        if ($unrounded !== null && (float) ($p['floor'] ?? 0) > 0 && abs((float) $p['floor'] - $unrounded) > 0.01) $p['floor'] = 0;
+        if ($margin > 0 && (float) ($p['floor'] ?? 0) > 0) {
+            $l[] = '↑ ' . sprintf(__('Raised to the floor (minimum margin %1$s %%): %2$s', 'creation-reservoir'), number_format_i18n($margin, 0), self::num($p['floor']));
+        } elseif ($margin > 0 && !empty($p['floor_skipped_eur'])) {
+            $l[] = __('Floor not applied: purchase in EUR', 'creation-reservoir');
+        }
+        if ($unrounded !== null && (float) $total > 0 && abs($unrounded - (float) $total) >= 0.005) {
+            $l[] = sprintf(__('Rounded to the franc (before: %s)', 'creation-reservoir'), self::num($unrounded));
+        }
+        return $l;
+    }
+
     public static function customs_rate() {
         $v = (float) get_option(self::OPT_CUSTOMS, 0);
         if ($v > 0) {
@@ -627,9 +661,7 @@ class ISPAG_Full_Cost_Pricing {
         if ((float) ($p['subs'] ?? 0) > 0) {
             $l[] = '+ ' . sprintf(__('Sub-articles: %s', 'creation-reservoir'), self::num($p['subs']));
         }
-        if (self::min_margin() > 0) {
-            $l[] = sprintf(__('Never below full cost ÷ (1 − %s %%)', 'creation-reservoir'), number_format_i18n(self::min_margin(), 0));
-        }
+        $l = array_merge($l, self::floor_and_rounding_lines($p, (float) ($p['total'] ?? 0)));
         if (isset($p['total']) && (float) $p['total'] > 0) {
             $l[] = '= ' . sprintf(__('Gross price: %s', 'creation-reservoir'), self::num($p['total']));
         }
@@ -659,7 +691,10 @@ class ISPAG_Full_Cost_Pricing {
     /** Détail du nouveau calcul d'une ligne de projet (achat réel de la commande fournisseur). */
     public static function line_detail($article_id, $total = null) {
         global $wpdb;
+        // Plancher et arrondi : étapes réelles du calcul de la ligne qui vient d'être fait, lues avant le calcul des sous-articles qui les remplace
+        $parts = class_exists('ISPAG_Article_Pricing') ? ISPAG_Article_Pricing::last_parts_for((int) $article_id) : [];
         $b = self::breakdown($article_id);
+        if (!$parts) $parts = ['floor_skipped_eur' => self::min_margin() > 0 && ($b['currency'] ?? '') === 'EUR'];
         $deal_id = (int) $wpdb->get_var($wpdb->prepare('SELECT hubspot_deal_id FROM ' . self::articles_table() . ' WHERE Id = %d', (int) $article_id));
         $project = (float) $wpdb->get_var($wpdb->prepare("SELECT sales_coef FROM {$wpdb->prefix}achats_liste_commande WHERE hubspot_deal_id = %d", $deal_id));
         $std     = (float) get_option('wpcb_sales_coef');
@@ -668,6 +703,8 @@ class ISPAG_Full_Cost_Pricing {
         if ($total === null) $total = (float) apply_filters('ispag_calculate_total_sales_price', (int) $article_id, 'default');
         return self::detail_text($b + [
             'heading' => self::rule_heading((int) $article_id),
+            'floor' => (float) ($parts['floor'] ?? 0), 'floor_skipped_eur' => !empty($parts['floor_skipped_eur']),
+            'unrounded' => $parts['unrounded'] ?? null,
             'coef' => self::coef(), 'ratio' => $std > 0 ? $project / $std : 1.0, 'project_coef' => $project, 'std_coef' => $std,
             'subs' => $subs, 'total' => $total,
         ]);
