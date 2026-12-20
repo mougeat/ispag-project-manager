@@ -503,14 +503,20 @@ class ISPAG_Article_Pricing {
             return sprintf(__('%s %% of the price of the main article', 'creation-reservoir'), number_format_i18n($this->line_percent($a->Id), 1));
         }
         $standard = (int) $a->IdArticleStandard > 0 && (int) $a->IdArticleStandard !== 595;
-        if ($standard && (float) $this->get_standard_price($a->IdArticleStandard, $a->Id) > 0) {
-            return __('List price (standard article)', 'creation-reservoir');
-        }
+        $list_price = $standard ? (float) $this->get_standard_price($a->IdArticleStandard, $a->Id) : 0.0;
 
         // Prix brut réel de la ligne (et ses étapes : sous-articles, coefficient du projet, plancher)
         self::forget_last_total();
         $total = (float) $this->calculate_total_sales_price((int) $article_id, $coef_type);
-        $parts = ((self::$last_parts['id'] ?? 0) === (int) $article_id && isset(self::$last_parts['with_subs'])) ? self::$last_parts : [];
+        $parts = self::last_parts_for((int) $article_id);
+
+        // Article standard : prix de liste, puis sous-articles, coefficient du projet, plancher, arrondi (décision de Cyril du 20.12.2026)
+        if ($list_price > 0) {
+            $l = [sprintf(__('List price (standard article): %s', 'creation-reservoir'), self::n($list_price))];
+            $l = array_merge($l, $this->steps_after_base($parts, $list_price, $total));
+            $l[] = '= ' . sprintf(__('Gross price: %s', 'creation-reservoir'), self::n($total));
+            return implode("\n", $l);
+        }
 
         if (class_exists('ISPAG_Full_Cost_Pricing') && ISPAG_Full_Cost_Pricing::applies($article_id)) {
             return ISPAG_Full_Cost_Pricing::line_detail((int) $article_id, $total);
@@ -530,21 +536,27 @@ class ISPAG_Article_Pricing {
             $l[] = '+ ' . sprintf(__('Transport: %1$s m³ × 400 = %2$s (price below 6000)', 'creation-reservoir'), number_format_i18n($b['volume_m3'], 2), self::n($b['transport']));
         }
         $l[] = '= ' . sprintf(__('Unit price: %s', 'creation-reservoir'), self::n($b['price']));
-        if ($parts) {
-            $subs = (float) $parts['with_subs'] - (float) $b['price'];
-            if (abs($subs) > 0.005) {
-                $l[] = '+ ' . sprintf(__('Sub-articles: %s', 'creation-reservoir'), self::n($subs));
-            }
-            if ((float) $parts['std_coef'] > 0 && abs((float) $parts['project_coef'] - (float) $parts['std_coef']) > 0.0001) {
-                $l[] = '× ' . sprintf(__('Project coefficient: %s', 'creation-reservoir'),
-                    number_format_i18n((float) $parts['project_coef'], 2) . ' / ' . number_format_i18n((float) $parts['std_coef'], 2));
-            }
-            if (class_exists('ISPAG_Full_Cost_Pricing')) {
-                $l = array_merge($l, ISPAG_Full_Cost_Pricing::floor_and_rounding_lines($parts, $total));
-            }
-        }
+        $l = array_merge($l, $this->steps_after_base($parts, (float) $b['price'], $total));
         $l[] = '= ' . sprintf(__('Gross price: %s', 'creation-reservoir'), self::n($total));
         return implode("\n", $l);
+    }
+
+    /** Étapes après le prix de base de l'article principal : sous-articles, coefficient du projet, plancher, arrondi. */
+    private function steps_after_base(array $parts, $base, $total) {
+        $l = [];
+        if (!$parts) return $l;
+        $subs = (float) $parts['with_subs'] - (float) $base;
+        if (abs($subs) > 0.005) {
+            $l[] = '+ ' . sprintf(__('Sub-articles: %s', 'creation-reservoir'), self::n($subs));
+        }
+        if ((float) $parts['std_coef'] > 0 && abs((float) $parts['project_coef'] - (float) $parts['std_coef']) > 0.0001) {
+            $l[] = '× ' . sprintf(__('Project coefficient: %s', 'creation-reservoir'),
+                number_format_i18n((float) $parts['project_coef'], 2) . ' / ' . number_format_i18n((float) $parts['std_coef'], 2));
+        }
+        if (class_exists('ISPAG_Full_Cost_Pricing')) {
+            $l = array_merge($l, ISPAG_Full_Cost_Pricing::floor_and_rounding_lines($parts, $total));
+        }
+        return $l;
     }
 
     public static function forget_last_total() { self::$last_total = null; }

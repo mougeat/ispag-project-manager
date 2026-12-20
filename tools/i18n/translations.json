@@ -56437,5 +56437,14 @@
     "fr": "Arrondi au franc (avant : %s)",
     "de": "Auf ganze Franken gerundet (vorher: %s)",
     "it": "Arrotondato al franco (prima: %s)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "List price (standard article): %s",
+    "msgid_plural": "",
+    "fr": "Prix de liste (article standard) : %s",
+    "de": "Listenpreis (Standardartikel): %s",
+    "it": "Prezzo di listino (articolo standard): %s"
   }
 ]
