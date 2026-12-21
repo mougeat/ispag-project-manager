@@ -56968,5 +56968,41 @@
     "fr": "Ouvrir la page",
     "de": "Seite öffnen",
     "it": "Apri la pagina"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "To ask",
+    "msgid_plural": "",
+    "fr": "À demander",
+    "de": "Zu erfragen",
+    "it": "Da chiedere"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Award date missing",
+    "msgid_plural": "",
+    "fr": "Date d'adjudication manquante",
+    "de": "Vergabedatum fehlt",
+    "it": "Data di aggiudicazione mancante"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Complete the qualification",
+    "msgid_plural": "",
+    "fr": "Compléter la qualification",
+    "de": "Qualifizierung ergänzen",
+    "it": "Completare la qualifica"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "No award date yet: ask %s when the job will be awarded, then enter it in the Qualification tab (or tick « Date unknown »).",
+    "msgid_plural": "",
+    "fr": "Pas encore de date d'adjudication : demandez à %s quand le marché sera adjugé, puis saisissez-la dans l'onglet Qualification (ou cochez « Date inconnue »).",
+    "de": "Noch kein Vergabedatum: fragen Sie %s, wann vergeben wird, und tragen Sie es im Reiter Qualifizierung ein (oder kreuzen Sie « Datum unbekannt » an).",
+    "it": "Ancora nessuna data di aggiudicazione: chiedete a %s quando sarà aggiudicato l'appalto, poi inseritela nella scheda Qualifica (o spuntate « Data sconosciuta »)."
   }
 ]
