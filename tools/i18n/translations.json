@@ -57004,5 +57004,14 @@
     "fr": "Pas encore de date d'adjudication : demandez à %s quand le marché sera adjugé, puis saisissez-la dans l'onglet Qualification (ou cochez « Date inconnue »).",
     "de": "Noch kein Vergabedatum: fragen Sie %s, wann vergeben wird, und tragen Sie es im Reiter Qualifizierung ein (oder kreuzen Sie « Datum unbekannt » an).",
     "it": "Ancora nessuna data di aggiudicazione: chiedete a %s quando sarà aggiudicato l'appalto, poi inseritela nella scheda Qualifica (o spuntate « Data sconosciuta »)."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Complete",
+    "msgid_plural": "",
+    "fr": "Compléter",
+    "de": "Ergänzen",
+    "it": "Completare"
   }
 ]
