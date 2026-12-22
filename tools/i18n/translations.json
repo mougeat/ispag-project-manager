@@ -57080,6 +57080,69 @@
   {
     "domain": "ispag-crm",
     "msgctxt": "",
+    "msgid": "Each word is searched separately. Only public tenders are on SIMAP: a private project will not be found.",
+    "msgid_plural": "",
+    "fr": "Chaque mot est cherché séparément. SIMAP ne contient que les marchés publics : un projet privé n'y figure pas.",
+    "de": "Jedes Wort wird einzeln gesucht. Auf SIMAP stehen nur öffentliche Ausschreibungen: Ein privates Projekt wird nicht gefunden.",
+    "it": "Ogni parola viene cercata separatamente. SIMAP contiene solo appalti pubblici: un progetto privato non vi figura."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "No publication resembles this project. It may be private or not published on SIMAP.",
+    "msgid_plural": "",
+    "fr": "Aucune publication ne ressemble à ce projet. Il est peut-être privé ou non publié sur SIMAP.",
+    "de": "Keine Publikation passt zu diesem Projekt. Es ist möglicherweise privat oder nicht auf SIMAP publiziert.",
+    "it": "Nessuna pubblicazione assomiglia a questo progetto. Potrebbe essere privato o non pubblicato su SIMAP."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "No clear match. These publications share only part of the name:",
+    "msgid_plural": "",
+    "fr": "Pas de correspondance nette. Ces publications ne partagent qu'une partie du nom :",
+    "de": "Keine eindeutige Übereinstimmung. Diese Publikationen enthalten nur einen Teil des Namens:",
+    "it": "Nessuna corrispondenza chiara. Queste pubblicazioni contengono solo una parte del nome:"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Words found:",
+    "msgid_plural": "",
+    "fr": "Mots trouvés :",
+    "de": "Gefundene Wörter:",
+    "it": "Parole trovate:"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Searches:",
+    "msgid_plural": "",
+    "fr": "Recherches :",
+    "de": "Suchen:",
+    "it": "Ricerche:"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "SIMAP search failed. Please try again.",
+    "msgid_plural": "",
+    "fr": "La recherche SIMAP a échoué. Veuillez réessayer.",
+    "de": "Die SIMAP-Suche ist fehlgeschlagen. Bitte erneut versuchen.",
+    "it": "La ricerca SIMAP non è riuscita. Riprovare."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "No usable keyword: enter a town or the name of the building.",
+    "msgid_plural": "",
+    "fr": "Aucun mot utilisable : saisissez une commune ou le nom de l'ouvrage.",
+    "de": "Kein brauchbares Suchwort: Bitte einen Ort oder den Namen des Gebäudes eingeben.",
+    "it": "Nessuna parola utilizzabile: inserire un comune o il nome dell'edificio."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
     "msgid": "%1$s vs %2$s in %3$d",
     "msgid_plural": "",
     "fr": "%1$s par rapport à %2$s en %3$d",
