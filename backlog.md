@@ -95,3 +95,9 @@ Rien n'est construit. Points connus :
 **Idées (22 décembre 2026)**, après la séparation du droit « See projects and offers » (`view_projects`) et des droits d'achat. Rien n'est construit.
 - « See own purchase orders » (`read_orders`) n'ouvre toujours pas la page des achats, qui demande « See all purchase orders ». Pour qu'un acheteur n'y voie que ses commandes, il faut d'abord retirer ce droit aux clients et ingénieurs, qui l'ont reçu quand il servait aux projets.
 - Contrôler le projet dans toutes les actions AJAX qui ne reçoivent qu'un numéro d'article ou de document (aujourd'hui : fiche, modification, enregistrement et ligne d'article).
+
+## Menus d'administration ISPAG : suites possibles
+
+**Idées (22 décembre 2026)**, après le regroupement des pages dans « ISPAG CRM » et « ISPAG Settings » (classe `ISPAG_Admin_Groups`). Rien n'est construit.
+- Aligner les titres des pages sur les onglets : plusieurs sont encore en anglais ou en français fixe (« Price list check », « ISPAG Suivi de crise »).
+- Découper la page « Général » de ISPAG Settings (entreprise, commandes, prix, e-mails, IA) en onglets : tout est sur une seule longue page.

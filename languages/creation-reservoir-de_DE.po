@@ -21,25 +21,125 @@ msgstr "Eingeschränkter Zugriff"
 msgid "You do not have the necessary rights to view this page."
 msgstr "Sie haben nicht die erforderlichen Rechte, um diese Seite anzuzeigen."
 
-#: classes/class-ispag-admin-groups.php:31
-msgid "Purchases & invoicing"
-msgstr "Einkauf und Fakturierung"
+#: classes/class-ispag-admin-groups.php:44
+msgid "Requests & tenders"
+msgstr "Anfragen und Ausschreibungen"
 
-#: classes/class-ispag-admin-groups.php:32
+#: classes/class-ispag-admin-groups.php:45
+msgid "Sales follow-up"
+msgstr "Verkaufsnachverfolgung"
+
+#: classes/class-ispag-admin-groups.php:46
+msgid "Workflows"
+msgstr "Workflows"
+
+#: classes/class-ispag-admin-groups.php:47
+msgid "Automatic briefings"
+msgstr "Automatische Berichte"
+
+#: classes/class-ispag-admin-groups.php:48
+msgid "Integrations"
+msgstr "Externe Anbindungen"
+
+#: classes/class-ispag-admin-groups.php:49
+msgid "Imports & clean-up"
+msgstr "Importe und Bereinigung"
+
+#: classes/class-ispag-admin-groups.php:52
+msgid "Projects & offers"
+msgstr "Projekte und Angebote"
+
+#: classes/class-ispag-admin-groups.php:53
+msgid "Purchases, stock & invoicing"
+msgstr "Einkauf, Lager und Fakturierung"
+
+#: classes/class-ispag-admin-groups.php:54
+msgid "Articles & prices"
+msgstr "Artikel und Preise"
+
+#: classes/class-ispag-admin-groups.php:55
 msgid "Tanks & simulator"
 msgstr "Behälter und Simulator"
 
-#: classes/class-ispag-admin-groups.php:33
-msgid "CRM settings"
-msgstr "CRM-Einstellungen"
+#: classes/class-ispag-admin-groups.php:56
+msgid "System"
+msgstr "System"
 
-#: classes/class-ispag-admin-groups.php:34
-msgid "AI"
-msgstr "KI"
+#: classes/class-ispag-admin-groups.php:65
+msgid "Rights"
+msgstr "Rechte"
 
-#: classes/class-ispag-admin-groups.php:35
-msgid "Imports & tools"
-msgstr "Importe und Werkzeuge"
+#: classes/class-ispag-admin-groups.php:66
+msgid "Reference tables"
+msgstr "Referenztabellen"
+
+#: classes/class-ispag-admin-groups.php:67
+msgid "Stock locations"
+msgstr "Lagerorte"
+
+#: classes/class-ispag-admin-groups.php:68
+msgid "Stock costs"
+msgstr "Lagerkosten"
+
+#: classes/class-ispag-admin-groups.php:69
+msgid "Query log"
+msgstr "Abfrageprotokoll"
+
+#: classes/class-ispag-admin-groups.php:70
+msgid "Updates"
+msgstr "Aktualisierungen"
+
+#: classes/class-ispag-admin-groups.php:71
+msgid "Site pages"
+msgstr "Seiten der Website"
+
+#: classes/class-ispag-admin-groups.php:72
+msgid "Crisis tracking"
+msgstr "Krisenverfolgung"
+
+#: classes/class-ispag-admin-groups.php:73
+msgid "My day"
+msgstr "Mein Tag"
+
+#: classes/class-ispag-admin-groups.php:74
+msgid "My week"
+msgstr "Meine Woche"
+
+#: classes/class-ispag-admin-groups.php:75
+msgid "Monday point"
+msgstr "Montagsbericht"
+
+#: classes/class-ispag-admin-groups.php:76
+msgid "iPhone calendar"
+msgstr "iPhone-Kalender"
+
+#: classes/class-ispag-admin-groups.php:77
+msgid "Sequences"
+msgstr "Sequenzen"
+
+#: classes/class-ispag-admin-groups.php:78
+msgid "Commercial register"
+msgstr "Handelsregister"
+
+#: classes/class-ispag-admin-groups.php:79
+msgid "Import companies"
+msgstr "Firmenimport"
+
+#: classes/class-ispag-admin-groups.php:80
+msgid "Import deals"
+msgstr "Deal-Import"
+
+#: classes/class-ispag-admin-groups.php:81
+msgid "Import articles"
+msgstr "Artikelimport"
+
+#: classes/class-ispag-admin-groups.php:82
+msgid "Import sales prices"
+msgstr "Import der Verkaufspreise"
+
+#: classes/class-ispag-admin-groups.php:83
+msgid "Import purchase prices"
+msgstr "Import der Einkaufspreise"
 
 #: classes/class-ispag-ai-prompts.php:102
 msgid "Answer language (Mistral agents, documents)"
@@ -2712,8 +2812,8 @@ msgid "Key figures"
 msgstr "Kennzahlen"
 
 #: classes/class-ispag-guided-tour.php:470
-msgid "Last contact, next task and open deals. The red alert \"No contact for over N days\" depends on the priority and role of the contact; the delays are set in ISPAG Settings → CRM follow-up."
-msgstr "Letzter Kontakt, nächste Aufgabe und offene Deals. Die rote Warnung «Seit über N Tagen kein Kontakt» hängt von Priorität und Rolle des Kontakts ab; die Fristen werden unter ISPAG Settings → CRM-Nachfassen eingestellt."
+msgid "Last contact, next task and open deals. The red alert \"No contact for over N days\" depends on the priority and role of the contact; the delays are set in ISPAG CRM → Sales follow-up."
+msgstr "Letzter Kontakt, nächste Aufgabe und offene Deals. Die rote Warnung «Seit über N Tagen kein Kontakt» hängt von Priorität und Rolle des Kontakts ab; die Fristen werden unter ISPAG CRM → Verkaufsnachverfolgung."
 
 #: classes/class-ispag-guided-tour.php:471
 msgid "Information"
