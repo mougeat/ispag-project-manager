@@ -57139,5 +57139,293 @@
     "fr": "Aucun mot utilisable : saisissez une commune ou le nom de l'ouvrage.",
     "de": "Kein brauchbares Suchwort: Bitte einen Ort oder den Namen des Gebäudes eingeben.",
     "it": "Nessuna parola utilizzabile: inserire un comune o il nome dell'edificio."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "%1$s vs %2$s in %3$d",
+    "msgid_plural": "",
+    "fr": "%1$s par rapport à %2$s en %3$d",
+    "de": "%1$s gegenüber %2$s im Jahr %3$d",
+    "it": "%1$s rispetto a %2$s nel %3$d"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "%d %% turned into orders",
+    "msgid_plural": "",
+    "fr": "%d %% transformées en commandes",
+    "de": "%d %% in Aufträge umgewandelt",
+    "it": "%d %% trasformate in ordini"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "%d order",
+    "msgid_plural": "%d orders",
+    "fr": [
+      "%d commande",
+      "%d commandes"
+    ],
+    "de": [
+      "%d Auftrag",
+      "%d Aufträge"
+    ],
+    "it": [
+      "%d ordine",
+      "%d ordini"
+    ]
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Account",
+    "msgid_plural": "",
+    "fr": "Compte",
+    "de": "Konto",
+    "it": "Conto"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "As a contact",
+    "msgid_plural": "",
+    "fr": "En tant que contact",
+    "de": "Als Kontakt",
+    "it": "Come contatto"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Ask the award date of %1$d offer above %2$s",
+    "msgid_plural": "Ask the award date of %1$d offers above %2$s",
+    "fr": [
+      "Demander la date d'adjudication de %1$d offre au-dessus de %2$s",
+      "Demander la date d'adjudication de %1$d offres au-dessus de %2$s"
+    ],
+    "de": [
+      "Vergabedatum für %1$d Angebot über %2$s erfragen",
+      "Vergabedatum für %1$d Angebote über %2$s erfragen"
+    ],
+    "it": [
+      "Chiedere la data di aggiudicazione di %1$d offerta sopra %2$s",
+      "Chiedere la data di aggiudicazione di %1$d offerte sopra %2$s"
+    ]
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Call before the award on %s",
+    "msgid_plural": "",
+    "fr": "Appeler avant l'adjudication du %s",
+    "de": "Vor der Vergabe am %s anrufen",
+    "it": "Chiamare prima dell'aggiudicazione del %s"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Due %s",
+    "msgid_plural": "",
+    "fr": "Échéance : %s",
+    "de": "Fällig: %s",
+    "it": "Scadenza: %s"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Follow-up delay: %d days",
+    "msgid_plural": "",
+    "fr": "Délai de relance : %d jours",
+    "de": "Nachfassfrist: %d Tage",
+    "it": "Termine di sollecito: %d giorni"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Largest: %s",
+    "msgid_plural": "",
+    "fr": "La plus grosse : %s",
+    "de": "Größtes: %s",
+    "it": "La più grande: %s"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Last offer",
+    "msgid_plural": "",
+    "fr": "Dernière offre",
+    "de": "Letztes Angebot",
+    "it": "Ultima offerta"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Last order",
+    "msgid_plural": "",
+    "fr": "Dernière commande",
+    "de": "Letzter Auftrag",
+    "it": "Ultimo ordine"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Next task: %s",
+    "msgid_plural": "",
+    "fr": "Prochaine tâche : %s",
+    "de": "Nächste Aufgabe: %s",
+    "it": "Prossima attività: %s"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "No company linked to this contact.",
+    "msgid_plural": "",
+    "fr": "Aucune entreprise liée à ce contact.",
+    "de": "Diesem Kontakt ist kein Unternehmen zugeordnet.",
+    "it": "Nessuna azienda collegata a questo contatto."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "No contact linked to an offer or an order yet.",
+    "msgid_plural": "",
+    "fr": "Aucun contact lié à une offre ou une commande pour l'instant.",
+    "de": "Noch kein Kontakt mit einem Angebot oder Auftrag verknüpft.",
+    "it": "Ancora nessun contatto collegato a un'offerta o un ordine."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Nothing in %d",
+    "msgid_plural": "",
+    "fr": "Rien en %d",
+    "de": "Nichts im Jahr %d",
+    "it": "Niente nel %d"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Offer of %s",
+    "msgid_plural": "",
+    "fr": "Offre de %s",
+    "de": "Angebot über %s",
+    "it": "Offerta di %s"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Offers %d (this contact)",
+    "msgid_plural": "",
+    "fr": "Offres %d (ce contact)",
+    "de": "Angebote %d (dieser Kontakt)",
+    "it": "Offerte %d (questo contatto)"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Open the largest",
+    "msgid_plural": "",
+    "fr": "Ouvrir la plus grosse",
+    "de": "Größtes öffnen",
+    "it": "Apri la più grande"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Orders %d (this contact)",
+    "msgid_plural": "",
+    "fr": "Commandes %d (ce contact)",
+    "de": "Aufträge %d (dieser Kontakt)",
+    "it": "Ordini %d (questo contatto)"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Orders %d",
+    "msgid_plural": "",
+    "fr": "Commandes %d",
+    "de": "Aufträge %d",
+    "it": "Ordini %d"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Orders since the start",
+    "msgid_plural": "",
+    "fr": "Commandes depuis le début",
+    "de": "Aufträge seit Beginn",
+    "it": "Ordini dall'inizio"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Overdue task: %s",
+    "msgid_plural": "",
+    "fr": "Tâche en retard : %s",
+    "de": "Überfällige Aufgabe: %s",
+    "it": "Attività in ritardo: %s"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Plan a visit or a call: never contacted",
+    "msgid_plural": "",
+    "fr": "Planifier une visite ou un appel : jamais contacté",
+    "de": "Besuch oder Anruf planen: nie kontaktiert",
+    "it": "Pianificare una visita o una chiamata: mai contattato"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Plan a visit or a call: no contact for %d days",
+    "msgid_plural": "",
+    "fr": "Planifier une visite ou un appel : aucun contact depuis %d jours",
+    "de": "Besuch oder Anruf planen: seit %d Tagen kein Kontakt",
+    "it": "Pianificare una visita o una chiamata: nessun contatto da %d giorni"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Potential (open offers)",
+    "msgid_plural": "",
+    "fr": "Potentiel (offres en cours)",
+    "de": "Potenzial (offene Angebote)",
+    "it": "Potenziale (offerte in corso)"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Revenue invoiced %d",
+    "msgid_plural": "",
+    "fr": "CA facturé %d",
+    "de": "Fakturierter Umsatz %d",
+    "it": "Fatturato %d"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "See the activities",
+    "msgid_plural": "",
+    "fr": "Voir les activités",
+    "de": "Aktivitäten anzeigen",
+    "it": "Vedi le attività"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "this contact: %d %%",
+    "msgid_plural": "",
+    "fr": "ce contact : %d %%",
+    "de": "dieser Kontakt: %d %%",
+    "it": "questo contatto: %d %%"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "weighted %s",
+    "msgid_plural": "",
+    "fr": "pondéré %s",
+    "de": "gewichtet %s",
+    "it": "ponderato %s"
   }
 ]
