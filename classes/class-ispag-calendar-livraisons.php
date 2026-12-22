@@ -36,7 +36,7 @@ class ISPAG_Calendar_Livraisons {
     /*  Shortcode : coque de la page (le contenu du mois est chargé/AJAX)   */
     /* ------------------------------------------------------------------ */
     public function shortcode_calendar($atts) {
-        if ( ! current_user_can( 'read_orders' ) ) {
+        if ( ! current_user_can( 'view_projects' ) ) {
             return '<div class="ispag-alert ispag-alert-danger">
                         <i class="dashicons dashicons-lock"></i> 
                         <strong>' . esc_html__( 'Restricted access', 'ispag-crm' ) . ' :</strong> ' . 

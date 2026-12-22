@@ -9,11 +9,15 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Domain: creation-reservoir\n"
 
-#: classes/class-ispag-access-guard.php:119
+#: classes/class-ispag-access-guard.php:142
+msgid "You can only open the projects you created or are assigned to."
+msgstr "Vous ne pouvez ouvrir que les projets que vous avez créés ou auxquels vous êtes associé."
+
+#: classes/class-ispag-access-guard.php:143
 msgid "Restricted access"
 msgstr "Accès restreint"
 
-#: classes/class-ispag-access-guard.php:127
+#: classes/class-ispag-access-guard.php:151
 msgid "You do not have the necessary rights to view this page."
 msgstr "Vous n'avez pas les droits nécessaires pour voir cette page."
 
@@ -769,7 +773,7 @@ msgstr "Liste"
 msgid "Rechercher un projet…"
 msgstr "Rechercher un projet…"
 
-#: classes/class-ispag-capabilities.php:78
+#: classes/class-ispag-capabilities.php:79
 msgid "Project manager"
 msgstr "Chef de projet"
 

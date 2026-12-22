@@ -54,14 +54,38 @@ class ISPAG_Access_Guard {
         if ($action !== '' && isset($map[$action]) && !current_user_can($map[$action])) {
             wp_send_json_error(['message' => __('You do not have the necessary rights for this action.', 'creation-reservoir')], 403);
         }
-        // Membre ISPAG : seulement les actions sur ses propres projets (le projet est identifié par deal_id / hubspot_deal_id)
+        // Compte limité à ses projets : seulement les actions sur ceux-ci (le projet est identifié par deal_id / hubspot_deal_id)
         if (ISPAG_Capabilities::is_own_projects_only()) {
             foreach (['deal_id', 'hubspot_deal_id'] as $key) {
-                if (!empty($_REQUEST[$key]) && is_numeric($_REQUEST[$key]) && !ISPAG_Capabilities::can_access_project((int) $_REQUEST[$key])) {
+                if (!empty($_REQUEST[$key]) && is_scalar($_REQUEST[$key]) && !ISPAG_Capabilities::can_access_project((int) $_REQUEST[$key])) {
                     wp_send_json_error(['message' => __('You do not have the necessary rights for this action.', 'creation-reservoir')], 403);
                 }
             }
+            if (self::is_foreign_article_request($action)) {
+                wp_send_json_error(['message' => __('You do not have the necessary rights for this action.', 'creation-reservoir')], 403);
+            }
         }
+    }
+
+    /** Fiche, modification ou ligne d'un article (identifié par article_id seul) qui appartient au projet de quelqu'un d'autre. */
+    private static function is_foreign_article_request($action) {
+        $id = isset($_REQUEST['article_id']) && is_scalar($_REQUEST['article_id']) ? (int) $_REQUEST['article_id'] : 0;
+        if (!$id) return false;
+        switch ($action) {
+            case 'ispag_load_article_modal':
+            case 'ispag_load_article_edit_modal':
+                $is_project_article = ($_REQUEST['source'] ?? 'project') !== 'purchase';
+                break;
+            case 'ispag_reload_article_row':
+                $is_project_article = ($_REQUEST['is_purchase'] ?? '') !== 'true';
+                break;
+            case 'ispag_save_article':
+                $is_project_article = !empty($_REQUEST['deal_id']);
+                break;
+            default:
+                return false;
+        }
+        return $is_project_article && !ISPAG_Capabilities::can_access_project_article($id);
     }
 
     /** Droit exigé par modèle de page ISPAG (le visiteur doit être connecté ET avoir ce droit). */

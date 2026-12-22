@@ -57427,5 +57427,14 @@
     "fr": "pondéré %s",
     "de": "gewichtet %s",
     "it": "ponderato %s"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "You can only open the projects you created or are assigned to.",
+    "msgid_plural": "",
+    "fr": "Vous ne pouvez ouvrir que les projets que vous avez créés ou auxquels vous êtes associé.",
+    "de": "Sie können nur Projekte öffnen, die Sie erstellt haben oder denen Sie zugeordnet sind.",
+    "it": "Può aprire solo i progetti che ha creato o a cui è associato."
   }
 ]
