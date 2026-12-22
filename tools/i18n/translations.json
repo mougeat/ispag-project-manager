@@ -56650,9 +56650,9 @@
     "msgctxt": "",
     "msgid": "The job is awarded but nobody is in contact with us: ask %s for the name and phone number of the project manager at the installer who won.",
     "msgid_plural": "",
-    "fr": "Le marché est adjugé mais personne n'est en contact avec nous : demandez à %s le nom et le téléphone du chef de projet de l'installateur retenu.",
+    "fr": "Le marché est adjugé mais personne n'est en contact avec nous : contactez %s pour obtenir le nom et le téléphone du chef de projet de l'installateur retenu.",
     "de": "Der Auftrag ist vergeben, aber niemand ist mit uns in Kontakt: fragen Sie %s nach Name und Telefonnummer des Projektleiters beim beauftragten Installateur.",
-    "it": "L'appalto è aggiudicato ma nessuno è in contatto con noi: chiedete a %s il nome e il telefono del capo progetto dell'installatore scelto."
+    "it": "L'appalto è aggiudicato ma nessuno è in contatto con noi: contattate %s per ottenere il nome e il telefono del capo progetto dell'installatore scelto."
   },
   {
     "domain": "ispag-crm",
@@ -56722,9 +56722,9 @@
     "msgctxt": "",
     "msgid": "Award expected on %1$s. Plan a call to %2$s around %3$s to confirm we are still in the running.",
     "msgid_plural": "",
-    "fr": "Adjudication prévue le %1$s. Planifiez un appel à %2$s vers le %3$s pour confirmer que nous sommes toujours en lice.",
-    "de": "Vergabe am %1$s erwartet. Planen Sie um den %3$s einen Anruf bei %2$s, um zu bestätigen, dass wir noch im Rennen sind.",
-    "it": "Aggiudicazione prevista il %1$s. Pianificate una chiamata a %2$s verso il %3$s per confermare che siamo ancora in gara."
+    "fr": "Adjudication prévue le %1$s. Prévoyez d'appeler %2$s vers le %3$s pour confirmer que nous sommes toujours en lice.",
+    "de": "Vergabe am %1$s erwartet. Planen Sie, %2$s um den %3$s anzurufen, um zu bestätigen, dass wir noch im Rennen sind.",
+    "it": "Aggiudicazione prevista il %1$s. Pianificate di chiamare %2$s verso il %3$s per confermare che siamo ancora in gara."
   },
   {
     "domain": "ispag-crm",
@@ -56740,9 +56740,9 @@
     "msgctxt": "",
     "msgid": "No award date yet: ask %s when the job will be awarded, then enter it in the Qualification card (or tick « Date unknown »).",
     "msgid_plural": "",
-    "fr": "Pas encore de date d'adjudication : demandez à %s quand le marché sera adjugé, puis saisissez-la dans la carte Qualification (ou cochez « Date inconnue »).",
+    "fr": "Pas encore de date d'adjudication : contactez %s pour savoir quand le marché sera adjugé, puis saisissez-la dans la carte Qualification (ou cochez « Date inconnue »).",
     "de": "Noch kein Vergabedatum: fragen Sie %s, wann vergeben wird, und tragen Sie es in der Karte Qualifizierung ein (oder kreuzen Sie « Datum unbekannt » an).",
-    "it": "Ancora nessuna data di aggiudicazione: chiedete a %s quando sarà aggiudicato l'appalto, poi inseritela nella scheda Qualifica (o spuntate « Data sconosciuta »)."
+    "it": "Ancora nessuna data di aggiudicazione: contattate %s per sapere quando sarà aggiudicato l'appalto, poi inseritela nella scheda Qualifica (o spuntate « Data sconosciuta »)."
   },
   {
     "domain": "ispag-crm",
@@ -57013,5 +57013,68 @@
     "fr": "Compléter",
     "de": "Ergänzen",
     "it": "Completare"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Ask %s for the award date",
+    "msgid_plural": "",
+    "fr": "Demander la date d'adjudication à %s",
+    "de": "Vergabedatum bei %s erfragen",
+    "it": "Chiedere la data di aggiudicazione a %s"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Ask the estimator for the award date",
+    "msgid_plural": "",
+    "fr": "Demander la date d'adjudication au chiffreur",
+    "de": "Vergabedatum beim Kalkulator erfragen",
+    "it": "Chiedere la data di aggiudicazione al preventivista"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Enter the date",
+    "msgid_plural": "",
+    "fr": "Saisir la date",
+    "de": "Datum eingeben",
+    "it": "Inserire la data"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Customer budget",
+    "msgid_plural": "",
+    "fr": "Budget du client",
+    "de": "Budget des Kunden",
+    "it": "Budget del cliente"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "File",
+    "msgid_plural": "",
+    "fr": "Dossier",
+    "de": "Dossier",
+    "it": "Pratica"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "none",
+    "msgid_plural": "",
+    "fr": "aucun",
+    "de": "keines",
+    "it": "nessuno"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "More details",
+    "msgid_plural": "",
+    "fr": "Plus de détails",
+    "de": "Weitere Details",
+    "it": "Altri dettagli"
   }
 ]
