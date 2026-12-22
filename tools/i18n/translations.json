@@ -24878,11 +24878,11 @@
   {
     "domain": "creation-reservoir",
     "msgctxt": "",
-    "msgid": "Last contact, next task and open deals. The red alert \"No contact for over N days\" depends on the priority and role of the contact; the delays are set in ISPAG Settings → CRM follow-up.",
+    "msgid": "Last contact, next task and open deals. The red alert \"No contact for over N days\" depends on the priority and role of the contact; the delays are set in ISPAG CRM → Sales follow-up.",
     "msgid_plural": "",
-    "fr": "Dernier contact, prochaine tâche et deals ouverts. L'alerte rouge « Aucun contact depuis plus de N jours » dépend de la priorité et du rôle du contact ; les délais se règlent dans ISPAG Settings → Relances CRM.",
-    "de": "Letzter Kontakt, nächste Aufgabe und offene Deals. Die rote Warnung «Seit über N Tagen kein Kontakt» hängt von Priorität und Rolle des Kontakts ab; die Fristen werden unter ISPAG Settings → CRM-Nachfassen eingestellt.",
-    "it": "Ultimo contatto, prossima attività e trattative aperte. L'avviso rosso «Nessun contatto da oltre N giorni» dipende dalla priorità e dal ruolo del contatto; i termini si impostano in Impostazioni ISPAG → Solleciti CRM."
+    "fr": "Dernier contact, prochaine tâche et deals ouverts. L'alerte rouge « Aucun contact depuis plus de N jours » dépend de la priorité et du rôle du contact ; les délais se règlent dans ISPAG CRM → Suivi commercial.",
+    "de": "Letzter Kontakt, nächste Aufgabe und offene Deals. Die rote Warnung «Seit über N Tagen kein Kontakt» hängt von Priorität und Rolle des Kontakts ab; die Fristen werden unter ISPAG CRM → Verkaufsnachverfolgung.",
+    "it": "Ultimo contatto, prossima attività e trattative aperte. L'avviso rosso «Nessun contatto da oltre N giorni» dipende dalla priorità e dal ruolo del contatto; i termini si impostano in ISPAG CRM → Seguito commerciale."
   },
   {
     "domain": "creation-reservoir",
@@ -57436,5 +57436,266 @@
     "fr": "Vous ne pouvez ouvrir que les projets que vous avez créés ou auxquels vous êtes associé.",
     "de": "Sie können nur Projekte öffnen, die Sie erstellt haben oder denen Sie zugeordnet sind.",
     "it": "Può aprire solo i progetti che ha creato o a cui è associato."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Requests & tenders",
+    "msgid_plural": "",
+    "fr": "Demandes et appels d'offres",
+    "de": "Anfragen und Ausschreibungen",
+    "it": "Richieste e gare d'appalto"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Sales follow-up",
+    "msgid_plural": "",
+    "fr": "Suivi commercial",
+    "de": "Verkaufsnachverfolgung",
+    "it": "Seguito commerciale"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Workflows",
+    "msgid_plural": "",
+    "fr": "Workflows",
+    "de": "Workflows",
+    "it": "Workflow"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Automatic briefings",
+    "msgid_plural": "",
+    "fr": "Points automatiques",
+    "de": "Automatische Berichte",
+    "it": "Riepiloghi automatici"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Integrations",
+    "msgid_plural": "",
+    "fr": "Connexions externes",
+    "de": "Externe Anbindungen",
+    "it": "Connessioni esterne"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Imports & clean-up",
+    "msgid_plural": "",
+    "fr": "Imports et nettoyage",
+    "de": "Importe und Bereinigung",
+    "it": "Importazioni e pulizia"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Projects & offers",
+    "msgid_plural": "",
+    "fr": "Projets et offres",
+    "de": "Projekte und Angebote",
+    "it": "Progetti e offerte"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Purchases, stock & invoicing",
+    "msgid_plural": "",
+    "fr": "Achats, stock et facturation",
+    "de": "Einkauf, Lager und Fakturierung",
+    "it": "Acquisti, magazzino e fatturazione"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Articles & prices",
+    "msgid_plural": "",
+    "fr": "Articles et prix",
+    "de": "Artikel und Preise",
+    "it": "Articoli e prezzi"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "System",
+    "msgid_plural": "",
+    "fr": "Système",
+    "de": "System",
+    "it": "Sistema"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Rights",
+    "msgid_plural": "",
+    "fr": "Droits",
+    "de": "Rechte",
+    "it": "Diritti"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Reference tables",
+    "msgid_plural": "",
+    "fr": "Tables de référence",
+    "de": "Referenztabellen",
+    "it": "Tabelle di riferimento"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Stock locations",
+    "msgid_plural": "",
+    "fr": "Emplacements de stock",
+    "de": "Lagerorte",
+    "it": "Ubicazioni di magazzino"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Stock costs",
+    "msgid_plural": "",
+    "fr": "Coûts du stock",
+    "de": "Lagerkosten",
+    "it": "Costi di magazzino"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Query log",
+    "msgid_plural": "",
+    "fr": "Journal des requêtes",
+    "de": "Abfrageprotokoll",
+    "it": "Registro delle query"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Updates",
+    "msgid_plural": "",
+    "fr": "Mises à jour",
+    "de": "Aktualisierungen",
+    "it": "Aggiornamenti"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Site pages",
+    "msgid_plural": "",
+    "fr": "Pages du site",
+    "de": "Seiten der Website",
+    "it": "Pagine del sito"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Crisis tracking",
+    "msgid_plural": "",
+    "fr": "Suivi de crise",
+    "de": "Krisenverfolgung",
+    "it": "Monitoraggio della crisi"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "My day",
+    "msgid_plural": "",
+    "fr": "Ma journée",
+    "de": "Mein Tag",
+    "it": "La mia giornata"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "My week",
+    "msgid_plural": "",
+    "fr": "Ma semaine",
+    "de": "Meine Woche",
+    "it": "La mia settimana"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Monday point",
+    "msgid_plural": "",
+    "fr": "Point du lundi",
+    "de": "Montagsbericht",
+    "it": "Punto del lunedì"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "iPhone calendar",
+    "msgid_plural": "",
+    "fr": "Agenda iPhone",
+    "de": "iPhone-Kalender",
+    "it": "Calendario iPhone"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Sequences",
+    "msgid_plural": "",
+    "fr": "Séquences",
+    "de": "Sequenzen",
+    "it": "Sequenze"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Commercial register",
+    "msgid_plural": "",
+    "fr": "Registre du commerce",
+    "de": "Handelsregister",
+    "it": "Registro di commercio"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Import companies",
+    "msgid_plural": "",
+    "fr": "Import des entreprises",
+    "de": "Firmenimport",
+    "it": "Importazione delle aziende"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Import deals",
+    "msgid_plural": "",
+    "fr": "Import des deals",
+    "de": "Deal-Import",
+    "it": "Importazione dei deal"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Import articles",
+    "msgid_plural": "",
+    "fr": "Import des articles",
+    "de": "Artikelimport",
+    "it": "Importazione degli articoli"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Import sales prices",
+    "msgid_plural": "",
+    "fr": "Import des prix de vente",
+    "de": "Import der Verkaufspreise",
+    "it": "Importazione dei prezzi di vendita"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Import purchase prices",
+    "msgid_plural": "",
+    "fr": "Import des prix d'achat",
+    "de": "Import der Einkaufspreise",
+    "it": "Importazione dei prezzi d'acquisto"
   }
 ]

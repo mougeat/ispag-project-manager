@@ -147,7 +147,7 @@ class ISPAG_Settings {
     }
 
     public static function menu() {
-        add_menu_page('ISPAG Settings', 'ISPAG Settings', 'manage_options', self::PAGE, [self::class, 'render'], 'dashicons-admin-generic', 58);
+        add_menu_page('ISPAG Settings', 'ISPAG Settings', 'manage_options', self::PAGE, [self::class, 'render'], 'dashicons-admin-generic', 8);   // à la suite d'ISPAG CRM (6) et ISPAG stats (7)
     }
 
     public static function url() {

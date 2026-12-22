@@ -467,7 +467,7 @@ class ISPAG_Guided_Tour {
                     ['sel' => '.ispag-quick-actions', 'title' => __('Quick actions', 'creation-reservoir'),
                      'text' => __('Write a note, call, send an e-mail, create a task or schedule a meeting with this contact. Other actions (WhatsApp, SMS, LinkedIn…) are in the "More" menu, which also receives the buttons that do not fit the width.', 'creation-reservoir')],
                     ['sel' => '.ispag-entity-summary', 'title' => __('Key figures', 'creation-reservoir'),
-                     'text' => __('Last contact, next task and open deals. The red alert "No contact for over N days" depends on the priority and role of the contact; the delays are set in ISPAG Settings → CRM follow-up.', 'creation-reservoir')],
+                     'text' => __('Last contact, next task and open deals. The red alert "No contact for over N days" depends on the priority and role of the contact; the delays are set in ISPAG CRM → Sales follow-up.', 'creation-reservoir')],
                     ['sel' => '.ispag-info-section, .ispag-contact-info-top', 'title' => __('Information', 'creation-reservoir'),
                      'text' => __('Click a field with a pencil to edit it: phone, e-mail, role, language…', 'creation-reservoir')],
                     ['sel' => '.ispag-nav-tabs', 'title' => __('History', 'creation-reservoir'),
