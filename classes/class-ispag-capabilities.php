@@ -14,7 +14,7 @@ defined('ABSPATH') || exit;
  */
 class ISPAG_Capabilities {
 
-    const REGISTRY_VERSION = 12;
+    const REGISTRY_VERSION = 13;
     const OPT_MEMBER_SYNC  = 'ispag_member_rights_synced';
     const OPT_VERSION      = 'ispag_caps_registry_version';
     const PAGE             = 'ispag-rights';
@@ -24,9 +24,10 @@ class ISPAG_Capabilities {
         return [
             'manage_order'                              => ['Manage projects and orders', 'Project Manager', 'Create and edit projects, articles and prices; access to project actions.', 1],
             'display_sales_prices'                      => ['See sales prices', 'Project Manager', 'Display sales prices, totals and margins.', 1],
+            'view_projects'                             => ['See projects and offers', 'Project Manager', 'Open the project and offer lists and the project page, limited to the user\'s own projects without the right below. Accounts that had “See own purchase orders” receive it when it is added.', 13, [], 'read_orders'],
             'real_all_orders'                           => ['See all projects', 'Project Manager', 'Project and offer lists show every project, not only the user\'s own.', 1],
             'navigate_new_project_details_presentation' => ['New project view', 'Project Manager', 'Use the 3-column project details view and its links.', 1],
-            'read_orders'                               => ['See own purchase orders', 'Purchasing', 'Purchase list limited to the orders assigned to the user.', 1],
+            'read_orders'                               => ['See own purchase orders', 'Purchasing', 'Purchases only: purchase orders assigned to the user. No longer opens projects and offers (see “See projects and offers”).', 1],
             'view_supplier_order'                        => ['See all purchase orders', 'Purchasing', 'Access to the purchase list and to purchase order details.', 1],
             'edit_supplier_order'                        => ['Edit purchase orders', 'Purchasing', 'Edit purchase orders, generate and send supplier documents.', 1],
             'generate_tank'                              => ['Design tanks', 'Tank Builder', 'Create and modify tank designs and drawings.', 1],
@@ -208,11 +209,26 @@ class ISPAG_Capabilities {
                             $role->add_cap($cap);
                         }
                     }
+                    self::inherit_individual_right($def[5], $cap);
                 }
             }
+            // Le compte connecté a été chargé avant ces ajouts : on relit ses droits pour qu'il ne soit pas refusé sur cette requête
+            $current = wp_get_current_user();
+            if ($current && $current->ID) $current->get_role_caps();
         }
         self::sync_member_role();
         update_option(self::OPT_VERSION, self::REGISTRY_VERSION);
+    }
+
+    /** Même reprise pour les droits donnés à une personne (fiche utilisateur), qui ne passent pas par un rôle. */
+    private static function inherit_individual_right($from, $to) {
+        global $wpdb;
+        $users = get_users([
+            'meta_query' => [['key' => $wpdb->get_blog_prefix() . 'capabilities', 'value' => '"' . $from . '"', 'compare' => 'LIKE']],
+        ]);
+        foreach ($users as $user) {
+            if (!empty($user->caps[$from]) && !isset($user->caps[$to])) $user->add_cap($to);
+        }
     }
 
     /**
@@ -232,15 +248,22 @@ class ISPAG_Capabilities {
         update_option(self::OPT_MEMBER_SYNC, 1);
     }
 
-    /** Compte limité à « ses » projets : un membre ISPAG sans le droit « voir tous les projets » (jamais un administrateur). */
+    /** Rôles de l'équipe ISPAG qui ouvrent tout projet par son adresse (depuis un achat, un mail…), même sans « voir tous les projets ». */
+    const STAFF_ROLES = ['vente_ispag', 'achat_ispag', 'ispag_commercial'];
+
+    /**
+     * Compte limité à « ses » projets : tout compte sans le droit « voir tous les projets », sauf l'administrateur et les rôles
+     * ISPAG ci-dessus. Le membre ISPAG reste limité, même s'il porte aussi un de ces rôles.
+     */
     public static function is_own_projects_only($user_id = 0) {
         $user_id = (int) ($user_id ?: get_current_user_id());
         $u = $user_id ? get_userdata($user_id) : null;
         if (!$u || user_can($u, 'manage_options') || user_can($u, 'real_all_orders')) return false;
-        return in_array('membre_ispag', (array) $u->roles, true);
+        $roles = (array) $u->roles;
+        return in_array('membre_ispag', $roles, true) || !array_intersect(self::STAFF_ROLES, $roles);
     }
 
-    /** Ce compte peut-il ouvrir ce projet / cette offre ? Les siens : créateur, chef de projet, ingénieur ou contact associé. */
+    /** Ce compte peut-il ouvrir ce projet / cette offre ? Les siens : créateur, chef de projet, ingénieur, contact associé ou abonné. */
     public static function can_access_project($deal_id, $user_id = 0) {
         $user_id = (int) ($user_id ?: get_current_user_id());
         if (!self::is_own_projects_only($user_id)) return true;
@@ -248,10 +271,21 @@ class ISPAG_Capabilities {
         $deal_id = (int) $deal_id;
         if (!$deal_id) return true;
         $table = $wpdb->prefix . 'achats_liste_commande';
-        $row = $wpdb->get_row($wpdb->prepare("SELECT created_by, project_manager, ingenieur_id, AssociatedContactIDs FROM $table WHERE hubspot_deal_id = %d LIMIT 1", $deal_id));
+        $row = $wpdb->get_row($wpdb->prepare("SELECT created_by, project_manager, ingenieur_id, AssociatedContactIDs, Abonne FROM $table WHERE hubspot_deal_id = %d LIMIT 1", $deal_id));
         if (!$row) return true; // projet inconnu : rien à protéger
         if ((int) $row->created_by === $user_id || (int) $row->project_manager === $user_id || (int) $row->ingenieur_id === $user_id) return true;
-        return in_array((string) $user_id, array_map('trim', explode(',', (string) $row->AssociatedContactIDs)), true);
+        // Contacts associés « 12,34 » et abonnés « ;12;34; »
+        $linked = preg_split('/[\s;,]+/', $row->AssociatedContactIDs . ';' . $row->Abonne, -1, PREG_SPLIT_NO_EMPTY);
+        return in_array((string) $user_id, $linked, true);
+    }
+
+    /** Même règle à partir d'un article de projet. */
+    public static function can_access_project_article($article_id, $user_id = 0) {
+        $user_id = (int) ($user_id ?: get_current_user_id());
+        if (!self::is_own_projects_only($user_id)) return true;
+        global $wpdb;
+        $deal_id = (int) $wpdb->get_var($wpdb->prepare("SELECT hubspot_deal_id FROM {$wpdb->prefix}achats_details_commande WHERE Id = %d", (int) $article_id));
+        return self::can_access_project($deal_id, $user_id);
     }
 
     // ── Page d'administration ────────────────────────────────────────────────

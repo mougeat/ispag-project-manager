@@ -16,7 +16,7 @@ if ( ! is_user_logged_in() ) {
     exit;
 }
 
-if ( ! current_user_can( 'read_orders' ) ) {
+if ( ! current_user_can( 'view_projects' ) ) {
     get_header();
     ?>
     <div id="primary" class="content-area">

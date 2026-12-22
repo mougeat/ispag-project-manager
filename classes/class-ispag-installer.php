@@ -21,7 +21,7 @@ class ISPAG_Installer {
     const OPTION     = 'ispag_project_manager_db_version';
 
     /** Droits utilisés par ce plugin (voir grant_default_caps()). */
-    const CAPS = ['manage_order', 'display_sales_prices', 'read_orders', 'real_all_orders', 'edit_supplier_order', 'generate_tank'];
+    const CAPS = ['manage_order', 'display_sales_prices', 'read_orders', 'view_projects', 'real_all_orders', 'edit_supplier_order', 'generate_tank'];
 
     public static function init() {
         add_action('plugins_loaded', [self::class, 'maybe_install'], 5);

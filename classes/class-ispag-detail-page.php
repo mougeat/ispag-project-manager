@@ -423,7 +423,7 @@ class ISPAG_Detail_Page
         $user_id = get_current_user_id();
         self::$logger->log_user_action('detail_page', 'render_start', [], $user_id);
 
-        if (!current_user_can('read_orders'))
+        if (!current_user_can('view_projects'))
         {
             self::$logger->log('detail_page', 'ERROR: User cannot read orders', $user_id);
             return '<div class="ispag-alert ispag-alert-danger">
@@ -1597,7 +1597,7 @@ function ispag_ajax_load_suivis()
 
     check_ajax_referer('ispag_nonce', 'nonce');
 
-    if (!current_user_can('read_orders'))
+    if (!current_user_can('view_projects'))
     {
         $logger->log('detail_page', 'ERROR: User cannot read orders', $user_id);
         wp_send_json_error(['message' => __('Restricted access', 'ispag-crm')]);

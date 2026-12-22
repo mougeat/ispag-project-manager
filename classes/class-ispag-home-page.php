@@ -157,7 +157,7 @@ class ISPAG_Home_Page {
                     <a class="ispag-home-btn" href="<?php echo esc_url(wp_login_url($url)); ?>"><?php echo esc_html($t['login']); ?></a>
                 <?php else: ?>
                     <h2><?php echo esc_html(sprintf($t['logged_t'], wp_get_current_user()->display_name)); ?></h2>
-                    <?php if (current_user_can('read_orders')): ?>
+                    <?php if (current_user_can('view_projects')): ?>
                         <p><?php echo esc_html($t['logged_d']); ?></p>
                         <a class="ispag-home-btn" href="<?php echo esc_url($url); ?>"><?php echo esc_html($t['projects']); ?></a>
                     <?php else: ?>

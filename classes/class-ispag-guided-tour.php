@@ -80,7 +80,7 @@ class ISPAG_Guided_Tour {
                      'text' => __('Click here to open the list of projects: follow their progress, open one to see its articles, documents and deliveries.', 'creation-reservoir')],
                     ['sel' => '.menu-icon-offre > a, .menu-icon-offre', 'title' => __('Offers', 'creation-reservoir'),
                      'text' => __('Offers and selections that are not yet orders. An offer is turned into a project once it is accepted.', 'creation-reservoir')],
-                    ['sel' => '.menu-icon-achat > a, .menu-icon-achat', 'title' => __('Purchases', 'creation-reservoir'), 'cap' => 'read_orders',
+                    ['sel' => '.menu-icon-achat > a, .menu-icon-achat', 'title' => __('Purchases', 'creation-reservoir'), 'cap' => 'view_supplier_order',
                      'text' => __('Purchase orders sent to suppliers, with their delivery dates and confirmations.', 'creation-reservoir')],
                     ['sel' => '.menu-icon-tache > a, .menu-icon-tache', 'title' => __('Tasks', 'creation-reservoir'),
                      'text' => __('Your tasks and reminders: what is late, what is due today and what comes next.', 'creation-reservoir')],
