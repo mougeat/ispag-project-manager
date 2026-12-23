@@ -46,7 +46,7 @@ class ISPAG_Admin_Groups {
             'workflows'    => [__('Workflows', 'creation-reservoir'), ['ispag-wf-builder', 'ispag-my-workflows', self::WORKFLOWS, 'ispag-sequences'], self::CRM],
             'briefings'    => [__('Automatic briefings', 'creation-reservoir'), ['ispag-daily-briefing', 'ispag-week-plan', 'ispag-weekly-point'], self::CRM],
             'connections'  => [__('Integrations', 'creation-reservoir'), ['ispag-whatsapp-settings', 'ispag-agenda-sync', 'ispag-carddav', 'ispag-brevo-orphans', 'ispag-mail-log-check'], self::CRM],
-            'crm-tools'    => [__('Imports & clean-up', 'creation-reservoir'), ['ispag_import_companies', 'ispag_import_projects', 'ispag-import-stage-map', 'ispag-uid-validation', 'ispag-contact-civility-fill', 'ispag-deal-contacts-cleanup', 'ispag-regen-display-names', 'ispag-media-dedup'], self::CRM],
+            'crm-tools'    => [__('Imports & clean-up', 'creation-reservoir'), ['ispag_import_projects', 'ispag-import-stage-map', 'ispag_import_companies', 'ispag-uid-validation', 'ispag-contact-civility-fill', 'ispag-deal-contacts-cleanup', 'ispag-regen-display-names', 'ispag-media-dedup'], self::CRM],
             // ISPAG Settings
             'general'      => [__('General', 'creation-reservoir'), ['ispag-settings', 'ispag-rights', 'ispag-reference-tables', 'ispag-ai', 'ispag-dashboard-settings'], self::SETTINGS],
             'projects'     => [__('Projects & offers', 'creation-reservoir'), ['ispag-plan-reminders', 'ispag-phase-mails', 'ispag-offer-pdf-settings', 'ispag-calendar-sync'], self::SETTINGS],
