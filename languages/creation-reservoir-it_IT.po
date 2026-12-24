@@ -3464,67 +3464,71 @@ msgstr "Progetto non trovato"
 msgid "The offer PDF is only available for offers."
 msgstr "Il PDF dell'offerta è disponibile solo per le offerte."
 
-#: classes/class-ispag-offer-request.php:115
+#: classes/class-ispag-offer-request.php:116
 msgid "Request sent on %s"
 msgstr "Richiesta inviata il %s"
 
-#: classes/class-ispag-offer-request.php:116
+#: classes/class-ispag-offer-request.php:117
 msgid "Request sent"
 msgstr "Richiesta inviata"
 
-#: classes/class-ispag-offer-request.php:124
+#: classes/class-ispag-offer-request.php:126
 msgid "Request an offer"
 msgstr "Richiedi un'offerta"
 
-#: classes/class-ispag-offer-request.php:124
+#: classes/class-ispag-offer-request.php:126
 msgid "Request an updated offer"
 msgstr "Richiedi un'offerta aggiornata"
 
-#: classes/class-ispag-offer-request.php:180
+#: classes/class-ispag-offer-request.php:157
+msgid "Your request will be handled when your ISPAG contact is back, on %s."
+msgstr "La vostra richiesta sarà trattata al rientro del vostro interlocutore ISPAG, il %s."
+
+#: classes/class-ispag-offer-request.php:195
 msgid "Invalid request."
 msgstr "Richiesta non valida."
 
-#: classes/class-ispag-offer-request.php:185
+#: classes/class-ispag-offer-request.php:200
 msgid "You are not allowed to request an offer here."
 msgstr "Non siete autorizzati a richiedere un'offerta qui."
 
-#: classes/class-ispag-offer-request.php:192
+#: classes/class-ispag-offer-request.php:207
 msgid "Your request was already sent on %s."
 msgstr "La vostra richiesta è già stata inviata il %s."
 
-#: classes/class-ispag-offer-request.php:198
+#: classes/class-ispag-offer-request.php:213
 msgid "The notification service is not available. Please try again later."
 msgstr "Il servizio di notifica non è disponibile. Riprovate più tardi."
 
-#: classes/class-ispag-offer-request.php:211
+#: classes/class-ispag-offer-request.php:226
 msgid "%1$s (%2$s) asks for an offer on \"%3$s\"."
 msgstr "%1$s (%2$s) richiede un'offerta per «%3$s»."
 
-#: classes/class-ispag-offer-request.php:211
+#: classes/class-ispag-offer-request.php:226
 msgid "%1$s (%2$s) asks for an updated offer on \"%3$s\"."
 msgstr "%1$s (%2$s) richiede un'offerta aggiornata per «%3$s»."
 
-#: classes/class-ispag-offer-request.php:218
+#: classes/class-ispag-offer-request.php:233
 msgid "Changes since the request of %s:"
 msgstr "Modifiche dalla richiesta del %s:"
 
-#: classes/class-ispag-offer-request.php:233
+#: classes/class-ispag-offer-request.php:248
 msgid "📩 Offer requested: %s"
 msgstr "📩 Offerta richiesta: %s"
 
-#: classes/class-ispag-offer-request.php:233
+#: classes/class-ispag-offer-request.php:248
 msgid "📩 Updated offer requested: %s"
 msgstr "📩 Offerta aggiornata richiesta: %s"
 
-#: classes/class-ispag-offer-request.php:258
+#: classes/class-ispag-offer-request.php:274
 msgid "Your offer request has been sent to %s."
 msgstr "La vostra richiesta di offerta è stata inoltrata a %s."
 
-#: classes/class-ispag-offer-request.php:259
+#: classes/class-ispag-offer-request.php:275
 msgid "Your offer request has been sent."
 msgstr "La vostra richiesta di offerta è stata inoltrata."
 
-#: classes/class-ispag-offer-request.php:95
+#: classes/class-ispag-offer-request.php:96
 msgid "Several items"
 msgstr "Diversi articoli"
 

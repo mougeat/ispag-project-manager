@@ -10,6 +10,7 @@ defined('ABSPATH') || exit;
  * - Destinataire : le ou les owners ISPAG actifs du contact du demandeur (CRM, table ispag_contacts_owners) ;
  *   à défaut la personne ISPAG qui suit l'offre, puis l'administrateur.
  * - Notification à l'owner sur les trois canaux (cloche, push appli, e-mail), imposés : ils ne dépendent pas de ses préférences.
+ * - Destinataire en vacances programmées : la date de retour est annoncée dans la fenêtre avant l'envoi et dans la confirmation.
  * - Le demandeur voit la confirmation à l'écran ; le bouton passe à « Request sent » et reste verrouillé.
  * - Dès que le demandeur ajoute, modifie ou supprime un article, le bouton propose une offre mise à jour : rien ne part tout seul,
  *   une seule demande au clic, avec la liste des articles changés, puis le bouton se verrouille à nouveau (validé par Cyril, 24.12.2026).
@@ -118,9 +119,10 @@ class ISPAG_Offer_Request {
         }
 
         return sprintf(
-            '<button type="button" id="ispag-request-offer" class="ispag-btn ispag-btn-secondary-outlined" data-deal-id="%d" data-update="%d"><span class="dashicons dashicons-email-alt"></span> %s</button>',
+            '<button type="button" id="ispag-request-offer" class="ispag-btn ispag-btn-secondary-outlined" data-deal-id="%d" data-update="%d" data-notice="%s"><span class="dashicons dashicons-email-alt"></span> %s</button>',
             (int) $deal_id,
             $update ? 1 : 0,
+            esc_attr(self::return_notice(self::recipient_ids($user_id, ISPAG_Project_Phase_Resolver::get_purchase($deal_id)), $deal_id)),
             $update ? esc_html__('Request an updated offer', 'creation-reservoir') : esc_html__('Request an offer', 'creation-reservoir')
         );
     }
@@ -140,6 +142,19 @@ class ISPAG_Offer_Request {
             'nonce'    => wp_create_nonce(self::NONCE),
             'max'      => self::MAX_MESSAGE_LENGTH,
         ]);
+    }
+
+    /**
+     * Phrase à montrer au demandeur quand tous les destinataires ont programmé des vacances (profil, droit à la déconnexion), '' sinon.
+     * Elle ne donne que la date de retour, pas le motif (demande de Cyril, 24.12.2026).
+     */
+    public static function return_notice($recipients, $deal_id = 0) {
+        if (!class_exists('ISPAG_Notifications_Manager') || !method_exists('ISPAG_Notifications_Manager', 'get_return_date')) return '';
+        // Les mêmes destinataires que l'envoi (l'administrateur en copie est retiré)
+        $recipients = ISPAG_Notifications_Manager::apply_recipient_rules($recipients, 'offer_requested', '', null, ['deal_id' => (int) $deal_id]);
+        $date = ISPAG_Notifications_Manager::get_return_date($recipients);
+        if ($date === '') return '';
+        return sprintf(__('Your request will be handled when your ISPAG contact is back, on %s.', 'creation-reservoir'), date_i18n(get_option('date_format'), strtotime($date)));
     }
 
     /** Owners ISPAG actifs du contact (le demandeur) ; sinon la personne ISPAG qui suit l'offre ; sinon administrateur. */
@@ -253,10 +268,11 @@ class ISPAG_Offer_Request {
             return $u ? $u->display_name : '';
         }, $recipients));
 
+        $notice = self::return_notice($recipients, $deal_id);
         wp_send_json_success([
-            'message' => $names
+            'message' => ($names
                 ? sprintf(__('Your offer request has been sent to %s.', 'creation-reservoir'), implode(', ', $names))
-                : __('Your offer request has been sent.', 'creation-reservoir'),
+                : __('Your offer request has been sent.', 'creation-reservoir')) . ($notice !== '' ? ' ' . $notice : ''),
             'label'   => __('Request sent', 'creation-reservoir'),
         ]);
     }

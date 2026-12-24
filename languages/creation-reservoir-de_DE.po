@@ -3464,67 +3464,71 @@ msgstr "Projekt nicht gefunden"
 msgid "The offer PDF is only available for offers."
 msgstr "Das Angebots-PDF ist nur für Angebote verfügbar."
 
-#: classes/class-ispag-offer-request.php:115
+#: classes/class-ispag-offer-request.php:116
 msgid "Request sent on %s"
 msgstr "Anfrage gesendet am %s"
 
-#: classes/class-ispag-offer-request.php:116
+#: classes/class-ispag-offer-request.php:117
 msgid "Request sent"
 msgstr "Anfrage gesendet"
 
-#: classes/class-ispag-offer-request.php:124
+#: classes/class-ispag-offer-request.php:126
 msgid "Request an offer"
 msgstr "Angebot anfragen"
 
-#: classes/class-ispag-offer-request.php:124
+#: classes/class-ispag-offer-request.php:126
 msgid "Request an updated offer"
 msgstr "Aktualisiertes Angebot anfragen"
 
-#: classes/class-ispag-offer-request.php:180
+#: classes/class-ispag-offer-request.php:157
+msgid "Your request will be handled when your ISPAG contact is back, on %s."
+msgstr "Ihre Anfrage wird nach der Rückkehr Ihrer ISPAG-Kontaktperson am %s bearbeitet."
+
+#: classes/class-ispag-offer-request.php:195
 msgid "Invalid request."
 msgstr "Ungültige Anfrage."
 
-#: classes/class-ispag-offer-request.php:185
+#: classes/class-ispag-offer-request.php:200
 msgid "You are not allowed to request an offer here."
 msgstr "Sie dürfen hier kein Angebot anfragen."
 
-#: classes/class-ispag-offer-request.php:192
+#: classes/class-ispag-offer-request.php:207
 msgid "Your request was already sent on %s."
 msgstr "Ihre Anfrage wurde bereits am %s gesendet."
 
-#: classes/class-ispag-offer-request.php:198
+#: classes/class-ispag-offer-request.php:213
 msgid "The notification service is not available. Please try again later."
 msgstr "Der Benachrichtigungsdienst ist nicht verfügbar. Bitte versuchen Sie es später erneut."
 
-#: classes/class-ispag-offer-request.php:211
+#: classes/class-ispag-offer-request.php:226
 msgid "%1$s (%2$s) asks for an offer on \"%3$s\"."
 msgstr "%1$s (%2$s) bittet um ein Angebot für „%3$s“."
 
-#: classes/class-ispag-offer-request.php:211
+#: classes/class-ispag-offer-request.php:226
 msgid "%1$s (%2$s) asks for an updated offer on \"%3$s\"."
 msgstr "%1$s (%2$s) bittet um ein aktualisiertes Angebot für «%3$s»."
 
-#: classes/class-ispag-offer-request.php:218
+#: classes/class-ispag-offer-request.php:233
 msgid "Changes since the request of %s:"
 msgstr "Änderungen seit der Anfrage vom %s:"
 
-#: classes/class-ispag-offer-request.php:233
+#: classes/class-ispag-offer-request.php:248
 msgid "📩 Offer requested: %s"
 msgstr "📩 Angebot angefragt: %s"
 
-#: classes/class-ispag-offer-request.php:233
+#: classes/class-ispag-offer-request.php:248
 msgid "📩 Updated offer requested: %s"
 msgstr "📩 Aktualisiertes Angebot angefragt: %s"
 
-#: classes/class-ispag-offer-request.php:258
+#: classes/class-ispag-offer-request.php:274
 msgid "Your offer request has been sent to %s."
 msgstr "Ihre Angebotsanfrage wurde an %s weitergeleitet."
 
-#: classes/class-ispag-offer-request.php:259
+#: classes/class-ispag-offer-request.php:275
 msgid "Your offer request has been sent."
 msgstr "Ihre Angebotsanfrage wurde weitergeleitet."
 
-#: classes/class-ispag-offer-request.php:95
+#: classes/class-ispag-offer-request.php:96
 msgid "Several items"
 msgstr "Mehrere Artikel"
 
