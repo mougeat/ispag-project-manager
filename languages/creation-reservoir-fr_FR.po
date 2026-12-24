@@ -1089,6 +1089,38 @@ msgstr "Le taux EUR/CHF du mois n'a pas pu être récupéré (%s). Le taux utili
 msgid "EUR/CHF 6-month average to %1$s: %2$s"
 msgstr "Moyenne EUR/CHF sur 6 mois au %1$s : %2$s"
 
+#: classes/class-ispag-delivery-digest.php:147
+msgid "Site work planned, tank not delivered"
+msgstr "Intervention prévue, cuve non livrée"
+
+#: classes/class-ispag-delivery-digest.php:148
+msgid "Deliveries today and next working day"
+msgstr "Livraisons d'aujourd'hui au prochain jour ouvrable"
+
+#: classes/class-ispag-delivery-digest.php:149
+msgid "Late tanks, not marked as delivered"
+msgstr "Cuves en retard, pas marquées livrées"
+
+#: classes/class-ispag-delivery-digest.php:150
+msgid "Tanks to deliver within %d days"
+msgstr "Cuves à livrer dans les %d jours"
+
+#: classes/class-ispag-delivery-digest.php:162
+msgid "delivery address missing"
+msgstr "adresse de livraison manquante"
+
+#: classes/class-ispag-delivery-digest.php:175
+msgid "and %d more"
+msgstr "et %d de plus"
+
+#: classes/class-ispag-delivery-digest.php:183
+msgid "⚠️ Deliveries to check"
+msgstr "⚠️ Livraisons à contrôler"
+
+#: classes/class-ispag-delivery-digest.php:183
+msgid "📦 Upcoming deliveries"
+msgstr "📦 Livraisons à venir"
+
 #: classes/class-ispag-delivery-note-pdf.php:280
 msgid "Work completed"
 msgstr "Travaux terminés"
@@ -1401,10 +1433,6 @@ msgstr "Ces articles ont un prix à 0. Transformer quand même l'offre en projet
 msgid "Convert anyway"
 msgstr "Transformer quand même"
 
-#: classes/class-ispag-detail-page.php:166
-msgid "and %d more"
-msgstr "et %d de plus"
-
 #: classes/class-ispag-detail-page.php:167
 msgid "Which variants are ordered?"
 msgstr "Quelles variantes sont commandées ?"
@@ -1421,11 +1449,11 @@ msgstr "Voulez-vous convertir ce projet en commande ?"
 msgid "Please note: The ISPAG order number and customer reference are mandatory prior to conversion."
 msgstr "Attention : le numéro de commande ISPAG et la référence client sont obligatoires avant la conversion."
 
-#: classes/class-ispag-detail-page.php:1733
+#: classes/class-ispag-detail-page.php:1735
 msgid "Triggers email sending"
 msgstr "Déclenche l'envoi d'un e-mail"
 
-#: classes/class-ispag-detail-page.php:1737
+#: classes/class-ispag-detail-page.php:1739
 msgid "Automatic step"
 msgstr "Étape automatique"
 
@@ -1433,7 +1461,7 @@ msgstr "Étape automatique"
 msgid "Later"
 msgstr "Plus tard"
 
-#: classes/class-ispag-detail-page.php:1740
+#: classes/class-ispag-detail-page.php:1742
 msgid "Realized on: "
 msgstr "Réalisé le : "
 
@@ -1445,7 +1473,7 @@ msgstr "Lancer les analyses"
 msgid "The AI will analyze the document in the background. You can continue navigating the CRM; a push notification will inform you once processing is complete."
 msgstr "L'IA va analyser le document en arrière-plan. Vous pouvez continuer à naviguer dans le CRM ; une notification push vous informera à la fin du traitement."
 
-#: classes/class-ispag-detail-page.php:1763
+#: classes/class-ispag-detail-page.php:1765
 msgid "No phase defined for this project"
 msgstr "Aucune phase définie pour ce projet"
 
@@ -1509,7 +1537,7 @@ msgstr "Afficher le calcul du prix"
 msgid "Add subscriber"
 msgstr "Ajouter un abonné"
 
-#: classes/class-ispag-detail-page.php:1933
+#: classes/class-ispag-detail-page.php:1935
 msgid "Generate purchase request"
 msgstr "Générer la demande d'achat"
 
@@ -1533,23 +1561,23 @@ msgstr "Veuillez saisir un motif avant de confirmer."
 msgid "you are modifying"
 msgstr "vous modifiez"
 
-#: classes/class-ispag-detail-page.php:1998
+#: classes/class-ispag-detail-page.php:2000
 msgid "Send final invoice"
 msgstr "Envoyer la facture finale"
 
-#: classes/class-ispag-detail-page.php:2008
+#: classes/class-ispag-detail-page.php:2010
 msgid "Send partial invoice request"
 msgstr "Envoyer la demande de facture partielle"
 
-#: classes/class-ispag-detail-page.php:2184
+#: classes/class-ispag-detail-page.php:2186
 msgid "No items selected"
 msgstr "Aucun article sélectionné"
 
-#: classes/class-ispag-detail-page.php:2195
+#: classes/class-ispag-detail-page.php:2197
 msgid "Check the delivery information: it is used for this document only."
 msgstr "Vérifiez les informations de livraison : elles servent uniquement à ce document."
 
-#: classes/class-ispag-detail-page.php:2224
+#: classes/class-ispag-detail-page.php:2226
 msgid "Generate the delivery note"
 msgstr "Générer le bulletin de livraison"
 
@@ -3712,147 +3740,147 @@ msgstr "Votre demande d'offre a été transmise."
 msgid "Several items"
 msgstr "Plusieurs articles"
 
-#: classes/class-ispag-phase-mail.php:449
+#: classes/class-ispag-phase-mail.php:464
 msgid "E-mail to send: %s"
 msgstr "Mail à envoyer : %s"
 
-#: classes/class-ispag-phase-mail.php:450
+#: classes/class-ispag-phase-mail.php:465
 msgid "The e-mail for this step is ready: download it from the Follow-up tab of the project%s."
 msgstr "Le mail de cette étape est prêt : téléchargez-le depuis l'onglet Suivi du projet%s."
 
-#: classes/class-ispag-phase-mail.php:485
+#: classes/class-ispag-phase-mail.php:500
 msgid "This step has no e-mail."
 msgstr "Cette étape n'a pas d'e-mail."
 
-#: classes/class-ispag-phase-mail.php:491
+#: classes/class-ispag-phase-mail.php:506
 msgid "No contact is linked to this project."
 msgstr "Aucun contact n'est lié à ce projet."
 
-#: classes/class-ispag-phase-mail.php:494
+#: classes/class-ispag-phase-mail.php:509
 msgid "The e-mail could not be prepared."
 msgstr "Le mail n'a pas pu être préparé."
 
-#: classes/class-ispag-phase-mail.php:567
+#: classes/class-ispag-phase-mail.php:582
 msgid "Recipient first name"
 msgstr "Prénom du destinataire"
 
-#: classes/class-ispag-phase-mail.php:568
+#: classes/class-ispag-phase-mail.php:583
 msgid "Recipient last name"
 msgstr "Nom du destinataire"
 
-#: classes/class-ispag-phase-mail.php:571
+#: classes/class-ispag-phase-mail.php:586
 msgid "Link to the project (address only)"
 msgstr "Lien vers le projet (adresse seule)"
 
-#: classes/class-ispag-phase-mail.php:572
+#: classes/class-ispag-phase-mail.php:587
 msgid "Link to the project (clickable: \"view the project\" in the recipient language)"
 msgstr "Lien vers le projet (cliquable : « voir le projet » dans la langue du destinataire)"
 
-#: classes/class-ispag-phase-mail.php:573
+#: classes/class-ispag-phase-mail.php:588
 msgid "Text kept only if the order contains a type 1 item (special tank, drawings to approve)"
 msgstr "Texte conservé uniquement si la commande contient un article de type 1 (réservoir spécial, plans à valider)"
 
-#: classes/class-ispag-phase-mail.php:574
+#: classes/class-ispag-phase-mail.php:589
 msgid "Text kept only if the order has no type 1 item"
 msgstr "Texte conservé uniquement si la commande n'a aucun article de type 1"
 
-#: classes/class-ispag-phase-mail.php:575
+#: classes/class-ispag-phase-mail.php:590
 msgid "Text kept only if at least one document is attached to the e-mail"
 msgstr "Texte conservé uniquement si au moins un document est joint à l'e-mail"
 
-#: classes/class-ispag-phase-mail.php:576
+#: classes/class-ispag-phase-mail.php:591
 msgid "Text kept only if no document is attached"
 msgstr "Texte conservé uniquement si aucun document n'est joint"
 
-#: classes/class-ispag-phase-mail.php:578
+#: classes/class-ispag-phase-mail.php:593
 msgid "Items not delivered yet that have a delivery date, grouped, with their planned delivery"
 msgstr "Articles pas encore livrés ayant une date de livraison, regroupés, avec leur livraison prévue"
 
-#: classes/class-ispag-phase-mail.php:579
+#: classes/class-ispag-phase-mail.php:594
 msgid "Planned delivery date (or period)"
 msgstr "Date (ou période) de livraison prévue"
 
-#: classes/class-ispag-phase-mail.php:583
+#: classes/class-ispag-phase-mail.php:598
 msgid "On-site contact"
 msgstr "Contact sur place"
 
-#: classes/class-ispag-phase-mail.php:584
+#: classes/class-ispag-phase-mail.php:599
 msgid "On-site contact phone"
 msgstr "Téléphone du contact sur place"
 
-#: classes/class-ispag-phase-mail.php:586
+#: classes/class-ispag-phase-mail.php:601
 msgid "Number of working days given to return the drawings (set in Plan reminders)"
 msgstr "Nombre de jours ouvrables pour retourner les plans (défini dans Rappels de plans)"
 
-#: classes/class-ispag-phase-mail.php:587
+#: classes/class-ispag-phase-mail.php:602
 msgid "Deadline to return the approved drawings (working days from sending, set in Plan reminders). In a reminder: the date of the next reminder"
 msgstr "Délai de retour des plans validés (jours ouvrables à partir de l'envoi, défini dans Rappels de plans). Dans un rappel : la date du prochain rappel"
 
-#: classes/class-ispag-phase-mail.php:588
+#: classes/class-ispag-phase-mail.php:603
 msgid "Satisfaction survey link (set below)"
 msgstr "Lien du questionnaire de satisfaction (défini ci-dessous)"
 
-#: classes/class-ispag-phase-mail.php:589
+#: classes/class-ispag-phase-mail.php:604
 msgid "Name of the person who triggered the e-mail"
 msgstr "Nom de la personne qui a déclenché l'e-mail"
 
-#: classes/class-ispag-phase-mail.php:754
+#: classes/class-ispag-phase-mail.php:769
 msgid "to be confirmed"
 msgstr "à confirmer"
 
-#: classes/class-ispag-phase-mail.php:858
+#: classes/class-ispag-phase-mail.php:873
 msgid "Phase e-mails"
 msgstr "E-mails de phase"
 
-#: classes/class-ispag-phase-mail.php:909
+#: classes/class-ispag-phase-mail.php:924
 msgid "Templates could not be created:"
 msgstr "Les modèles n'ont pas pu être créés :"
 
-#: classes/class-ispag-phase-mail.php:915
+#: classes/class-ispag-phase-mail.php:930
 msgid "Tank sketches (PDF generated for each tank without a drawing yet)"
 msgstr "Croquis des cuves (PDF généré pour chaque cuve sans plan)"
 
-#: classes/class-ispag-phase-mail.php:916
+#: classes/class-ispag-phase-mail.php:931
 msgid "Latest drawing of each item not yet approved"
 msgstr "Dernier plan de chaque article pas encore validé"
 
-#: classes/class-ispag-phase-mail.php:921
+#: classes/class-ispag-phase-mail.php:936
 msgid "E-mails sent to the customer when a project step is completed (sent from this site, no Brevo). The texts are edited like the supplier order e-mails, in ISPAG Settings → Email templates (one template per step and language). The language is the one of the recipient; French is used when a translation is missing."
 msgstr "E-mails envoyés au client lorsqu'une étape du projet est terminée (envoyés depuis ce site, sans Brevo). Les textes se modifient comme ceux des e-mails de commande fournisseur, dans Réglages ISPAG → Modèles d'e-mail (un modèle par étape et par langue). La langue est celle du destinataire ; le français est utilisé s'il manque une traduction."
 
-#: classes/class-ispag-phase-mail.php:926
+#: classes/class-ispag-phase-mail.php:941
 msgid "Sending mode"
 msgstr "Mode d'envoi"
 
-#: classes/class-ispag-phase-mail.php:927
+#: classes/class-ispag-phase-mail.php:942
 msgid "Prepare a draft (.eml) to download and send from your mailbox"
 msgstr "Préparer un brouillon (.eml) à télécharger et à envoyer depuis votre messagerie"
 
-#: classes/class-ispag-phase-mail.php:928
+#: classes/class-ispag-phase-mail.php:943
 msgid "When a step with an e-mail is completed, nothing is sent: the project manager is notified and downloads the e-mail (recipient, copies, text and attachments filled in) from the Follow-up tab."
 msgstr "Quand une étape avec e-mail est terminée, rien n'est envoyé : le chef de projet est prévenu et télécharge le mail (destinataire, copies, texte et pièces jointes remplis) depuis l'onglet Suivi."
 
-#: classes/class-ispag-phase-mail.php:929
+#: classes/class-ispag-phase-mail.php:944
 msgid "Send automatically from this site"
 msgstr "Envoyer automatiquement depuis ce site"
 
-#: classes/class-ispag-phase-mail.php:930
+#: classes/class-ispag-phase-mail.php:945
 msgid "Satisfaction survey URL"
 msgstr "URL de l'enquête de satisfaction"
 
-#: classes/class-ispag-phase-mail.php:932
+#: classes/class-ispag-phase-mail.php:947
 msgid "Used by the {SURVEY_LINK} tag. Empty = link to the project."
 msgstr "Utilisée par la balise {SURVEY_LINK}. Vide = lien vers le projet."
 
-#: classes/class-ispag-phase-mail.php:944
+#: classes/class-ispag-phase-mail.php:959
 msgid "Templates:"
 msgstr "Modèles :"
 
-#: classes/class-ispag-phase-mail.php:946
+#: classes/class-ispag-phase-mail.php:961
 msgid "Send this e-mail when the step is completed"
 msgstr "Envoyer cet e-mail lorsque l'étape est terminée"
 
-#: classes/class-ispag-phase-mail.php:947
+#: classes/class-ispag-phase-mail.php:962
 msgid "Attached documents"
 msgstr "Documents joints"
 
@@ -4848,91 +4876,91 @@ msgstr "Remise"
 msgid "Sales Coef."
 msgstr "Coef. de vente"
 
-#: classes/class-ispag-project-manager.php:1004
-msgid "N/A"
-msgstr "N/D"
-
-#: classes/class-ispag-project-manager.php:1007
-msgid "Not defined"
-msgstr "Non défini"
-
-#: classes/class-ispag-project-manager.php:1016
-msgid "Done"
-msgstr "Terminé"
-
-#: classes/class-ispag-project-manager.php:1019
-msgid "Delayed"
-msgstr "En retard"
-
-#: classes/class-ispag-project-manager.php:1022
-msgid "Planned"
-msgstr "Planifié"
-
-#: classes/class-ispag-project-manager.php:178
+#: classes/class-ispag-project-manager.php:163
 msgid "Search by project name, number, company or contact..."
 msgstr "Rechercher par nom de projet, numéro, entreprise ou contact..."
 
-#: classes/class-ispag-project-manager.php:196
+#: classes/class-ispag-project-manager.php:181
 msgid "Project status"
 msgstr "État des projets"
 
-#: classes/class-ispag-project-manager.php:197
+#: classes/class-ispag-project-manager.php:182
 msgctxt "projects list filter"
 msgid "Active"
 msgstr "Actifs"
 
-#: classes/class-ispag-project-manager.php:198
+#: classes/class-ispag-project-manager.php:183
 msgctxt "projects list filter"
 msgid "Closed"
 msgstr "Clos"
 
-#: classes/class-ispag-project-manager.php:206
+#: classes/class-ispag-project-manager.php:191
 msgid "Handled by: everyone"
 msgstr "Dossier suivi par : tous"
 
-#: classes/class-ispag-project-manager.php:216
+#: classes/class-ispag-project-manager.php:201
 msgid "Filter / Search"
 msgstr "Filtrer / Rechercher"
 
-#: classes/class-ispag-project-manager.php:224
+#: classes/class-ispag-project-manager.php:209
 msgid "Reset filters"
 msgstr "Réinitialiser les filtres"
 
-#: classes/class-ispag-project-manager.php:245
+#: classes/class-ispag-project-manager.php:230
 msgid "Total price"
 msgstr "Prix total"
 
-#: classes/class-ispag-project-manager.php:248
+#: classes/class-ispag-project-manager.php:233
 msgid "Accessories"
 msgstr "Accessoires"
 
-#: classes/class-ispag-project-manager.php:248
+#: classes/class-ispag-project-manager.php:233
 msgid "Insulation"
 msgstr "Isolation"
 
-#: classes/class-ispag-project-manager.php:248
+#: classes/class-ispag-project-manager.php:233
 msgid "Tank"
 msgstr "Réservoir"
 
-#: classes/class-ispag-project-manager.php:248
+#: classes/class-ispag-project-manager.php:233
 msgid "Welding"
 msgstr "Soudure"
 
-#: classes/class-ispag-project-manager.php:251
+#: classes/class-ispag-project-manager.php:236
 msgid "Company"
 msgstr "Entreprise"
 
-#: classes/class-ispag-project-manager.php:74
+#: classes/class-ispag-project-manager.php:488
+msgid "Handled by"
+msgstr "Dossier suivi par"
+
+#: classes/class-ispag-project-manager.php:543
+msgid "N/A"
+msgstr "N/D"
+
+#: classes/class-ispag-project-manager.php:546
+msgid "Not defined"
+msgstr "Non défini"
+
+#: classes/class-ispag-project-manager.php:555
+msgid "Done"
+msgstr "Terminé"
+
+#: classes/class-ispag-project-manager.php:558
+msgid "Delayed"
+msgstr "En retard"
+
+#: classes/class-ispag-project-manager.php:561
+msgid "Planned"
+msgstr "Planifié"
+
+#: classes/class-ispag-project-manager.php:72
 msgid "Loading"
 msgstr "Chargement"
 
-#: classes/class-ispag-project-manager.php:75
+#: classes/class-ispag-project-manager.php:73
 msgid "All projects are loaded"
 msgstr "Tous les projets sont chargés"
-
-#: classes/class-ispag-project-manager.php:949
-msgid "Handled by"
-msgstr "Dossier suivi par"
 
 #: classes/class-ispag-project-phase-display.php:143
 msgid "Product"
@@ -5401,18 +5429,6 @@ msgstr "0 = aucun rabais enregistré."
 #: classes/class-ispag-settings.php:71
 msgid "Discount of a new company (%)"
 msgstr "Rabais d'une nouvelle entreprise (%)"
-
-#: classes/class-ispag-site-work-alerts.php:84
-msgid "tank not delivered: %s"
-msgstr "réservoir non livré : %s"
-
-#: classes/class-ispag-site-work-alerts.php:87
-msgid "⚠️ Intervention tomorrow, tank not delivered: %s"
-msgstr "⚠️ Intervention demain, réservoir non livré : %s"
-
-#: classes/class-ispag-site-work-alerts.php:88
-msgid "⚠️ Intervention in %1$d days, tank not delivered: %2$s"
-msgstr "⚠️ Intervention dans %1$d jours, réservoir non livré : %2$s"
 
 #: classes/class-ispag-standard-article-description.php:104
 msgid "Max. service"
