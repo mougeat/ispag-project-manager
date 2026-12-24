@@ -242,7 +242,7 @@ $conception = trim((string) $article->conception);
     <div class="ispag-std-pane" data-pane="stock" hidden>
         <div class="ispag-card">
             <h5><?php esc_html_e('Stock by depot', 'creation-reservoir'); ?></h5>
-            <table class="ispag-project-table ispag-std-stock-table">
+            <table class="ispag-record-table ispag-std-stock-table">
                 <thead><tr><th><?php esc_html_e('Depot', 'creation-reservoir'); ?></th><th class="num"><?php esc_html_e('Quantity', 'creation-reservoir'); ?></th></tr></thead>
                 <tbody>
                 <?php foreach ($locations as $loc): $known[(int) $loc->id] = true; ?>
@@ -262,7 +262,7 @@ $conception = trim((string) $article->conception);
         <?php if (!empty($reservations)): ?>
         <div class="ispag-card" id="ispag-std-reservations">
             <h5><?php esc_html_e('Reservations by project', 'creation-reservoir'); ?></h5>
-            <table class="ispag-project-table ispag-std-stock-table ispag-std-res-table" data-id="<?php echo (int) $id; ?>">
+            <table class="ispag-record-table ispag-std-stock-table ispag-std-res-table" data-id="<?php echo (int) $id; ?>">
                 <thead><tr><th><?php esc_html_e('Project', 'creation-reservoir'); ?></th><th class="num"><?php esc_html_e('Quantity', 'creation-reservoir'); ?></th><th><?php esc_html_e('Reserved on', 'creation-reservoir'); ?></th><?php if (!empty($can_stock)): ?><th></th><?php endif; ?></tr></thead>
                 <tbody>
                 <?php foreach ($reservations as $res):
@@ -311,7 +311,7 @@ $conception = trim((string) $article->conception);
         <div class="ispag-card" id="ispag-std-waiting">
             <h5><?php esc_html_e('Projects waiting for this stock', 'creation-reservoir'); ?></h5>
             <p class="description"><?php echo esc_html(sprintf(__('%s in free stock. These order lines (quotations are not listed) have no reservation: reserving holds the stock for the line. If the line is in a purchase request that has not been sent yet, the reserved quantity is removed from that request; otherwise only the missing quantity will be ordered.', 'creation-reservoir'), $fmt($stock['free']))); ?></p>
-            <table class="ispag-project-table ispag-std-stock-table ispag-std-wait-table" data-id="<?php echo (int) $id; ?>">
+            <table class="ispag-record-table ispag-std-stock-table ispag-std-wait-table" data-id="<?php echo (int) $id; ?>">
                 <thead><tr><th><?php esc_html_e('Project', 'creation-reservoir'); ?></th><th class="num"><?php esc_html_e('Quantity needed', 'creation-reservoir'); ?></th><?php if (!empty($can_stock)): ?><th></th><?php endif; ?></tr></thead>
                 <tbody>
                 <?php foreach ($waiting as $w):
