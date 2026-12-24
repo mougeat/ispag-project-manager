@@ -97,7 +97,8 @@ class ISPAG_Article_View {
         if ($show_prices && !empty($article->Livre)) {
             $chips[] = !empty($article->invoiced) ? [__('Invoiced', 'creation-reservoir'), 'ok'] : [__('To be invoiced', 'creation-reservoir'), 'warn'];
         }
-        if ($is_staff && empty($article->DemandeAchatOk)) {
+        // Toute l'équipe ISPAG, avec ou sans manage_order ; jamais un compte externe, même s'il a ce droit
+        if (empty($article->DemandeAchatOk) && ISPAG_Capabilities::is_ispag_user()) {
             $chips[] = [__('To order', 'creation-reservoir'), 'warn'];
         }
 
