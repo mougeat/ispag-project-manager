@@ -9,6 +9,7 @@ defined('ABSPATH') || exit;
  * - ISPAG autorise ou refuse depuis la ligne de l'article, en voyant l'état des achats liés (dont ceux déjà partis chez le fournisseur).
  * - Autorisé : cet article seul se rouvre. Il se bloque dès que le client l'a enregistré. Les raccords et échangeurs s'enregistrent un par un :
  *   s'il ne change qu'eux, l'article se bloque FITTINGS_WINDOW secondes après le premier changement.
+ * - Le client peut aussi supprimer un article qu'il a créé, aux mêmes conditions que pour le modifier (décision de Cyril, 24.12.2026).
  * - Au premier changement, l'article repasse « À commander » et ISPAG est prévenu que la demande d'achat est à revoir.
  *
  * État par article, dans l'option ispag_edit_request_<id> : status (requested, approved, refused, used), user, time, message, by, answer, until.
@@ -130,6 +131,71 @@ class ISPAG_Edit_Unlock {
             sprintf(__('🔁 Purchase request to review: %s', 'creation-reservoir'), self::title($article)),
             $lines, $article
         );
+    }
+
+    /* ---------- Suppression par le client ---------- */
+
+    /**
+     * Ce que le client supprime avec son article : l'article, ses propres sous-articles et les lignes ajoutées automatiquement avec le réservoir
+     * (isolation, soudure, capots : linked_tank, sans auteur). Refus si ISPAG y a ajouté une ligne ou un document : son travail serait perdu.
+     * @return array ['ids' => int[] (l'article en dernier), 'error' => string]
+     */
+    public static function deletion_plan($article_id, $user_id) {
+        global $wpdb;
+        $article_id = (int) $article_id;
+        $refuse = function ($message) { return ['ids' => [], 'error' => $message]; };
+
+        if (self::lock_reason($article_id, $user_id) !== '' || self::just_saved($article_id)) {
+            return $refuse(self::just_saved($article_id) ? __('Editing locked: ISPAG has started processing the price of this item.', 'creation-reservoir') : self::refusal_message($article_id, $user_id));
+        }
+        // Carnet d'entretien : ajouté par le site au premier réservoir, il porte le nom du client mais n'est pas de lui
+        $logbook = class_exists('ISPAG_Tank_Logbook_Article') ? (int) get_option(ISPAG_Tank_Logbook_Article::OPTION, 0) : 0;
+        if ($logbook && (int) self::article($article_id)->IdArticleStandard === $logbook) {
+            return $refuse(__('This item was added by ISPAG: contact ISPAG to remove it.', 'creation-reservoir'));
+        }
+
+        $table  = $wpdb->prefix . 'achats_details_commande';
+        $ids    = [$article_id];
+        $reopened = in_array(self::state($article_id)['status'] ?? '', ['approved', 'used'], true);
+        $blocked  = __('ISPAG has already worked on this item (added items or documents): contact ISPAG to remove it.', 'creation-reservoir');
+        do {
+            $in   = implode(',', $ids);
+            $rows = (array) $wpdb->get_results("SELECT * FROM {$table} WHERE (IdArticleMaster IN ({$in}) OR linked_tank IN ({$in})) AND Id NOT IN ({$in})");
+            foreach ($rows as $row) {
+                $author    = (int) ($row->created_by ?? 0);
+                $automatic = !$author && (int) $row->linked_tank === $article_id;
+                if ($author !== (int) $user_id && !$automatic) return $refuse($blocked);
+                if (!empty($row->DemandeAchatOk) && !$reopened) return $refuse(__('Editing locked: ISPAG has started processing the price of this item.', 'creation-reservoir'));
+                array_unshift($ids, (int) $row->Id);
+            }
+        } while ($rows);
+
+        $marks = implode(',', array_fill(0, count($ids), '%s'));
+        $others_documents = (int) $wpdb->get_var($wpdb->prepare(
+            "SELECT COUNT(*) FROM {$wpdb->prefix}achats_historique WHERE Historique IN ({$marks}) AND IdUser <> %d",
+            array_merge(array_map('strval', $ids), [(int) $user_id])
+        ));
+        return $others_documents ? $refuse($blocked) : ['ids' => $ids, 'error' => ''];
+    }
+
+    /** À appeler AVANT la suppression ; la fonction renvoyée, appelée après, prévient ISPAG que les achats liés n'ont plus d'article (null si aucun achat). */
+    public static function deletion_notice($article_id) {
+        if (!self::purchases($article_id)) return null;
+        $article = self::article($article_id);
+        $html    = self::purchases_html($article_id);
+        $by      = (int) (self::state($article_id)['by'] ?? 0);
+        return function () use ($article, $html, $by) {
+            self::notify(
+                array_merge([$by], self::staff_ids(get_current_user_id(), $article)),
+                sprintf(__('🗑️ Purchase to cancel, item deleted: %s', 'creation-reservoir'), self::title($article)),
+                [
+                    sprintf(__('%1$s deleted the reopened item "%2$s" (%3$s).', 'creation-reservoir'), esc_html(self::name(get_current_user_id())), esc_html(self::title($article)), esc_html(self::project_name($article))),
+                    '<strong>' . esc_html__('The linked purchases are not deleted: cancel or correct them.', 'creation-reservoir') . '</strong>',
+                    $html,
+                ],
+                $article
+            );
+        };
     }
 
     /* ---------- Textes et destinataires ---------- */

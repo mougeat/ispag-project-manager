@@ -58219,5 +58219,59 @@
     "fr": "Refuser",
     "de": "Ablehnen",
     "it": "Rifiuta"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "This item was added by ISPAG: contact ISPAG to remove it.",
+    "msgid_plural": "",
+    "fr": "Cet article a été ajouté par ISPAG : contactez ISPAG pour le retirer.",
+    "de": "Dieser Artikel wurde von ISPAG hinzugefügt: Kontaktieren Sie ISPAG, um ihn zu entfernen.",
+    "it": "Questo articolo è stato aggiunto da ISPAG: contattate ISPAG per rimuoverlo."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "ISPAG has already worked on this item (added items or documents): contact ISPAG to remove it.",
+    "msgid_plural": "",
+    "fr": "ISPAG a déjà travaillé sur cet article (lignes ou documents ajoutés) : contactez ISPAG pour le retirer.",
+    "de": "ISPAG hat bereits an diesem Artikel gearbeitet (hinzugefügte Positionen oder Dokumente): Kontaktieren Sie ISPAG, um ihn zu entfernen.",
+    "it": "ISPAG ha già lavorato su questo articolo (righe o documenti aggiunti): contattate ISPAG per rimuoverlo."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "🗑️ Purchase to cancel, item deleted: %s",
+    "msgid_plural": "",
+    "fr": "🗑️ Achat à annuler, article supprimé : %s",
+    "de": "🗑️ Einkauf zu stornieren, Artikel gelöscht: %s",
+    "it": "🗑️ Acquisto da annullare, articolo eliminato: %s"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "%1$s deleted the reopened item \"%2$s\" (%3$s).",
+    "msgid_plural": "",
+    "fr": "%1$s a supprimé l'article rouvert « %2$s » (%3$s).",
+    "de": "%1$s hat den wieder freigegebenen Artikel „%2$s“ gelöscht (%3$s).",
+    "it": "%1$s ha eliminato l'articolo riaperto «%2$s» (%3$s)."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "The linked purchases are not deleted: cancel or correct them.",
+    "msgid_plural": "",
+    "fr": "Les achats liés ne sont pas supprimés : annulez-les ou corrigez-les.",
+    "de": "Die verknüpften Einkäufe werden nicht gelöscht: Stornieren oder korrigieren Sie sie.",
+    "it": "Gli acquisti collegati non vengono eliminati: annullateli o correggeteli."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Delete this item for good? Its insulation and welding lines are deleted with it.",
+    "msgid_plural": "",
+    "fr": "Supprimer définitivement cet article ? Ses lignes d'isolation et de soudure sont supprimées avec lui.",
+    "de": "Diesen Artikel endgültig löschen? Seine Isolations- und Schweisspositionen werden mitgelöscht.",
+    "it": "Eliminare definitivamente questo articolo? Le sue righe di isolamento e saldatura vengono eliminate insieme."
   }
 ]
