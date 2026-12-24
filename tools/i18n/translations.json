@@ -59137,5 +59137,122 @@
     "fr": "Les autres comptes gardent l'affichage actuel. Si une page ne s'ouvre plus, allez à l'adresse %s pour le rétablir.",
     "de": "Alle anderen Konten behalten die aktuelle Ansicht. Falls sich eine Seite nicht mehr öffnet, stellen Sie sie über %s wieder her.",
     "it": "Tutti gli altri account mantengono l'aspetto attuale. Se una pagina non si apre più, vada a %s per ripristinarlo."
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Edit the menu",
+    "msgid_plural": "",
+    "fr": "Modifier le menu",
+    "de": "Menü anpassen",
+    "it": "Modifica il menu"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Drag to move, click the eye to hide. An empty group disappears when you save.",
+    "msgid_plural": "",
+    "fr": "Glissez pour déplacer, cliquez sur l'œil pour masquer. Un groupe vide disparaît à l'enregistrement.",
+    "de": "Zum Verschieben ziehen, zum Ausblenden auf das Auge klicken. Eine leere Gruppe verschwindet beim Speichern.",
+    "it": "Trascini per spostare, clicchi sull'occhio per nascondere. Un gruppo vuoto scompare al salvataggio."
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Move (arrow keys: up, down)",
+    "msgid_plural": "",
+    "fr": "Déplacer (flèches du clavier : haut, bas)",
+    "de": "Verschieben (Pfeiltasten: oben, unten)",
+    "it": "Sposta (tasti freccia: su, giù)"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Hide",
+    "msgid_plural": "",
+    "fr": "Masquer",
+    "de": "Ausblenden",
+    "it": "Nascondi"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Show",
+    "msgid_plural": "",
+    "fr": "Afficher",
+    "de": "Einblenden",
+    "it": "Mostra"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Group name",
+    "msgid_plural": "",
+    "fr": "Nom du groupe",
+    "de": "Name der Gruppe",
+    "it": "Nome del gruppo"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Add a group",
+    "msgid_plural": "",
+    "fr": "Ajouter un groupe",
+    "de": "Gruppe hinzufügen",
+    "it": "Aggiungi un gruppo"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Save",
+    "msgid_plural": "",
+    "fr": "Enregistrer",
+    "de": "Speichern",
+    "it": "Salva"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Cancel",
+    "msgid_plural": "",
+    "fr": "Annuler",
+    "de": "Abbrechen",
+    "it": "Annulla"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Use this menu for everyone",
+    "msgid_plural": "",
+    "fr": "Valider ce menu pour tous",
+    "de": "Dieses Menü für alle übernehmen",
+    "it": "Usa questo menu per tutti"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Use this menu as the default for everyone? People who have already changed their own menu keep it.",
+    "msgid_plural": "",
+    "fr": "Utiliser ce menu par défaut pour tous ? Les personnes qui ont déjà modifié leur menu gardent le leur.",
+    "de": "Dieses Menü als Standard für alle verwenden? Wer sein Menü bereits angepasst hat, behält es.",
+    "it": "Usare questo menu come predefinito per tutti? Chi ha già modificato il proprio menu lo mantiene."
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Back to the default menu",
+    "msgid_plural": "",
+    "fr": "Revenir au menu par défaut",
+    "de": "Zurück zum Standardmenü",
+    "it": "Torna al menu predefinito"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "The menu could not be saved.",
+    "msgid_plural": "",
+    "fr": "Le menu n'a pas pu être enregistré.",
+    "de": "Das Menü konnte nicht gespeichert werden.",
+    "it": "Impossibile salvare il menu."
   }
 ]
