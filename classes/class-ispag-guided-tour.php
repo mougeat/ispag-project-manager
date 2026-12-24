@@ -437,7 +437,7 @@ class ISPAG_Guided_Tour {
                      'text' => __('Tasks are grouped by urgency: late, today, this week… Click a chip to filter.', 'creation-reservoir')],
                     ['sel' => '#taskSearch', 'title' => __('Search', 'creation-reservoir'),
                      'text' => __('Find a task by its title or the project it belongs to.', 'creation-reservoir')],
-                    ['sel' => '#taskTypeFilter', 'title' => __('Type', 'creation-reservoir'),
+                    ['sel' => '.ispag-tasks [aria-controls="ispag-kb-filter-panel"], #taskTypeFilter', 'title' => __('Type', 'creation-reservoir'),
                      'text' => __('Show only calls, e-mails, meetings or other kinds of task.', 'creation-reservoir')],
                     ['sel' => '.ispag-task-table, #the-list', 'title' => __('The list', 'creation-reservoir'),
                      'text' => __('Tick a task when it is done. You can also postpone it quickly from its line.', 'creation-reservoir')],

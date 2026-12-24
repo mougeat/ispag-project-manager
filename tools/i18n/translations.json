@@ -43922,6 +43922,15 @@
   {
     "domain": "ispag-crm",
     "msgctxt": "",
+    "msgid": "My deals",
+    "msgid_plural": "",
+    "fr": "Mes deals",
+    "de": "Meine Deals",
+    "it": "I miei deal"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
     "msgid": "Unassigned contacts",
     "msgid_plural": "",
     "fr": "Contacts non attribués",
