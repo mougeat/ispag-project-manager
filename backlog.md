@@ -156,3 +156,9 @@ Rien n'est construit. Points connus :
 - Faire la demande depuis la page projet, juste après la génération des demandes d'achat.
 - Réserver « Envoyer la commande » à la personne qui passe les commandes (aujourd'hui, toute personne qui voit l'achat a le bouton).
 - Sécurité : le changement d'état d'un achat (`ispag_update_status`) ne vérifie ni droit ni jeton côté serveur ; tout compte connecté peut l'appeler.
+
+## Fenêtre réservoir : suites possibles
+
+**Constats (24 décembre 2026)**, relevés dans le code. Rien n'est construit.
+- Deux personnes sur le même article : celui qui enregistre en dernier écrase le travail de l'autre, sans avertissement. Contrôler à l'enregistrement si l'article a changé depuis l'ouverture de la fenêtre.
+- Isolation sans article au catalogue pour le volume ou la hauteur de la cuve : les listes « Type de manteau » et « Épaisseur » ne proposent que « Aucune », sans explication. Afficher pourquoi.
