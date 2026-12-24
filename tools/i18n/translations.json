@@ -30440,6 +30440,15 @@
   {
     "domain": "ispag-dashboard",
     "msgctxt": "",
+    "msgid": "Search...",
+    "msgid_plural": "",
+    "fr": "Rechercher...",
+    "de": "Suchen...",
+    "it": "Cerca..."
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
     "msgid": "ISPAG stats",
     "msgid_plural": "",
     "fr": "ISPAG stats",
