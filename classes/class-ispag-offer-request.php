@@ -10,7 +10,10 @@ defined('ABSPATH') || exit;
  * - Destinataire : le ou les owners ISPAG actifs du contact du demandeur (CRM, table ispag_contacts_owners) ;
  *   à défaut la personne ISPAG qui suit l'offre, puis l'administrateur.
  * - Notification à l'owner sur les trois canaux (cloche, push appli, e-mail), imposés : ils ne dépendent pas de ses préférences.
- * - Le demandeur voit la confirmation à l'écran ; le bouton passe à « Request sent » (une demande par offre et par demandeur).
+ * - Le demandeur voit la confirmation à l'écran ; le bouton passe à « Request sent » et reste verrouillé.
+ * - Dès que le demandeur ajoute, modifie ou supprime un article, le bouton propose une offre mise à jour : rien ne part tout seul,
+ *   une seule demande au clic, avec la liste des articles changés, puis le bouton se verrouille à nouveau (validé par Cyril, 24.12.2026).
+ *   Les modifications faites par ISPAG ou par un autre compte ne le déverrouillent pas.
  */
 class ISPAG_Offer_Request {
 
@@ -20,6 +23,7 @@ class ISPAG_Offer_Request {
 
     public static function init() {
         add_action('wp_ajax_' . self::ACTION, [self::class, 'ajax_request']);
+        add_action('ispag_article_modified', [self::class, 'record_change'], 10, 4);
         add_action('wp_enqueue_scripts', [self::class, 'enqueue']);
     }
 
@@ -67,13 +71,44 @@ class ISPAG_Offer_Request {
         return (is_array($data) && !empty($data['time'])) ? $data : null;
     }
 
+    /** Note un changement fait par le demandeur après sa demande : [id d'article => ['title', 'what']] dans la demande enregistrée. */
+    public static function record_change($article_id, $what = 'updated', $deal_id = 0, $article_title = '') {
+        global $wpdb;
+        $user_id    = get_current_user_id();
+        $article_id = (int) $article_id;
+        if (!$user_id) return;
+        $article = $article_id ? $wpdb->get_row($wpdb->prepare(
+            "SELECT Article, hubspot_deal_id FROM {$wpdb->prefix}achats_details_commande WHERE Id = %d", $article_id
+        )) : null;
+        $deal_id = (int) ($article->hubspot_deal_id ?? $deal_id);
+        $sent    = $deal_id ? self::get_sent($deal_id, $user_id) : null;
+        if (!$sent) return;
+
+        $changes = (array) ($sent['changes'] ?? []);
+        $item    = $changes[$article_id] ?? ['title' => '', 'what' => []];
+        if ($what === 'deleted' && in_array('created', $item['what'], true)) {
+            unset($changes[$article_id]);   // ajouté puis supprimé depuis la demande : rien n'a changé pour ISPAG
+        } else {
+            if (!$article_id) $what = 'created';   // création par IA : plusieurs articles, sans identifiant
+            $title = trim(wp_strip_all_tags((string) ($article->Article ?? $article_title)));
+            if ($title !== '') $item['title'] = $title;
+            if ($item['title'] === '') $item['title'] = $article_id ? '#' . $article_id : __('Several items', 'creation-reservoir');
+            if ($what === 'deleted') $item['what'] = ['deleted'];
+            elseif (!in_array($what, $item['what'], true)) $item['what'][] = $what;
+            $changes[$article_id] = $item;
+        }
+        $sent['changes'] = $changes;
+        update_option(self::option_key($deal_id, $user_id), $sent, false);
+    }
+
     /** HTML du bouton (chaîne vide si l'utilisateur n'y a pas droit). */
     public static function button_html($deal_id, $is_qotation) {
         $user_id = get_current_user_id();
         if (!self::can_request($deal_id, $is_qotation, $user_id)) return '';
 
         $sent = self::get_sent($deal_id, $user_id);
-        if ($sent) {
+        $update = $sent && !empty($sent['changes']);
+        if ($sent && !$update) {
             return sprintf(
                 '<button type="button" id="ispag-request-offer" class="ispag-btn ispag-btn-secondary-outlined" data-deal-id="%d" disabled title="%s"><span class="dashicons dashicons-yes-alt"></span> %s</button>',
                 (int) $deal_id,
@@ -83,9 +118,10 @@ class ISPAG_Offer_Request {
         }
 
         return sprintf(
-            '<button type="button" id="ispag-request-offer" class="ispag-btn ispag-btn-secondary-outlined" data-deal-id="%d"><span class="dashicons dashicons-email-alt"></span> %s</button>',
+            '<button type="button" id="ispag-request-offer" class="ispag-btn ispag-btn-secondary-outlined" data-deal-id="%d" data-update="%d"><span class="dashicons dashicons-email-alt"></span> %s</button>',
             (int) $deal_id,
-            esc_html__('Request an offer', 'creation-reservoir')
+            $update ? 1 : 0,
+            $update ? esc_html__('Request an updated offer', 'creation-reservoir') : esc_html__('Request an offer', 'creation-reservoir')
         );
     }
 
@@ -150,7 +186,8 @@ class ISPAG_Offer_Request {
         }
 
         $already = self::get_sent($deal_id, $user_id);
-        if ($already) {
+        $changes = (array) ($already['changes'] ?? []);
+        if ($already && !$changes) {
             wp_send_json_error(['message' => sprintf(
                 __('Your request was already sent on %s.', 'creation-reservoir'),
                 date_i18n(get_option('date_format') . ' ' . get_option('time_format'), (int) $already['time'])
@@ -171,11 +208,17 @@ class ISPAG_Offer_Request {
         }
 
         $lines = [sprintf(
-            __('%1$s (%2$s) asks for an offer on "%3$s".', 'creation-reservoir'),
+            $already ? __('%1$s (%2$s) asks for an updated offer on "%3$s".', 'creation-reservoir') : __('%1$s (%2$s) asks for an offer on "%3$s".', 'creation-reservoir'),
             esc_html($requester_name),
             esc_html($requester ? $requester->user_email : ''),
             esc_html($project_name)
         )];
+        if ($changes) {
+            $lines[] = '<strong>' . esc_html(sprintf(
+                __('Changes since the request of %s:', 'creation-reservoir'),
+                date_i18n(get_option('date_format') . ' ' . get_option('time_format'), (int) $already['time'])
+            )) . '</strong><br>' . implode('<br>', ISPAG_Change_Notifier::change_lines($changes, 50));
+        }
         if ($message !== '') {
             $lines[] = '<strong>' . esc_html__('Message', 'creation-reservoir') . ' :</strong><br>' . nl2br(esc_html($message));
         }
@@ -187,7 +230,7 @@ class ISPAG_Offer_Request {
         ISPAG_Notifications_Manager::send(
             $recipients,
             $type,
-            sprintf(__('📩 Offer requested: %s', 'creation-reservoir'), $project_name),
+            sprintf($already ? __('📩 Updated offer requested: %s', 'creation-reservoir') : __('📩 Offer requested: %s', 'creation-reservoir'), $project_name),
             implode('<br><br>', $lines),
             'project-detail/' . $deal_id,
             $deal_id,

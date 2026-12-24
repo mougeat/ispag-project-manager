@@ -21,6 +21,8 @@ if (!function_exists('ispag_pm_js_strings')) {
         'Current month' => __('Current month', 'creation-reservoir'),
         'Previous month' => __('Previous month', 'creation-reservoir'),
         'Cancel' => __('Cancel', 'creation-reservoir'),
+        'Request an updated offer' => __('Request an updated offer', 'creation-reservoir'),
+        'The items you changed since your last request will be listed automatically. Finish all your changes first, then send a single request.' => __('The items you changed since your last request will be listed automatically. Finish all your changes first, then send a single request.', 'creation-reservoir'),
         'Request an offer' => __('Request an offer', 'creation-reservoir'),
         'Your request will be sent to the ISPAG team. You can add a message (quantities, deadline, special requirements...).' => __('Your request will be sent to the ISPAG team. You can add a message (quantities, deadline, special requirements...).', 'creation-reservoir'),
         'Message (optional)' => __('Message (optional)', 'creation-reservoir'),

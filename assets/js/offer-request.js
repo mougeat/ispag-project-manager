@@ -28,11 +28,12 @@ jQuery(document).ready(function ($) {
         (document.head || document.documentElement).appendChild(st);
     }
 
-    function openModal(onSend) {
+    function openModal(isUpdate, onSend) {
         injectStyle();
         var $overlay = $('<div class="ispag-or-overlay" role="dialog" aria-modal="true"></div>');
         var $box = $('<div class="ispag-or-box"></div>').appendTo($overlay);
-        $('<h3></h3>').text(ispagT('Request an offer')).appendTo($box);
+        $('<h3></h3>').text(isUpdate ? ispagT('Request an updated offer') : ispagT('Request an offer')).appendTo($box);
+        if (isUpdate) $('<p></p>').text(ispagT('The items you changed since your last request will be listed automatically. Finish all your changes first, then send a single request.')).appendTo($box);
         $('<p></p>').text(ispagT('Your request will be sent to the ISPAG team. You can add a message (quantities, deadline, special requirements...).')).appendTo($box);
         $('<label for="ispag-or-message"></label>').text(ispagT('Message (optional)')).appendTo($box);
         var $text = $('<textarea id="ispag-or-message"></textarea>').attr('maxlength', ispag_offer_request.max || 2000).appendTo($box);
@@ -69,7 +70,7 @@ jQuery(document).ready(function ($) {
         var dealId = $btn.data('deal-id');
         if (!dealId) { showInfo(ispagT('Error: Missing project ID.')); return; }
 
-        openModal(function (message, done) {
+        openModal(String($btn.attr('data-update')) === '1', function (message, done) {
             $.ajax({
                 url: ispag_offer_request.ajax_url,
                 type: 'POST',
@@ -95,26 +96,52 @@ jQuery(document).ready(function ($) {
         });
     });
 
-    // Un chef de projet reçoit le bouton après avoir créé un article : la carte des boutons, chargée avant, est complétée sans recharger la page
-    var checking = false;
-    document.addEventListener('articles_loaded', function () {
+    // Le bouton dépend des articles : il apparaît quand un chef de projet crée son premier article, et se déverrouille quand le demandeur
+    // change un article après sa demande. La carte des boutons, chargée avant, est mise à jour sans recharger la page.
+    var timer = null, running = false, again = false;
+
+    function refreshButton() {
         var $toolbar = $('.ispag-project-btn-card .ispag-action-toolbar').first();
         var dealId = $('.ispag-project-btn-card').data('deal-id');
-        if (checking || !$toolbar.length || !dealId || $('#ispag-request-offer').length || typeof ispagNoteData === 'undefined') return;
-        checking = true;
+        if (!$toolbar.length || !dealId || typeof ispagNoteData === 'undefined') return;
+        if (running) { again = true; return; }
+        running = true;
         $.post(ispagNoteData.ajaxurl, {
             action: 'ispag_render_project_btn',
             _ajax_nonce: ispagNoteData.nonce,
             hubspot_deal_id: dealId
         }).done(function (response) {
             if (!response || !response.success) return;
-            var $btn = $('<div></div>').append($.parseHTML(String(response.data.html || ''))).find('#ispag-request-offer');
-            if (!$btn.length || $('#ispag-request-offer').length) return;
+            var $new = $('<div></div>').append($.parseHTML(String(response.data.html || ''))).find('#ispag-request-offer');
+            var $old = $('#ispag-request-offer');
+            if (!$new.length) return;
+            if ($old.length) { $old.replaceWith($new); return; }
             var $group = $toolbar.find('.ispag-group-projet').first();
             if (!$group.length) {
                 $group = $('<div class="ispag-button-group ispag-group-projet" style="gap:8px;align-items:center;flex-wrap:wrap"></div>').attr('data-deal-id', dealId).appendTo($toolbar);
             }
-            $group.css('display', 'flex').append($btn);
-        }).always(function () { checking = false; });
+            $group.css('display', 'flex').append($new);
+        }).always(function () {
+            running = false;
+            if (again) { again = false; scheduleRefresh(); }
+        });
+    }
+
+    function scheduleRefresh() {
+        // Bouton déjà actif : rien à mettre à jour (le serveur relit les changements à l'envoi)
+        var $btn = $('#ispag-request-offer');
+        if ($btn.length && !$btn.prop('disabled')) return;
+        clearTimeout(timer);
+        timer = setTimeout(refreshButton, 500);
+    }
+
+    document.addEventListener('articles_loaded', scheduleRefresh);
+    // Piquages, dimensions, échangeurs : enregistrés dans une fenêtre, sans recharger la liste des articles
+    $(document).ajaxSuccess(function (event, xhr, settings) {
+        var data = settings && settings.data;
+        var action = '';
+        if (typeof data === 'string') action = (data.match(/(?:^|&)action=([^&]*)/) || [])[1] || '';
+        else if (window.FormData && data instanceof FormData && data.get) action = String(data.get('action') || '');
+        if (/^ispag_(save|delete|bulk_delete|duplicate|apply|toggle)_\w*(article|tank|fitting|exchanger)/.test(action)) scheduleRefresh();
     });
 });
