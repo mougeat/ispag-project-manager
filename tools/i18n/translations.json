@@ -58790,11 +58790,11 @@
   {
     "domain": "ispag-app",
     "msgctxt": "",
-    "msgid": "Sales",
+    "msgid": "Configurator",
     "msgid_plural": "",
-    "fr": "Ventes",
-    "de": "Verkauf",
-    "it": "Vendite"
+    "fr": "Configurateur",
+    "de": "Konfigurator",
+    "it": "Configuratore"
   },
   {
     "domain": "ispag-app",
