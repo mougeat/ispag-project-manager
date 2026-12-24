@@ -162,3 +162,10 @@ Rien n'est construit. Points connus :
 **Constats (24 décembre 2026)**, relevés dans le code. Rien n'est construit.
 - Deux personnes sur le même article : celui qui enregistre en dernier écrase le travail de l'autre, sans avertissement. Contrôler à l'enregistrement si l'article a changé depuis l'ouverture de la fenêtre.
 - Isolation sans article au catalogue pour le volume ou la hauteur de la cuve : les listes « Type de manteau » et « Épaisseur » ne proposent que « Aucune », sans explication. Afficher pourquoi.
+
+## Coefficient et rabais d'office des nouvelles entreprises : suites possibles
+
+**Fait le 24 décembre 2026** (ispag-crm, `ISPAG_Crm_Company_Default_Terms` ; réglage dans ISPAG Settings → New companies). **Constats et idées**, rien n'est construit :
+- Une entreprise sans coefficient enregistré (bureau d'ingénieurs, entreprise ancienne jamais réglée) donne un coefficient de 1 à ses nouveaux projets (`get_coef_by_company_id`, défaut 1.00), et non le coefficient standard : prix de vente divisé par 2,8. Reprendre `wpcb_sales_coef` à la place.
+- Revendeurs : à l'activation de l'interrupteur « Revendeur », proposer leur rabais (52 % décidé le 17.12.2026) au lieu des 45 % d'office.
+- Lister les entreprises actives sans coefficient ni rabais, pour les compléter en une fois.

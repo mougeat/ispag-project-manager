@@ -5178,67 +5178,67 @@ msgstr "Benutzer nicht berechtigt, Bestellungen zu verwalten."
 msgid "Closed"
 msgstr "Abgeschlossen"
 
-#: classes/class-ispag-public-quote-request.php:445
+#: classes/class-ispag-public-quote-request.php:447
 msgid "Email"
 msgstr "E-Mail"
 
-#: classes/class-ispag-public-quote-request.php:446
+#: classes/class-ispag-public-quote-request.php:448
 msgid "Phone"
 msgstr "Telefon"
 
-#: classes/class-ispag-public-quote-request.php:448
+#: classes/class-ispag-public-quote-request.php:450
 msgid "Location"
 msgstr "Ort"
 
-#: classes/class-ispag-public-quote-request.php:449
+#: classes/class-ispag-public-quote-request.php:451
 msgid "Desired delivery"
 msgstr "Gewünschte Lieferung"
 
-#: classes/class-ispag-public-quote-request.php:457
+#: classes/class-ispag-public-quote-request.php:459
 msgid "Tank %d"
 msgstr "Behälter %d"
 
-#: classes/class-ispag-public-quote-request.php:479
+#: classes/class-ispag-public-quote-request.php:481
 msgid "Exchanger %d"
 msgstr "Wärmetauscher %d"
 
-#: classes/class-ispag-public-quote-request.php:481
+#: classes/class-ispag-public-quote-request.php:483
 msgid "Primary"
 msgstr "Primär"
 
-#: classes/class-ispag-public-quote-request.php:481
+#: classes/class-ispag-public-quote-request.php:483
 msgid "Secondary"
 msgstr "Sekundär"
 
-#: classes/class-ispag-public-quote-request.php:485
+#: classes/class-ispag-public-quote-request.php:487
 msgid "max. %s kPa"
 msgstr "max. %s kPa"
 
-#: classes/class-ispag-public-quote-request.php:504
+#: classes/class-ispag-public-quote-request.php:506
 msgid "Quote request from the website"
 msgstr "Angebotsanfrage über die Website"
 
-#: classes/class-ispag-public-quote-request.php:519
+#: classes/class-ispag-public-quote-request.php:521
 msgid "📩 Quote request from the website: %s"
 msgstr "📩 Angebotsanfrage über die Website: %s"
 
-#: classes/class-ispag-public-quote-request.php:520
+#: classes/class-ispag-public-quote-request.php:522
 msgid "%1$s (%2$s, %3$s) sent a quote request from the website."
 msgstr "%1$s (%2$s, %3$s) hat über die Website ein Angebot angefragt."
 
-#: classes/class-ispag-public-quote-request.php:554
+#: classes/class-ispag-public-quote-request.php:556
 msgid "Your quote request at ISPAG"
 msgstr "Ihre Angebotsanfrage bei ISPAG"
 
-#: classes/class-ispag-public-quote-request.php:555
+#: classes/class-ispag-public-quote-request.php:557
 msgid "Hello %s,"
 msgstr "Guten Tag %s"
 
-#: classes/class-ispag-public-quote-request.php:556
+#: classes/class-ispag-public-quote-request.php:558
 msgid "We have received your quote request for the project \"%s\". Our team will study it and send you an offer by email."
 msgstr "Wir haben Ihre Angebotsanfrage für das Projekt «%s» erhalten. Unser Team prüft sie und sendet Ihnen ein Angebot per E-Mail."
 
-#: classes/class-ispag-public-quote-request.php:557
+#: classes/class-ispag-public-quote-request.php:559
 msgid "Best regards, ISPAG"
 msgstr "Freundliche Grüsse, ISPAG"
 
@@ -5350,29 +5350,53 @@ msgstr "Speichern Sie zuerst den Speicher und berechnen Sie dann den Preis."
 msgid "Reseller price validated"
 msgstr "Wiederverkäuferpreis freigegeben"
 
-#: classes/class-ispag-settings.php:273
+#: classes/class-ispag-settings.php:281
 msgid "API key (BREVO_API_KEY)"
 msgstr "API-Schlüssel (BREVO_API_KEY)"
 
-#: classes/class-ispag-settings.php:273
+#: classes/class-ispag-settings.php:281
 msgid "E-mailing (Brevo)"
 msgstr "E-Mailing (Brevo)"
 
-#: classes/class-ispag-settings.php:275
+#: classes/class-ispag-settings.php:283
 msgid "The key is defined by the server (environment variable or wp-config.php) and takes priority; it cannot be changed here."
 msgstr "Der Schlüssel ist auf dem Server definiert (Umgebungsvariable oder wp-config.php) und hat Vorrang; er kann hier nicht geändert werden."
 
-#: classes/class-ispag-settings.php:278
+#: classes/class-ispag-settings.php:286
 msgid "Key saved — leave empty to keep it"
 msgstr "Schlüssel gespeichert — leer lassen, um ihn zu behalten"
 
-#: classes/class-ispag-settings.php:280
+#: classes/class-ispag-settings.php:288
 msgid "Remove the saved key"
 msgstr "Gespeicherten Schlüssel entfernen"
 
-#: classes/class-ispag-settings.php:282
+#: classes/class-ispag-settings.php:290
 msgid "Used by the CRM: nightly contact synchronisation, e-mails sent through Brevo, Brevo cleanup. Stored in the database; never displayed again."
 msgstr "Wird vom CRM verwendet: nächtliche Kontaktsynchronisation, über Brevo versandte E-Mails, Brevo-Bereinigung. In der Datenbank gespeichert; wird nie wieder angezeigt."
+
+#: classes/class-ispag-settings.php:316
+msgid "New companies"
+msgstr "Neue Firmen"
+
+#: classes/class-ispag-settings.php:317
+msgid "Recorded on each new company when it is created, except engineering offices. They can then be changed on the company page. Existing companies are not modified."
+msgstr "Werden bei der Erstellung jeder neuen Firma erfasst, ausser bei Ingenieurbüros. Sie können danach auf der Firmenseite geändert werden. Bestehende Firmen bleiben unverändert."
+
+#: classes/class-ispag-settings.php:70
+msgid "0 = no coefficient recorded."
+msgstr "0 = kein Koeffizient erfasst."
+
+#: classes/class-ispag-settings.php:70
+msgid "Coefficient of a new company"
+msgstr "Koeffizient einer neuen Firma"
+
+#: classes/class-ispag-settings.php:71
+msgid "0 = no discount recorded."
+msgstr "0 = kein Rabatt erfasst."
+
+#: classes/class-ispag-settings.php:71
+msgid "Discount of a new company (%)"
+msgstr "Rabatt einer neuen Firma (%)"
 
 #: classes/class-ispag-site-work-alerts.php:84
 msgid "tank not delivered: %s"

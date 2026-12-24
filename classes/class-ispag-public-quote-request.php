@@ -354,7 +354,9 @@ class ISPAG_Public_Quote_Request {
             self::log('company_failed', ['domain' => $domain, 'error' => $wpdb->last_error]);
             return 0;
         }
-        return (int) $wpdb->insert_id;
+        $company_id = (int) $wpdb->insert_id;
+        do_action('ispag_crm_company_created', $company_id);   // coefficient et rabais d'office (ispag-crm), avant la création de l'offre qui les lit
+        return $company_id;
     }
 
     private static function project_manager_id(int $contact_id): int {
