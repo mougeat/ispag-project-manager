@@ -139,6 +139,13 @@ class ISPAG_Calendar_Livraisons {
         return $this->project_cache[$deal_id];
     }
 
+    protected function is_own_project($deal_id) {
+        static $cache = [];
+        $deal_id = (int) $deal_id;
+        if (!isset($cache[$deal_id])) $cache[$deal_id] = $deal_id && ISPAG_Capabilities::can_access_project($deal_id);
+        return $cache[$deal_id];
+    }
+
     /** URL de l'icône du type (image choisie, sinon icône du plugin), ou ''. */
     protected function type_icon($ev) {
         if (!class_exists('ISPAG_Type_Icons')) return '';
@@ -184,12 +191,14 @@ class ISPAG_Calendar_Livraisons {
 
         $events_by_day = [];
         $seen = [];
+        $own_only = !ISPAG_Capabilities::is_ispag_user();   // compte hors ISPAG : les livraisons de ses projets seulement
 
         foreach ($results as $ev) {
             // Sans date de départ usine : seule la date de fin (livraison) est affichée, sur un seul jour
             $from = (int) $ev->TimestampDateDeLivraison;
             $to   = (int) $ev->TimestampDateDeLivraisonFin;
             if ($from <= 0 && $to <= 0) continue;
+            if ($own_only && !$this->is_own_project($ev->hubspot_deal_id)) continue;
             if ($from <= 0) $from = $to;
 
             $start = max($from, $first_day_ts);

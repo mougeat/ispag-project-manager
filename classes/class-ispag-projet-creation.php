@@ -124,7 +124,7 @@ class ISPAG_Projet_Creation
         if (!$where) wp_send_json_success(['items' => []]);
         $sql = "SELECT p.ObjetCommande AS name, p.hubspot_deal_id AS deal, p.TimestampDateCommande AS ts, p.isQotation AS q, p.AssociatedCompanyID AS cid, c.company_name AS company
                 FROM {$this->table} p LEFT JOIN {$this->table_clients} c ON c.Id = p.AssociatedCompanyID
-                WHERE (" . implode(' OR ', $where) . ")
+                WHERE (" . implode(' OR ', $where) . ") AND " . ISPAG_Capabilities::visible_projects_sql('p') . "
                 ORDER BY (p.AssociatedCompanyID = %d) DESC, p.TimestampDateCommande DESC LIMIT 4";
         $args[] = $company_id;
         $rows = $wpdb->get_results($wpdb->prepare($sql, $args));
@@ -150,7 +150,7 @@ class ISPAG_Projet_Creation
         $rows = $wpdb->get_results($wpdb->prepare(
             "SELECT p.hubspot_deal_id AS id, CONCAT(p.ObjetCommande, ' — ', IFNULL(c.company_name, '')) AS text
              FROM {$this->table} p LEFT JOIN {$this->table_clients} c ON c.Id = p.AssociatedCompanyID
-             WHERE p.ObjetCommande LIKE %s OR p.NumCommande LIKE %s OR c.company_name LIKE %s
+             WHERE (p.ObjetCommande LIKE %s OR p.NumCommande LIKE %s OR c.company_name LIKE %s) AND " . ISPAG_Capabilities::visible_projects_sql('p') . "
              ORDER BY p.TimestampDateCommande DESC LIMIT 20",
             '%' . $wpdb->esc_like($term) . '%', '%' . $wpdb->esc_like($term) . '%', '%' . $wpdb->esc_like($term) . '%'
         ));
@@ -184,6 +184,21 @@ class ISPAG_Projet_Creation
         ]);
     }
 
+    /*
+     * Listes de recherche d'un compte hors ISPAG (décision de Cyril, 24.12.2026 : seulement ses projets et son nom) :
+     * contacts = lui-même ; entreprises et bureaux d'ingénieurs = la sienne et ceux de ses projets. Aucune limite pour un collaborateur.
+     */
+    private function visible_contacts_sql($alias) {
+        global $wpdb;
+        return ISPAG_Capabilities::is_ispag_user() ? '1=1' : $wpdb->prepare("$alias.ID = %d", get_current_user_id());
+    }
+
+    private function visible_companies_sql($column) {
+        if (ISPAG_Capabilities::is_ispag_user()) return '1=1';
+        $own = array_filter(array_map('absint', (array) get_user_meta(get_current_user_id(), ISPAG_Crm_Contact_Constants::META_COMPANY_ID, false)));
+        return '(c.Id IN (' . implode(',', $own ?: [0]) . ") OR c.Id IN (SELECT p.$column FROM {$this->table} p WHERE " . ISPAG_Capabilities::own_projects_sql('p') . '))';
+    }
+
     public function ajax_search_companies()
     {
         $user_id = get_current_user_id();
@@ -199,7 +214,7 @@ class ISPAG_Projet_Creation
         $results = $wpdb->get_results($wpdb->prepare(
             "SELECT c.Id as id, CONCAT(c.company_name, ' (', c.Id, ' - ', IFNULL(NULLIF(c.city, ''), 'N/A'), ')') as text
              FROM {$this->table_clients} c
-             WHERE (c.company_name LIKE %s OR c.Id LIKE %s) AND c.is_active = 1 LIMIT 30",
+             WHERE (c.company_name LIKE %s OR c.Id LIKE %s) AND c.is_active = 1 AND " . $this->visible_companies_sql('AssociatedCompanyID') . " LIMIT 30",
             '%' . $wpdb->esc_like($term) . '%',
             '%' . $wpdb->esc_like($term) . '%'
         ));
@@ -227,6 +242,7 @@ class ISPAG_Projet_Creation
             WHERE (c.company_name LIKE %s OR c.Id LIKE %s)
             AND c.isIngenieur = 1
             AND c.is_active = 1
+            AND " . $this->visible_companies_sql('ingenieur_id') . "
             LIMIT 30",
             '%' . $wpdb->esc_like($term) . '%',
             '%' . $wpdb->esc_like($term) . '%'
@@ -253,9 +269,10 @@ class ISPAG_Projet_Creation
 
         $results = $wpdb->get_results($wpdb->prepare(
             "SELECT DISTINCT EnSoumission AS id, EnSoumission AS text
-            FROM $table
+            FROM $table p
             WHERE EnSoumission LIKE %s
             AND EnSoumission != ''
+            AND " . ISPAG_Capabilities::visible_projects_sql('p') . "
             LIMIT 30",
             "%{$term}%"
         ));
@@ -291,7 +308,7 @@ class ISPAG_Projet_Creation
                 FROM {$wpdb->users} u
                 LEFT JOIN {$wpdb->usermeta} m_status ON u.ID = m_status.user_id AND m_status.meta_key = %s";
 
-        $where = ["(m_status.meta_value IS NULL OR m_status.meta_value != 'disabled')"];
+        $where = ["(m_status.meta_value IS NULL OR m_status.meta_value != 'disabled')", $this->visible_contacts_sql('u')];
 
         if ($company_id > 0)
         {
@@ -337,7 +354,7 @@ class ISPAG_Projet_Creation
         $query = "SELECT u.ID as id, CONCAT(u.display_name, ' (', u.user_email, ')') as text
                 FROM {$wpdb->users} u
                 LEFT JOIN {$wpdb->usermeta} m_status ON u.ID = m_status.user_id AND m_status.meta_key = %s
-                WHERE (m_status.meta_value IS NULL OR m_status.meta_value != 'disabled')";
+                WHERE (m_status.meta_value IS NULL OR m_status.meta_value != 'disabled') AND " . $this->visible_contacts_sql('u');
 
         if (!empty($term))
         {
@@ -379,8 +396,8 @@ class ISPAG_Projet_Creation
         $placeholders = implode(',', array_fill(0, count($ids), '%d'));
         $query = $wpdb->prepare(
             "SELECT ID as id, CONCAT(display_name, ' (', user_email, ')') as text
-            FROM {$wpdb->users}
-            WHERE ID IN ($placeholders)",
+            FROM {$wpdb->users} u
+            WHERE ID IN ($placeholders) AND " . $this->visible_contacts_sql('u'),
             $ids
         );
 
@@ -749,10 +766,7 @@ class ISPAG_Projet_Creation
             $this->logger->log_db_change(self::LOG_NAME, $this->table_clients, 'FETCH_COMPANY_TEXT', ['company_id' => $current_company_id, 'company_text' => $current_company_text], $user_id);
         }
 
-        $ingenieurs = $wpdb->get_col("SELECT DISTINCT company_name FROM {$this->table_clients} WHERE isIngenieur = 1 ORDER BY company_name ASC");
-        $this->logger->log_db_change(self::LOG_NAME, $this->table_clients, 'FETCH_INGENIEURS', ['count' => count($ingenieurs)], $user_id);
-
-        $soumissions = $wpdb->get_col("SELECT DISTINCT EnSoumission FROM {$this->table} WHERE EnSoumission IS NOT NULL AND EnSoumission != '' ORDER BY EnSoumission ASC");
+        $soumissions = $wpdb->get_col("SELECT DISTINCT EnSoumission FROM {$this->table} p WHERE EnSoumission IS NOT NULL AND EnSoumission != '' AND " . ISPAG_Capabilities::visible_projects_sql('p') . " ORDER BY EnSoumission ASC");
         $this->logger->log_db_change(self::LOG_NAME, $this->table, 'FETCH_SOUMISSIONS', ['count' => count($soumissions)], $user_id);
 
         // Création depuis un mail reçu (?from_note=ID) : le formulaire est pré-rempli, Cyril contrôle puis enregistre

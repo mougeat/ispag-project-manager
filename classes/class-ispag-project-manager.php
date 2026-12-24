@@ -123,6 +123,12 @@ class ISPAG_Project_Manager {
     }
 
     // --- NOUVELLE VERSION DU SHORTCODE AVEC FILTRES ---
+    /** Valeur du filtre « Dossier suivi par » que ce compte peut utiliser (0 = aucun filtre) ; hors ISPAG : son propre numéro seulement, même dans l'adresse. */
+    public static function allowed_creator($creator_id) {
+        $creator_id = absint($creator_id);
+        return ($creator_id === get_current_user_id() || ISPAG_Capabilities::is_ispag_user()) ? $creator_id : 0;
+    }
+
     public static function shortcode_projets($atts) {
         if (!current_user_can('view_projects')) {
             return '<div class="ispag-alert ispag-alert-danger">
@@ -150,7 +156,7 @@ class ISPAG_Project_Manager {
         if (!in_array($status_get, ['active', 'closed', 'all', 'auto'], true) || !current_user_can('manage_order')) $status_get = 'auto';
 
         $repo = new ISPAG_Projet_Repository();
-        $creators = $repo->get_unique_project_managers();
+        $filter_creator = self::allowed_creator($filter_creator) ?: 'all';
 
         // Tri : « Trier par » ou clic sur un en-tête (?sort=…&dir=…) ; sans choix : les plus récents d'abord
         $sort = isset($_GET['sort']) ? sanitize_key($_GET['sort']) : '';
@@ -181,6 +187,8 @@ class ISPAG_Project_Manager {
             $list_filters = [];
             if ($can_manage_orders) {
                 $creator_options = ['' => __('Handled by: everyone', 'creation-reservoir')];
+                // Un compte hors ISPAG n'y voit que son nom, pas ceux des autres clients ni des collaborateurs
+                $creators = ISPAG_Capabilities::is_ispag_user() ? $repo->get_unique_project_managers() : [wp_get_current_user()];
                 foreach ($creators as $creator) $creator_options[$creator->ID] = $creator->display_name;
                 $list_filters[] = ['param' => 'filter_creator', 'label' => __('Handled by', 'creation-reservoir'), 'options' => $creator_options, 'value' => $filter_creator === 'all' ? '' : $filter_creator];
             }
@@ -382,7 +390,7 @@ function ispag_load_more_projects() {
     $limit = intval($_POST['limit']) ?: 20;
     $qotation = isset($_POST['qotation']) && $_POST['qotation'] == 1;
     $search_query = sanitize_text_field($_POST['search']);
-    $creator_id = (isset($_POST['filter_creator']) && $_POST['filter_creator'] !== 'all') ? intval($_POST['filter_creator']) : null;
+    $creator_id = ISPAG_Project_Manager::allowed_creator($_POST['filter_creator'] ?? 0) ?: null;
     $ingenieur_id = isset($_POST['ingenieur_id']) ? intval($_POST['ingenieur_id']) : null;
     $contact_id = (isset($_POST['contact_id']) && !empty($_POST['contact_id']) && $_POST['contact_id'] !== '0') ? intval($_POST['contact_id']) : null;
 

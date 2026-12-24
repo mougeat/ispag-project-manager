@@ -235,7 +235,7 @@ class ISPAG_Mobile_App {
 
     // ------------------------------------------------------------------ accès aux projets
 
-    /** Projets actifs que l'utilisateur peut voir : les siens (chef de projet, créateur, ingénieur) ou tous avec « real_all_orders ». */
+    /** Projets actifs que l'utilisateur peut voir : les siens (chef de projet, créateur) ou tous avec « real_all_orders ». */
     private static function visible_projects_sql(int $user_id, bool $with_offers = false): string {
         global $wpdb;
         // Projets en commande ; avec $with_offers, aussi les offres (isQotation) des 3 derniers mois
@@ -244,7 +244,7 @@ class ISPAG_Mobile_App {
             : "(p.isQotation IS NULL OR p.isQotation = 0)";
         $where = $kind . " AND p.project_status = 1";
         if (!user_can($user_id, 'real_all_orders')) {
-            $where .= $wpdb->prepare(" AND (p.project_manager = %d OR p.created_by = %d OR p.ingenieur_id = %d)", $user_id, $user_id, $user_id);
+            $where .= $wpdb->prepare(" AND (p.project_manager = %d OR p.created_by = %d)", $user_id, $user_id);
         }
         return $where;
     }
@@ -429,7 +429,7 @@ class ISPAG_Mobile_App {
         global $wpdb;
         $where = '1=1';
         if (!user_can($user_id, 'real_all_orders')) {
-            $where .= $wpdb->prepare(" AND (p.project_manager = %d OR p.created_by = %d OR p.ingenieur_id = %d)", $user_id, $user_id, $user_id);
+            $where .= $wpdb->prepare(" AND (p.project_manager = %d OR p.created_by = %d)", $user_id, $user_id);
         }
         return $where;
     }
