@@ -166,6 +166,7 @@ Rien n'est construit. Points connus :
 ## Coefficient et rabais d'office des nouvelles entreprises : suites possibles
 
 **Fait le 24 décembre 2026** (ispag-crm, `ISPAG_Crm_Company_Default_Terms` ; réglage dans ISPAG Settings → New companies). **Constats et idées**, rien n'est construit :
-- Une entreprise sans coefficient enregistré (bureau d'ingénieurs, entreprise ancienne jamais réglée) donne un coefficient de 1 à ses nouveaux projets (`get_coef_by_company_id`, défaut 1.00), et non le coefficient standard : prix de vente divisé par 2,8. Reprendre `wpcb_sales_coef` à la place.
+- Fait le 24.12.2026 : une entreprise sans coefficient enregistré (bureau d'ingénieurs, entreprise ancienne) donne le coefficient standard à ses nouveaux projets, au lieu de 1.
+- Projets et offres créés avant avec un coefficient de 1 : les lister pour les corriger (ils ne sont pas modifiés d'office).
 - Revendeurs : à l'activation de l'interrupteur « Revendeur », proposer leur rabais (52 % décidé le 17.12.2026) au lieu des 45 % d'office.
 - Lister les entreprises actives sans coefficient ni rabais, pour les compléter en une fois.
