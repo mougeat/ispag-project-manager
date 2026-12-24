@@ -193,3 +193,4 @@ Rien n'est construit. Points connus :
 - Choisir sa langue dans le profil (la langue du compte sert aux textes de l'IA).
 - Créer le mot de passe d'application de l'iPhone directement dans la page, sans passer par l'administration WordPress.
 - La fenêtre des préférences de la cloche garde son ancienne présentation : la remplacer par un lien vers la page Profil.
+- Liste des entreprises en allemand et en italien : les noms des cantons restent en français (« Argovie », « Bâle-Ville »).

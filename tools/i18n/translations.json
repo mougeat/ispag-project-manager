@@ -60403,7 +60403,7 @@
     "msgctxt": "",
     "msgid": "No holidays planned",
     "msgid_plural": "",
-    "fr": "Aucune vacance prévue",
+    "fr": "Pas de vacances prévues",
     "de": "Keine Ferien geplant",
     "it": "Nessuna vacanza prevista"
   },
@@ -60883,5 +60883,149 @@
     "fr": "Le changer",
     "de": "Ändern",
     "it": "Cambiarla"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Awarded",
+    "msgid_plural": "",
+    "fr": "Adjugé",
+    "de": "Zugeschlagen",
+    "it": "Aggiudicato"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Publication confirmed",
+    "msgid_plural": "",
+    "fr": "Publication validée",
+    "de": "Publikation bestätigt",
+    "it": "Pubblicazione confermata"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Unlink",
+    "msgid_plural": "",
+    "fr": "Délier",
+    "de": "Verknüpfung aufheben",
+    "it": "Scollega"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "No linked publication.",
+    "msgid_plural": "",
+    "fr": "Aucune publication liée.",
+    "de": "Keine verknüpfte Publikation.",
+    "it": "Nessuna pubblicazione collegata."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Words to search on SIMAP",
+    "msgid_plural": "",
+    "fr": "Mots à chercher sur SIMAP",
+    "de": "Suchbegriffe für SIMAP",
+    "it": "Parole da cercare su SIMAP"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Or paste the SIMAP URL / ID",
+    "msgid_plural": "",
+    "fr": "Ou coller l'URL / id SIMAP",
+    "de": "Oder SIMAP-URL / ID einfügen",
+    "it": "Oppure incollare l'URL / ID SIMAP"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Searching…",
+    "msgid_plural": "",
+    "fr": "Recherche en cours…",
+    "de": "Suche läuft…",
+    "it": "Ricerca in corso…"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "This is the one",
+    "msgid_plural": "",
+    "fr": "C'est celui-ci",
+    "de": "Das ist es",
+    "it": "È questo"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Not this one",
+    "msgid_plural": "",
+    "fr": "Pas celui-ci",
+    "de": "Nicht dieses",
+    "it": "Non questo"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "No SIMAP ID recognised in this text.",
+    "msgid_plural": "",
+    "fr": "Aucun identifiant SIMAP reconnu dans ce texte.",
+    "de": "Keine SIMAP-ID in diesem Text erkannt.",
+    "it": "Nessun ID SIMAP riconosciuto in questo testo."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Invalid SIMAP ID.",
+    "msgid_plural": "",
+    "fr": "Identifiant SIMAP invalide.",
+    "de": "Ungültige SIMAP-ID.",
+    "it": "ID SIMAP non valido."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Remove the SIMAP link from this deal?",
+    "msgid_plural": "",
+    "fr": "Supprimer le lien SIMAP de ce deal ?",
+    "de": "SIMAP-Verknüpfung dieses Deals entfernen?",
+    "it": "Rimuovere il collegamento SIMAP da questa trattativa?"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "No domain defined",
+    "msgid_plural": "",
+    "fr": "Aucun domaine défini",
+    "de": "Keine Domain definiert",
+    "it": "Nessun dominio definito"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "No financial outlook.",
+    "msgid_plural": "",
+    "fr": "Aucune perspective financière.",
+    "de": "Keine Umsatzprognose.",
+    "it": "Nessuna prospettiva finanziaria."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Start a sequence for",
+    "msgid_plural": "",
+    "fr": "Démarrer une séquence pour",
+    "de": "Sequenz starten für",
+    "it": "Avvia una sequenza per"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "-- Choose a sequence --",
+    "msgid_plural": "",
+    "fr": "-- Choisir une séquence --",
+    "de": "-- Sequenz auswählen --",
+    "it": "-- Scegli una sequenza --"
   }
 ]
