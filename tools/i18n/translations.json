@@ -58302,6 +58302,294 @@
     "it": "Non è stato possibile salvare la scelta delle varianti. L'offerta non è stata trasformata."
   },
   {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Order to place",
+    "msgid_plural": "",
+    "fr": "Commande à passer",
+    "de": "Zu tätigende Bestellung",
+    "it": "Ordine da effettuare"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Notification sent to the person who places the orders when a colleague asks to place one or more supplier orders.",
+    "msgid_plural": "",
+    "fr": "Notification envoyée à la personne qui passe les commandes quand un collègue lui demande de passer une ou plusieurs commandes fournisseur.",
+    "de": "Benachrichtigung an die Person, die die Bestellungen tätigt, wenn ein Kollege um eine oder mehrere Lieferantenbestellungen bittet.",
+    "it": "Notifica inviata alla persona che effettua gli ordini quando un collega chiede di effettuare uno o più ordini fornitore."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Requested order placed",
+    "msgid_plural": "",
+    "fr": "Commande demandée passée",
+    "de": "Angeforderte Bestellung getätigt",
+    "it": "Ordine richiesto effettuato"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Notification sent to the person who asked for a supplier order when it is placed or canceled.",
+    "msgid_plural": "",
+    "fr": "Notification envoyée à la personne qui a demandé une commande fournisseur quand elle est passée ou annulée.",
+    "de": "Benachrichtigung an die Person, die eine Lieferantenbestellung angefordert hat, wenn diese getätigt oder storniert wurde.",
+    "it": "Notifica inviata alla persona che ha richiesto un ordine fornitore quando viene effettuato o annullato."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "This request will be handled when %1$s is back, on %2$s.",
+    "msgid_plural": "",
+    "fr": "Cette demande sera traitée au retour de %1$s, le %2$s.",
+    "de": "Diese Anfrage wird bei der Rückkehr von %1$s am %2$s bearbeitet.",
+    "it": "Questa richiesta sarà gestita al ritorno di %1$s, il %2$s."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Order requested by %1$s on %2$s",
+    "msgid_plural": "",
+    "fr": "Commande demandée par %1$s le %2$s",
+    "de": "Bestellung angefordert von %1$s am %2$s",
+    "it": "Ordine richiesto da %1$s il %2$s"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Withdraw the request",
+    "msgid_plural": "",
+    "fr": "Retirer la demande",
+    "de": "Anfrage zurückziehen",
+    "it": "Ritirare la richiesta"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Ask to place the order",
+    "msgid_plural": "",
+    "fr": "Demander de passer la commande",
+    "de": "Bestellung anfordern",
+    "it": "Chiedere di effettuare l'ordine"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Order requested",
+    "msgid_plural": "",
+    "fr": "Commande demandée",
+    "de": "Bestellung angefordert",
+    "it": "Ordine richiesto"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Nobody is set to place the orders: choose this person in ISPAG Settings → Purchase settings.",
+    "msgid_plural": "",
+    "fr": "Personne n'est désigné pour passer les commandes : choisissez cette personne dans ISPAG Settings → Réglages des achats.",
+    "de": "Es ist niemand für die Bestellungen festgelegt: Wählen Sie diese Person unter ISPAG Settings → Einkaufseinstellungen.",
+    "it": "Nessuno è designato per effettuare gli ordini: scelga questa persona in ISPAG Settings → Impostazioni acquisti."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "No request sent: the order is already requested or already placed.",
+    "msgid_plural": "",
+    "fr": "Aucune demande envoyée : la commande est déjà demandée ou déjà passée.",
+    "de": "Keine Anfrage gesendet: Die Bestellung ist bereits angefordert oder bereits getätigt.",
+    "it": "Nessuna richiesta inviata: l'ordine è già richiesto o già effettuato."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Order to place: %s",
+    "msgid_plural": "",
+    "fr": "Commande à passer : %s",
+    "de": "Zu tätigende Bestellung: %s",
+    "it": "Ordine da effettuare: %s"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "%d orders to place",
+    "msgid_plural": "",
+    "fr": "%d commandes à passer",
+    "de": "%d zu tätigende Bestellungen",
+    "it": "%d ordini da effettuare"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "%s asks you to place:",
+    "msgid_plural": "",
+    "fr": "%s vous demande de passer :",
+    "de": "%s bittet Sie um folgende Bestellung(en):",
+    "it": "%s Le chiede di effettuare:"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Request sent to %2$s for %1$d order.",
+    "msgid_plural": "Request sent to %2$s for %1$d orders.",
+    "fr": [
+      "Demande envoyée à %2$s pour %1$d commande.",
+      "Demande envoyée à %2$s pour %1$d commandes."
+    ],
+    "de": [
+      "Anfrage an %2$s für %1$d Bestellung gesendet.",
+      "Anfrage an %2$s für %1$d Bestellungen gesendet."
+    ],
+    "it": [
+      "Richiesta inviata a %2$s per %1$d ordine.",
+      "Richiesta inviata a %2$s per %1$d ordini."
+    ]
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "%d purchase skipped: already requested or already placed.",
+    "msgid_plural": "%d purchases skipped: already requested or already placed.",
+    "fr": [
+      "%d achat ignoré : déjà demandé ou déjà commandé.",
+      "%d achats ignorés : déjà demandés ou déjà commandés."
+    ],
+    "de": [
+      "%d Einkauf übersprungen: bereits angefordert oder bereits bestellt.",
+      "%d Einkäufe übersprungen: bereits angefordert oder bereits bestellt."
+    ],
+    "it": [
+      "%d acquisto ignorato: già richiesto o già ordinato.",
+      "%d acquisti ignorati: già richiesti o già ordinati."
+    ]
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Order request withdrawn: %s",
+    "msgid_plural": "",
+    "fr": "Demande de commande retirée : %s",
+    "de": "Bestellanfrage zurückgezogen: %s",
+    "it": "Richiesta di ordine ritirata: %s"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "%s no longer asks you to place this order.",
+    "msgid_plural": "",
+    "fr": "%s ne vous demande plus de passer cette commande.",
+    "de": "%s bittet Sie nicht mehr um diese Bestellung.",
+    "it": "%s non Le chiede più di effettuare questo ordine."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Order canceled: %s",
+    "msgid_plural": "",
+    "fr": "Commande annulée : %s",
+    "de": "Bestellung storniert: %s",
+    "it": "Ordine annullato: %s"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "%s canceled the order you asked for.",
+    "msgid_plural": "",
+    "fr": "%s a annulé la commande que vous aviez demandée.",
+    "de": "%s hat die von Ihnen angeforderte Bestellung storniert.",
+    "it": "%s ha annullato l'ordine che aveva richiesto."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "The order you asked for was canceled.",
+    "msgid_plural": "",
+    "fr": "La commande que vous aviez demandée a été annulée.",
+    "de": "Die von Ihnen angeforderte Bestellung wurde storniert.",
+    "it": "L'ordine che aveva richiesto è stato annullato."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Order placed: %s",
+    "msgid_plural": "",
+    "fr": "Commande passée : %s",
+    "de": "Bestellung getätigt: %s",
+    "it": "Ordine effettuato: %s"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "%s placed the order you asked for.",
+    "msgid_plural": "",
+    "fr": "%s a passé la commande que vous aviez demandée.",
+    "de": "%s hat die von Ihnen angeforderte Bestellung getätigt.",
+    "it": "%s ha effettuato l'ordine che aveva richiesto."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "The order you asked for was placed.",
+    "msgid_plural": "",
+    "fr": "La commande que vous aviez demandée a été passée.",
+    "de": "Die von Ihnen angeforderte Bestellung wurde getätigt.",
+    "it": "L'ordine che aveva richiesto è stato effettuato."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Placing the orders",
+    "msgid_plural": "",
+    "fr": "Passage des commandes",
+    "de": "Bestellungen tätigen",
+    "it": "Effettuazione degli ordini"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Person who places the orders",
+    "msgid_plural": "",
+    "fr": "Personne qui passe les commandes",
+    "de": "Person, die die Bestellungen tätigt",
+    "it": "Persona che effettua gli ordini"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Receives the requests sent with “Ask to place the order” on a purchase or in the purchase list. Without a choice: the main administrator account.",
+    "msgid_plural": "",
+    "fr": "Reçoit les demandes envoyées avec « Demander de passer la commande » depuis un achat ou la liste des achats. Sans choix : le compte administrateur principal.",
+    "de": "Erhält die Anfragen, die mit «Bestellung anfordern» in einem Einkauf oder in der Einkaufsliste gesendet werden. Ohne Auswahl: das Haupt-Administratorkonto.",
+    "it": "Riceve le richieste inviate con «Chiedere di effettuare l'ordine» da un acquisto o dalla lista acquisti. Senza scelta: l'account amministratore principale."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Ask %s to place this order?",
+    "msgid_plural": "",
+    "fr": "Demander à %s de passer cette commande ?",
+    "de": "%s um diese Bestellung bitten?",
+    "it": "Chiedere a %s di effettuare questo ordine?"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Ask %s to place the selected orders (%d)?",
+    "msgid_plural": "",
+    "fr": "Demander à %s de passer les commandes sélectionnées (%d) ?",
+    "de": "%s um die ausgewählten Bestellungen (%d) bitten?",
+    "it": "Chiedere a %s di effettuare gli ordini selezionati (%d)?"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Send the request",
+    "msgid_plural": "",
+    "fr": "Envoyer la demande",
+    "de": "Anfrage senden",
+    "it": "Inviare la richiesta"
+  },
+  {
     "domain": "creation-reservoir",
     "msgctxt": "",
     "msgid": "On request: no standard insulation for this tank size. Choose what you want, ISPAG prices it separately.",
