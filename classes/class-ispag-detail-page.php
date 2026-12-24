@@ -765,6 +765,9 @@ class ISPAG_Detail_Page
         $user_id = get_current_user_id();
         self::$logger->log_user_action('detail_page', 'render_articles_list_start', [], $user_id);
 
+        // Nom de groupe modifiable par les collaborateurs ISPAG seulement
+        $can_rename_group = ISPAG_Capabilities::is_ispag_user();
+
         ob_start();
         echo '<div class="ispag-articles-list' . ($is_archive ? ' ispag-list-archived' : '') . '">';
 
@@ -791,12 +794,10 @@ class ISPAG_Detail_Page
             echo '<button type="button" class="ispag-group-toggle" aria-expanded="true" title="' . esc_attr__('Collapse / expand', 'creation-reservoir') . '"><i class="fas fa-chevron-down"></i></button>';
             echo '<h3
                     id="' . esc_attr($id) . '"
-                    class="ispag-editable-title"
-                    contenteditable="true"
-                    spellcheck="false"
+                    ' . ($can_rename_group ? 'class="ispag-editable-title" contenteditable="true" spellcheck="false"' : '') . '
                     data-value="' . $escaped_group . '"
                     data-deal-id="'. $project->deal_id . '"
-                    style="margin:0; border-bottom: 1px dashed transparent; cursor: pointer;"
+                    style="margin:0;' . ($can_rename_group ? ' border-bottom: 1px dashed transparent; cursor: pointer;' : '') . '"
                     >' . $escaped_group . '</h3>';
             echo '<span class="ispag-group-count">' . count($articles_principaux) . '</span>';
             if ($group_variants > 0) {
@@ -958,9 +959,12 @@ class ISPAG_Detail_Page
         $prix_brut = number_format((float) $article->prix_total_calculé, 2, '.', ' ');
         $rabais = number_format((float) $article->discount, 2, '.', ' ');
         $prix_net = number_format((float) $article->prix_net_calculé, 2, '.', ' ');
-        $user_can_manage_order = current_user_can('manage_order');
+        // Un client ne modifie que les articles qu'il a créés (voir ISPAG_Capabilities::can_edit_article)
+        $own_articles_only = ISPAG_Capabilities::edits_own_articles_only();
+        $user_can_edit_article = ISPAG_Capabilities::can_edit_article($id);
+        $user_can_manage_order = current_user_can('manage_order') && $user_can_edit_article;
         $user_is_owner = $project->is_project_owner ?? ISPAG_Projet_Repository::is_user_project_owner($deal_id);
-        $user_can_generate_tank = current_user_can('generate_tank');
+        $user_can_generate_tank = current_user_can('generate_tank') && $user_can_edit_article;
 
         $class_secondary = $is_secondary ? ' ispag-article-secondary' : '';
         $class_archived = $is_archived ? ' ispag-archived' : '';

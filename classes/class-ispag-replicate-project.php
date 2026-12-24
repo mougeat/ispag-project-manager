@@ -352,6 +352,7 @@ class ISPAG_Replicate_Project {
 
             $row['hubspot_deal_id'] = $new_deal_id;
             $row['created_at'] = current_time('mysql');
+            if (array_key_exists('created_by', $row)) $row['created_by'] = get_current_user_id();
 
             // Article d'un fournisseur « nouvelle règle » (ISPAG Settings) : prix non figé, recalculé avec la formule coût complet
             // à partir de l'achat dupliqué (décision de Cyril du 19.12.2026). Les autres gardent l'ancien prix figé comme avant.

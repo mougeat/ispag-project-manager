@@ -66,9 +66,8 @@ class ISPAG_Project_views_Renderer
         $infos = $details_repo->get_infos_livraison($deal_id);
 
         // Définition des conditions d'affichage de chaque groupe
-        // « Add product » : manage_order, ou generate_tank sur une offre
-        // Client / ingénieur (generate_tank) : seulement tant que le projet est une offre ; une fois en commande, plus d'ajout
-        $has_article_content = current_user_can('manage_order') || (current_user_can('generate_tank') && $is_qotation);
+        // « Add product » : droit create_articles ; sans manage_order (client, ingénieur…), seulement tant que le projet est une offre
+        $has_article_content = current_user_can('create_articles') && (current_user_can('manage_order') || $is_qotation);
         // Groupe « projet » : seulement la check-list de soudure sur site (« Replicate project » est dans le groupe actions, avec « Transform to project »).
         // Elle est aussi proposée sur une offre : on la prépare avant la commande.
         $has_welding_btn = (class_exists('ISPAG_Tank_Welding_Site_Sheet') && current_user_can('manage_site_welding_datas'));

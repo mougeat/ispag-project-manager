@@ -63,6 +63,21 @@ class ISPAG_Article_Repository {
         if ($wpdb->get_var("SHOW COLUMNS FROM {$t} LIKE 'is_variant'")) update_option('ispag_variant_column', '1', true);
     }
 
+    /** Colonne `created_by` (auteur de la ligne) : présente dans le schéma d'installation, ajoutée ici si un site plus ancien ne l'a pas. */
+    public static function has_author_column() {
+        static $has = null;
+        if ($has !== null) return $has;
+        if (get_option('ispag_article_author_column') === '1') return $has = true;
+        global $wpdb;
+        $t = $wpdb->prefix . 'achats_details_commande';
+        if (!$wpdb->get_var("SHOW COLUMNS FROM {$t} LIKE 'created_by'")) {
+            $wpdb->query("ALTER TABLE {$t} ADD COLUMN `created_by` int NOT NULL DEFAULT 0");
+        }
+        $has = (bool) $wpdb->get_var("SHOW COLUMNS FROM {$t} LIKE 'created_by'");
+        if ($has) update_option('ispag_article_author_column', '1', true);
+        return $has;
+    }
+
     /** true si la colonne existe (les requêtes qui l'utilisent restent valables tant que la mise à jour n'est pas passée). */
     public static function has_variant_column() {
         static $has = null;

@@ -9,17 +9,21 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: creation-reservoir\n"
 
-#: classes/class-ispag-access-guard.php:142
+#: classes/class-ispag-access-guard.php:191
 msgid "You can only open the projects you created or are assigned to."
 msgstr "Sie können nur Projekte öffnen, die Sie erstellt haben oder denen Sie zugeordnet sind."
 
-#: classes/class-ispag-access-guard.php:143
+#: classes/class-ispag-access-guard.php:192
 msgid "Restricted access"
 msgstr "Eingeschränkter Zugriff"
 
-#: classes/class-ispag-access-guard.php:151
+#: classes/class-ispag-access-guard.php:200
 msgid "You do not have the necessary rights to view this page."
 msgstr "Sie haben nicht die erforderlichen Rechte, um diese Seite anzuzeigen."
+
+#: classes/class-ispag-access-guard.php:61
+msgid "You can only edit the articles you created."
+msgstr "Sie können nur die Artikel bearbeiten, die Sie selbst erstellt haben."
 
 #: classes/class-ispag-admin-groups.php:44
 msgid "Requests & tenders"
@@ -309,79 +313,79 @@ msgstr "Technische Einschränkungen und Materialien (Datei tank_data.json des Ta
 msgid "The article could not be moved."
 msgstr "Der Artikel konnte nicht verschoben werden."
 
-#: classes/class-ispag-ajax-handler.php:1170
+#: classes/class-ispag-ajax-handler.php:1218
 msgid "Sub-families"
 msgstr "Unterfamilien"
 
-#: classes/class-ispag-ajax-handler.php:1174
+#: classes/class-ispag-ajax-handler.php:1222
 msgid "Select article type to continue"
 msgstr "Wählen Sie den Artikeltyp, um fortzufahren"
 
-#: classes/class-ispag-ajax-handler.php:1177
+#: classes/class-ispag-ajax-handler.php:1225
 msgid "No article type has an active article. Reactivate an article in the standard articles list."
 msgstr "Kein Artikeltyp hat einen aktiven Artikel. Aktivieren Sie einen Artikel in der Liste der Standardartikel erneut."
 
-#: classes/class-ispag-ajax-handler.php:1178
+#: classes/class-ispag-ajax-handler.php:1226
 msgid "No service types defined (table achats_type_prestations is empty)."
 msgstr "Keine Leistungsart definiert (die Tabelle achats_type_prestations ist leer)."
 
-#: classes/class-ispag-ajax-handler.php:1195
+#: classes/class-ispag-ajax-handler.php:1243
 msgid "%s: select sub-family to continue"
 msgstr "%s: Wählen Sie die Unterfamilie, um fortzufahren"
 
-#: classes/class-ispag-ajax-handler.php:1201
+#: classes/class-ispag-ajax-handler.php:1249
 msgid "%s (no sub-family)"
 msgstr "%s (ohne Unterfamilie)"
 
-#: classes/class-ispag-ajax-handler.php:1286
+#: classes/class-ispag-ajax-handler.php:1334
 msgid "This article belongs to an order, not to an offer: it cannot be deleted because purchases, plans, deliveries and invoicing may rely on it. Only an administrator can delete it."
 msgstr "Dieser Artikel gehört zu einem Auftrag und nicht zu einem Angebot: Er kann nicht gelöscht werden, da Einkäufe, Pläne, Lieferungen und die Fakturierung davon abhängen können. Nur ein Administrator kann ihn löschen."
 
-#: classes/class-ispag-ajax-handler.php:1292
+#: classes/class-ispag-ajax-handler.php:1340
 msgid "This article belongs to an order, not to an offer. Deleting it may break purchases, plans, deliveries and invoicing that rely on it, and cannot be undone. Delete it anyway?"
 msgstr "Dieser Artikel gehört zu einem Auftrag und nicht zu einem Angebot. Das Löschen kann Einkäufe, Pläne, Lieferungen und die Fakturierung stören, die davon abhängen, und ist nicht rückgängig zu machen. Trotzdem löschen?"
 
-#: classes/class-ispag-ajax-handler.php:1332
+#: classes/class-ispag-ajax-handler.php:1380
 msgid "Unauthorized or empty selection"
 msgstr "Auswahl nicht zulässig oder leer"
 
-#: classes/class-ispag-ajax-handler.php:139
+#: classes/class-ispag-ajax-handler.php:144
 msgid "No article was found in this group, nothing was renamed."
 msgstr "In dieser Gruppe wurde kein Artikel gefunden, es wurde nichts umbenannt."
 
-#: classes/class-ispag-ajax-handler.php:1398
+#: classes/class-ispag-ajax-handler.php:1446
 msgid "%d article deleted"
 msgid_plural "%d articles deleted"
 msgstr[0] "%d Artikel gelöscht"
 msgstr[1] "%d Artikel gelöscht"
 
-#: classes/class-ispag-ajax-handler.php:1441
+#: classes/class-ispag-ajax-handler.php:1489
 msgid "%d selected article is concerned."
 msgid_plural "%d selected articles are concerned."
 msgstr[0] "%d ausgewählter Artikel ist betroffen."
 msgstr[1] "%d ausgewählte Artikel sind betroffen."
 
-#: classes/class-ispag-ajax-handler.php:1525
+#: classes/class-ispag-ajax-handler.php:1573
 msgid "Bulk update applied successfully"
 msgstr "Sammelaktualisierung erfolgreich angewendet"
 
-#: classes/class-ispag-ajax-handler.php:192
+#: classes/class-ispag-ajax-handler.php:203
 msgid "Unknown source"
 msgstr "Unbekannte Quelle"
 
-#: classes/class-ispag-ajax-handler.php:200
+#: classes/class-ispag-ajax-handler.php:211
 msgid "Field not allowed"
 msgstr "Feld nicht zulässig"
 
-#: classes/class-ispag-ajax-handler.php:270
+#: classes/class-ispag-ajax-handler.php:288
 msgid "Updated"
 msgstr "Aktualisiert"
 
-#: classes/class-ispag-ajax-handler.php:426
+#: classes/class-ispag-ajax-handler.php:444
 msgid "Ctrl + Enter to save"
 msgstr "Strg + Eingabe zum Speichern"
 
-#: classes/class-ispag-ajax-handler.php:534
+#: classes/class-ispag-ajax-handler.php:566
 msgid "Missing parameters."
 msgstr "Fehlende Parameter."
 
@@ -389,39 +393,39 @@ msgstr "Fehlende Parameter."
 msgid "Article not found"
 msgstr "Artikel nicht gefunden"
 
-#: classes/class-ispag-ajax-handler.php:681
-msgid "%s: choose how to add the article"
-msgstr "%s: Wählen Sie, wie der Artikel hinzugefügt wird"
-
-#: classes/class-ispag-ajax-handler.php:685
-msgid "Title, description, price and supplier are filled in from the catalogue."
-msgstr "Titel, Beschreibung, Preis und Lieferant werden aus dem Katalog übernommen."
-
-#: classes/class-ispag-ajax-handler.php:686
-msgid "Search a standard article…"
-msgstr "Standardartikel suchen…"
-
 #: classes/class-ispag-ajax-handler.php:69
 msgid "Only main articles can be moved to another group."
 msgstr "Nur Hauptartikel können in eine andere Gruppe verschoben werden."
 
-#: classes/class-ispag-ajax-handler.php:699
+#: classes/class-ispag-ajax-handler.php:713
+msgid "%s: choose how to add the article"
+msgstr "%s: Wählen Sie, wie der Artikel hinzugefügt wird"
+
+#: classes/class-ispag-ajax-handler.php:717
+msgid "Title, description, price and supplier are filled in from the catalogue."
+msgstr "Titel, Beschreibung, Preis und Lieferant werden aus dem Katalog übernommen."
+
+#: classes/class-ispag-ajax-handler.php:718
+msgid "Search a standard article…"
+msgstr "Standardartikel suchen…"
+
+#: classes/class-ispag-ajax-handler.php:731
 msgid "No standard article matches your search."
 msgstr "Kein Standardartikel entspricht Ihrer Suche."
 
-#: classes/class-ispag-ajax-handler.php:702
+#: classes/class-ispag-ajax-handler.php:734
 msgid "Manual configuration"
 msgstr "Manuelle Konfiguration"
 
-#: classes/class-ispag-ajax-handler.php:703
+#: classes/class-ispag-ajax-handler.php:735
 msgid "Fill in the article yourself: title, description, price and supplier."
 msgstr "Erfassen Sie den Artikel selbst: Titel, Beschreibung, Preis und Lieferant."
 
-#: classes/class-ispag-ajax-handler.php:704
+#: classes/class-ispag-ajax-handler.php:736
 msgid "Configure manually"
 msgstr "Manuell konfigurieren"
 
-#: classes/class-ispag-ajax-handler.php:755
+#: classes/class-ispag-ajax-handler.php:793
 msgid "The delivery date cannot be before the factory departure date."
 msgstr "Das Lieferdatum darf nicht vor dem Abgangsdatum ab Werk liegen."
 
@@ -485,37 +489,37 @@ msgstr "Sie sind nicht berechtigt, diese Zeile anzuzeigen"
 msgid "No deal ID defined"
 msgstr "Keine Deal-ID definiert"
 
-#: classes/class-ispag-article-repository.php:1188
-msgid "Article archived"
-msgstr "Artikel archiviert"
-
-#: classes/class-ispag-article-repository.php:1189
-msgid "Article unarchived"
-msgstr "Artikel aus dem Archiv geholt"
-
-#: classes/class-ispag-article-repository.php:314
-msgid "General"
-msgstr "Allgemein"
-
-#: classes/class-ispag-article-repository.php:78
-msgid "Unauthorized"
-msgstr "Nicht autorisiert"
-
-#: classes/class-ispag-article-repository.php:80
-msgid "Invalid article ID"
-msgstr "Ungültige Artikel-ID"
-
-#: classes/class-ispag-article-repository.php:85
+#: classes/class-ispag-article-repository.php:100
 msgid "Failed to update article"
 msgstr "Artikel konnte nicht aktualisiert werden"
 
-#: classes/class-ispag-article-repository.php:87
+#: classes/class-ispag-article-repository.php:102
 msgid "Article counted again"
 msgstr "Artikel wieder berücksichtigt"
 
-#: classes/class-ispag-article-repository.php:87
+#: classes/class-ispag-article-repository.php:102
 msgid "Article set as a variant"
 msgstr "Artikel als Variante festgelegt"
+
+#: classes/class-ispag-article-repository.php:1203
+msgid "Article archived"
+msgstr "Artikel archiviert"
+
+#: classes/class-ispag-article-repository.php:1204
+msgid "Article unarchived"
+msgstr "Artikel aus dem Archiv geholt"
+
+#: classes/class-ispag-article-repository.php:329
+msgid "General"
+msgstr "Allgemein"
+
+#: classes/class-ispag-article-repository.php:93
+msgid "Unauthorized"
+msgstr "Nicht autorisiert"
+
+#: classes/class-ispag-article-repository.php:95
+msgid "Invalid article ID"
+msgstr "Ungültige Artikel-ID"
 
 #: classes/class-ispag-article-view.php:101
 msgid "To order"
@@ -873,7 +877,7 @@ msgstr "Liste"
 msgid "Rechercher un projet…"
 msgstr "Projekt suchen…"
 
-#: classes/class-ispag-capabilities.php:79
+#: classes/class-ispag-capabilities.php:80
 msgid "Project manager"
 msgstr "Projektleiter"
 
@@ -1217,39 +1221,43 @@ msgstr "Abschluss der Arbeiten bestätigen"
 msgid "Invalid signature."
 msgstr "Ungültige Unterschrift."
 
-#: classes/class-ispag-detail-page.php:1001
+#: classes/class-ispag-detail-page.php:1000
+msgid "Delivered"
+msgstr "Geliefert"
+
+#: classes/class-ispag-detail-page.php:1005
 msgid "In delivery"
 msgstr "In Lieferung"
 
-#: classes/class-ispag-detail-page.php:1008
+#: classes/class-ispag-detail-page.php:1012
 msgid "Waiting drawing modification"
 msgstr "Wartet auf Zeichnungsänderung"
 
-#: classes/class-ispag-detail-page.php:1013
+#: classes/class-ispag-detail-page.php:1017
 msgid "Waiting drawing approval"
 msgstr "Wartet auf Zeichnungsfreigabe"
 
-#: classes/class-ispag-detail-page.php:1018
+#: classes/class-ispag-detail-page.php:1022
 msgid "In production"
 msgstr "In Produktion"
 
-#: classes/class-ispag-detail-page.php:1026
+#: classes/class-ispag-detail-page.php:1030
 msgid "To be delivered"
 msgstr "Zu liefern"
 
-#: classes/class-ispag-detail-page.php:1031
+#: classes/class-ispag-detail-page.php:1035
 msgid "Waiting"
 msgstr "Wartend"
 
-#: classes/class-ispag-detail-page.php:1188
+#: classes/class-ispag-detail-page.php:1192
 msgid "Error while updating project"
 msgstr "Fehler beim Aktualisieren des Projekts"
 
-#: classes/class-ispag-detail-page.php:1268
+#: classes/class-ispag-detail-page.php:1272
 msgid "Delete project"
 msgstr "Projekt löschen"
 
-#: classes/class-ispag-detail-page.php:1289
+#: classes/class-ispag-detail-page.php:1293
 msgid "Project Id missing"
 msgstr "Projekt-ID fehlt"
 
@@ -1257,19 +1265,19 @@ msgstr "Projekt-ID fehlt"
 msgid "Variant: not counted in the total"
 msgstr "Variante: nicht im Total enthalten"
 
-#: classes/class-ispag-detail-page.php:1300
+#: classes/class-ispag-detail-page.php:1304
 msgid "Project successfully deleted"
 msgstr "Projekt erfolgreich gelöscht"
 
-#: classes/class-ispag-detail-page.php:1318
+#: classes/class-ispag-detail-page.php:1322
 msgid "Anonymous"
 msgstr "Anonym"
 
-#: classes/class-ispag-detail-page.php:1332
+#: classes/class-ispag-detail-page.php:1336
 msgid "Modifications to Article #%d by %s (Project: %s)"
 msgstr "Änderungen am Artikel Nr. %d durch %s (Projekt: %s)"
 
-#: classes/class-ispag-detail-page.php:1339
+#: classes/class-ispag-detail-page.php:1343
 msgid "%s has modified an article (Article #%d, Deal #%s).%sHere are the changes:%s"
 msgstr "%s hat einen Artikel geändert (Artikel Nr. %d, Deal Nr. %s).%sHier sind die Änderungen:%s"
 
@@ -1321,13 +1329,13 @@ msgstr "Möchten Sie dieses Projekt löschen"
 msgid "Error while deleting this project"
 msgstr "Fehler beim Löschen dieses Projekts"
 
-#: classes/class-ispag-detail-page.php:1528
-msgid "Project tracking: %s"
-msgstr "Projektverfolgung: %s"
-
 #: classes/class-ispag-detail-page.php:153
 msgid "Would you generate purchase request ?"
 msgstr "Möchten Sie die Einkaufsanfrage erstellen?"
+
+#: classes/class-ispag-detail-page.php:1532
+msgid "Project tracking: %s"
+msgstr "Projektverfolgung: %s"
 
 #: classes/class-ispag-detail-page.php:154
 msgid "Would you really delete this purchase ?"
@@ -1377,19 +1385,19 @@ msgstr "Analysen starten"
 msgid "The AI will analyze the document in the background. You can continue navigating the CRM; a push notification will inform you once processing is complete."
 msgstr "Die KI analysiert das Dokument im Hintergrund. Sie können im CRM weiterarbeiten; eine Push-Benachrichtigung informiert Sie, sobald die Verarbeitung abgeschlossen ist."
 
-#: classes/class-ispag-detail-page.php:1676
-msgid "Triggers email sending"
-msgstr "Löst den Versand einer E-Mail aus"
-
 #: classes/class-ispag-detail-page.php:168
 msgid "AI Processing"
 msgstr "KI-Verarbeitung"
 
 #: classes/class-ispag-detail-page.php:1680
+msgid "Triggers email sending"
+msgstr "Löst den Versand einer E-Mail aus"
+
+#: classes/class-ispag-detail-page.php:1684
 msgid "Automatic step"
 msgstr "Automatischer Schritt"
 
-#: classes/class-ispag-detail-page.php:1683
+#: classes/class-ispag-detail-page.php:1687
 msgid "Realized on: "
 msgstr "Durchgeführt am: "
 
@@ -1401,7 +1409,7 @@ msgstr "Wird erstellt"
 msgid "Sketch"
 msgstr "Skizze"
 
-#: classes/class-ispag-detail-page.php:1706
+#: classes/class-ispag-detail-page.php:1710
 msgid "No phase defined for this project"
 msgstr "Für dieses Projekt ist keine Phase definiert"
 
@@ -1465,35 +1473,35 @@ msgstr "Grund der Änderung"
 msgid "Correction following the supplier's feedback..."
 msgstr "Korrektur nach Rückmeldung des Lieferanten..."
 
-#: classes/class-ispag-detail-page.php:1876
-msgid "Generate purchase request"
-msgstr "Einkaufsanfrage erstellen"
-
 #: classes/class-ispag-detail-page.php:188
 msgid "Please enter a reason before confirming."
 msgstr "Bitte geben Sie vor der Bestätigung einen Grund an."
+
+#: classes/class-ispag-detail-page.php:1880
+msgid "Generate purchase request"
+msgstr "Einkaufsanfrage erstellen"
 
 #: classes/class-ispag-detail-page.php:189
 msgid "you are modifying"
 msgstr "Sie ändern"
 
-#: classes/class-ispag-detail-page.php:1941
+#: classes/class-ispag-detail-page.php:1945
 msgid "Send final invoice"
 msgstr "Schlussrechnung senden"
 
-#: classes/class-ispag-detail-page.php:1951
+#: classes/class-ispag-detail-page.php:1955
 msgid "Send partial invoice request"
 msgstr "Anforderung einer Teilrechnung senden"
 
-#: classes/class-ispag-detail-page.php:2127
+#: classes/class-ispag-detail-page.php:2131
 msgid "No items selected"
 msgstr "Keine Artikel ausgewählt"
 
-#: classes/class-ispag-detail-page.php:2138
+#: classes/class-ispag-detail-page.php:2142
 msgid "Check the delivery information: it is used for this document only."
 msgstr "Prüfen Sie die Lieferinformationen: Sie gelten nur für dieses Dokument."
 
-#: classes/class-ispag-detail-page.php:2167
+#: classes/class-ispag-detail-page.php:2171
 msgid "Generate the delivery note"
 msgstr "Lieferschein erstellen"
 
@@ -1545,51 +1553,47 @@ msgstr "Unternehmensseite öffnen"
 msgid "Subscribers"
 msgstr "Abonnenten"
 
-#: classes/class-ispag-detail-page.php:791
+#: classes/class-ispag-detail-page.php:794
 msgid "Collapse / expand"
 msgstr "Einklappen / Ausklappen"
 
-#: classes/class-ispag-detail-page.php:803
+#: classes/class-ispag-detail-page.php:804
 msgid "%d variant"
 msgid_plural "%d variants"
 msgstr[0] "%d Variante"
 msgstr[1] "%d Varianten"
 
-#: classes/class-ispag-detail-page.php:803
+#: classes/class-ispag-detail-page.php:804
 msgid "Not counted in the total sales price, nor its purchases in the project costs"
 msgstr "Nicht im Gesamtverkaufspreis enthalten, und ihre Einkäufe zählen nicht zu den Projektkosten"
 
-#: classes/class-ispag-detail-page.php:809
+#: classes/class-ispag-detail-page.php:810
 msgid "net excl. RPLP"
 msgstr "netto ohne LSVA"
 
-#: classes/class-ispag-detail-page.php:811
+#: classes/class-ispag-detail-page.php:812
 msgid "discount"
 msgstr "Rabatt"
 
-#: classes/class-ispag-detail-page.php:813
+#: classes/class-ispag-detail-page.php:814
 msgid "Excluding RPLP and VAT"
 msgstr "Ohne LSVA und MWST"
 
-#: classes/class-ispag-detail-page.php:814
+#: classes/class-ispag-detail-page.php:815
 msgid "gross"
 msgstr "brutto"
 
-#: classes/class-ispag-detail-page.php:902
+#: classes/class-ispag-detail-page.php:903
 msgid "ISPAG Compliance Analysis"
 msgstr "ISPAG-Konformitätsanalyse"
 
-#: classes/class-ispag-detail-page.php:924
+#: classes/class-ispag-detail-page.php:925
 msgid "Invoiced"
 msgstr "Verrechnet"
 
-#: classes/class-ispag-detail-page.php:924
+#: classes/class-ispag-detail-page.php:925
 msgid "Not invoiced"
 msgstr "Nicht verrechnet"
-
-#: classes/class-ispag-detail-page.php:996
-msgid "Delivered"
-msgstr "Geliefert"
 
 #: classes/class-ispag-document-analyser.php:475
 msgid "ISPAG AI ANALYSIS REPORT"
@@ -1655,7 +1659,7 @@ msgstr "Sie sind nicht berechtigt"
 msgid "No deal Id defined"
 msgstr "Keine Deal-ID definiert"
 
-#: classes/class-ispag-document-manager.php:1105
+#: classes/class-ispag-document-manager.php:1106
 msgid "No Id defined"
 msgstr "Keine ID definiert"
 
@@ -3368,10 +3372,6 @@ msgstr "Standard-Zahlungsbedingungen (eine Firma kann eigene haben)"
 msgid "Default offer validity (days from today; editable on each offer)"
 msgstr "Standard-Gültigkeit des Angebots (Tage ab heute; pro Angebot änderbar)"
 
-#: classes/class-ispag-offer-pdf-settings.php:130
-msgid "Delivery"
-msgstr "Lieferung"
-
 #: classes/class-ispag-offer-pdf-settings.php:131
 msgid "Closing paragraph"
 msgstr "Schlussabsatz"
@@ -4548,35 +4548,35 @@ msgstr "Ort"
 msgid "Phone number"
 msgstr "Telefonnummer"
 
-#: classes/class-ispag-project-details-renderer.php:159
+#: classes/class-ispag-project-details-renderer.php:181
 msgid "No delivery address yet."
 msgstr "Noch keine Lieferadresse."
 
-#: classes/class-ispag-project-details-renderer.php:175
+#: classes/class-ispag-project-details-renderer.php:197
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: classes/class-ispag-project-details-renderer.php:216
+#: classes/class-ispag-project-details-renderer.php:238
 msgid "Error while saving"
 msgstr "Fehler beim Speichern"
 
-#: classes/class-ispag-project-details-renderer.php:261
+#: classes/class-ispag-project-details-renderer.php:283
 msgid "📦 Delivery information changed: %s"
 msgstr "📦 Lieferinformationen geändert: %s"
 
-#: classes/class-ispag-project-details-renderer.php:262
+#: classes/class-ispag-project-details-renderer.php:284
 msgid "%s updated the delivery address / contact:"
 msgstr "%s hat die Lieferadresse / den Lieferkontakt aktualisiert:"
 
-#: classes/class-ispag-project-details-renderer.php:271
+#: classes/class-ispag-project-details-renderer.php:293
 msgid "Submission information"
 msgstr "Submissionsinformationen"
 
-#: classes/class-ispag-project-details-renderer.php:275
+#: classes/class-ispag-project-details-renderer.php:297
 msgid "Engineer"
 msgstr "Ingenieur"
 
-#: classes/class-ispag-project-details-renderer.php:276
+#: classes/class-ispag-project-details-renderer.php:298
 msgid "Competitor"
 msgstr "Konkurrent"
 
@@ -4738,59 +4738,59 @@ msgstr "%1$d von %2$d Schritten abgeschlossen"
 msgid "%s : %s"
 msgstr "%s: %s"
 
-#: classes/class-ispag-project-views-renderer.php:142
+#: classes/class-ispag-project-views-renderer.php:141
 msgid "Transform to project"
 msgstr "In Projekt umwandeln"
 
-#: classes/class-ispag-project-views-renderer.php:150
+#: classes/class-ispag-project-views-renderer.php:149
 msgid "Replicate project"
 msgstr "Projekt replizieren"
 
-#: classes/class-ispag-project-views-renderer.php:220
+#: classes/class-ispag-project-views-renderer.php:219
 msgid "Bulk update selected articles"
 msgstr "Ausgewählte Artikel aktualisieren"
 
-#: classes/class-ispag-project-views-renderer.php:231
+#: classes/class-ispag-project-views-renderer.php:230
 msgid "Factory departure date"
 msgstr "Datum Abgang ab Werk"
 
-#: classes/class-ispag-project-views-renderer.php:236
+#: classes/class-ispag-project-views-renderer.php:235
 msgid "Delivery ETA"
 msgstr "Voraussichtliche Lieferung"
 
-#: classes/class-ispag-project-views-renderer.php:241
+#: classes/class-ispag-project-views-renderer.php:240
 msgid "Delivered on"
 msgstr "Geliefert am"
 
-#: classes/class-ispag-project-views-renderer.php:246
+#: classes/class-ispag-project-views-renderer.php:245
 msgid "Invoiced on"
 msgstr "Verrechnet am"
 
-#: classes/class-ispag-project-views-renderer.php:265
+#: classes/class-ispag-project-views-renderer.php:264
 msgid "Purchase request OK"
 msgstr "Einkaufsanfrage OK"
 
-#: classes/class-ispag-project-views-renderer.php:268
+#: classes/class-ispag-project-views-renderer.php:267
 msgid "Variant (not counted in the total sales price nor in the project costs)"
 msgstr "Variante (nicht im Gesamtverkaufspreis und nicht in den Projektkosten enthalten)"
 
-#: classes/class-ispag-project-views-renderer.php:270
+#: classes/class-ispag-project-views-renderer.php:269
 msgid "Variant"
 msgstr "Variante"
 
-#: classes/class-ispag-project-views-renderer.php:276
+#: classes/class-ispag-project-views-renderer.php:275
 msgid "Drawing approved"
 msgstr "Zeichnung genehmigt"
 
-#: classes/class-ispag-project-views-renderer.php:281
+#: classes/class-ispag-project-views-renderer.php:280
 msgid "Delete articles"
 msgstr "Artikel löschen"
 
-#: classes/class-ispag-project-views-renderer.php:290
+#: classes/class-ispag-project-views-renderer.php:289
 msgid "Apply changes"
 msgstr "Änderungen anwenden"
 
-#: classes/class-ispag-project-views-renderer.php:92
+#: classes/class-ispag-project-views-renderer.php:91
 msgid "Add product"
 msgstr "Produkt hinzufügen"
 
@@ -4942,7 +4942,7 @@ msgstr "Benutzer nicht berechtigt."
 msgid "No deal ID provided."
 msgstr "Keine Deal-ID angegeben."
 
-#: classes/class-ispag-projet-repository.php:199
+#: classes/class-ispag-projet-repository.php:203
 msgid "User not allowed to manage order."
 msgstr "Benutzer nicht berechtigt, Bestellungen zu verwalten."
 
@@ -6952,14 +6952,18 @@ msgstr "❌ Netzwerkfehler"
 msgid "version"
 msgstr "Version"
 
-#: page-templates/page-project-detail-viewer.php:251
+#: page-templates/page-project-detail-viewer.php:258
 msgid "Completed"
 msgstr "Abgeschlossen"
 
-#: page-templates/page-project-detail-viewer.php:340
+#: page-templates/page-project-detail-viewer.php:330
+msgid "Delivery"
+msgstr "Lieferung"
+
+#: page-templates/page-project-detail-viewer.php:351
 msgid "Project Dashboard"
 msgstr "Projekt-Dashboard"
 
-#: page-templates/page-project-detail-viewer.php:387
+#: page-templates/page-project-detail-viewer.php:398
 msgid "Select all"
 msgstr "Alle auswählen"

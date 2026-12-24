@@ -101,3 +101,18 @@ Rien n'est construit. Points connus :
 **Idées (22 décembre 2026)**, après le regroupement des pages dans « ISPAG CRM » et « ISPAG Settings » (classe `ISPAG_Admin_Groups`). Rien n'est construit.
 - Aligner les titres des pages sur les onglets : plusieurs sont encore en anglais ou en français fixe (« Price list check », « ISPAG Suivi de crise »).
 - Découper la page « Général » de ISPAG Settings (entreprise, commandes, prix, e-mails, IA) en onglets : tout est sur une seule longue page.
+
+## Droits des comptes hors ISPAG : suites possibles
+
+**Idées (24 décembre 2026)**, après le blocage de « Dossier suivi par » et de la suppression de documents pour les comptes externes. Rien n'est construit.
+- Fait le 24.12.2026 : nom de groupe réservé à ISPAG ; adresse de livraison modifiable par un client sur ses projets.
+- Fenêtre d'article d'une offre : un client y choisit encore le groupe de son article (texte libre). À fermer si les noms de groupe doivent rester entièrement à ISPAG.
+- Liste « Dossier suivi par » : deux lignes vides (« Select... » et « Sélectionner... »), une seule suffit.
+
+## Droit « Create articles » : suites possibles
+
+**Idées (24 décembre 2026)**, après l'ajout du droit `create_articles` et la règle « un client ne modifie que les articles qu'il a créés ». Rien n'est construit.
+- Laisser un client supprimer ou dupliquer ses propres articles tant que le projet est une offre (aujourd'hui, il faut « Manage projects and orders »).
+- Afficher l'auteur de l'article dans la fiche, pour voir d'un coup d'œil ce qu'un client a ajouté.
+- Prévenir le responsable du dossier par une notification dédiée quand un client ajoute un article.
+- Lignes d'achat : contrôler le droit côté serveur à l'enregistrement (`ispag_save_article` avec `poid`), qui n'en vérifie aucun.

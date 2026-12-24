@@ -68,7 +68,7 @@ $is_variant = !empty($article->is_variant);   // variante : ni dans le prix de v
     <div class="ispag-loading-overlay"><?php echo function_exists( 'ispag_loader_html' ) ? ispag_loader_html( '', 'pill' ) : '<div class="ispag-spinner"></div>'; ?></div>
 
     <div class="ispag-article-visual-group">
-        <?php if (current_user_can('manage_order') && empty($class_secondary) && empty($class_archived)): ?>
+        <?php if ($user_can_manage_order && empty($class_secondary) && empty($class_archived)): ?>
             <span class="ispag-drag-handle" draggable="true" title="<?php echo esc_attr__('Drag to another group to move this article', 'creation-reservoir'); ?>"><i class="fas fa-grip-vertical" aria-hidden="true"></i></span>
         <?php endif; ?>
         <input type="checkbox" class="ispag-article-checkbox" data-article-id="<?php echo $id; ?>" <?php echo $checked_attr; ?> aria-label="<?php esc_attr_e('Select', 'creation-reservoir'); ?>">
@@ -172,7 +172,7 @@ $is_variant = !empty($article->is_variant);   // variante : ni dans le prix de v
     <div class="ispag-article-actions">
         <button type="button" class="ispag-btn ispag-btn-secondary-outlined ispag-btn-view" data-article-id="<?php echo $id; ?>" title="<?php echo esc_attr__('See product', 'creation-reservoir'); ?>"><i class="fas fa-search"></i></button>
 
-        <?php if (($user_can_generate_tank && empty($article->DemandeAchatOk)) || $user_can_manage_order): ?>
+        <?php if (($user_can_generate_tank && empty($article->DemandeAchatOk)) || $user_can_manage_order || ($own_articles_only && $user_can_edit_article)): ?>
             <button type="button" class="ispag-btn ispag-btn-warning-outlined ispag-btn-edit" data-article-id="<?php echo $id; ?>" data-deal-id="<?php echo $article->hubspot_deal_id; ?>" title="<?php echo esc_attr__('Edit product', 'creation-reservoir'); ?>"><i class="fas fa-edit"></i></button>
         <?php endif; ?>
 
@@ -206,7 +206,7 @@ $is_variant = !empty($article->is_variant);   // variante : ni dans le prix de v
                     echo apply_filters('ispag_get_tank_tools_btn', '', $id);   // Simulateur, Vue 3D, réalité augmentée
                 }
                 ?>
-                <?php if ($user_can_manage_order): ?>
+                <?php if ($user_can_manage_order && current_user_can('create_articles')): ?>
                     <button type="button" class="ispag-btn ispag-btn-copy ispag-more-item" data-article-id="<?php echo $id; ?>"><i class="fas fa-copy"></i> <?php esc_html_e('Replicate', 'creation-reservoir'); ?></button>
                 <?php endif; ?>
                 <?php if ($user_can_manage_order): ?>

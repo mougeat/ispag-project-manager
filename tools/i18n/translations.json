@@ -1172,6 +1172,15 @@
   {
     "domain": "creation-reservoir",
     "msgctxt": "",
+    "msgid": "You can only edit the articles you created.",
+    "msgid_plural": "",
+    "fr": "Vous ne pouvez modifier que les articles que vous avez créés.",
+    "de": "Sie können nur die Artikel bearbeiten, die Sie selbst erstellt haben.",
+    "it": "Potete modificare solo gli articoli che avete creato."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
     "msgid": "Bulk update applied successfully",
     "msgid_plural": "",
     "fr": "Mise à jour groupée appliquée avec succès",

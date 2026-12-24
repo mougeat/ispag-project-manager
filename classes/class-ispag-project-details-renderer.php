@@ -116,8 +116,30 @@ class ISPAG_Project_Details_Renderer {
         ];
     }
 
-    private static function can_edit_delivery($deal_id): bool {
-        return current_user_can('manage_order') || ISPAG_Projet_Repository::is_user_project_owner($deal_id);
+    /**
+     * Qui peut modifier l'adresse de livraison : un gestionnaire (manage_order), et un client sur ses propres projets
+     * (ceux qu'il peut ouvrir : créateur, suivi par, ingénieur, contact associé, abonné). Jamais sur le projet d'un autre.
+     */
+    public static function can_edit_delivery($deal_id): bool {
+        $deal_id = (int) $deal_id;
+        if (!$deal_id || !is_user_logged_in()) return false;
+        if (ISPAG_Projet_Repository::is_user_project_owner($deal_id)) return true;
+        if (!ISPAG_Capabilities::can_access_project($deal_id)) return false;
+        if (current_user_can('manage_order')) return true;
+        if (!current_user_can('view_projects') || !ISPAG_Capabilities::is_own_projects_only()) return false;
+        // can_access_project() laisse passer un numéro inconnu : pas d'adresse sans projet
+        global $wpdb;
+        return (bool) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM {$wpdb->prefix}achats_liste_commande WHERE hubspot_deal_id = %d", $deal_id));
+    }
+
+    /** Onglet « Livraison » d'un client : le bloc d'adresse seul, sans les informations internes du projet. */
+    public static function display_delivery_only($deal_id) {
+        $infos = (new ISPAG_Project_Details_Repository())->get_infos_livraison($deal_id);
+        ob_start();
+        echo '<div class="ispag-detail-section">';
+        self::render_bloc_livraison($infos);
+        echo '</div>';
+        return ob_get_clean();
     }
 
     /**

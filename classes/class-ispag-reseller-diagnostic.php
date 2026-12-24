@@ -48,7 +48,7 @@ class ISPAG_Reseller_Diagnostic {
         $u = get_userdata($user_id);
         $add('User', $u ? $u->display_name . ' (#' . $user_id . ')' : '#' . $user_id);
         $add('Roles', $u ? implode(', ', (array) $u->roles) : '—');
-        foreach (['manage_options', 'manage_order', 'generate_tank', 'display_sales_prices', 'view_tank_gross_price'] as $cap) {
+        foreach (['manage_options', 'manage_order', 'create_articles', 'generate_tank', 'display_sales_prices', 'view_tank_gross_price'] as $cap) {
             $add('Capability ' . $cap, $yes(user_can($user_id, $cap)));
         }
 
