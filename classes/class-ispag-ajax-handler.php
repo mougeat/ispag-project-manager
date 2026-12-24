@@ -1631,8 +1631,10 @@ class ISPAG_Ajax_Handler
             do_action('ispag_duplicate_exchanger_data', $old_article_id, $new_article_id);
             self::$logger->log_user_action('ajax_handler', 'exchanger_data_duplicated', ['old_article_id' => $old_article_id, 'new_article_id' => $new_article_id], $user_id);
 
+            do_action('ispag_article_modified', $new_article_id, 'created', (int) ($row['hubspot_deal_id'] ?? 0));
+
             if (ob_get_length()) ob_clean();
-            wp_send_json_success($wpdb->insert_id);
+            wp_send_json_success($new_article_id);
         }
         else
         {

@@ -74,6 +74,31 @@ class ISPAG_Change_Notifier {
         }
     }
 
+    /**
+     * Lignes HTML « - article (ce qui a changé) ».
+     * @param array $items [ ['title' => string, 'what' => string[]], … ]
+     */
+    public static function change_lines(array $items, $max = 8) {
+        $labels = [
+            'created'    => __('item created', 'creation-reservoir'),
+            'updated'    => __('item modified', 'creation-reservoir'),
+            'deleted'    => __('item deleted', 'creation-reservoir'),
+            'tank'       => __('design modified', 'creation-reservoir'),
+            'fittings'   => __('fittings modified', 'creation-reservoir'),
+            'exchangers' => __('heat exchangers modified', 'creation-reservoir'),
+        ];
+        $lines = [];
+        $n = 0;
+        foreach ($items as $item) {
+            $n++;
+            if ($n > $max) continue;
+            $verbs = array_map(function ($w) use ($labels) { return $labels[$w] ?? $labels['updated']; }, $item['what']);
+            $lines[] = '- ' . esc_html($item['title']) . ' (' . esc_html(implode(', ', array_unique($verbs))) . ')';
+        }
+        if ($n > $max) $lines[] = '- ' . sprintf(__('… and %d more', 'creation-reservoir'), $n - $max);
+        return $lines;
+    }
+
     /** Envoie au PM le message groupé d'un auteur sur un projet. */
     public static function flush($key) {
         $queue = (array) get_option(self::QUEUE, []);
@@ -93,24 +118,8 @@ class ISPAG_Change_Notifier {
         $actor_name = $actor ? $actor->display_name : __('Someone', 'creation-reservoir');
         $project_name = $purchase->ObjetCommande ?? ('#' . $deal_id);
 
-        $labels = [
-            'created'    => __('item created', 'creation-reservoir'),
-            'updated'    => __('item modified', 'creation-reservoir'),
-            'deleted'    => __('item deleted', 'creation-reservoir'),
-            'tank'       => __('design modified', 'creation-reservoir'),
-            'fittings'   => __('fittings modified', 'creation-reservoir'),
-            'exchangers' => __('heat exchangers modified', 'creation-reservoir'),
-        ];
-        $lines = [];
-        $max = 8;
-        $n = 0;
-        foreach ($entry['items'] as $item) {
-            $n++;
-            if ($n > $max) continue;
-            $verbs = array_map(function ($w) use ($labels) { return $labels[$w] ?? $labels['updated']; }, $item['what']);
-            $lines[] = '- ' . esc_html($item['title']) . ' (' . esc_html(implode(', ', array_unique($verbs))) . ')';
-        }
-        if ($n > $max) $lines[] = '- ' . sprintf(__('… and %d more', 'creation-reservoir'), $n - $max);
+        $n = count($entry['items']);
+        $lines = self::change_lines($entry['items']);
 
         ISPAG_Notifications_Manager::send(
             [$pm_id],

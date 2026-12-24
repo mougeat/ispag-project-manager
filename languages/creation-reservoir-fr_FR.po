@@ -521,11 +521,11 @@ msgstr "Non autorisé"
 msgid "Invalid article ID"
 msgstr "ID d'article invalide"
 
-#: classes/class-ispag-article-view.php:101
+#: classes/class-ispag-article-view.php:102
 msgid "To order"
 msgstr "À commander"
 
-#: classes/class-ispag-article-view.php:123
+#: classes/class-ispag-article-view.php:124
 msgid "Purchase requested"
 msgstr "Achat demandé"
 
@@ -877,55 +877,55 @@ msgstr "Liste"
 msgid "Rechercher un projet…"
 msgstr "Rechercher un projet…"
 
-#: classes/class-ispag-capabilities.php:80
+#: classes/class-ispag-capabilities.php:82
 msgid "Project manager"
 msgstr "Chef de projet"
 
-#: classes/class-ispag-change-notifier.php:100
-msgid "design modified"
-msgstr "conception modifiée"
-
-#: classes/class-ispag-change-notifier.php:101
-msgid "fittings modified"
-msgstr "raccords modifiés"
-
-#: classes/class-ispag-change-notifier.php:102
-msgid "heat exchangers modified"
-msgstr "échangeurs modifiés"
-
-#: classes/class-ispag-change-notifier.php:113
-msgid "… and %d more"
-msgstr "… et %d autres"
-
 #: classes/class-ispag-change-notifier.php:118
+msgid "Someone"
+msgstr "Quelqu'un"
+
+#: classes/class-ispag-change-notifier.php:127
 msgid "%1$s changed %2$d item in project %3$s"
 msgid_plural "%1$s changed %2$d items in project %3$s"
 msgstr[0] "%1$s a modifié %2$d article dans le projet %3$s"
 msgstr[1] "%1$s a modifié %2$d articles dans le projet %3$s"
 
-#: classes/class-ispag-change-notifier.php:159
+#: classes/class-ispag-change-notifier.php:168
 msgid "📐 Drawing to approve: %s"
 msgstr "📐 Plan à valider : %s"
 
-#: classes/class-ispag-change-notifier.php:161
+#: classes/class-ispag-change-notifier.php:170
 msgid "A drawing has been attached to \"%1$s\" (project %2$s). Please check it, then approve it or request modifications."
 msgstr "Un plan a été joint à « %1$s » (projet %2$s). Veuillez le vérifier, puis le valider ou demander des modifications."
 
-#: classes/class-ispag-change-notifier.php:93
-msgid "Someone"
-msgstr "Quelqu'un"
-
-#: classes/class-ispag-change-notifier.php:97
+#: classes/class-ispag-change-notifier.php:83
 msgid "item created"
 msgstr "créé"
 
-#: classes/class-ispag-change-notifier.php:98
+#: classes/class-ispag-change-notifier.php:84
 msgid "item modified"
 msgstr "modifié"
 
-#: classes/class-ispag-change-notifier.php:99
+#: classes/class-ispag-change-notifier.php:85
 msgid "item deleted"
 msgstr "supprimé"
+
+#: classes/class-ispag-change-notifier.php:86
+msgid "design modified"
+msgstr "conception modifiée"
+
+#: classes/class-ispag-change-notifier.php:87
+msgid "fittings modified"
+msgstr "raccords modifiés"
+
+#: classes/class-ispag-change-notifier.php:88
+msgid "heat exchangers modified"
+msgstr "échangeurs modifiés"
+
+#: classes/class-ispag-change-notifier.php:98
+msgid "… and %d more"
+msgstr "… et %d autres"
 
 #: classes/class-ispag-cleanup-orphans-cron.php:100
 msgid "Tanks linked to an article that no longer exists"
@@ -3432,53 +3432,69 @@ msgstr "Projet introuvable"
 msgid "The offer PDF is only available for offers."
 msgstr "Le PDF d'offre n'est disponible que pour les offres."
 
-#: classes/class-ispag-offer-request.php:125
-msgid "Invalid request."
-msgstr "Requête invalide."
-
-#: classes/class-ispag-offer-request.php:130
-msgid "You are not allowed to request an offer here."
-msgstr "Vous n'avez pas le droit de demander une offre ici."
-
-#: classes/class-ispag-offer-request.php:136
-msgid "Your request was already sent on %s."
-msgstr "Votre demande a déjà été envoyée le %s."
-
-#: classes/class-ispag-offer-request.php:142
-msgid "The notification service is not available. Please try again later."
-msgstr "Le service de notification n'est pas disponible. Veuillez réessayer plus tard."
-
-#: classes/class-ispag-offer-request.php:148
-msgid "An engineer"
-msgstr "Un ingénieur"
-
-#: classes/class-ispag-offer-request.php:152
-msgid "%1$s (%2$s) asks for an offer on \"%3$s\"."
-msgstr "%1$s (%2$s) demande une offre pour « %3$s »."
-
-#: classes/class-ispag-offer-request.php:168
-msgid "📩 Offer requested: %s"
-msgstr "📩 Offre demandée : %s"
-
-#: classes/class-ispag-offer-request.php:193
-msgid "Your offer request has been sent to %s."
-msgstr "Votre demande d'offre a été transmise à %s."
-
-#: classes/class-ispag-offer-request.php:194
-msgid "Your offer request has been sent."
-msgstr "Votre demande d'offre a été transmise."
-
-#: classes/class-ispag-offer-request.php:62
+#: classes/class-ispag-offer-request.php:115
 msgid "Request sent on %s"
 msgstr "Demande envoyée le %s"
 
-#: classes/class-ispag-offer-request.php:63
+#: classes/class-ispag-offer-request.php:116
 msgid "Request sent"
 msgstr "Demande envoyée"
 
-#: classes/class-ispag-offer-request.php:70
+#: classes/class-ispag-offer-request.php:124
 msgid "Request an offer"
 msgstr "Demander une offre"
+
+#: classes/class-ispag-offer-request.php:124
+msgid "Request an updated offer"
+msgstr "Demander une offre mise à jour"
+
+#: classes/class-ispag-offer-request.php:180
+msgid "Invalid request."
+msgstr "Requête invalide."
+
+#: classes/class-ispag-offer-request.php:185
+msgid "You are not allowed to request an offer here."
+msgstr "Vous n'avez pas le droit de demander une offre ici."
+
+#: classes/class-ispag-offer-request.php:192
+msgid "Your request was already sent on %s."
+msgstr "Votre demande a déjà été envoyée le %s."
+
+#: classes/class-ispag-offer-request.php:198
+msgid "The notification service is not available. Please try again later."
+msgstr "Le service de notification n'est pas disponible. Veuillez réessayer plus tard."
+
+#: classes/class-ispag-offer-request.php:211
+msgid "%1$s (%2$s) asks for an offer on \"%3$s\"."
+msgstr "%1$s (%2$s) demande une offre pour « %3$s »."
+
+#: classes/class-ispag-offer-request.php:211
+msgid "%1$s (%2$s) asks for an updated offer on \"%3$s\"."
+msgstr "%1$s (%2$s) demande une offre mise à jour pour « %3$s »."
+
+#: classes/class-ispag-offer-request.php:218
+msgid "Changes since the request of %s:"
+msgstr "Modifications depuis la demande du %s :"
+
+#: classes/class-ispag-offer-request.php:233
+msgid "📩 Offer requested: %s"
+msgstr "📩 Offre demandée : %s"
+
+#: classes/class-ispag-offer-request.php:233
+msgid "📩 Updated offer requested: %s"
+msgstr "📩 Mise à jour d'offre demandée : %s"
+
+#: classes/class-ispag-offer-request.php:258
+msgid "Your offer request has been sent to %s."
+msgstr "Votre demande d'offre a été transmise à %s."
+
+#: classes/class-ispag-offer-request.php:259
+msgid "Your offer request has been sent."
+msgstr "Votre demande d'offre a été transmise."
+
+#: classes/class-ispag-offer-request.php:95
+msgid "Several items"
+msgstr "Plusieurs articles"
 
 #: classes/class-ispag-phase-mail.php:449
 msgid "E-mail to send: %s"
@@ -6128,67 +6144,67 @@ msgstr "Classification"
 msgid "Master article"
 msgstr "Article maître"
 
-#: classes/templates/render-article-block.php:113
+#: classes/templates/render-article-block.php:114
 msgid "Purchase not requested yet"
 msgstr "Achat pas encore demandé"
 
-#: classes/templates/render-article-block.php:121
+#: classes/templates/render-article-block.php:122
 msgid "Check drawing for validation"
 msgstr "Vérifier le plan pour validation"
 
-#: classes/templates/render-article-block.php:123
+#: classes/templates/render-article-block.php:124
 msgid "Drawing to be approved"
 msgstr "Plan à valider"
 
-#: classes/templates/render-article-block.php:139
+#: classes/templates/render-article-block.php:140
 msgid "Intervention carried out"
 msgstr "Intervention réalisée"
 
-#: classes/templates/render-article-block.php:139
+#: classes/templates/render-article-block.php:140
 msgid "Planned intervention"
 msgstr "Intervention prévue"
 
-#: classes/templates/render-article-block.php:150
+#: classes/templates/render-article-block.php:151
 msgid "Gross unit price"
 msgstr "Prix unitaire brut"
 
-#: classes/templates/render-article-block.php:152
+#: classes/templates/render-article-block.php:153
 msgid "pcs"
 msgstr "pcs"
 
-#: classes/templates/render-article-block.php:163
+#: classes/templates/render-article-block.php:164
 msgid "Not counted"
 msgstr "Non comptée"
 
-#: classes/templates/render-article-block.php:165
+#: classes/templates/render-article-block.php:166
 msgid "Indicative price: only an offer from ISPAG gives a valid price."
 msgstr "Prix informatif : seule une offre d'ISPAG donne un prix valable."
 
-#: classes/templates/render-article-block.php:165
+#: classes/templates/render-article-block.php:166
 msgid "indicative"
 msgstr "informatif"
 
-#: classes/templates/render-article-block.php:173
+#: classes/templates/render-article-block.php:174
 msgid "See product"
 msgstr "Voir le produit"
 
-#: classes/templates/render-article-block.php:176
+#: classes/templates/render-article-block.php:177
 msgid "Edit product"
 msgstr "Modifier le produit"
 
-#: classes/templates/render-article-block.php:180
+#: classes/templates/render-article-block.php:181
 msgid "More actions"
 msgstr "Plus d'actions"
 
-#: classes/templates/render-article-block.php:203
+#: classes/templates/render-article-block.php:204
 msgid "Download usermanueal"
 msgstr "Télécharger le manuel d'utilisation"
 
-#: classes/templates/render-article-block.php:215
+#: classes/templates/render-article-block.php:216
 msgid "Count in the total"
 msgstr "Compter dans le total"
 
-#: classes/templates/render-article-block.php:215
+#: classes/templates/render-article-block.php:216
 msgid "Set as variant"
 msgstr "Mettre en variante"
 
@@ -6725,226 +6741,230 @@ msgid "Previous month"
 msgstr "Mois précédent"
 
 #: includes/js-strings.php:25
+msgid "The items you changed since your last request will be listed automatically. Finish all your changes first, then send a single request."
+msgstr "Les articles que vous avez modifiés depuis votre dernière demande seront listés automatiquement. Terminez d'abord toutes vos modifications, puis envoyez une seule demande."
+
+#: includes/js-strings.php:27
 msgid "Your request will be sent to the ISPAG team. You can add a message (quantities, deadline, special requirements...)."
 msgstr "Votre demande sera transmise à l'équipe ISPAG. Vous pouvez ajouter un message (quantités, délai, exigences particulières...)."
 
-#: includes/js-strings.php:26
+#: includes/js-strings.php:28
 msgid "Message (optional)"
 msgstr "Message (facultatif)"
 
-#: includes/js-strings.php:27
+#: includes/js-strings.php:29
 msgid "Send request"
 msgstr "Envoyer la demande"
 
-#: includes/js-strings.php:28
+#: includes/js-strings.php:30
 msgid "Sending..."
 msgstr "Envoi en cours..."
 
-#: includes/js-strings.php:31
+#: includes/js-strings.php:33
 msgid "Chercher un concurrent..."
 msgstr "Chercher un concurrent..."
 
-#: includes/js-strings.php:32
+#: includes/js-strings.php:34
 msgid "Chercher un contact actif..."
 msgstr "Chercher un contact actif..."
 
-#: includes/js-strings.php:33
+#: includes/js-strings.php:35
 msgid "Choose an image"
 msgstr "Choisir une image"
 
-#: includes/js-strings.php:34
+#: includes/js-strings.php:36
 msgid "Données incorrectes"
 msgstr "Données incorrectes"
 
-#: includes/js-strings.php:36
+#: includes/js-strings.php:38
 msgid "Duplication in progress..."
 msgstr "Duplication en cours..."
 
-#: includes/js-strings.php:37
+#: includes/js-strings.php:39
 msgid "This project is linked to the deal:"
 msgstr "Ce projet est lié au deal :"
 
-#: includes/js-strings.php:38
+#: includes/js-strings.php:40
 msgid "Link the new version to this deal instead of the old one?"
 msgstr "Lier la nouvelle version à ce deal à la place de l'ancienne ?"
 
-#: includes/js-strings.php:39
+#: includes/js-strings.php:41
 msgid "Yes, link the new version"
 msgstr "Oui, lier la nouvelle version"
 
-#: includes/js-strings.php:40
+#: includes/js-strings.php:42
 msgid "No, keep the old version linked"
 msgstr "Non, garder l'ancienne version liée"
 
-#: includes/js-strings.php:41
+#: includes/js-strings.php:43
 msgid "Dupliquer le Projet 🔄"
 msgstr "Dupliquer le projet 🔄"
 
-#: includes/js-strings.php:42
+#: includes/js-strings.php:44
 msgid "Error during update: "
 msgstr "Erreur lors de la mise à jour : "
 
-#: includes/js-strings.php:43
+#: includes/js-strings.php:45
 msgid "Error lors du changement de statut"
 msgstr "Erreur lors du changement de statut"
 
-#: includes/js-strings.php:44
+#: includes/js-strings.php:46
 msgid "Delete the %d selected articles? Their sub-articles are deleted with them. This cannot be undone."
 msgstr "Supprimer les %d articles sélectionnés ? Leurs sous-articles sont supprimés avec eux. Cette action est irréversible."
 
-#: includes/js-strings.php:45
+#: includes/js-strings.php:47
 msgid "Error while deleting"
 msgstr "Erreur lors de la suppression"
 
-#: includes/js-strings.php:46
+#: includes/js-strings.php:48
 msgid "Error while loading data."
 msgstr "Erreur lors du chargement des données."
 
-#: includes/js-strings.php:47
+#: includes/js-strings.php:49
 msgid "Error while loading the form."
 msgstr "Erreur lors du chargement du formulaire."
 
-#: includes/js-strings.php:48
+#: includes/js-strings.php:50
 msgid "Error while loading the modal."
 msgstr "Erreur lors du chargement de la fenêtre."
 
-#: includes/js-strings.php:50
+#: includes/js-strings.php:52
 msgid "Error while saving the technical data"
 msgstr "Erreur lors de l'enregistrement des données techniques"
 
-#: includes/js-strings.php:51
+#: includes/js-strings.php:53
 msgid "Error while updating the status: "
 msgstr "Erreur lors de la mise à jour du statut : "
 
-#: includes/js-strings.php:52
+#: includes/js-strings.php:54
 msgid "Error: "
 msgstr "Erreur : "
 
-#: includes/js-strings.php:53
+#: includes/js-strings.php:55
 msgid "Error: Invalid server response."
 msgstr "Erreur : réponse du serveur invalide."
 
-#: includes/js-strings.php:54
+#: includes/js-strings.php:56
 msgid "Error: Missing article ID."
 msgstr "Erreur : ID de l'article manquant."
 
-#: includes/js-strings.php:55
+#: includes/js-strings.php:57
 msgid "Error: Missing project ID."
 msgstr "Erreur : ID du projet manquant."
 
-#: includes/js-strings.php:56
+#: includes/js-strings.php:58
 msgid "Invalid phone number"
 msgstr "Numéro de téléphone invalide"
 
-#: includes/js-strings.php:58
+#: includes/js-strings.php:60
 msgid "Loading error."
 msgstr "Erreur de chargement."
 
-#: includes/js-strings.php:59
+#: includes/js-strings.php:61
 msgid "Download the draft email for \"%s\" and mark this step as done?"
 msgstr "Télécharger le brouillon de mail « %s » et valider cette étape ?"
 
-#: includes/js-strings.php:60
+#: includes/js-strings.php:62
 msgid "Download and validate"
 msgstr "Télécharger et valider"
 
-#: includes/js-strings.php:61
+#: includes/js-strings.php:63
 msgid "The email is ready with its attachments. Tap the button, then choose Mail (or your email app). The recipient and subject are shown below: copy them if the app does not fill them in."
 msgstr "L'e-mail est prêt, avec ses pièces jointes. Appuyez sur le bouton, puis choisissez Mail (ou votre application de messagerie). Le destinataire et l'objet sont indiqués ci-dessous : copiez-les si l'application ne les remplit pas."
 
-#: includes/js-strings.php:62
+#: includes/js-strings.php:64
 msgid "The email is ready. The attachments will be downloaded, then your email app will open."
 msgstr "L'e-mail est prêt. Les pièces jointes vont être téléchargées, puis votre application de messagerie s'ouvrira."
 
-#: includes/js-strings.php:63
+#: includes/js-strings.php:65
 msgid "To:"
 msgstr "À :"
 
-#: includes/js-strings.php:64
+#: includes/js-strings.php:66
 msgid "Cc:"
 msgstr "Cc :"
 
-#: includes/js-strings.php:65
+#: includes/js-strings.php:67
 msgid "Subject:"
 msgstr "Objet :"
 
-#: includes/js-strings.php:66
+#: includes/js-strings.php:68
 msgid "Attachments:"
 msgstr "Pièces jointes :"
 
-#: includes/js-strings.php:67
+#: includes/js-strings.php:69
 msgid "Share the email"
 msgstr "Partager l'e-mail"
 
-#: includes/js-strings.php:68
+#: includes/js-strings.php:70
 msgid "Open the email"
 msgstr "Ouvrir l'e-mail"
 
-#: includes/js-strings.php:69
+#: includes/js-strings.php:71
 msgid "The email draft could not be created. Please try again."
 msgstr "Le brouillon d'e-mail n'a pas pu être créé. Veuillez réessayer."
 
-#: includes/js-strings.php:70
+#: includes/js-strings.php:72
 msgid "Network error during update."
 msgstr "Erreur réseau pendant la mise à jour."
 
-#: includes/js-strings.php:71
+#: includes/js-strings.php:73
 msgid "Network error. Please try again."
 msgstr "Erreur réseau. Veuillez réessayer."
 
-#: includes/js-strings.php:72
+#: includes/js-strings.php:74
 msgid "Network or server error."
 msgstr "Erreur réseau ou serveur."
 
-#: includes/js-strings.php:73
+#: includes/js-strings.php:75
 msgid "No article selected"
 msgstr "Aucun article sélectionné"
 
-#: includes/js-strings.php:74
+#: includes/js-strings.php:76
 msgid "Please select at least one parameter to update."
 msgstr "Veuillez sélectionner au moins un paramètre à mettre à jour."
 
-#: includes/js-strings.php:75
+#: includes/js-strings.php:77
 msgid "Please wait..."
 msgstr "Veuillez patienter..."
 
-#: includes/js-strings.php:76
+#: includes/js-strings.php:78
 msgid "Project duplicated ✔️"
 msgstr "Projet dupliqué ✔️"
 
-#: includes/js-strings.php:77
+#: includes/js-strings.php:79
 msgid "Search for an engineering office..."
 msgstr "Rechercher un bureau d'ingénieurs..."
 
-#: includes/js-strings.php:79
+#: includes/js-strings.php:81
 msgid "Server error"
 msgstr "Erreur du serveur"
 
-#: includes/js-strings.php:80
+#: includes/js-strings.php:82
 msgid "Tank updated successfully!"
 msgstr "Réservoir mis à jour avec succès !"
 
-#: includes/js-strings.php:81
+#: includes/js-strings.php:83
 msgid "Taper le nom de l'entreprise ou l'ID..."
 msgstr "Taper le nom de l'entreprise ou l'ID..."
 
-#: includes/js-strings.php:82
+#: includes/js-strings.php:84
 msgid "Move the article \"%s\" from the group \"%s\" to the group \"%s\"?"
 msgstr "Déplacer l'article « %s » du groupe « %s » vers le groupe « %s » ?"
 
-#: includes/js-strings.php:83
+#: includes/js-strings.php:85
 msgid "Its sub-articles move with it."
 msgstr "Ses sous-articles suivent."
 
-#: includes/js-strings.php:84
+#: includes/js-strings.php:86
 msgid "Move"
 msgstr "Déplacer"
 
-#: includes/js-strings.php:86
+#: includes/js-strings.php:88
 msgid "Unknown error"
 msgstr "Erreur inconnue"
 
-#: includes/js-strings.php:87
+#: includes/js-strings.php:89
 msgid "❌ Network error"
 msgstr "❌ Erreur réseau"
 

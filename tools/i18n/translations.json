@@ -47549,6 +47549,60 @@
   {
     "domain": "creation-reservoir",
     "msgctxt": "",
+    "msgid": "Request an updated offer",
+    "msgid_plural": "",
+    "fr": "Demander une offre mise à jour",
+    "de": "Aktualisiertes Angebot anfragen",
+    "it": "Richiedi un'offerta aggiornata"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "The items you changed since your last request will be listed automatically. Finish all your changes first, then send a single request.",
+    "msgid_plural": "",
+    "fr": "Les articles que vous avez modifiés depuis votre dernière demande seront listés automatiquement. Terminez d'abord toutes vos modifications, puis envoyez une seule demande.",
+    "de": "Die seit Ihrer letzten Anfrage geänderten Artikel werden automatisch aufgelistet. Schliessen Sie zuerst alle Änderungen ab und senden Sie dann eine einzige Anfrage.",
+    "it": "Gli articoli modificati dopo la vostra ultima richiesta saranno elencati automaticamente. Terminate prima tutte le modifiche, poi inviate una sola richiesta."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Several items",
+    "msgid_plural": "",
+    "fr": "Plusieurs articles",
+    "de": "Mehrere Artikel",
+    "it": "Diversi articoli"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "%1$s (%2$s) asks for an updated offer on \"%3$s\".",
+    "msgid_plural": "",
+    "fr": "%1$s (%2$s) demande une offre mise à jour pour « %3$s ».",
+    "de": "%1$s (%2$s) bittet um ein aktualisiertes Angebot für «%3$s».",
+    "it": "%1$s (%2$s) richiede un'offerta aggiornata per «%3$s»."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Changes since the request of %s:",
+    "msgid_plural": "",
+    "fr": "Modifications depuis la demande du %s :",
+    "de": "Änderungen seit der Anfrage vom %s:",
+    "it": "Modifiche dalla richiesta del %s:"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "📩 Updated offer requested: %s",
+    "msgid_plural": "",
+    "fr": "📩 Mise à jour d'offre demandée : %s",
+    "de": "📩 Aktualisiertes Angebot angefragt: %s",
+    "it": "📩 Offerta aggiornata richiesta: %s"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
     "msgid": "Request sent",
     "msgid_plural": "",
     "fr": "Demande envoyée",
