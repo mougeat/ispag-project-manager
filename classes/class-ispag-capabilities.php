@@ -341,7 +341,9 @@ class ISPAG_Capabilities {
         $caps = array_keys(self::registry());
         foreach (wp_roles()->roles as $slug => $def) {
             if ($slug === 'administrator' || isset($out[$slug])) continue;
-            if (array_intersect($caps, array_keys(array_filter((array) ($def['capabilities'] ?? []))))) $out[$slug] = $def['name'] ?? $slug;
+            // « customer » et « ispag_commercial » : toujours proposés, même si leurs droits actuels sont donnés personne par personne
+            if (in_array($slug, ['customer', 'ispag_commercial'], true)
+                || array_intersect($caps, array_keys(array_filter((array) ($def['capabilities'] ?? []))))) $out[$slug] = $def['name'] ?? $slug;
         }
         return $out;
     }
