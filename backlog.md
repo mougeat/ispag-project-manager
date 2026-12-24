@@ -148,3 +148,9 @@ Rien n'est construit. Points connus :
 **Idées (24 décembre 2026)**, après l'ajout du message de blocage et de la demande de réouverture (`ISPAG_Edit_Unlock`). Rien n'est construit.
 - Régénérer la demande d'achat d'un article qui a déjà une ligne d'achat remet le prix d'achat à 0 et l'état au début, mais ne met à jour ni la quantité ni le texte de la ligne (`ISPAG_Purchase_Request_Generator::refresh_existing_line()`). Les reprendre de l'article. Attention aux quantités réservées sur le stock.
 - Ingénieurs et revendeurs : après la demande d'achat, le crayon disparaît sans explication. Leur proposer le même message et la même demande.
+
+## Fenêtre réservoir : suites possibles
+
+**Constats (24 décembre 2026)**, relevés dans le code. Rien n'est construit.
+- Deux personnes sur le même article : celui qui enregistre en dernier écrase le travail de l'autre, sans avertissement. Contrôler à l'enregistrement si l'article a changé depuis l'ouverture de la fenêtre.
+- Isolation sans article au catalogue pour le volume ou la hauteur de la cuve : les listes « Type de manteau » et « Épaisseur » ne proposent que « Aucune », sans explication. Afficher pourquoi.
