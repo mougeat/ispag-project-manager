@@ -682,8 +682,8 @@ class ISPAG_Ajax_Handler
             wp_send_json_success(['count' => 0]);
         }
 
-        // Le prix de vente n'est montré qu'avec le droit manage_order (comme le champ prix du formulaire)
-        $show_price = current_user_can('manage_order');
+        // Le prix de vente n'est montré qu'avec le droit manage_order et celui de voir les prix (comme le champ prix du formulaire)
+        $show_price = current_user_can('manage_order') && ISPAG_Capabilities::can_view_catalogue_prices();
         $prices     = $show_price ? $repo->get_current_sales_prices(array_column($titles, 'id')) : [];
         // Monnaie du site (réglage wpcb_currency, comme les totaux de la page projet) : jamais écrite en dur
         $currency   = trim((string) get_option('wpcb_currency'));
@@ -757,7 +757,11 @@ class ISPAG_Ajax_Handler
 
         $repo = new ISPAG_Article_Repository();
         $article = $repo->get_standard_article_by_title($title_id, $type);
-        // Prix de vente et fournisseurs : seulement pour qui les voit déjà (gestion de projets, prix ou achats), pas pour un client qui ajoute un article
+        // Prix de vente : seulement avec le droit de le voir. Fournisseurs : gestion de projets, prix ou achats, pas pour un client qui ajoute un article
+        if (is_object($article) && !ISPAG_Capabilities::can_view_catalogue_prices())
+        {
+            $article->sales_price = null;
+        }
         if (is_object($article) && !current_user_can('manage_order') && !current_user_can('display_sales_prices') && !current_user_can('edit_supplier_order'))
         {
             $article->sales_price = null;
