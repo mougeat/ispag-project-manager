@@ -1621,6 +1621,8 @@ function ispag_update_phase_status($deal_id, $slug, $status_id) {
                     'phase_slug'    => $slug
                 ]
             );
+            // Le brouillon de l'e-mail client ne dépend pas des canaux choisis par les destinataires de la notification
+            if (ISPAG_Phase_Mail::draft_mode()) ISPAG_Phase_Mail::prepare_step((int) $deal_id, (string) $slug);
 
             $logger->log_user_action('detail_page', 'notification_sent_successfully', [
                 'recipient_ids' => $recipient_ids,

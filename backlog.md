@@ -176,3 +176,12 @@ Rien n'est construit. Points connus :
 - À corriger en priorité : les rapports se fient encore aux anciens numéros d'étape des commandes fournisseur (19 = matériel reçu, 20 = facture validée). ispag-achats a depuis ajouté « Partiellement reçu » et « Facturé partiellement » : 19 = partiellement reçu, 20 = matériel reçu, 21 = facturé partiellement, 22 = facture validée. « Travaux en cours » compte donc le matériel reçu comme facture fournisseur reçue ; le contrôle douane et les statistiques fournisseurs et projets sont aussi touchés. Se fier à `ClassCss` plutôt qu'au numéro.
 - Mettre aussi sur le site les autres rapports de « ISPAG stats » (fournisseurs, suivi des projets, performance commerciale, contrôle de facturation, planning des livraisons, mes rapports).
 - Traduire le reste des textes d'ispag-project-dashboard (191 textes encore en anglais).
+
+## Notifications de l'équipe ISPAG : suites possibles
+
+**Fait le 24 décembre 2026** : un résumé des achats en attente par personne et par jour ouvrable, les demandes d'achat à la personne qui commande ; suivi des étapes de projet en cloche seule pour l'équipe ; un seul brouillon d'e-mail par étape ; préférences de la page Profil. **Constats et idées**, rien n'est construit :
+- Alertes jamais envoyées : livraisons du jour, à venir ou en retard, et « intervention prévue, cuve non livrée » utilisent les types `deal_followup` et `project_manager`, absents de `ISPAG_Notifications_Manager`. À corriger en un résumé par jour, sinon une notification par article s'ajoute.
+- « Projet à facturer » : un seul message par semaine avec la liste des projets, au lieu d'un par projet. Décider d'abord qui demande la facture.
+- Relances d'offres automatiques : un seul rappel à 8 h avec la liste, au lieu d'un par tâche.
+- Types affichés dans les préférences mais jamais envoyés : company_followup, form_submission, billing, email_notification, automation_workflow. À retirer de l'écran.
+- E-mails sans réglage pour la personne : responsable en copie des séquences et des workflows. Prévoir une case dans son profil.

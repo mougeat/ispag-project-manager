@@ -280,7 +280,22 @@ class ISPAG_Phase_Mail {
         $deal_id = is_array($extra) ? (int) ($extra['deal_id'] ?? 0) : 0;
         if ($slug === '' || !$deal_id) return $handled;
         if (!self::is_enabled($slug)) return true; // étape sans e-mail : rien à envoyer
+        if (self::draft_mode()) return self::prepare_step($deal_id, $slug);
         return self::dispatch($deal_id, $slug, (int) $user_id, (array) ($extra['cc_ids'] ?? []));
+    }
+
+    /**
+     * Mode brouillon : un seul e-mail par étape, adressé au contact principal (les autres en copie), quels que soient les destinataires
+     * et les canaux de la notification. Sans cela, chaque destinataire refaisait le brouillon à son nom et prévenait l'équipe à nouveau.
+     */
+    public static function prepare_step(int $deal_id, string $slug): bool {
+        static $prepared = [];
+        $key = $deal_id . '|' . $slug;
+        if (!isset($prepared[$key])) {
+            $prepared[$key] = true;   // avant l'envoi : la notification « E-mail to send » ne doit pas revenir ici
+            $prepared[$key] = self::send_to_project($deal_id, $slug);
+        }
+        return $prepared[$key];
     }
 
     /** Envoie tout de suite, ou programme l'envoi si l'étape a un délai (Brevo_delay_days). */
