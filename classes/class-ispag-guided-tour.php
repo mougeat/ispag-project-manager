@@ -100,8 +100,8 @@ class ISPAG_Guided_Tour {
                 'steps' => [
                     ['sel' => '#ispag-projects-search', 'title' => __('Search', 'creation-reservoir'),
                      'text' => __('Type a project name, number or customer: the list filters as you type.', 'creation-reservoir')],
-                    ['sel' => '#ispag-projects-creator-filter', 'title' => __('Filter by creator', 'creation-reservoir'),
-                     'text' => __('Show only the projects created by one person.', 'creation-reservoir')],
+                    ['sel' => '.ispag-entity-toolbar .ispag-kb-menu', 'title' => __('Filter and sort', 'creation-reservoir'),
+                     'text' => __('“Filter” narrows the list, “Sort by” changes the order. A click on a column title sorts too.', 'creation-reservoir')],
                     ['sel' => '.ispag-project-table', 'title' => __('Your projects', 'creation-reservoir'),
                      'text' => __('One line per project. Click a line to open the project. The list loads more projects as you scroll down.', 'creation-reservoir')],
                     ['sel' => '.ispag-next-step-badge', 'title' => __('Next step', 'creation-reservoir'),
@@ -152,8 +152,8 @@ class ISPAG_Guided_Tour {
                 'steps' => [
                     ['sel' => '#ispag-achats-search', 'title' => __('Search', 'creation-reservoir'),
                      'text' => __('Find a purchase order by its reference, project or supplier.', 'creation-reservoir')],
-                    ['sel' => '#ispag-achats-status-filter, #ispag-achats-fournisseur-filter, #ispag-achats-responsable-filter', 'title' => __('Filters', 'creation-reservoir'),
-                     'text' => __('Narrow the list by status, supplier or the person in charge. The Reset button clears all filters.', 'creation-reservoir')],
+                    ['sel' => '.ispag-entity-toolbar .ispag-kb-menu', 'title' => __('Filter and sort', 'creation-reservoir'),
+                     'text' => __('“Filter” narrows the list, “Sort by” changes the order. A click on a column title sorts too.', 'creation-reservoir')],
                     ['sel' => '.ispag-project-table', 'title' => __('Purchase orders', 'creation-reservoir'),
                      'text' => __('One line per order with its dates. Click a line to open the order.', 'creation-reservoir')],
                     ['sel' => '.ispag-next-step-badge', 'title' => __('Status', 'creation-reservoir'),
@@ -447,7 +447,7 @@ class ISPAG_Guided_Tour {
                 'page'  => 'contacts', 'cap' => 'view_contact',
                 'title' => __('The contact list', 'creation-reservoir'),
                 'steps' => [
-                    ['sel' => '.ispag-toolbar, .ispag-contact-filter-form', 'title' => __('Search and filters', 'creation-reservoir'),
+                    ['sel' => '.ispag-entity-toolbar, .ispag-contact-filter-form', 'title' => __('Search and filters', 'creation-reservoir'),
                      'text' => __('Search by name, e-mail or company, and filter by status, owner or company.', 'creation-reservoir')],
                     ['sel' => '.ispag-contact-list-table', 'title' => __('Contacts', 'creation-reservoir'),
                      'text' => __('Click a contact to open its page. Tick several contacts to change them in bulk.', 'creation-reservoir')],
@@ -457,7 +457,7 @@ class ISPAG_Guided_Tour {
                 'page'  => 'companies', 'cap' => 'view_company',
                 'title' => __('The company list', 'creation-reservoir'),
                 'steps' => [
-                    ['sel' => '.ispag-toolbar, .ispag-search-form', 'title' => __('Search', 'creation-reservoir'),
+                    ['sel' => '.ispag-entity-toolbar, .ispag-search-form', 'title' => __('Search', 'creation-reservoir'),
                      'text' => __('Search a company by name or city.', 'creation-reservoir')],
                     ['sel' => '.ispag-company-list-table', 'title' => __('Companies', 'creation-reservoir'),
                      'text' => __('Click a company to see its contacts, projects and history.', 'creation-reservoir')],

@@ -152,65 +152,57 @@ class ISPAG_Project_Manager {
         $repo = new ISPAG_Projet_Repository();
         $creators = $repo->get_unique_project_managers();
 
-        $html = '<div class="ispag-toolbar" >';
-        // $html .= '<form method="get" id="ispag-projects-filter-form">';
+        // Tri : « Trier par » ou clic sur un en-tête (?sort=…&dir=…) ; sans choix : les plus récents d'abord
+        $sort = isset($_GET['sort']) ? sanitize_key($_GET['sort']) : '';
+        $sort_is_set = isset(ISPAG_Projet_Repository::LIST_SORTS[$sort]);
+        $dir = (isset($_GET['dir']) && $_GET['dir'] === 'asc') ? 'asc' : 'desc';
+        if (!$sort_is_set) { $sort = ''; $dir = 'desc'; }
 
-        // Champ de recherche étendue
-        $html .= '<input type="text"
-            name="search"
-            id="ispag-projects-search"
-            class="ispag-search-field"
-            placeholder="' . __('Search by project name, number, company or contact...', 'creation-reservoir') . '"
-            value="' . esc_attr($search_query) . '" />';
+        $html = '';
+        // Présentation commune à toutes les listes (modèle : liste des contacts), fournie par ISPAG CRM
+        if (function_exists('ispag_get_template')) {
+            $can_manage_orders = current_user_can('manage_order');
 
-
-        // Interrupteurs « Actifs » / « Clos » (même style que « Publiable ») : les deux = tous les projets ; réservés à manage_order
-        if (!$qotation && current_user_can('manage_order')) {
-            $show_active = in_array($status_get, ['auto', 'active', 'all'], true);
-            $show_closed = in_array($status_get, ['closed', 'all'], true);
-            $html .= '<style>
-                .ispag-status-switches{display:inline-flex;align-items:center;gap:16px;flex:0 0 auto;margin:0 8px;}
-                label.ispag-status-sw{position:relative;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;color:#444;margin:0;white-space:nowrap;}
-                label.ispag-status-sw input.ispag-sw-input{-webkit-appearance:none;appearance:none;position:relative;flex:0 0 40px;display:inline-block;width:40px;height:22px;min-width:40px;margin:0;padding:0;border:0;border-radius:22px;background:#c9ced6;cursor:pointer;transition:background .15s;box-shadow:none;}
-                label.ispag-status-sw input.ispag-sw-input::before{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.35);transition:left .15s;display:block;margin:0;border:0;transform:none;}
-                label.ispag-status-sw input.ispag-sw-input::after{display:none;content:none;}
-                label.ispag-status-sw input.ispag-sw-input:checked{background:#2e7d32;}
-                label.ispag-status-sw input.ispag-sw-input:checked::before{left:21px;}
-                label.ispag-status-sw input.ispag-sw-input:focus-visible{outline:2px solid #2b4aa0;outline-offset:2px;}
-            </style>';
-            $html .= '<span class="ispag-status-switches" role="group" aria-label="' . esc_attr__('Project status', 'creation-reservoir') . '">';
-            $html .= '<label class="ispag-status-sw"><input type="checkbox" class="ispag-sw-input" id="ispag-status-active"' . checked($show_active, true, false) . '><span>' . esc_html_x('Active', 'projects list filter', 'creation-reservoir') . '</span></label>';
-            $html .= '<label class="ispag-status-sw"><input type="checkbox" class="ispag-sw-input" id="ispag-status-closed"' . checked($show_closed, true, false) . '><span>' . esc_html_x('Closed', 'projects list filter', 'creation-reservoir') . '</span></label>';
-            $html .= '</span>';
-        }
-
-        // Filtre « Dossier suivi par »
-        if(current_user_can('manage_order')){
-            $html .='<span class="ispag-kanban-filter-wrapper">';
-            $html .= '<select name="filter_creator" id="ispag-projects-creator-filter">';
-            $html .= '<option value="all">' . __('Handled by: everyone', 'creation-reservoir') . '</option>';
-            foreach ($creators as $creator) {
-                $selected = (isset($_GET['filter_creator']) && $_GET['filter_creator'] == $creator->ID) ? 'selected' : '';
-                $html .= '<option value="' . esc_attr($creator->ID) . '" ' . $selected . '>' . esc_html($creator->display_name) . '</option>';
+            // Onglets « Actifs » / « Clos » / « Tous » : réservés à manage_order. « Actifs » sans paramètre = tous pendant une recherche.
+            if (!$qotation && $can_manage_orders) {
+                $html .= ispag_get_template('list-view-tabs', [
+                    'param' => 'status',
+                    'default_view' => 'active',
+                    'current_view' => $status_get === 'auto' ? 'active' : $status_get,
+                    'tabs' => [
+                        'active' => _x('Active', 'projects list filter', 'creation-reservoir'),
+                        'closed' => _x('Closed', 'projects list filter', 'creation-reservoir'),
+                        'all'    => __('All', 'creation-reservoir'),
+                    ],
+                ]);
             }
-            $html .= '</select>';
-            $html .= '</span>';
-        }
 
-        // Bouton de soumission
-        $html .= '<button type="button" class="ispag-btn ispag-btn-grey" onclick="loadProjects(true)">' . __('Filter / Search', 'creation-reservoir') . '</button>';
-        
- 
-        // Bouton de réinitialisation
-        if (!empty($search_query) || $status_get !== 'auto' || (isset($_GET['filter_creator']) && $_GET['filter_creator'] !== 'all')) {
-            $html .= '<a href="' . esc_url(remove_query_arg(['orderby', 'order', 'search', 'filter_creator', 'status', 'paged'])) . '"
-                class="ispag-btn ispag-btn-grey"
-                style="margin-left: 10px;">' .
-                __('Reset filters', 'creation-reservoir') . '</a>';
-        }
+            // Filtre « Dossier suivi par »
+            $list_filters = [];
+            if ($can_manage_orders) {
+                $creator_options = ['' => __('Handled by: everyone', 'creation-reservoir')];
+                foreach ($creators as $creator) $creator_options[$creator->ID] = $creator->display_name;
+                $list_filters[] = ['param' => 'filter_creator', 'label' => __('Handled by', 'creation-reservoir'), 'options' => $creator_options, 'value' => $filter_creator === 'all' ? '' : $filter_creator];
+            }
 
-        // $html .= '</form>';
-        $html .= '</div>';
+            $az = [__('Z → A', 'ispag-crm'), __('A → Z', 'ispag-crm')];
+            $html .= ispag_get_template('list-toolbar', ['toolbar' => [
+                'search'             => $search_query,
+                'search_id'          => 'ispag-projects-search',
+                'search_placeholder' => __('Search by project name, number, company or contact...', 'creation-reservoir'),
+                'filters'            => $list_filters,
+                'sort_fields'        => [
+                    'date'    => [__('Order date', 'creation-reservoir'), __('Newest first', 'ispag-crm'), __('Oldest first', 'ispag-crm')],
+                    'name'    => array_merge([__('Project name', 'creation-reservoir')], $az),
+                    'number'  => array_merge([__('Number', 'creation-reservoir')], $az),
+                    'company' => array_merge([__('Company', 'creation-reservoir')], $az),
+                    'contact' => array_merge([__('Contact', 'creation-reservoir')], $az),
+                ],
+                'cur_sort'    => $sort ?: 'date',
+                'cur_dir'     => $dir,
+                'sort_is_set' => $sort_is_set,
+            ]]);
+        }
 
         // Données meta pour AJAX
         $html .= '<div id="projets-meta"
@@ -219,20 +211,25 @@ class ISPAG_Project_Manager {
             data-onlyactiv="' . esc_attr($only_activ) . '"
             data-contactid="' . esc_attr($contact_id) . '"
             data-creator="' . esc_attr($filter_creator) . '"
-            data-status="' . esc_attr($qotation ? 'auto' : $status_get) . '">
+            data-status="' . esc_attr($qotation ? 'auto' : $status_get) . '"
+            data-sort="' . esc_attr($sort) . '"
+            data-dir="' . esc_attr($dir) . '">
         </div>';
 
         // Tableau des projets
         $html .= '<div class="ispag-table-wrapper ispag-card">';
         $html .= '<table class="ispag-project-table">';
         $html .= '<thead><tr>';
-        $html .= '<th>' . __('Project name', 'creation-reservoir') . '</th>';
+        $th = function ($key, $label) use ($sort, $dir) {
+            return function_exists('ispag_sort_th') ? ispag_sort_th($key, $label, $sort, $dir) : '<th>' . esc_html($label) . '</th>';
+        };
+        $html .= $th('name', __('Project name', 'creation-reservoir'));
         // $html .= $can_view_prices ? '<th>' . __('Total price', 'creation-reservoir') . '</th>' : '';
         $html .= '<th>' . __('Next step', 'creation-reservoir') . '</th>';
         if (!$qotation) {
             $html .= '<th>' . __('Tank', 'creation-reservoir') . '</th><th>' . __('Welding', 'creation-reservoir') . '</th><th>' . __('Insulation', 'creation-reservoir') . '</th><th>' . __('Accessories', 'creation-reservoir') . '</th>';
         }
-        $html .= '<th>' . __('Contact', 'creation-reservoir') . '</th>';
+        $html .= $th('company', __('Contact', 'creation-reservoir'));   // la cellule commence par l'entreprise
         // $html .= '<th>' . __('Company', 'creation-reservoir') . '</th>';
         $html .= '</tr></thead>';
         // $html .= '<tbody id="projets-list"></tbody>';
@@ -402,7 +399,8 @@ function ispag_load_more_projects() {
 
     $status = isset($_POST['status']) ? sanitize_key($_POST['status']) : 'auto';
     if (!in_array($status, ['active', 'closed', 'all', 'auto'], true) || !current_user_can('manage_order')) $status = 'auto';   // réservé à manage_order
-    $data = $repo->get_fast_project_list($qotation, $user_id_to_filter, $search_query, $offset, $limit, $ingenieur_id, $creator_id, $status);
+    $data = $repo->get_fast_project_list($qotation, $user_id_to_filter, $search_query, $offset, $limit, $ingenieur_id, $creator_id, $status,
+        sanitize_key($_POST['sort'] ?? ''), ($_POST['dir'] ?? '') === 'asc' ? 'asc' : 'desc');
     $paged_projects = $data['results'];
 
     $html = '';

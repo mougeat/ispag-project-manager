@@ -566,6 +566,15 @@ class ISPAG_Projet_Repository {
     //     ];
     // }
     
+    /** Tris proposés par les listes de projets et d'offres : clé d'adresse => colonne (liste fermée, jamais de texte libre dans la requête). */
+    const LIST_SORTS = [
+        'date'    => 'p.TimestampDateCommande',
+        'name'    => 'p.ObjetCommande',
+        'number'  => 'p.NumCommande',
+        'company' => "COALESCE(NULLIF(c.company_name, ''), NULLIF(f.company_name, ''), 'N/C')",
+        'contact' => 'u.display_name',
+    ];
+
     /**
      * OPTIMISATION get_fast_project_list()
      * ------------------------------------
@@ -585,7 +594,9 @@ class ISPAG_Projet_Repository {
         $limit = 10,
         $ingenieur_id = null,
         $creator_id = null,
-        $status = 'auto'   // projets : 'active' | 'closed' | 'all' | 'auto' (actifs, sauf pendant une recherche : tous, comme avant)
+        $status = 'auto',   // projets : 'active' | 'closed' | 'all' | 'auto' (actifs, sauf pendant une recherche : tous, comme avant)
+        $sort = '',         // clé de LIST_SORTS ; vide = date de commande
+        $dir = 'desc'
     ) {
         global $wpdb;
 
@@ -632,6 +643,8 @@ class ISPAG_Projet_Repository {
             );
         }
         $where_str = implode(' AND ', $where);
+        // Même ordre à chaque page (défilement infini) : la date puis le numéro de deal départagent les égalités
+        $order_by = (self::LIST_SORTS[$sort] ?? self::LIST_SORTS['date']) . ($dir === 'asc' ? ' ASC' : ' DESC') . ', p.TimestampDateCommande DESC, p.hubspot_deal_id DESC';
 
         // ==========================================================
         // ÉTAPE 1 : uniquement les IDs de la page (aucun agrégat lourd)
@@ -646,7 +659,7 @@ class ISPAG_Projet_Repository {
             LEFT JOIN $table_companies c ON (p.AssociatedCompanyID <> '' AND p.AssociatedCompanyID <> '0' AND c.Id = p.AssociatedCompanyID)
             LEFT JOIN $table_fournisseurs f ON (p.AssociatedCompanyID <> '' AND p.AssociatedCompanyID <> '0' AND f.Id = p.AssociatedCompanyID)
             WHERE $where_str
-            ORDER BY p.TimestampDateCommande DESC
+            ORDER BY $order_by
             LIMIT %d OFFSET %d
         ";
         $deal_ids = $wpdb->get_col($wpdb->prepare($sql_ids, $limit, $offset));
@@ -727,7 +740,7 @@ class ISPAG_Projet_Repository {
                 GROUP BY hubspot_deal_id
             ) as delivery ON delivery.hubspot_deal_id = p.hubspot_deal_id
             WHERE p.hubspot_deal_id IN ($ids_in)
-            ORDER BY p.TimestampDateCommande DESC
+            ORDER BY FIELD(p.hubspot_deal_id, $ids_in)
         ";
 
         $results = $wpdb->get_results($sql);

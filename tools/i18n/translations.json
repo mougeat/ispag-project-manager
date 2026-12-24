@@ -61027,5 +61027,50 @@
     "fr": "-- Choisir une séquence --",
     "de": "-- Sequenz auswählen --",
     "it": "-- Scegli una sequenza --"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "All statuses",
+    "msgid_plural": "",
+    "fr": "Tous les états",
+    "de": "Alle Status",
+    "it": "Tutti gli stati"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "All suppliers",
+    "msgid_plural": "",
+    "fr": "Tous les fournisseurs",
+    "de": "Alle Lieferanten",
+    "it": "Tutti i fornitori"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Reference, order number or deal",
+    "msgid_plural": "",
+    "fr": "Référence, numéro de commande ou deal",
+    "de": "Referenz, Bestellnummer oder Deal",
+    "it": "Riferimento, numero d’ordine o deal"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Filter and sort",
+    "msgid_plural": "",
+    "fr": "Filtrer et trier",
+    "de": "Filtern und sortieren",
+    "it": "Filtrare e ordinare"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "“Filter” narrows the list, “Sort by” changes the order. A click on a column title sorts too.",
+    "msgid_plural": "",
+    "fr": "« Filtrer » réduit la liste, « Trier par » change l’ordre. Un clic sur un titre de colonne trie aussi.",
+    "de": "«Filtern» schränkt die Liste ein, «Sortieren nach» ändert die Reihenfolge. Ein Klick auf einen Spaltentitel sortiert ebenfalls.",
+    "it": "«Filtra» restringe l’elenco, «Ordina per» cambia l’ordine. Anche un clic sul titolo di una colonna ordina."
   }
 ]
