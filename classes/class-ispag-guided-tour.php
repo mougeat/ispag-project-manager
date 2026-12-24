@@ -226,9 +226,9 @@ class ISPAG_Guided_Tour {
                 'page'  => 'tanks',
                 'title' => __('The tank list', 'creation-reservoir'),
                 'steps' => [
-                    ['sel' => '.ispag-tanks-container .ispag-toolbar', 'title' => __('Search and filters', 'creation-reservoir'),
+                    ['sel' => '.ispag-tanks-list .ispag-kb-toolbar', 'title' => __('Search and filters', 'creation-reservoir'),
                      'text' => __('Filter the tanks by type and search by project or article.', 'creation-reservoir')],
-                    ['sel' => '.ispag-tanks-container .ispag-project-table', 'title' => __('Tanks', 'creation-reservoir'),
+                    ['sel' => '.ispag-tanks-list .ispag-project-table', 'title' => __('Tanks', 'creation-reservoir'),
                      'text' => __('One line per tank with its project, date and design status. Click a line to open it.', 'creation-reservoir')],
                 ],
             ],

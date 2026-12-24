@@ -49268,6 +49268,24 @@
   {
     "domain": "creation-reservoir",
     "msgctxt": "",
+    "msgid": "No result found for your filters.",
+    "msgid_plural": "",
+    "fr": "Aucun résultat pour vos filtres.",
+    "de": "Keine Ergebnisse für Ihre Filter.",
+    "it": "Nessun risultato per i vostri filtri."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "%d tanks",
+    "msgid_plural": "",
+    "fr": "%d réservoirs",
+    "de": "%d Behälter",
+    "it": "%d serbatoi"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
     "msgid": "Sub-family",
     "msgid_plural": "",
     "fr": "Sous-famille",
