@@ -6,7 +6,7 @@ defined('ABSPATH') || exit;
  *
  * Elles contiennent prix d'achat, rabais et coefficients : elles ne doivent jamais être accessibles par leur adresse
  * directe. Le dossier est fermé (.htaccess + index.php) et les fichiers sont servis par PHP après contrôle des droits
- * (capacité manage_order), via ISPAG_Pricing_Files::url().
+ * (voir can_view()), via ISPAG_Pricing_Files::url().
  *
  * Serveur nginx : .htaccess est ignoré, ajouter  location ^~ /wp-content/uploads/ispag_pricing/ { deny all; }
  */
@@ -31,6 +31,14 @@ class ISPAG_Pricing_Files {
 
     public static function exists(int $article_id, string $kind): bool {
         return file_exists(self::path($article_id, $kind));
+    }
+
+    /**
+     * Droit de lire une note : manage_order, et en plus « See sales prices » pour celle du projet, qui contient le prix de vente.
+     * La note d'achat ne le contient pas : elle reste ouverte aux achats.
+     */
+    public static function can_view(string $kind): bool {
+        return current_user_can('manage_order') && ($kind !== 'project' || current_user_can('display_sales_prices'));
     }
 
     /** Adresse protégée (nonce inclus) pour consulter une note. */
@@ -64,10 +72,10 @@ class ISPAG_Pricing_Files {
 
     public static function serve() {
         $id = isset($_GET['id']) ? absint($_GET['id']) : 0;
-        if (!is_user_logged_in() || !current_user_can('manage_order') || !wp_verify_nonce($_GET['_wpnonce'] ?? '', self::ACTION . '_' . $id)) {
+        $kind = (($_GET['kind'] ?? '') === 'project') ? 'project' : 'purchase';
+        if (!is_user_logged_in() || !self::can_view($kind) || !wp_verify_nonce($_GET['_wpnonce'] ?? '', self::ACTION . '_' . $id)) {
             wp_die(esc_html__('Access denied', 'creation-reservoir'), '', ['response' => 403]);
         }
-        $kind = (($_GET['kind'] ?? '') === 'project') ? 'project' : 'purchase';
         $file = self::path($id, $kind);
         if (!$id || !is_readable($file)) {
             wp_die(esc_html__('Not found', 'creation-reservoir'), '', ['response' => 404]);

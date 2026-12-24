@@ -127,12 +127,8 @@ Rien n'est construit. Points connus :
 
 ## Droit « See sales prices » : suites possibles
 
-**Constat (24 décembre 2026)**, proposé à Cyril, sans réponse pour l'instant : trois endroits montrent un prix sans contrôler `display_sales_prices`.
-- Articles standard (liste, fiche, historique des prix de vente) : `view_standard_articles` suffit.
-- Choix d'un article standard lors d'un ajout : `manage_order` suffit.
-- Note de calcul de prix : `manage_order` suffit.
-
-Correction possible : exiger aussi `display_sales_prices`. Avant de le faire, vérifier quels collègues n'ont pas ce droit, ils n'y verraient plus les prix.
+**Fait le 24 décembre 2026** (accord de Cyril) : articles standard, choix d'un article standard et note de calcul du projet exigent `display_sales_prices`.
+- Ligne d'achat créée depuis un article standard : la fenêtre recopie le prix de **vente** du catalogue dans le prix d'achat. Reprendre plutôt le prix d'achat du fournisseur choisi.
 
 ## Transformation d'une offre en projet : suites possibles
 

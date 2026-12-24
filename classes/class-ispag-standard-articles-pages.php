@@ -61,6 +61,10 @@ class ISPAG_Standard_Articles_Pages {
 
     public static function can_view()          { return current_user_can('view_standard_articles') || current_user_can('edit_standard_articles'); }
     public static function can_edit_sales()    { return current_user_can('edit_standard_articles'); }
+    /** Voir les prix de vente : l'accès au catalogue ne suffit pas. */
+    public static function can_view_prices()   { return ISPAG_Capabilities::can_view_catalogue_prices(); }
+    /** Changer un prix de vente : modifier les articles et voir les prix. */
+    public static function can_edit_prices()   { return self::can_edit_sales() && self::can_view_prices(); }
     public static function can_purchase()      { return current_user_can('edit_supplier_order'); }
     /** Stock des dépôts visible : plugin Stock actif et droit « view_stock » ou « manage_stock ». */
     public static function can_view_stock()    { return class_exists('ISPAG_Stock_Rules') && class_exists('ISPAG_Stock_Movements') && (current_user_can('view_stock') || current_user_can('manage_stock')); }
@@ -388,7 +392,8 @@ class ISPAG_Standard_Articles_Pages {
         if (!$type && $family !== '') $args['types'] = ISPAG_Standard_Article_Service::type_ids_of_family($family);
         if ($children && !$own) $args = ['type' => 0, 'types' => array_merge([$type], $children)] + $args;
         if ($low) $args['ids'] = self::low_stock_ids();
-        if ((in_array($sort, ['stock', 'min', 'reorder'], true) && !$show_stock) || ($sort === 'suppliers' && !self::can_purchase())) $sort = '';
+        if ((in_array($sort, ['stock', 'min', 'reorder'], true) && !$show_stock) || ($sort === 'suppliers' && !self::can_purchase())
+            || ($sort === 'price' && !self::can_view_prices())) $sort = '';   // l'ordre des lignes trahirait les prix
         if ($sort) {
             $args['sort'] = $sort;
             $args['dir']  = $dir;
@@ -406,6 +411,7 @@ class ISPAG_Standard_Articles_Pages {
         $type_counts = ISPAG_Standard_Article_Service::type_counts();
         $suppliers = self::can_purchase() ? ISPAG_Standard_Article_Service::suppliers() : [];
         $can_edit  = self::can_edit_sales();
+        $can_prices = self::can_view_prices();
         $can_purch = self::can_purchase();
         $currency  = get_option('wpcb_currency', '€');
         $filters   = compact('type', 'family', 'search', 'supplier', 'no_purch', 'outdated', 'status', 'low', 'own', 'sort', 'dir');
@@ -437,7 +443,9 @@ class ISPAG_Standard_Articles_Pages {
         $can_edit    = self::can_edit_sales();
         $can_purch   = self::can_purchase();
         $currency    = get_option('wpcb_currency', '€');
-        $sales_price = ISPAG_Standard_Article_Service::current_sales_price($id);
+        $can_prices  = self::can_view_prices();
+        $can_edit_prices = self::can_edit_prices();
+        $sales_price = $can_prices ? ISPAG_Standard_Article_Service::current_sales_price($id) : null;
         $usage       = ISPAG_Standard_Article_Service::usage_count($id);
         $purchases   = $can_purch ? ISPAG_Standard_Article_Service::purchases($id) : [];
         $suppliers   = $can_purch ? ISPAG_Standard_Article_Service::suppliers() : [];
@@ -528,7 +536,7 @@ class ISPAG_Standard_Articles_Pages {
     }
 
     public static function ajax_save_sales_price() {
-        self::guard('can_edit_sales');
+        self::guard('can_edit_prices');
         $id    = absint($_POST['id'] ?? 0);
         $price = (float) str_replace(',', '.', (string) ($_POST['price'] ?? ''));
         if (!$id || !ISPAG_Standard_Article_Service::get($id) || $price < 0) {
@@ -613,6 +621,9 @@ class ISPAG_Standard_Articles_Pages {
     public static function ajax_history() {
         $kind = sanitize_key($_POST['kind'] ?? '');
         self::guard($kind === 'purchase' ? 'can_purchase' : 'can_view');
+        if ($kind !== 'purchase' && !self::can_view_prices()) {
+            wp_send_json_error(['message' => __('Unauthorized', 'creation-reservoir')], 403);
+        }
         $id = absint($_POST['id'] ?? 0);
         if (!$id) {
             wp_send_json_error(['message' => __('Invalid data', 'creation-reservoir')]);
@@ -684,6 +695,7 @@ class ISPAG_Standard_Articles_Pages {
             wp_die(esc_html__('Unauthorized', 'creation-reservoir'), '', ['response' => 403]);
         }
         $with_purchase = self::can_purchase();
+        $with_prices   = self::can_view_prices();
         $exp_type   = absint($_GET['type'] ?? 0);
         $exp_family = $exp_type ? '' : ISPAG_Standard_Article_Service::clean_family(wp_unslash($_GET['family'] ?? ''));
         $exp_kids   = $exp_type ? ISPAG_Reference_Tables::children_of($exp_type) : [];
@@ -696,9 +708,9 @@ class ISPAG_Standard_Articles_Pages {
             'no_purchase' => $with_purchase && !empty($_GET['no_purchase']),
             'outdated'    => $with_purchase && !empty($_GET['outdated']),
             // Même ordre que la liste (colonnes de stock exclues : elles ne sont pas dans le fichier)
-            'sort'        => in_array(sanitize_key(wp_unslash($_GET['sort'] ?? '')), ['type', 'ref', 'title', 'price', 'weight', 'delivery', 'suppliers'], true) && ($with_purchase || ($_GET['sort'] ?? '') !== 'suppliers') ? sanitize_key(wp_unslash($_GET['sort'])) : '',
+            'sort'        => in_array(sanitize_key(wp_unslash($_GET['sort'] ?? '')), ['type', 'ref', 'title', 'price', 'weight', 'delivery', 'suppliers'], true) && ($with_purchase || ($_GET['sort'] ?? '') !== 'suppliers') && ($with_prices || ($_GET['sort'] ?? '') !== 'price') ? sanitize_key(wp_unslash($_GET['sort'])) : '',
             'dir'         => ($_GET['dir'] ?? '') === 'desc' ? 'desc' : 'asc',
-        ], $with_purchase);
+        ], $with_purchase, $with_prices);
 
         nocache_headers();
         header('Content-Type: text/csv; charset=utf-8');

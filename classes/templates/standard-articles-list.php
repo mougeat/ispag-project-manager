@@ -270,7 +270,7 @@ $mat_badge = function ($t) {
                     echo $sort_th('type', esc_html__('Type', 'creation-reservoir'));
                     echo $sort_th('ref', esc_html__('ISPAG Reference', 'creation-reservoir'));
                     echo $sort_th('title', esc_html__('Title', 'creation-reservoir'));
-                    echo $sort_th('price', esc_html__('Sales price', 'creation-reservoir') . ' (' . esc_html($currency) . ')', 'num');
+                    if ($can_prices) echo $sort_th('price', esc_html__('Sales price', 'creation-reservoir') . ' (' . esc_html($currency) . ')', 'num');
                     echo $sort_th('weight', esc_html__('Weight', 'creation-reservoir'), 'num');
                     echo $sort_th('delivery', esc_html__('Delivery Time', 'creation-reservoir'), 'num');
                     if ($can_purch) echo $sort_th('suppliers', esc_html__('Suppliers', 'creation-reservoir'), 'num');
@@ -284,7 +284,7 @@ $mat_badge = function ($t) {
             </thead>
             <tbody>
             <?php if (empty($result['rows'])): ?>
-                <tr><td colspan="<?php echo 8 + ($bulk ? 1 : 0) + (!empty($show_stock) ? 3 : 0); ?>" style="text-align:center;"><?php esc_html_e('No articles found.', 'creation-reservoir'); ?></td></tr>
+                <tr><td colspan="<?php echo 7 + ($can_prices ? 1 : 0) + ($bulk ? 1 : 0) + (!empty($show_stock) ? 3 : 0); ?>" style="text-align:center;"><?php esc_html_e('No articles found.', 'creation-reservoir'); ?></td></tr>
             <?php endif; ?>
             <?php foreach ($result['rows'] as $row):
                 $url = ISPAG_Standard_Article_Service::article_url($row->Id); ?>
@@ -294,7 +294,7 @@ $mat_badge = function ($t) {
                     <td><?php echo esc_html($type_name[(int) $row->TypeArticle] ?? '—'); ?><?php echo isset($type_by_id[(int) $row->TypeArticle]) ? $mat_badge($type_by_id[(int) $row->TypeArticle]) : ''; ?></td>
                     <td><?php echo esc_html($row->ref_article_ispag); ?></td>
                     <td class="td-title"><strong><a href="<?php echo esc_url($url); ?>" class="project-link"><?php echo esc_html($row->TitreArticle); ?></a></strong><?php if (!(int) $row->is_active): ?> <span class="ispag-std-badge is-warn" title="<?php esc_attr_e('Not offered when creating an article', 'creation-reservoir'); ?>"><?php esc_html_e('Disabled', 'creation-reservoir'); ?></span><?php endif; ?></td>
-                    <td class="num"><?php echo esc_html(ISPAG_Standard_Articles_Pages::money($row->current_price)); ?></td>
+                    <?php if ($can_prices): ?><td class="num"><?php echo esc_html(ISPAG_Standard_Articles_Pages::money($row->current_price)); ?></td><?php endif; ?>
                     <td class="num"><?php echo $row->Poids > 0 ? esc_html(rtrim(rtrim(number_format((float) $row->Poids, 2, '.', ''), '0'), '.') . ' ' . $row->UnitePoids) : '—'; ?></td>
                     <td class="num"><?php echo (int) $row->delivery_time ? (int) $row->delivery_time . ' ' . esc_html__('days', 'creation-reservoir') : '—'; ?></td>
                     <?php if ($can_purch): ?>

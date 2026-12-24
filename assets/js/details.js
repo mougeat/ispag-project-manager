@@ -744,7 +744,7 @@ $(document).on('click', '.ispag-btn-delete', async function () {
     // console.log(`🗑️ [BUTTON] Clic sur 'Supprimer' pour l'article ${articleId}. Demande de confirmation...`);
 
     const confirmed = await ispagConfirm(
-        ispag_texts.confirm_delete_article + ' ?',
+        $button.attr('data-confirm') || (ispag_texts.confirm_delete_article + ' ?'),
         {
             labelOk: ispag_texts.delete,
             labelCancel: ispag_texts.cancel,
@@ -786,15 +786,16 @@ $(document).on('click', '.ispag-btn-delete', async function () {
         if (response.success) {
             // console.log(`✅ [BUTTON] Article ${articleId} supprimé avec succès.`);
             $article.remove();
+            if (response.data && response.data.reload) reloadArticleList();   // lignes supprimées avec l'article
         } else {
             console.error(`❌ [BUTTON] Error while deleting de l'article ${articleId} :`, response.data.message);
             ispagAlert(response.data.message || 'Error while deleting');
             $article.removeClass('is-loading');
         }
     })
-    .fail(() => {
+    .fail((xhr) => {
         console.error(`❌ [BUTTON] Server error lors de la suppression de l'article ${articleId}.`);
-        ispagAlert(ispagT('Server error'));
+        ispagAlert((xhr && xhr.responseJSON && xhr.responseJSON.data && xhr.responseJSON.data.message) || ispagT('Server error'));
         $article.removeClass('is-loading');
     });
 });

@@ -618,11 +618,12 @@ class ISPAG_Standard_Article_Service {
      * Lignes d'export CSV (une par article). Les colonnes d'achat ne sont fournies qu'avec $with_purchase.
      * @return array [ [en-têtes], [ligne], … ]
      */
-    public static function export_rows(array $args, $with_purchase) {
+    public static function export_rows(array $args, $with_purchase, $with_prices = false) {
         $types  = self::type_names();
         $result = self::search(array_merge($args, ['all' => true]));
 
         $head = ['ID', 'Type', 'ISPAG reference', 'Title', 'Description', 'Sales price', 'Weight', 'Weight unit', 'Delivery time (days)'];
+        if (!$with_prices) $head = array_values(array_diff($head, ['Sales price']));
         if ($with_purchase) {
             array_push($head, 'Suppliers', 'Nb suppliers', 'Oldest purchase price since', 'Outdated purchase prices');
         }
@@ -632,6 +633,7 @@ class ISPAG_Standard_Article_Service {
             $line = [(int) $r->Id, $types[(int) $r->TypeArticle] ?? '', $r->ref_article_ispag, $r->TitreArticle,
                      preg_replace('/\s+/', ' ', (string) $r->description_ispag),
                      number_format((float) $r->current_price, 2, '.', ''), (float) $r->Poids, $r->UnitePoids, (int) $r->delivery_time];
+            if (!$with_prices) array_splice($line, 5, 1);   // colonne « Sales price »
             if ($with_purchase) {
                 $names = [];
                 $oldest = '';

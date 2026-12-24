@@ -309,39 +309,43 @@ msgstr "Restrizioni tecniche e materiali (file tank_data.json del configuratore 
 msgid "The article could not be moved."
 msgstr "Impossibile spostare l'articolo."
 
-#: classes/class-ispag-ajax-handler.php:1218
+#: classes/class-ispag-ajax-handler.php:1222
 msgid "Sub-families"
 msgstr "Sottofamiglie"
 
-#: classes/class-ispag-ajax-handler.php:1222
+#: classes/class-ispag-ajax-handler.php:1226
 msgid "Select article type to continue"
 msgstr "Selezionate il tipo di articolo per continuare"
 
-#: classes/class-ispag-ajax-handler.php:1225
+#: classes/class-ispag-ajax-handler.php:1229
 msgid "No article type has an active article. Reactivate an article in the standard articles list."
 msgstr "Nessun tipo di articolo ha un articolo attivo. Riattivate un articolo nell'elenco degli articoli standard."
 
-#: classes/class-ispag-ajax-handler.php:1226
+#: classes/class-ispag-ajax-handler.php:1230
 msgid "No service types defined (table achats_type_prestations is empty)."
 msgstr "Nessun tipo di prestazione definito (la tabella achats_type_prestations è vuota)."
 
-#: classes/class-ispag-ajax-handler.php:1243
+#: classes/class-ispag-ajax-handler.php:1247
 msgid "%s: select sub-family to continue"
 msgstr "%s: scegliete la sottofamiglia per continuare"
 
-#: classes/class-ispag-ajax-handler.php:1249
+#: classes/class-ispag-ajax-handler.php:1253
 msgid "%s (no sub-family)"
 msgstr "%s (senza sottofamiglia)"
 
-#: classes/class-ispag-ajax-handler.php:1334
+#: classes/class-ispag-ajax-handler.php:1344
 msgid "This article belongs to an order, not to an offer: it cannot be deleted because purchases, plans, deliveries and invoicing may rely on it. Only an administrator can delete it."
 msgstr "Questo articolo appartiene a un ordine e non a un'offerta: non può essere eliminato perché acquisti, disegni, consegne e fatturazione potrebbero dipenderne. Solo un amministratore può eliminarlo."
 
-#: classes/class-ispag-ajax-handler.php:1340
+#: classes/class-ispag-ajax-handler.php:1350
 msgid "This article belongs to an order, not to an offer. Deleting it may break purchases, plans, deliveries and invoicing that rely on it, and cannot be undone. Delete it anyway?"
 msgstr "Questo articolo appartiene a un ordine e non a un'offerta. Eliminarlo può compromettere gli acquisti, i disegni, le consegne e la fatturazione che ne dipendono, ed è irreversibile. Eliminarlo comunque?"
 
-#: classes/class-ispag-ajax-handler.php:1380
+#: classes/class-ispag-ajax-handler.php:1394
+msgid "Error while deleting"
+msgstr "Errore durante l'eliminazione"
+
+#: classes/class-ispag-ajax-handler.php:1424
 msgid "Unauthorized or empty selection"
 msgstr "Selezione non autorizzata o vuota"
 
@@ -349,19 +353,19 @@ msgstr "Selezione non autorizzata o vuota"
 msgid "No article was found in this group, nothing was renamed."
 msgstr "Nessun articolo trovato in questo gruppo, nulla è stato rinominato."
 
-#: classes/class-ispag-ajax-handler.php:1446
+#: classes/class-ispag-ajax-handler.php:1490
 msgid "%d article deleted"
 msgid_plural "%d articles deleted"
 msgstr[0] "%d articolo eliminato"
 msgstr[1] "%d articoli eliminati"
 
-#: classes/class-ispag-ajax-handler.php:1489
+#: classes/class-ispag-ajax-handler.php:1533
 msgid "%d selected article is concerned."
 msgid_plural "%d selected articles are concerned."
 msgstr[0] "%d articolo selezionato è interessato."
 msgstr[1] "%d articoli selezionati sono interessati."
 
-#: classes/class-ispag-ajax-handler.php:1573
+#: classes/class-ispag-ajax-handler.php:1617
 msgid "Bulk update applied successfully"
 msgstr "Aggiornamento di gruppo applicato con successo"
 
@@ -421,7 +425,7 @@ msgstr "Inserisci tu stesso l'articolo: titolo, descrizione, prezzo e fornitore.
 msgid "Configure manually"
 msgstr "Configura manualmente"
 
-#: classes/class-ispag-ajax-handler.php:793
+#: classes/class-ispag-ajax-handler.php:797
 msgid "The delivery date cannot be before the factory departure date."
 msgstr "La data di consegna non può essere precedente alla data di partenza dalla fabbrica."
 
@@ -1863,151 +1867,171 @@ msgstr "Senza gruppo"
 msgid "No title"
 msgstr "Senza titolo"
 
-#: classes/class-ispag-edit-unlock.php:123
+#: classes/class-ispag-edit-unlock.php:124
 msgid "%1$s changed the reopened item \"%2$s\" (%3$s)."
 msgstr "%1$s ha modificato l'articolo riaperto «%2$s» (%3$s)."
 
-#: classes/class-ispag-edit-unlock.php:124
+#: classes/class-ispag-edit-unlock.php:125
 msgid "The purchase request must be reviewed: the item is marked \"To order\" again."
 msgstr "La richiesta d'acquisto va rivista: l'articolo è di nuovo «Da ordinare»."
 
-#: classes/class-ispag-edit-unlock.php:126
+#: classes/class-ispag-edit-unlock.php:127
 msgid "Generating the request again resets the purchase price and the status of the existing purchase, but does not update its quantity: check it."
 msgstr "Rigenerare la richiesta azzera il prezzo d'acquisto e lo stato dell'acquisto esistente, ma non aggiorna la quantità: verificatela."
 
-#: classes/class-ispag-edit-unlock.php:130
+#: classes/class-ispag-edit-unlock.php:131
 msgid "🔁 Purchase request to review: %s"
 msgstr "🔁 Richiesta d'acquisto da rivedere: %s"
 
+#: classes/class-ispag-edit-unlock.php:154
+msgid "This item was added by ISPAG: contact ISPAG to remove it."
+msgstr "Questo articolo è stato aggiunto da ISPAG: contattate ISPAG per rimuoverlo."
+
+#: classes/class-ispag-edit-unlock.php:160
+msgid "ISPAG has already worked on this item (added items or documents): contact ISPAG to remove it."
+msgstr "ISPAG ha già lavorato su questo articolo (righe o documenti aggiunti): contattate ISPAG per rimuoverlo."
+
+#: classes/class-ispag-edit-unlock.php:190
+msgid "🗑️ Purchase to cancel, item deleted: %s"
+msgstr "🗑️ Acquisto da annullare, articolo eliminato: %s"
+
 #: classes/class-ispag-edit-unlock.php:192
+msgid "%1$s deleted the reopened item \"%2$s\" (%3$s)."
+msgstr "%1$s ha eliminato l'articolo riaperto «%2$s» (%3$s)."
+
+#: classes/class-ispag-edit-unlock.php:193
+msgid "The linked purchases are not deleted: cancel or correct them."
+msgstr "Gli acquisti collegati non vengono eliminati: annullateli o correggeteli."
+
+#: classes/class-ispag-edit-unlock.php:258
 msgid "No purchase is linked to this item."
 msgstr "Nessun acquisto è collegato a questo articolo."
 
-#: classes/class-ispag-edit-unlock.php:202
+#: classes/class-ispag-edit-unlock.php:268
 msgid "A purchase has already been sent to the supplier: inform the supplier of any change."
 msgstr "Un acquisto è già stato inviato al fornitore: informatelo di ogni modifica."
 
-#: classes/class-ispag-edit-unlock.php:203
+#: classes/class-ispag-edit-unlock.php:269
 msgid "Linked purchases:"
 msgstr "Acquisti collegati:"
 
-#: classes/class-ispag-edit-unlock.php:219
+#: classes/class-ispag-edit-unlock.php:285
 msgid "Lock again"
 msgstr "Blocca di nuovo"
 
-#: classes/class-ispag-edit-unlock.php:219
+#: classes/class-ispag-edit-unlock.php:285
 msgid "Reopened for the customer until their next save."
 msgstr "Riaperto per il cliente fino al prossimo salvataggio."
 
-#: classes/class-ispag-edit-unlock.php:221
+#: classes/class-ispag-edit-unlock.php:287
 msgid "%1$s asks to change \"%2$s\"."
 msgstr "%1$s chiede di modificare «%2$s»."
 
-#: classes/class-ispag-edit-unlock.php:223
+#: classes/class-ispag-edit-unlock.php:289
 msgid "%1$s asks to change this item (%2$s)."
 msgstr "%1$s chiede di modificare questo articolo (%2$s)."
 
-#: classes/class-ispag-edit-unlock.php:223
+#: classes/class-ispag-edit-unlock.php:289
 msgid "Answer"
 msgstr "Rispondere"
 
-#: classes/class-ispag-edit-unlock.php:231
+#: classes/class-ispag-edit-unlock.php:297
 msgid "ISPAG has reopened this item. Change the fittings and heat exchangers first, then the item itself: it locks again as soon as you save it."
 msgstr "ISPAG ha riaperto questo articolo. Modificate prima i raccordi e gli scambiatori, poi l'articolo stesso: si blocca appena lo salvate."
 
-#: classes/class-ispag-edit-unlock.php:234
+#: classes/class-ispag-edit-unlock.php:300
 msgid "Item open until %s, or until you save it."
 msgstr "Articolo aperto fino alle %s, o finché non lo salvate."
 
-#: classes/class-ispag-edit-unlock.php:239
+#: classes/class-ispag-edit-unlock.php:305
 msgid "Your request was sent on %s, ISPAG will answer you."
 msgstr "La vostra richiesta è stata inviata il %s, ISPAG vi risponderà."
 
-#: classes/class-ispag-edit-unlock.php:242
+#: classes/class-ispag-edit-unlock.php:308
 msgid "ISPAG has declined your request."
 msgstr "ISPAG ha rifiutato la vostra richiesta."
 
-#: classes/class-ispag-edit-unlock.php:246
+#: classes/class-ispag-edit-unlock.php:312
 msgid "Ask to change it"
 msgstr "Chiedere di modificarlo"
 
-#: classes/class-ispag-edit-unlock.php:284
+#: classes/class-ispag-edit-unlock.php:350
 msgid "This item cannot be reopened. Reload the page."
 msgstr "Questo articolo non può essere riaperto. Ricaricate la pagina."
 
-#: classes/class-ispag-edit-unlock.php:287
+#: classes/class-ispag-edit-unlock.php:353
 msgid "Your request has already been sent."
 msgstr "La vostra richiesta è già stata inviata."
 
-#: classes/class-ispag-edit-unlock.php:290
+#: classes/class-ispag-edit-unlock.php:356
 msgid "Describe what you want to change."
 msgstr "Descrivete che cosa volete modificare."
 
-#: classes/class-ispag-edit-unlock.php:296
+#: classes/class-ispag-edit-unlock.php:362
 msgid "✋ Change requested: %s"
 msgstr "✋ Modifica richiesta: %s"
 
-#: classes/class-ispag-edit-unlock.php:298
+#: classes/class-ispag-edit-unlock.php:364
 msgid "%1$s (%2$s) asks to change the item \"%3$s\" of the offer \"%4$s\"."
 msgstr "%1$s (%2$s) chiede di modificare l'articolo «%3$s» dell'offerta «%4$s»."
 
-#: classes/class-ispag-edit-unlock.php:301
+#: classes/class-ispag-edit-unlock.php:367
 msgid "Open the offer to allow or decline: the request is shown under the item."
 msgstr "Aprite l'offerta per autorizzare o rifiutare: la richiesta è mostrata sotto l'articolo."
 
-#: classes/class-ispag-edit-unlock.php:306
+#: classes/class-ispag-edit-unlock.php:372
 msgid "The notification service is not available. Please try again later."
 msgstr "Il servizio di notifica non è disponibile. Riprovate più tardi."
 
-#: classes/class-ispag-edit-unlock.php:310
+#: classes/class-ispag-edit-unlock.php:376
 msgid "Your request has been sent to ISPAG."
 msgstr "La vostra richiesta è stata inviata a ISPAG."
 
-#: classes/class-ispag-edit-unlock.php:324
+#: classes/class-ispag-edit-unlock.php:390
 msgid "This request has already been handled. Reload the page."
 msgstr "Questa richiesta è già stata gestita. Ricaricate la pagina."
 
-#: classes/class-ispag-edit-unlock.php:328
+#: classes/class-ispag-edit-unlock.php:394
 msgid "The item is locked again."
 msgstr "L'articolo è di nuovo bloccato."
 
-#: classes/class-ispag-edit-unlock.php:338
+#: classes/class-ispag-edit-unlock.php:404
 msgid "🔒 Change declined: %s"
 msgstr "🔒 Modifica rifiutata: %s"
 
-#: classes/class-ispag-edit-unlock.php:338
+#: classes/class-ispag-edit-unlock.php:404
 msgid "🔓 You can change your item: %s"
 msgstr "🔓 Potete modificare il vostro articolo: %s"
 
-#: classes/class-ispag-edit-unlock.php:341
+#: classes/class-ispag-edit-unlock.php:407
 msgid "ISPAG has reopened the item \"%1$s\" of the offer \"%2$s\". Change the fittings and heat exchangers first, then the item itself: it locks again as soon as you save it."
 msgstr "ISPAG ha riaperto l'articolo «%1$s» dell'offerta «%2$s». Modificate prima i raccordi e gli scambiatori, poi l'articolo stesso: si blocca appena lo salvate."
 
-#: classes/class-ispag-edit-unlock.php:342
+#: classes/class-ispag-edit-unlock.php:408
 msgid "ISPAG has declined your request to change the item \"%1$s\" of the offer \"%2$s\"."
 msgstr "ISPAG ha rifiutato la vostra richiesta di modificare l'articolo «%1$s» dell'offerta «%2$s»."
 
-#: classes/class-ispag-edit-unlock.php:347
+#: classes/class-ispag-edit-unlock.php:413
 msgid "The item is reopened for the customer."
 msgstr "L'articolo è riaperto per il cliente."
 
-#: classes/class-ispag-edit-unlock.php:347
+#: classes/class-ispag-edit-unlock.php:413
 msgid "The request is declined."
 msgstr "La richiesta è rifiutata."
 
-#: classes/class-ispag-edit-unlock.php:350
+#: classes/class-ispag-edit-unlock.php:416
 msgid "The customer could not be notified: tell them yourself."
 msgstr "Non è stato possibile avvisare il cliente: informatelo voi stessi."
 
-#: classes/class-ispag-edit-unlock.php:86
+#: classes/class-ispag-edit-unlock.php:87
 msgid "This item belongs to an order: contact ISPAG to change it."
 msgstr "Questo articolo fa parte di un ordine: contattate ISPAG per modificarlo."
 
-#: classes/class-ispag-edit-unlock.php:88
+#: classes/class-ispag-edit-unlock.php:89
 msgid "Editing locked: ISPAG has started processing the price of this item."
 msgstr "Modifica bloccata: ISPAG ha iniziato a elaborare il prezzo di questo articolo."
 
-#: classes/class-ispag-edit-unlock.php:90
+#: classes/class-ispag-edit-unlock.php:91
 msgid "You can only edit the articles you created."
 msgstr "Potete modificare solo gli articoli che avete creato."
 
@@ -4724,7 +4748,7 @@ msgstr "I prezzi sono visibili ai clienti che hanno effettuato l’accesso."
 msgid "Sign in"
 msgstr "Accedi"
 
-#: classes/class-ispag-pricing-files.php:73
+#: classes/class-ispag-pricing-files.php:81
 msgid "Not found"
 msgstr "Non trovato"
 
@@ -5498,161 +5522,161 @@ msgstr "Pressione max."
 msgid "Internal exchangers"
 msgstr "Scambiatori interni"
 
-#: classes/class-ispag-standard-articles-pages.php:159
+#: classes/class-ispag-standard-articles-pages.php:163
 msgid "Invalid data"
 msgstr "Dati non validi"
 
-#: classes/class-ispag-standard-articles-pages.php:160
+#: classes/class-ispag-standard-articles-pages.php:164
 msgid "Tick the box to confirm that you have checked the project."
 msgstr "Spuntate la casella per confermare di aver controllato il progetto."
 
-#: classes/class-ispag-standard-articles-pages.php:161
+#: classes/class-ispag-standard-articles-pages.php:165
 msgid "Update the ISPAG Stock plugin first."
 msgstr "Aggiornate prima il plugin ISPAG Stock."
 
-#: classes/class-ispag-standard-articles-pages.php:166
+#: classes/class-ispag-standard-articles-pages.php:170
 msgid "This reservation no longer exists. Reload the page."
 msgstr "Questa prenotazione non esiste più. Ricaricate la pagina."
 
-#: classes/class-ispag-standard-articles-pages.php:187
+#: classes/class-ispag-standard-articles-pages.php:191
 msgid "This project line is no longer waiting for stock. Reload the page."
 msgstr "Questa riga di progetto non attende più la scorta. Ricaricate la pagina."
 
-#: classes/class-ispag-standard-articles-pages.php:189
+#: classes/class-ispag-standard-articles-pages.php:193
 msgid "No free stock to reserve."
 msgstr "Nessuna scorta libera da prenotare."
 
-#: classes/class-ispag-standard-articles-pages.php:213
+#: classes/class-ispag-standard-articles-pages.php:217
 msgid "The purchase request could not be updated, the reservation was cancelled."
 msgstr "Non è stato possibile modificare la richiesta d'acquisto, la prenotazione è stata annullata."
 
-#: classes/class-ispag-standard-articles-pages.php:223
+#: classes/class-ispag-standard-articles-pages.php:227
 msgid "Reserved. Purchase request #%s is now empty: delete it yourself."
 msgid_plural "Reserved. Purchase requests #%s are now empty: delete them yourself."
 msgstr[0] "Prenotato. La richiesta d'acquisto n. %s è ora vuota: eliminatela voi stessi."
 msgstr[1] "Prenotato. Le richieste d'acquisto n. %s sono ora vuote: eliminatele voi stessi."
 
-#: classes/class-ispag-standard-articles-pages.php:249
+#: classes/class-ispag-standard-articles-pages.php:253
 msgid "Tick at least one article first."
 msgstr "Seleziona prima almeno un articolo."
 
-#: classes/class-ispag-standard-articles-pages.php:263
+#: classes/class-ispag-standard-articles-pages.php:267
 msgid "Choose at least one change to apply."
 msgstr "Scegli almeno una modifica da applicare."
 
-#: classes/class-ispag-standard-articles-pages.php:310
+#: classes/class-ispag-standard-articles-pages.php:314
 msgid "Security check failed. Please reload the page."
 msgstr "Controllo di sicurezza non riuscito. Ricaricate la pagina."
 
-#: classes/class-ispag-standard-articles-pages.php:331
+#: classes/class-ispag-standard-articles-pages.php:335
 msgid "Choose the article image"
 msgstr "Scegli l'immagine dell'articolo"
 
-#: classes/class-ispag-standard-articles-pages.php:332
+#: classes/class-ispag-standard-articles-pages.php:336
 msgid "Choose documents"
 msgstr "Scegli i documenti"
 
-#: classes/class-ispag-standard-articles-pages.php:334
+#: classes/class-ispag-standard-articles-pages.php:338
 msgid "Remove this document from the article? The file stays in the media library."
 msgstr "Rimuovere questo documento dall'articolo? Il file resta nella libreria multimediale."
 
-#: classes/class-ispag-standard-articles-pages.php:337
+#: classes/class-ispag-standard-articles-pages.php:341
 msgid "Saved"
 msgstr "Salvato"
 
-#: classes/class-ispag-standard-articles-pages.php:338
+#: classes/class-ispag-standard-articles-pages.php:342
 msgid "An error occurred. Please try again."
 msgstr "Si è verificato un errore. Riprovate."
 
-#: classes/class-ispag-standard-articles-pages.php:339
+#: classes/class-ispag-standard-articles-pages.php:343
 msgid "Delete this article? This cannot be undone."
 msgstr "Eliminare questo articolo? Questa azione è irreversibile."
 
-#: classes/class-ispag-standard-articles-pages.php:340
+#: classes/class-ispag-standard-articles-pages.php:344
 msgid "Remove this supplier from the article?"
 msgstr "Rimuovere questo fornitore dall'articolo?"
 
-#: classes/class-ispag-standard-articles-pages.php:341
+#: classes/class-ispag-standard-articles-pages.php:345
 msgid "Free stock at or below the minimum"
 msgstr "Scorta libera al minimo o inferiore"
 
-#: classes/class-ispag-standard-articles-pages.php:342
+#: classes/class-ispag-standard-articles-pages.php:346
 msgid "%d article(s) selected"
 msgstr "%d articolo/i selezionato/i"
 
-#: classes/class-ispag-standard-articles-pages.php:344
+#: classes/class-ispag-standard-articles-pages.php:348
 msgid "%1$d article(s) updated, %2$d failed."
 msgstr "%1$d articolo/i aggiornato/i, %2$d non riuscito/i."
 
-#: classes/class-ispag-standard-articles-pages.php:345
+#: classes/class-ispag-standard-articles-pages.php:349
 msgid "%1$d link(s) changed out of %2$d requested (links that already existed are not counted)."
 msgstr "%1$d collegamento/i modificato/i su %2$d richiesto/i (quelli già esistenti non sono conteggiati)."
 
-#: classes/class-ispag-standard-articles-pages.php:346
+#: classes/class-ispag-standard-articles-pages.php:350
 msgid "Search and pick at least one article to link to."
 msgstr "Cerca e scegli almeno un articolo da collegare."
 
-#: classes/class-ispag-standard-articles-pages.php:347
+#: classes/class-ispag-standard-articles-pages.php:351
 msgid "No article found."
 msgstr "Nessun articolo trovato."
 
-#: classes/class-ispag-standard-articles-pages.php:348
+#: classes/class-ispag-standard-articles-pages.php:352
 msgid "Remove this link?"
 msgstr "Rimuovere questo collegamento?"
 
-#: classes/class-ispag-standard-articles-pages.php:356
+#: classes/class-ispag-standard-articles-pages.php:360
 msgid "You do not have permission to view this page."
 msgstr "Non avete il permesso di visualizzare questa pagina."
 
-#: classes/class-ispag-standard-articles-pages.php:494
+#: classes/class-ispag-standard-articles-pages.php:502
 msgid "Failed to create article"
 msgstr "Creazione dell'articolo non riuscita"
 
-#: classes/class-ispag-standard-articles-pages.php:511
+#: classes/class-ispag-standard-articles-pages.php:519
 msgid "Invalid JSON: %s"
 msgstr "JSON non valido: %s"
 
-#: classes/class-ispag-standard-articles-pages.php:514
+#: classes/class-ispag-standard-articles-pages.php:522
 msgid "The configuration must be a JSON object ({ ... })."
 msgstr "La configurazione deve essere un oggetto JSON ({ ... })."
 
-#: classes/class-ispag-standard-articles-pages.php:545
+#: classes/class-ispag-standard-articles-pages.php:553
 msgid "This article is used in projects and cannot be deleted."
 msgstr "Questo articolo è utilizzato in alcuni progetti e non può essere eliminato."
 
-#: classes/class-ispag-standard-articles-pages.php:549
+#: classes/class-ispag-standard-articles-pages.php:557
 msgid "Failed to delete article"
 msgstr "Eliminazione dell'articolo non riuscita"
 
-#: classes/class-ispag-standard-articles-pages.php:571
+#: classes/class-ispag-standard-articles-pages.php:579
 msgid "This supplier is already linked to this article."
 msgstr "Questo fornitore è già collegato a questo articolo."
 
-#: classes/class-ispag-standard-articles-pages.php:624
+#: classes/class-ispag-standard-articles-pages.php:635
 msgid "From"
 msgstr "Da"
 
-#: classes/class-ispag-standard-articles-pages.php:624
+#: classes/class-ispag-standard-articles-pages.php:635
 msgid "Price"
 msgstr "Prezzo"
 
-#: classes/class-ispag-standard-articles-pages.php:624
+#: classes/class-ispag-standard-articles-pages.php:635
 msgid "To"
 msgstr "A"
 
-#: classes/class-ispag-standard-articles-pages.php:627
+#: classes/class-ispag-standard-articles-pages.php:638
 msgid "Currency"
 msgstr "Valuta"
 
-#: classes/class-ispag-standard-articles-pages.php:629
+#: classes/class-ispag-standard-articles-pages.php:640
 msgid "By"
 msgstr "Da parte di"
 
-#: classes/class-ispag-standard-articles-pages.php:636
+#: classes/class-ispag-standard-articles-pages.php:647
 msgid "No history"
 msgstr "Nessuna cronologia"
 
-#: classes/class-ispag-standard-articles-pages.php:641
+#: classes/class-ispag-standard-articles-pages.php:652
 msgid "current"
 msgstr "attuale"
 
@@ -6400,6 +6424,10 @@ msgstr "Conteggia nel totale"
 msgid "Set as variant"
 msgstr "Imposta come variante"
 
+#: classes/templates/render-article-block.php:223
+msgid "Delete this item for good? Its insulation and welding lines are deleted with it."
+msgstr "Eliminare definitivamente questo articolo? Le sue righe di isolamento e saldatura vengono eliminate insieme."
+
 #: classes/templates/render-article-block.php:72
 msgid "Drag to another group to move this article"
 msgstr "Trascinare in un altro gruppo per spostare questo articolo"
@@ -6428,101 +6456,101 @@ msgstr "Aggiunto da"
 msgid "on"
 msgstr "il"
 
-#: classes/templates/standard-article-sheet.php:106
+#: classes/templates/standard-article-sheet.php:107
 msgid "New price"
 msgstr "Nuovo prezzo"
 
-#: classes/templates/standard-article-sheet.php:107
+#: classes/templates/standard-article-sheet.php:108
 msgid "Effective date"
 msgstr "Data di entrata in vigore"
 
-#: classes/templates/standard-article-sheet.php:110
+#: classes/templates/standard-article-sheet.php:111
 msgid "Change price"
 msgstr "Modifica il prezzo"
 
-#: classes/templates/standard-article-sheet.php:114
+#: classes/templates/standard-article-sheet.php:115
 msgid "Price history"
 msgstr "Storico dei prezzi"
 
-#: classes/templates/standard-article-sheet.php:120
+#: classes/templates/standard-article-sheet.php:122
 msgid "Technical configuration"
 msgstr "Configurazione tecnica"
 
-#: classes/templates/standard-article-sheet.php:121
+#: classes/templates/standard-article-sheet.php:123
 msgid "JSON read by the description and the price list. Connections go in \"ports\": one entry per connection with function, size, qty and height_mm (quantity and height are optional; nothing is deduced)."
 msgstr "JSON letto dalla descrizione e dal listino. I raccordi vanno in «ports»: una voce per raccordo con function, size, qty e height_mm (quantità e altezza facoltative; nulla viene dedotto)."
 
-#: classes/templates/standard-article-sheet.php:129
+#: classes/templates/standard-article-sheet.php:131
 msgid "Connections (ports)"
 msgstr "Raccordi (ports)"
 
-#: classes/templates/standard-article-sheet.php:131
+#: classes/templates/standard-article-sheet.php:133
 msgid "Function"
 msgstr "Funzione"
 
-#: classes/templates/standard-article-sheet.php:131
+#: classes/templates/standard-article-sheet.php:133
 msgid "Height (mm)"
 msgstr "Altezza (mm)"
 
-#: classes/templates/standard-article-sheet.php:134
+#: classes/templates/standard-article-sheet.php:136
 msgid "Add a connection"
 msgstr "Aggiungi un raccordo"
 
-#: classes/templates/standard-article-sheet.php:138
+#: classes/templates/standard-article-sheet.php:140
 msgid "— Choose —"
 msgstr "— Scegli —"
 
-#: classes/templates/standard-article-sheet.php:140
+#: classes/templates/standard-article-sheet.php:142
 msgid "Other (type a name)…"
 msgstr "Altro (digita un nome)…"
 
-#: classes/templates/standard-article-sheet.php:165
+#: classes/templates/standard-article-sheet.php:167
 msgid "Suppliers and purchase prices"
 msgstr "Fornitori e prezzi d'acquisto"
 
-#: classes/templates/standard-article-sheet.php:167
+#: classes/templates/standard-article-sheet.php:169
 msgid "%1$d purchase price is older than %2$d months: please check it."
 msgid_plural "%1$d purchase prices are older than %2$d months: please check them."
 msgstr[0] "%1$d prezzo d'acquisto risale a più di %2$d mesi: verificatelo."
 msgstr[1] "%1$d prezzi d'acquisto risalgono a più di %2$d mesi: verificateli."
 
-#: classes/templates/standard-article-sheet.php:170
+#: classes/templates/standard-article-sheet.php:172
 msgid "No supplier yet for this article."
 msgstr "Nessun fornitore per questo articolo per il momento."
 
-#: classes/templates/standard-article-sheet.php:184
+#: classes/templates/standard-article-sheet.php:186
 msgid "no date"
 msgstr "senza data"
 
-#: classes/templates/standard-article-sheet.php:184
+#: classes/templates/standard-article-sheet.php:186
 msgid "since %s"
 msgstr "dal %s"
 
-#: classes/templates/standard-article-sheet.php:191
+#: classes/templates/standard-article-sheet.php:193
 msgid "Supplier reference"
 msgstr "Riferimento fornitore"
 
-#: classes/templates/standard-article-sheet.php:196
+#: classes/templates/standard-article-sheet.php:198
 msgid "Supplier description"
 msgstr "Descrizione fornitore"
 
-#: classes/templates/standard-article-sheet.php:214
+#: classes/templates/standard-article-sheet.php:216
 msgid "Add a supplier"
 msgstr "Aggiungi un fornitore"
 
-#: classes/templates/standard-article-sheet.php:223
+#: classes/templates/standard-article-sheet.php:225
 msgid "Purchase price"
 msgstr "Prezzo d'acquisto"
 
-#: classes/templates/standard-article-sheet.php:228
+#: classes/templates/standard-article-sheet.php:230
 msgid "Add"
 msgstr "Aggiungi"
 
-#: classes/templates/standard-article-sheet.php:242
+#: classes/templates/standard-article-sheet.php:244
 msgid "Stock by depot"
 msgstr "Scorta per deposito"
 
-#: classes/templates/standard-article-sheet.php:244
+#: classes/templates/standard-article-sheet.php:246
 msgid "Depot"
 msgstr "Deposito"
 
@@ -6532,131 +6560,131 @@ msgid_plural "used on %d project lines"
 msgstr[0] "utilizzato su %d riga di progetto"
 msgstr[1] "utilizzato su %d righe di progetto"
 
-#: classes/templates/standard-article-sheet.php:250
+#: classes/templates/standard-article-sheet.php:252
 msgid "Disabled depot #%d"
 msgstr "Deposito disattivato n. %d"
 
-#: classes/templates/standard-article-sheet.php:254
+#: classes/templates/standard-article-sheet.php:256
 msgid "In stock"
 msgstr "In magazzino"
 
-#: classes/templates/standard-article-sheet.php:255
+#: classes/templates/standard-article-sheet.php:257
 msgid "Reserved for projects"
 msgstr "Riservato per progetti"
 
-#: classes/templates/standard-article-sheet.php:256
+#: classes/templates/standard-article-sheet.php:258
 msgid "Free stock"
 msgstr "Scorta libera"
 
-#: classes/templates/standard-article-sheet.php:262
+#: classes/templates/standard-article-sheet.php:264
 msgid "Reservations by project"
 msgstr "Prenotazioni per progetto"
 
-#: classes/templates/standard-article-sheet.php:264
+#: classes/templates/standard-article-sheet.php:266
 msgid "Reserved on"
 msgstr "Riservato il"
 
-#: classes/templates/standard-article-sheet.php:267
+#: classes/templates/standard-article-sheet.php:269
 msgid "Unknown project"
 msgstr "Progetto sconosciuto"
 
-#: classes/templates/standard-article-sheet.php:279
+#: classes/templates/standard-article-sheet.php:281
 msgid "Release"
 msgstr "Libera"
 
-#: classes/templates/standard-article-sheet.php:286
+#: classes/templates/standard-article-sheet.php:288
 msgid "Release this reservation?"
 msgstr "Liberare questa prenotazione?"
 
-#: classes/templates/standard-article-sheet.php:288
+#: classes/templates/standard-article-sheet.php:290
 msgid "The %1$s reserved are no longer held for %2$s: they go back to the free stock."
 msgstr "I %1$s prenotati non sono più riservati per %2$s: tornano nella scorta libera."
 
-#: classes/templates/standard-article-sheet.php:289
+#: classes/templates/standard-article-sheet.php:291
 msgid "If the purchase request of this project was already generated, this quantity is NOT in it (the stock was covering it): it will not be ordered unless you add it yourself. Check the project before releasing."
 msgstr "Se la richiesta d'acquisto di questo progetto è già stata generata, questa quantità NON vi compare (la copriva la scorta): non verrà ordinata se non la aggiungete voi stessi. Controllate il progetto prima di liberare."
 
-#: classes/templates/standard-article-sheet.php:290
+#: classes/templates/standard-article-sheet.php:292
 msgid "No stock movement is created: the physical stock does not change, only the free stock goes up."
 msgstr "Non viene creato alcun movimento di magazzino: la scorta fisica non cambia, aumenta solo la scorta libera."
 
-#: classes/templates/standard-article-sheet.php:291
+#: classes/templates/standard-article-sheet.php:293
 msgid "This cannot be undone from this page."
 msgstr "Questa operazione non può essere annullata da questa pagina."
 
-#: classes/templates/standard-article-sheet.php:293
+#: classes/templates/standard-article-sheet.php:295
 msgid "I understand and I have checked the project."
 msgstr "Ho capito e ho controllato il progetto."
 
-#: classes/templates/standard-article-sheet.php:295
+#: classes/templates/standard-article-sheet.php:297
 msgid "Release the stock"
 msgstr "Libera la scorta"
 
-#: classes/templates/standard-article-sheet.php:310
+#: classes/templates/standard-article-sheet.php:312
 msgid "Projects waiting for this stock"
 msgstr "Progetti in attesa di questa scorta"
 
-#: classes/templates/standard-article-sheet.php:311
+#: classes/templates/standard-article-sheet.php:313
 msgid "%s in free stock. These order lines (quotations are not listed) have no reservation: reserving holds the stock for the line. If the line is in a purchase request that has not been sent yet, the reserved quantity is removed from that request; otherwise only the missing quantity will be ordered."
 msgstr "%s in scorta libera. Queste righe d'ordine (i preventivi non sono elencati) non hanno prenotazione: prenotare riserva la scorta per la riga. Se la riga è in una richiesta d'acquisto non ancora inviata, la quantità prenotata ne viene tolta; altrimenti verrà ordinata solo la quantità mancante."
 
-#: classes/templates/standard-article-sheet.php:313
+#: classes/templates/standard-article-sheet.php:315
 msgid "Quantity needed"
 msgstr "Quantità necessaria"
 
-#: classes/templates/standard-article-sheet.php:322
+#: classes/templates/standard-article-sheet.php:324
 msgid "In a purchase request not yet sent:"
 msgstr "In una richiesta d'acquisto non ancora inviata:"
 
-#: classes/templates/standard-article-sheet.php:324
+#: classes/templates/standard-article-sheet.php:326
 msgid "the reserved quantity will be removed from it."
 msgstr "la quantità prenotata ne verrà tolta."
 
-#: classes/templates/standard-article-sheet.php:329
+#: classes/templates/standard-article-sheet.php:331
 msgid "Reserve %s"
 msgstr "Prenota %s"
 
-#: classes/templates/standard-article-sheet.php:338
+#: classes/templates/standard-article-sheet.php:340
 msgid "Automatic reordering"
 msgstr "Riordino automatico"
 
-#: classes/templates/standard-article-sheet.php:339
+#: classes/templates/standard-article-sheet.php:341
 msgid "When the free stock (in stock minus reserved) reaches the minimum, a purchase request is created automatically (not sent). A minimum of 0 disables it."
 msgstr "Quando la scorta libera (in magazzino meno riservato) raggiunge il minimo, viene creata automaticamente una richiesta d'acquisto (non inviata). Un minimo di 0 la disattiva."
 
-#: classes/templates/standard-article-sheet.php:342
+#: classes/templates/standard-article-sheet.php:344
 msgid "Minimum stock"
 msgstr "Scorta minima"
 
-#: classes/templates/standard-article-sheet.php:343
+#: classes/templates/standard-article-sheet.php:345
 msgid "Order quantity"
 msgstr "Quantità da ordinare"
 
-#: classes/templates/standard-article-sheet.php:347
+#: classes/templates/standard-article-sheet.php:349
 msgid "Cheapest of the catalogue"
 msgstr "Il più economico del catalogo"
 
-#: classes/templates/standard-article-sheet.php:355
+#: classes/templates/standard-article-sheet.php:357
 msgid "Minimum stock %1$s · order quantity %2$s"
 msgstr "Scorta minima %1$s · quantità da ordinare %2$s"
 
-#: classes/templates/standard-article-sheet.php:364
+#: classes/templates/standard-article-sheet.php:366
 msgid "Linked articles (price list accessories)"
 msgstr "Articoli collegati (accessori del listino prezzi)"
 
-#: classes/templates/standard-article-sheet.php:366
+#: classes/templates/standard-article-sheet.php:368
 msgid "No linked article. To link accessories, tick them in the list of standard articles and use « Accessory links… »."
 msgstr "Nessun articolo collegato. Per collegare accessori, selezionali nell'elenco degli articoli standard e usa « Collegamenti accessori… »."
 
-#: classes/templates/standard-article-sheet.php:369
+#: classes/templates/standard-article-sheet.php:371
 msgid "This article is an accessory of:"
 msgstr "Questo articolo è un accessorio di:"
 
-#: classes/templates/standard-article-sheet.php:373
+#: classes/templates/standard-article-sheet.php:375
 msgid "Remove this link"
 msgstr "Rimuovi questo collegamento"
 
-#: classes/templates/standard-article-sheet.php:378
+#: classes/templates/standard-article-sheet.php:380
 msgid "Accessories linked to this article:"
 msgstr "Accessori collegati a questo articolo:"
 
@@ -6664,11 +6692,11 @@ msgstr "Accessori collegati a questo articolo:"
 msgid "Sales"
 msgstr "Vendite"
 
-#: classes/templates/standard-article-sheet.php:394
+#: classes/templates/standard-article-sheet.php:396
 msgid "Add documents"
 msgstr "Aggiungi documenti"
 
-#: classes/templates/standard-article-sheet.php:397
+#: classes/templates/standard-article-sheet.php:399
 msgid "No documents yet."
 msgstr "Nessun documento per il momento."
 
@@ -7003,10 +7031,6 @@ msgstr "Errore durante il cambio di stato"
 #: includes/js-strings.php:46
 msgid "Delete the %d selected articles? Their sub-articles are deleted with them. This cannot be undone."
 msgstr "Eliminare i %d articoli selezionati? I loro sotto-articoli vengono eliminati con essi. Questa azione è irreversibile."
-
-#: includes/js-strings.php:47
-msgid "Error while deleting"
-msgstr "Errore durante l'eliminazione"
 
 #: includes/js-strings.php:48
 msgid "Error while loading data."
