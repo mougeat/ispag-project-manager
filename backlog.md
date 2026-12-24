@@ -185,3 +185,11 @@ Rien n'est construit. Points connus :
 - Relances d'offres automatiques : un seul rappel à 8 h avec la liste, au lieu d'un par tâche.
 - Types affichés dans les préférences mais jamais envoyés : company_followup, form_submission, billing, email_notification, automation_workflow. À retirer de l'écran.
 - E-mails sans réglage pour la personne : responsable en copie des séquences et des workflows. Prévoir une case dans son profil.
+
+## Page Profil : suites possibles
+
+**Fait le 24 décembre 2026** (ispag-crm, `ISPAG_Profile_Page`) : page refaite, une ligne par réglage qui s'ouvre sur place, enregistrement automatique. **Constats et idées**, rien n'est construit :
+- Afficher la photo de l'utilisateur dans la barre du haut du nouveau thème (elle montre l'initiale).
+- Choisir sa langue dans le profil (la langue du compte sert aux textes de l'IA).
+- Créer le mot de passe d'application de l'iPhone directement dans la page, sans passer par l'administration WordPress.
+- La fenêtre des préférences de la cloche garde son ancienne présentation : la remplacer par un lien vers la page Profil.
