@@ -57706,5 +57706,32 @@
     "fr": "Import des prix d'achat",
     "de": "Import der Einkaufspreise",
     "it": "Importazione dei prezzi d'acquisto"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "This contact has several roles (%s). The role you choose will replace them all. Continue?",
+    "msgid_plural": "",
+    "fr": "Ce contact a plusieurs rôles (%s). Le rôle choisi les remplacera tous. Continuer ?",
+    "de": "Dieser Kontakt hat mehrere Rollen (%s). Die gewählte Rolle ersetzt sie alle. Fortfahren?",
+    "it": "Questo contatto ha più ruoli (%s). Il ruolo scelto li sostituirà tutti. Continuare?"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "You cannot change the role of this contact. Ask an administrator.",
+    "msgid_plural": "",
+    "fr": "Vous ne pouvez pas changer le rôle de ce contact. Adressez-vous à un administrateur.",
+    "de": "Sie können die Rolle dieses Kontakts nicht ändern. Wenden Sie sich an einen Administrator.",
+    "it": "Non può modificare il ruolo di questo contatto. Si rivolga a un amministratore."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "You cannot give this role. Ask an administrator.",
+    "msgid_plural": "",
+    "fr": "Vous ne pouvez pas attribuer ce rôle. Adressez-vous à un administrateur.",
+    "de": "Sie können diese Rolle nicht vergeben. Wenden Sie sich an einen Administrator.",
+    "it": "Non può assegnare questo ruolo. Si rivolga a un amministratore."
   }
 ]
