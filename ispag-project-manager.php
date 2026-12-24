@@ -75,6 +75,8 @@ ISPAG_Public_Quote_Request::init();
 
 // Droits et rôles ISPAG (page « ISPAG Rights »)
 ISPAG_Capabilities::init();
+// Rôle client unique « Chef de projet » : transfert des comptes customer / client, annulable (page « Rights »)
+ISPAG_Role_Merge::init();
 
 // Projets « publiables » : case sur la page projet + API REST en lecture seule (inspiration de publications LinkedIn / blog)
 ISPAG_Publishable_Projects::init();

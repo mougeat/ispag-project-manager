@@ -49,7 +49,10 @@ class ISPAG_Reseller_Diagnostic {
         $add('User', $u ? $u->display_name . ' (#' . $user_id . ')' : '#' . $user_id);
         $add('Roles', $u ? implode(', ', (array) $u->roles) : '—');
         foreach (['manage_options', 'manage_order', 'create_articles', 'generate_tank', 'display_sales_prices', 'view_tank_gross_price'] as $cap) {
-            $add('Capability ' . $cap, $yes(user_can($user_id, $cap)));
+            // D'où vient le droit : du rôle (donc de tous ses comptes) ou de la fiche de cette personne
+            $can = user_can($user_id, $cap);
+            $src = !$can || !$u ? '' : (ISPAG_Capabilities::role_grants($u, $cap) ? ' (from the role)' : (!empty($u->caps[$cap]) ? ' (given to this person)' : ''));
+            $add('Capability ' . $cap, $yes($can) . $src);
         }
 
         // Code déployé : commit GitHub installé par la mise à jour ISPAG (Outils → Updates ISPAG)

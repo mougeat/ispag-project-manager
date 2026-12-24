@@ -60,7 +60,7 @@ class ISPAG_Capabilities {
 
     /** slug => libellé (les slugs sont ceux utilisés dans la fiche contact et le code existant). */
     public static function roles() {
-        return [
+        $roles = [
             'vente_ispag'   => 'Sales ISPAG',
             'client'        => 'Project manager',   // slug « client » gardé ; libellé « Chef de projet » depuis le 19.12.2026 (voir relabel_roles)
             'membre_ispag'  => 'ISPAG Member',
@@ -69,6 +69,8 @@ class ISPAG_Capabilities {
             'chiffreur'     => 'Estimator',
             'purchase'      => 'Buyer',
         ];
+        // Après le transfert des comptes, « project_manager » prend la place de « client » et « customer »
+        return ISPAG_Role_Merge::is_active() ? [ISPAG_Role_Merge::ROLE => 'Project manager'] + ISPAG_Role_Merge::without_retired($roles) : $roles;
     }
 
     /**
@@ -77,7 +79,8 @@ class ISPAG_Capabilities {
      * Le slug ne change pas : rien d'autre (droits, workflows, Brevo) n'est touché.
      */
     public static function display_labels() {
-        return ['client' => __('Project manager', 'creation-reservoir')];
+        $label = __('Project manager', 'creation-reservoir');
+        return ['client' => $label, ISPAG_Role_Merge::ROLE => $label];
     }
 
     /** Applique les libellés ci-dessus aux rôles chargés (après le chargement des traductions). */
@@ -107,7 +110,7 @@ class ISPAG_Capabilities {
 
     /**
      * Actions de gestion d'un projet (achats, demande d'achat, transformer en commande, répliquer, supprimer, facture, actions groupées) :
-     * droit manage_order, sauf pour un compte purement externe. Est externe celui dont TOUS les rôles sont « Engineer » ou « Customer » :
+     * droit manage_order, sauf pour un compte purement externe. Est externe celui dont TOUS les rôles sont ceux d'EXTERNAL_ROLES :
      * un membre ISPAG (un autre rôle) garde ses boutons même s'il porte aussi un de ces rôles. Un administrateur les a toujours.
      */
     public static function can_manage_project_actions($user_id = 0) {
@@ -117,7 +120,26 @@ class ISPAG_Capabilities {
         if (!user_can($user_id, 'manage_order')) return false;
         $u = get_userdata($user_id);
         $roles = $u ? (array) $u->roles : [];
-        return !($roles && !array_diff($roles, ['ingenieur', 'client']));
+        return !($roles && !array_diff($roles, self::EXTERNAL_ROLES));
+    }
+
+    /**
+     * Rôles d'un client : « project_manager » (Chef de projet), qui remplace « customer » (comptes clients) et « client »
+     * au transfert des comptes, voir ISPAG_Role_Merge.
+     */
+    const CUSTOMER_ROLES = ['client', 'customer', 'project_manager'];
+
+    /** Rôles des comptes extérieurs à ISPAG, même quand on leur a donné manage_order. */
+    const EXTERNAL_ROLES = ['ingenieur', 'client', 'customer', 'project_manager'];
+
+    /**
+     * Ces rôles font-ils du compte un externe ? Oui avec « ingenieur » ou « client ». Oui aussi avec « customer » ou « project_manager », sauf si
+     * le compte porte un rôle ISPAG : un collaborateur qui a gardé ce rôle ne perd pas ses accès.
+     */
+    public static function has_external_role($roles) {
+        $roles = (array) $roles;
+        if (array_intersect(['ingenieur', 'client'], $roles)) return true;
+        return array_intersect(['customer', 'project_manager'], $roles) && !array_intersect(self::INTERNAL_ROLES, $roles);
     }
 
     /** Rôles des collaborateurs ISPAG (l'administrateur en fait toujours partie). */
@@ -135,7 +157,7 @@ class ISPAG_Capabilities {
     }
 
     /**
-     * Compte qui ne modifie que les articles qu'il a créés : le client (seuls rôles « client » / « customer »), quels que soient ses autres droits,
+     * Compte qui ne modifie que les articles qu'il a créés : le client (seuls rôles de CUSTOMER_ROLES), quels que soient ses autres droits,
      * et tout compte qui ne gère ni les projets, ni les achats, ni les réservoirs. Un administrateur n'est jamais limité.
      */
     public static function edits_own_articles_only($user_id = 0) {
@@ -144,7 +166,7 @@ class ISPAG_Capabilities {
         if (!$u) return true;
         if (user_can($u, 'manage_options')) return false;
         $roles = (array) $u->roles;
-        if ($roles && !array_diff($roles, ['client', 'customer'])) return true;
+        if ($roles && !array_diff($roles, self::CUSTOMER_ROLES)) return true;
         return !user_can($u, 'manage_order') && !user_can($u, 'edit_supplier_order') && !user_can($u, 'generate_tank');
     }
 
@@ -163,7 +185,7 @@ class ISPAG_Capabilities {
     }
 
     /** Un des rôles de l'utilisateur accorde-t-il ce droit ? */
-    private static function role_grants($user, $cap) {
+    public static function role_grants($user, $cap) {
         foreach ((array) $user->roles as $slug) {
             $role = get_role($slug);
             if ($role && $role->has_cap($cap)) return true;
@@ -337,12 +359,13 @@ class ISPAG_Capabilities {
      * @return array slug => libellé
      */
     public static function editable_roles() {
-        $out  = self::roles();
+        // Les comptes clients d'abord : leur nom enregistré (« client ») se confondait avec le rôle de slug « client », affiché « Project manager »
+        $out  = get_role('customer') && !ISPAG_Role_Merge::is_active() ? ['customer' => 'Customer'] + self::roles() : self::roles();
         $caps = array_keys(self::registry());
         foreach (wp_roles()->roles as $slug => $def) {
-            if ($slug === 'administrator' || isset($out[$slug])) continue;
-            // « customer » et « ispag_commercial » : toujours proposés, même si leurs droits actuels sont donnés personne par personne
-            if (in_array($slug, ['customer', 'ispag_commercial'], true)
+            if ($slug === 'administrator' || isset($out[$slug]) || in_array($slug, ISPAG_Role_Merge::retired_roles(), true)) continue;
+            // « ispag_commercial » : toujours proposé, même si ses droits actuels sont donnés personne par personne
+            if ($slug === 'ispag_commercial'
                 || array_intersect($caps, array_keys(array_filter((array) ($def['capabilities'] ?? []))))) $out[$slug] = $def['name'] ?? $slug;
         }
         return $out;
@@ -360,6 +383,7 @@ class ISPAG_Capabilities {
         }
         $registry = self::registry();
         $columns  = ['administrator' => 'Administrator'] + self::editable_roles();
+        $accounts = (array) (count_users()['avail_roles'] ?? []);
         $user     = wp_get_current_user();
         $missing  = [];
         foreach ($registry as $cap => $def) {
@@ -379,13 +403,15 @@ class ISPAG_Capabilities {
             : 'You have all ISPAG rights.';
         echo '</p></div>';
 
+        ISPAG_Role_Merge::render_panel();
         echo '<p>Tick the rights each role must have. The Administrator column is locked so that you cannot lock yourself out.</p>';
         echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '">';
         wp_nonce_field('ispag_save_rights');
         echo '<input type="hidden" name="action" value="ispag_save_rights">';
         echo '<table class="widefat striped" style="max-width:1100px"><thead><tr><th>Right</th><th>Used by</th>';
         foreach ($columns as $slug => $label) {
-            echo '<th style="text-align:center">' . ($slug === 'administrator' ? '' : '<input type="hidden" name="rights_roles[]" value="' . esc_attr($slug) . '">') . esc_html($label) . '<br><code style="font-weight:normal">' . esc_html($slug) . '</code></th>';
+            echo '<th style="text-align:center">' . ($slug === 'administrator' ? '' : '<input type="hidden" name="rights_roles[]" value="' . esc_attr($slug) . '">') . esc_html($label) . '<br><code style="font-weight:normal">' . esc_html($slug) . '</code><br><span class="description" style="font-weight:normal">'
+                . (int) ($accounts[$slug] ?? 0) . ' account(s)</span></th>';
         }
         echo '</tr></thead><tbody>';
         foreach ($registry as $cap => $def) {
