@@ -58723,5 +58723,419 @@
     "fr": "Enregistrés sur chaque nouvelle entreprise à sa création, sauf les bureaux d'ingénieurs. Ils restent modifiables sur la fiche entreprise. Les entreprises existantes ne changent pas.",
     "de": "Werden bei der Erstellung jeder neuen Firma erfasst, ausser bei Ingenieurbüros. Sie können danach auf der Firmenseite geändert werden. Bestehende Firmen bleiben unverändert.",
     "it": "Registrati su ogni nuova azienda al momento della creazione, tranne gli studi d'ingegneria. Restano modificabili nella scheda dell'azienda. Le aziende esistenti non cambiano."
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Home",
+    "msgid_plural": "",
+    "fr": "Accueil",
+    "de": "Startseite",
+    "it": "Home"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Tasks",
+    "msgid_plural": "",
+    "fr": "Tâches",
+    "de": "Aufgaben",
+    "it": "Attività"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "CRM",
+    "msgid_plural": "",
+    "fr": "CRM",
+    "de": "CRM",
+    "it": "CRM"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Contacts",
+    "msgid_plural": "",
+    "fr": "Contacts",
+    "de": "Kontakte",
+    "it": "Contatti"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Companies",
+    "msgid_plural": "",
+    "fr": "Entreprises",
+    "de": "Unternehmen",
+    "it": "Aziende"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Deals",
+    "msgid_plural": "",
+    "fr": "Deals",
+    "de": "Deals",
+    "it": "Deal"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Message templates",
+    "msgid_plural": "",
+    "fr": "Modèles de messages",
+    "de": "Nachrichtenvorlagen",
+    "it": "Modelli di messaggi"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Sales",
+    "msgid_plural": "",
+    "fr": "Ventes",
+    "de": "Verkauf",
+    "it": "Vendite"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "My files",
+    "msgid_plural": "",
+    "fr": "Mes dossiers",
+    "de": "Meine Dossiers",
+    "it": "I miei dossier"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Offers",
+    "msgid_plural": "",
+    "fr": "Offres",
+    "de": "Angebote",
+    "it": "Offerte"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Projects",
+    "msgid_plural": "",
+    "fr": "Projets",
+    "de": "Projekte",
+    "it": "Progetti"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Price list",
+    "msgid_plural": "",
+    "fr": "Liste de prix",
+    "de": "Preisliste",
+    "it": "Listino prezzi"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Standard articles",
+    "msgid_plural": "",
+    "fr": "Articles standard",
+    "de": "Standardartikel",
+    "it": "Articoli standard"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Purchasing and stock",
+    "msgid_plural": "",
+    "fr": "Achats et stock",
+    "de": "Einkauf und Lager",
+    "it": "Acquisti e magazzino"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Purchases",
+    "msgid_plural": "",
+    "fr": "Achats",
+    "de": "Einkäufe",
+    "it": "Acquisti"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Stock",
+    "msgid_plural": "",
+    "fr": "Stock",
+    "de": "Lager",
+    "it": "Magazzino"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Deliveries",
+    "msgid_plural": "",
+    "fr": "Livraisons",
+    "de": "Lieferungen",
+    "it": "Consegne"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Technical",
+    "msgid_plural": "",
+    "fr": "Technique",
+    "de": "Technik",
+    "it": "Tecnica"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Tanks",
+    "msgid_plural": "",
+    "fr": "Réservoirs",
+    "de": "Behälter",
+    "it": "Serbatoi"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Management",
+    "msgid_plural": "",
+    "fr": "Pilotage",
+    "de": "Steuerung",
+    "it": "Gestione"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Statistics",
+    "msgid_plural": "",
+    "fr": "Statistiques",
+    "de": "Statistiken",
+    "it": "Statistiche"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Contact",
+    "msgid_plural": "",
+    "fr": "Contact",
+    "de": "Kontakt",
+    "it": "Contatto"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Company",
+    "msgid_plural": "",
+    "fr": "Entreprise",
+    "de": "Unternehmen",
+    "it": "Azienda"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Offer",
+    "msgid_plural": "",
+    "fr": "Offre",
+    "de": "Angebot",
+    "it": "Offerta"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Project",
+    "msgid_plural": "",
+    "fr": "Projet",
+    "de": "Projekt",
+    "it": "Progetto"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Purchase request",
+    "msgid_plural": "",
+    "fr": "Demande d'achat",
+    "de": "Kaufanfrage",
+    "it": "Richiesta di acquisto"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Language",
+    "msgid_plural": "",
+    "fr": "Langue",
+    "de": "Sprache",
+    "it": "Lingua"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Log in",
+    "msgid_plural": "",
+    "fr": "Se connecter",
+    "de": "Anmelden",
+    "it": "Accedi"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Log out",
+    "msgid_plural": "",
+    "fr": "Se déconnecter",
+    "de": "Abmelden",
+    "it": "Esci"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Open the menu",
+    "msgid_plural": "",
+    "fr": "Ouvrir le menu",
+    "de": "Menü öffnen",
+    "it": "Apri il menu"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Close the menu",
+    "msgid_plural": "",
+    "fr": "Fermer le menu",
+    "de": "Menü schliessen",
+    "it": "Chiudi il menu"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Fold the menu",
+    "msgid_plural": "",
+    "fr": "Replier le menu",
+    "de": "Menü einklappen",
+    "it": "Riduci il menu"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Unfold the menu",
+    "msgid_plural": "",
+    "fr": "Déplier le menu",
+    "de": "Menü ausklappen",
+    "it": "Espandi il menu"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Create",
+    "msgid_plural": "",
+    "fr": "Créer",
+    "de": "Erstellen",
+    "it": "Crea"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Settings",
+    "msgid_plural": "",
+    "fr": "Réglages",
+    "de": "Einstellungen",
+    "it": "Impostazioni"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Notifications",
+    "msgid_plural": "",
+    "fr": "Notifications",
+    "de": "Benachrichtigungen",
+    "it": "Notifiche"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Account menu",
+    "msgid_plural": "",
+    "fr": "Menu du compte",
+    "de": "Kontomenü",
+    "it": "Menu dell'account"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Profile",
+    "msgid_plural": "",
+    "fr": "Profil",
+    "de": "Profil",
+    "it": "Profilo"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Back to the old look",
+    "msgid_plural": "",
+    "fr": "Revenir à l'ancien affichage",
+    "de": "Zurück zur alten Ansicht",
+    "it": "Torna al vecchio aspetto"
+  },
+  {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Main menu",
+    "msgid_plural": "",
+    "fr": "Menu principal",
+    "de": "Hauptmenü",
+    "it": "Menu principale"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "New ISPAG look",
+    "msgid_plural": "",
+    "fr": "Nouvel affichage ISPAG",
+    "de": "Neue ISPAG-Ansicht",
+    "it": "Nuovo aspetto ISPAG"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Trial",
+    "msgid_plural": "",
+    "fr": "Essai",
+    "de": "Test",
+    "it": "Prova"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "The new look is active for everyone.",
+    "msgid_plural": "",
+    "fr": "Le nouvel affichage est actif pour tout le monde.",
+    "de": "Die neue Ansicht ist für alle aktiv.",
+    "it": "Il nuovo aspetto è attivo per tutti."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "The theme is not installed yet (folder %s).",
+    "msgid_plural": "",
+    "fr": "Le thème n'est pas encore installé (dossier %s).",
+    "de": "Das Theme ist noch nicht installiert (Ordner %s).",
+    "it": "Il tema non è ancora installato (cartella %s)."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Show the new look (menu on the left) to this account only",
+    "msgid_plural": "",
+    "fr": "Montrer le nouvel affichage (menu à gauche) à ce compte seulement",
+    "de": "Neue Ansicht (Menü links) nur für dieses Konto anzeigen",
+    "it": "Mostra il nuovo aspetto (menu a sinistra) solo a questo account"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Everyone else keeps the current look. If a page no longer opens, go to %s to restore it.",
+    "msgid_plural": "",
+    "fr": "Les autres comptes gardent l'affichage actuel. Si une page ne s'ouvre plus, allez à l'adresse %s pour le rétablir.",
+    "de": "Alle anderen Konten behalten die aktuelle Ansicht. Falls sich eine Seite nicht mehr öffnet, stellen Sie sie über %s wieder her.",
+    "it": "Tutti gli altri account mantengono l'aspetto attuale. Se una pagina non si apre più, vada a %s per ripristinarlo."
   }
 ]
