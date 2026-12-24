@@ -25,14 +25,14 @@ class ISPAG_Change_Notifier {
         add_action('ispag_save_drawing', [self::class, 'notify_plan_uploaded_modification'], 20, 5);
     }
 
-    /** Membre de l'équipe ISPAG (administrateur, ou gestionnaire de commandes qui n'est ni ingénieur ni client). */
+    /** Membre de l'équipe ISPAG (administrateur, ou gestionnaire de commandes dont le rôle n'est pas externe, voir ISPAG_Capabilities::has_external_role). */
     public static function is_ispag_member($user_id) {
         $user_id = (int) $user_id;
         if (!$user_id) return false;
         if (user_can($user_id, 'manage_options')) return true;
         if (!user_can($user_id, 'manage_order')) return false;
         $u = get_userdata($user_id);
-        return !($u && array_intersect(['ingenieur', 'client'], (array) $u->roles));
+        return !($u && ISPAG_Capabilities::has_external_role($u->roles));
     }
 
     /**
