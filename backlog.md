@@ -139,3 +139,9 @@ Correction possible : exiger aussi `display_sales_prices`. Avant de le faire, v�
 **Idées (24 décembre 2026)**, après l'ajout des alertes « demandes d'achat manquantes » et « prix à 0 » (`ISPAG_Offer_Conversion_Check`). Rien n'est construit.
 - Variantes : à la transformation, une variante est commandée comme les autres articles (elle est signalée « Variante » dans l'alerte). Demander lesquelles sont retenues et laisser les autres de côté.
 - Contrôler aussi côté serveur le n° de commande ISPAG et la référence client (aujourd'hui vérifiés par la page seulement).
+
+## Article d'un client bloqué après la demande d'achat : dire pourquoi
+
+**Décision de Cyril (24 décembre 2026)** : dès que la demande d'achat d'un article est générée, le chef de projet (client) ne modifie plus cet article, même dans une offre. La règle reste (`ISPAG_Capabilities::can_edit_article()`).
+
+**Idée, proposée à Cyril, sans réponse pour l'instant.** Rien n'est construit : aujourd'hui le crayon disparaît sans explication, et le refus du serveur dit à tort « You can only edit the articles you created ». Afficher plutôt un message du type « Article en cours d'achat, contactez ISPAG ».
