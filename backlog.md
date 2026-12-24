@@ -89,7 +89,6 @@ Rien n'est construit. Points connus :
 ## Alerte « transport exceptionnel » (fenêtre réservoir) : suites possibles
 
 **Constats (24 décembre 2026)**, lors de l'affichage de l'alerte dès le diamètre (tank-builder #257). Rien n'est construit.
-- Poids : le contrôle compte 1,5 kg par litre et limite à 40 t. L'alerte sort donc au-dessus d'environ 26 600 L, même si le diamètre passe, alors qu'un réservoir voyage vide. Utiliser un poids à vide, ou retirer ce critère : à décider par Cyril.
 - Langue : les textes de l'alerte viennent de `transport-rules.json`, en français pour tous. Les traductions FR/DE/IT existent déjà (`ISPAG_TRANSPORT.messages`) mais ne servent que si ce fichier ne se charge pas.
 
 ## Liste de prix : symboles hors Windows-1252 (λ, ≤, ≥)
