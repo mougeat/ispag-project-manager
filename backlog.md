@@ -148,3 +148,11 @@ Rien n'est construit. Points connus :
 **Idées (24 décembre 2026)**, après l'ajout du message de blocage et de la demande de réouverture (`ISPAG_Edit_Unlock`). Rien n'est construit.
 - Régénérer la demande d'achat d'un article qui a déjà une ligne d'achat remet le prix d'achat à 0 et l'état au début, mais ne met à jour ni la quantité ni le texte de la ligne (`ISPAG_Purchase_Request_Generator::refresh_existing_line()`). Les reprendre de l'article. Attention aux quantités réservées sur le stock.
 - Ingénieurs et revendeurs : après la demande d'achat, le crayon disparaît sans explication. Leur proposer le même message et la même demande.
+
+## Demande « passer la commande » : suites possibles
+
+**Fait le 24 décembre 2026** (ispag-achats, `ISPAG_Achat_Order_Request`) : la personne qui prépare les achats demande à celle qui commande (réglage) de passer une ou plusieurs commandes. **Idées**, rien n'est construit :
+- Relancer automatiquement une demande restée sans suite après quelques jours.
+- Faire la demande depuis la page projet, juste après la génération des demandes d'achat.
+- Réserver « Envoyer la commande » à la personne qui passe les commandes (aujourd'hui, toute personne qui voit l'achat a le bouton).
+- Sécurité : le changement d'état d'un achat (`ispag_update_status`) ne vérifie ni droit ni jeton côté serveur ; tout compte connecté peut l'appeler.
