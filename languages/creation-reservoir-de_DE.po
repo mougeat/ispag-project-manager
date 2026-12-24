@@ -333,15 +333,19 @@ msgstr "%s: Wählen Sie die Unterfamilie, um fortzufahren"
 msgid "%s (no sub-family)"
 msgstr "%s (ohne Unterfamilie)"
 
-#: classes/class-ispag-ajax-handler.php:1334
+#: classes/class-ispag-ajax-handler.php:1340
 msgid "This article belongs to an order, not to an offer: it cannot be deleted because purchases, plans, deliveries and invoicing may rely on it. Only an administrator can delete it."
 msgstr "Dieser Artikel gehört zu einem Auftrag und nicht zu einem Angebot: Er kann nicht gelöscht werden, da Einkäufe, Pläne, Lieferungen und die Fakturierung davon abhängen können. Nur ein Administrator kann ihn löschen."
 
-#: classes/class-ispag-ajax-handler.php:1340
+#: classes/class-ispag-ajax-handler.php:1346
 msgid "This article belongs to an order, not to an offer. Deleting it may break purchases, plans, deliveries and invoicing that rely on it, and cannot be undone. Delete it anyway?"
 msgstr "Dieser Artikel gehört zu einem Auftrag und nicht zu einem Angebot. Das Löschen kann Einkäufe, Pläne, Lieferungen und die Fakturierung stören, die davon abhängen, und ist nicht rückgängig zu machen. Trotzdem löschen?"
 
-#: classes/class-ispag-ajax-handler.php:1380
+#: classes/class-ispag-ajax-handler.php:1390
+msgid "Error while deleting"
+msgstr "Fehler beim Löschen"
+
+#: classes/class-ispag-ajax-handler.php:1420
 msgid "Unauthorized or empty selection"
 msgstr "Auswahl nicht zulässig oder leer"
 
@@ -349,19 +353,19 @@ msgstr "Auswahl nicht zulässig oder leer"
 msgid "No article was found in this group, nothing was renamed."
 msgstr "In dieser Gruppe wurde kein Artikel gefunden, es wurde nichts umbenannt."
 
-#: classes/class-ispag-ajax-handler.php:1446
+#: classes/class-ispag-ajax-handler.php:1486
 msgid "%d article deleted"
 msgid_plural "%d articles deleted"
 msgstr[0] "%d Artikel gelöscht"
 msgstr[1] "%d Artikel gelöscht"
 
-#: classes/class-ispag-ajax-handler.php:1489
+#: classes/class-ispag-ajax-handler.php:1529
 msgid "%d selected article is concerned."
 msgid_plural "%d selected articles are concerned."
 msgstr[0] "%d ausgewählter Artikel ist betroffen."
 msgstr[1] "%d ausgewählte Artikel sind betroffen."
 
-#: classes/class-ispag-ajax-handler.php:1573
+#: classes/class-ispag-ajax-handler.php:1613
 msgid "Bulk update applied successfully"
 msgstr "Sammelaktualisierung erfolgreich angewendet"
 
@@ -1851,151 +1855,171 @@ msgstr "Keine Gruppe"
 msgid "No title"
 msgstr "Kein Titel"
 
-#: classes/class-ispag-edit-unlock.php:123
+#: classes/class-ispag-edit-unlock.php:124
 msgid "%1$s changed the reopened item \"%2$s\" (%3$s)."
 msgstr "%1$s hat den wieder freigegebenen Artikel „%2$s“ geändert (%3$s)."
 
-#: classes/class-ispag-edit-unlock.php:124
+#: classes/class-ispag-edit-unlock.php:125
 msgid "The purchase request must be reviewed: the item is marked \"To order\" again."
 msgstr "Die Einkaufsanfrage muss überprüft werden: Der Artikel ist wieder als „Zu bestellen“ markiert."
 
-#: classes/class-ispag-edit-unlock.php:126
+#: classes/class-ispag-edit-unlock.php:127
 msgid "Generating the request again resets the purchase price and the status of the existing purchase, but does not update its quantity: check it."
 msgstr "Das erneute Erstellen der Anfrage setzt den Einkaufspreis und den Status des bestehenden Einkaufs zurück, aktualisiert aber nicht die Menge: Bitte prüfen."
 
-#: classes/class-ispag-edit-unlock.php:130
+#: classes/class-ispag-edit-unlock.php:131
 msgid "🔁 Purchase request to review: %s"
 msgstr "🔁 Einkaufsanfrage zu überprüfen: %s"
 
+#: classes/class-ispag-edit-unlock.php:154
+msgid "This item was added by ISPAG: contact ISPAG to remove it."
+msgstr "Dieser Artikel wurde von ISPAG hinzugefügt: Kontaktieren Sie ISPAG, um ihn zu entfernen."
+
+#: classes/class-ispag-edit-unlock.php:160
+msgid "ISPAG has already worked on this item (added items or documents): contact ISPAG to remove it."
+msgstr "ISPAG hat bereits an diesem Artikel gearbeitet (hinzugefügte Positionen oder Dokumente): Kontaktieren Sie ISPAG, um ihn zu entfernen."
+
+#: classes/class-ispag-edit-unlock.php:190
+msgid "🗑️ Purchase to cancel, item deleted: %s"
+msgstr "🗑️ Einkauf zu stornieren, Artikel gelöscht: %s"
+
 #: classes/class-ispag-edit-unlock.php:192
+msgid "%1$s deleted the reopened item \"%2$s\" (%3$s)."
+msgstr "%1$s hat den wieder freigegebenen Artikel „%2$s“ gelöscht (%3$s)."
+
+#: classes/class-ispag-edit-unlock.php:193
+msgid "The linked purchases are not deleted: cancel or correct them."
+msgstr "Die verknüpften Einkäufe werden nicht gelöscht: Stornieren oder korrigieren Sie sie."
+
+#: classes/class-ispag-edit-unlock.php:258
 msgid "No purchase is linked to this item."
 msgstr "Mit diesem Artikel ist kein Einkauf verknüpft."
 
-#: classes/class-ispag-edit-unlock.php:202
+#: classes/class-ispag-edit-unlock.php:268
 msgid "A purchase has already been sent to the supplier: inform the supplier of any change."
 msgstr "Ein Einkauf wurde bereits an den Lieferanten gesendet: Informieren Sie ihn über jede Änderung."
 
-#: classes/class-ispag-edit-unlock.php:203
+#: classes/class-ispag-edit-unlock.php:269
 msgid "Linked purchases:"
 msgstr "Verknüpfte Einkäufe:"
 
-#: classes/class-ispag-edit-unlock.php:219
+#: classes/class-ispag-edit-unlock.php:285
 msgid "Lock again"
 msgstr "Wieder sperren"
 
-#: classes/class-ispag-edit-unlock.php:219
+#: classes/class-ispag-edit-unlock.php:285
 msgid "Reopened for the customer until their next save."
 msgstr "Für den Kunden bis zum nächsten Speichern freigegeben."
 
-#: classes/class-ispag-edit-unlock.php:221
+#: classes/class-ispag-edit-unlock.php:287
 msgid "%1$s asks to change \"%2$s\"."
 msgstr "%1$s möchte „%2$s“ ändern."
 
-#: classes/class-ispag-edit-unlock.php:223
+#: classes/class-ispag-edit-unlock.php:289
 msgid "%1$s asks to change this item (%2$s)."
 msgstr "%1$s möchte diesen Artikel ändern (%2$s)."
 
-#: classes/class-ispag-edit-unlock.php:223
+#: classes/class-ispag-edit-unlock.php:289
 msgid "Answer"
 msgstr "Antworten"
 
-#: classes/class-ispag-edit-unlock.php:231
+#: classes/class-ispag-edit-unlock.php:297
 msgid "ISPAG has reopened this item. Change the fittings and heat exchangers first, then the item itself: it locks again as soon as you save it."
 msgstr "ISPAG hat diesen Artikel wieder freigegeben. Ändern Sie zuerst die Anschlüsse und Wärmetauscher, dann den Artikel selbst: Er wird gesperrt, sobald Sie ihn speichern."
 
-#: classes/class-ispag-edit-unlock.php:234
+#: classes/class-ispag-edit-unlock.php:300
 msgid "Item open until %s, or until you save it."
 msgstr "Artikel offen bis %s oder bis Sie ihn speichern."
 
-#: classes/class-ispag-edit-unlock.php:239
+#: classes/class-ispag-edit-unlock.php:305
 msgid "Your request was sent on %s, ISPAG will answer you."
 msgstr "Ihre Anfrage wurde am %s gesendet, ISPAG wird Ihnen antworten."
 
-#: classes/class-ispag-edit-unlock.php:242
+#: classes/class-ispag-edit-unlock.php:308
 msgid "ISPAG has declined your request."
 msgstr "ISPAG hat Ihre Anfrage abgelehnt."
 
-#: classes/class-ispag-edit-unlock.php:246
+#: classes/class-ispag-edit-unlock.php:312
 msgid "Ask to change it"
 msgstr "Änderung anfragen"
 
-#: classes/class-ispag-edit-unlock.php:284
+#: classes/class-ispag-edit-unlock.php:350
 msgid "This item cannot be reopened. Reload the page."
 msgstr "Dieser Artikel kann nicht wieder freigegeben werden. Laden Sie die Seite neu."
 
-#: classes/class-ispag-edit-unlock.php:287
+#: classes/class-ispag-edit-unlock.php:353
 msgid "Your request has already been sent."
 msgstr "Ihre Anfrage wurde bereits gesendet."
 
-#: classes/class-ispag-edit-unlock.php:290
+#: classes/class-ispag-edit-unlock.php:356
 msgid "Describe what you want to change."
 msgstr "Beschreiben Sie, was Sie ändern möchten."
 
-#: classes/class-ispag-edit-unlock.php:296
+#: classes/class-ispag-edit-unlock.php:362
 msgid "✋ Change requested: %s"
 msgstr "✋ Änderung angefragt: %s"
 
-#: classes/class-ispag-edit-unlock.php:298
+#: classes/class-ispag-edit-unlock.php:364
 msgid "%1$s (%2$s) asks to change the item \"%3$s\" of the offer \"%4$s\"."
 msgstr "%1$s (%2$s) möchte den Artikel „%3$s“ der Offerte „%4$s“ ändern."
 
-#: classes/class-ispag-edit-unlock.php:301
+#: classes/class-ispag-edit-unlock.php:367
 msgid "Open the offer to allow or decline: the request is shown under the item."
 msgstr "Öffnen Sie die Offerte, um zuzustimmen oder abzulehnen: Die Anfrage wird unter dem Artikel angezeigt."
 
-#: classes/class-ispag-edit-unlock.php:306
+#: classes/class-ispag-edit-unlock.php:372
 msgid "The notification service is not available. Please try again later."
 msgstr "Der Benachrichtigungsdienst ist nicht verfügbar. Bitte versuchen Sie es später erneut."
 
-#: classes/class-ispag-edit-unlock.php:310
+#: classes/class-ispag-edit-unlock.php:376
 msgid "Your request has been sent to ISPAG."
 msgstr "Ihre Anfrage wurde an ISPAG gesendet."
 
-#: classes/class-ispag-edit-unlock.php:324
+#: classes/class-ispag-edit-unlock.php:390
 msgid "This request has already been handled. Reload the page."
 msgstr "Diese Anfrage wurde bereits bearbeitet. Laden Sie die Seite neu."
 
-#: classes/class-ispag-edit-unlock.php:328
+#: classes/class-ispag-edit-unlock.php:394
 msgid "The item is locked again."
 msgstr "Der Artikel ist wieder gesperrt."
 
-#: classes/class-ispag-edit-unlock.php:338
+#: classes/class-ispag-edit-unlock.php:404
 msgid "🔒 Change declined: %s"
 msgstr "🔒 Änderung abgelehnt: %s"
 
-#: classes/class-ispag-edit-unlock.php:338
+#: classes/class-ispag-edit-unlock.php:404
 msgid "🔓 You can change your item: %s"
 msgstr "🔓 Sie können Ihren Artikel ändern: %s"
 
-#: classes/class-ispag-edit-unlock.php:341
+#: classes/class-ispag-edit-unlock.php:407
 msgid "ISPAG has reopened the item \"%1$s\" of the offer \"%2$s\". Change the fittings and heat exchangers first, then the item itself: it locks again as soon as you save it."
 msgstr "ISPAG hat den Artikel „%1$s“ der Offerte „%2$s“ wieder freigegeben. Ändern Sie zuerst die Anschlüsse und Wärmetauscher, dann den Artikel selbst: Er wird gesperrt, sobald Sie ihn speichern."
 
-#: classes/class-ispag-edit-unlock.php:342
+#: classes/class-ispag-edit-unlock.php:408
 msgid "ISPAG has declined your request to change the item \"%1$s\" of the offer \"%2$s\"."
 msgstr "ISPAG hat Ihre Anfrage zur Änderung des Artikels „%1$s“ der Offerte „%2$s“ abgelehnt."
 
-#: classes/class-ispag-edit-unlock.php:347
+#: classes/class-ispag-edit-unlock.php:413
 msgid "The item is reopened for the customer."
 msgstr "Der Artikel ist für den Kunden freigegeben."
 
-#: classes/class-ispag-edit-unlock.php:347
+#: classes/class-ispag-edit-unlock.php:413
 msgid "The request is declined."
 msgstr "Die Anfrage ist abgelehnt."
 
-#: classes/class-ispag-edit-unlock.php:350
+#: classes/class-ispag-edit-unlock.php:416
 msgid "The customer could not be notified: tell them yourself."
 msgstr "Der Kunde konnte nicht benachrichtigt werden: Informieren Sie ihn selbst."
 
-#: classes/class-ispag-edit-unlock.php:86
+#: classes/class-ispag-edit-unlock.php:87
 msgid "This item belongs to an order: contact ISPAG to change it."
 msgstr "Dieser Artikel gehört zu einer Bestellung: Kontaktieren Sie ISPAG, um ihn zu ändern."
 
-#: classes/class-ispag-edit-unlock.php:88
+#: classes/class-ispag-edit-unlock.php:89
 msgid "Editing locked: ISPAG has started processing the price of this item."
 msgstr "Bearbeitung gesperrt: ISPAG hat mit der Preisbearbeitung dieses Artikels begonnen."
 
-#: classes/class-ispag-edit-unlock.php:90
+#: classes/class-ispag-edit-unlock.php:91
 msgid "You can only edit the articles you created."
 msgstr "Sie können nur die Artikel bearbeiten, die Sie selbst erstellt haben."
 
@@ -6388,6 +6412,10 @@ msgstr "Im Total berücksichtigen"
 msgid "Set as variant"
 msgstr "Als Variante festlegen"
 
+#: classes/templates/render-article-block.php:223
+msgid "Delete this item for good? Its insulation and welding lines are deleted with it."
+msgstr "Diesen Artikel endgültig löschen? Seine Isolations- und Schweisspositionen werden mitgelöscht."
+
 #: classes/templates/render-article-block.php:72
 msgid "Drag to another group to move this article"
 msgstr "Zu einer anderen Gruppe ziehen, um diesen Artikel zu verschieben"
@@ -6991,10 +7019,6 @@ msgstr "Fehler beim Ändern des Status"
 #: includes/js-strings.php:46
 msgid "Delete the %d selected articles? Their sub-articles are deleted with them. This cannot be undone."
 msgstr "Die %d ausgewählten Artikel löschen? Ihre Unterartikel werden mitgelöscht. Dies kann nicht rückgängig gemacht werden."
-
-#: includes/js-strings.php:47
-msgid "Error while deleting"
-msgstr "Fehler beim Löschen"
 
 #: includes/js-strings.php:48
 msgid "Error while loading data."

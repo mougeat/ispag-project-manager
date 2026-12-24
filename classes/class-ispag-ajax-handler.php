@@ -1280,7 +1280,9 @@ class ISPAG_Ajax_Handler
 
         check_ajax_referer('ispag_nonce');
 
-        if (!current_user_can('manage_order'))
+        // Client : seulement un article qu'il a créé, tant qu'il peut le modifier (contrôlé plus bas) ; jamais une ligne d'achat
+        $own_only = ISPAG_Capabilities::edits_own_articles_only() && ($_POST['source'] ?? '') !== 'purchase';
+        if (!$own_only && !current_user_can('manage_order'))
         {
             self::$logger->log('ajax_handler', 'ERROR: Unauthorized delete_article', $user_id);
             wp_send_json_error(['message' => __('Unauthorized', 'creation-reservoir')]);
@@ -1323,6 +1325,10 @@ class ISPAG_Ajax_Handler
             {
                 wp_send_json_error(['message' => __('Article not found', 'creation-reservoir')]);
             }
+            if ($own_only)
+            {
+                self::delete_own_article($id, $before);
+            }
             // Un article d'une commande (projet qui n'est plus une offre) ne se supprime pas, sauf par un administrateur
             // qui le confirme après avoir lu l'explication (les achats, plans et livraisons liés peuvent en dépendre).
             $is_offer = $wpdb->get_var($wpdb->prepare("SELECT isQotation FROM {$wpdb->prefix}achats_liste_commande WHERE hubspot_deal_id = %d LIMIT 1", (int) $before->hubspot_deal_id));
@@ -1361,6 +1367,40 @@ class ISPAG_Ajax_Handler
         }
     }
 
+    /** Suppression par le client de son propre article, avec ses lignes automatiques ; termine la requête. */
+    private static function delete_own_article($id, $before)
+    {
+        global $wpdb;
+        $user_id = get_current_user_id();
+        $deal_id = (int) $before->hubspot_deal_id;
+        $plan = ISPAG_Capabilities::can_access_project($deal_id, $user_id)
+            ? ISPAG_Edit_Unlock::deletion_plan($id, $user_id)
+            : ['ids' => [], 'error' => __('You do not have the necessary rights for this action.', 'creation-reservoir')];
+        if ($plan['error'] !== '')
+        {
+            self::$logger->log('ajax_handler', 'Delete refused to a customer - ' . $id, $user_id);
+            wp_send_json_error(['message' => $plan['error']], 403);
+        }
+
+        $notice = ISPAG_Edit_Unlock::deletion_notice($id);
+        foreach ($plan['ids'] as $article_id)
+        {
+            if (!$wpdb->delete($wpdb->prefix . 'achats_details_commande', ['Id' => $article_id], ['%d']))
+            {
+                wp_send_json_error(['message' => __('Error while deleting', 'creation-reservoir')]);
+            }
+            $wpdb->delete($wpdb->prefix . 'achats_historique', ['Historique' => $article_id], ['%d']);
+            do_action('ispag_delete_tank_with_article_id', null, $article_id);
+            do_action('ispag_delete_exchanger_data', null, $article_id);
+        }
+        // Article rouvert dont une partie était réservée sur le stock (plugin ISPAG Stock) : la réservation est libérée
+        if (is_callable(['ISPAG_Stock_Rules', 'release_line'])) array_map(['ISPAG_Stock_Rules', 'release_line'], $plan['ids']);
+        self::$logger->log_db_change('ajax_handler', 'achats_details_commande', 'DELETE_BY_CUSTOMER', ['article_id' => $id, 'deleted' => $plan['ids']], $user_id);
+        do_action('ispag_article_modified', $id, 'deleted', $deal_id, $before->Article);
+        if ($notice) $notice();
+        wp_send_json_success(['message' => 'Article deleted', 'reload' => count($plan['ids']) > 1]);
+    }
+
     /**
      * Supprime plusieurs articles d'un projet d'un coup (actions groupées de la fiche projet), réservé à manage_order.
      * Seuls les articles du projet indiqué sont supprimés ; leurs sous-articles partent avec eux (sinon ils resteraient orphelins
@@ -1374,7 +1414,7 @@ class ISPAG_Ajax_Handler
 
         check_ajax_referer('ispag_nonce');
 
-        if (!current_user_can('manage_order'))
+        if (!current_user_can('manage_order') || ISPAG_Capabilities::edits_own_articles_only())
         {
             self::$logger->log('ajax_handler', 'ERROR: Unauthorized bulk delete', $user_id);
             wp_send_json_error(['message' => __('Unauthorized or empty selection', 'creation-reservoir')]);

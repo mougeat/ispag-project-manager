@@ -218,7 +218,9 @@ $is_variant = !empty($article->is_variant);   // variante : ni dans le prix de v
                     <button type="button" class="ispag-btn ispag-toggle-archive <?php echo esc_attr($button_class); ?> ispag-more-item"
                         data-article-id="<?php echo esc_attr($article->Id); ?>"
                         data-nonce="<?php echo esc_attr(wp_create_nonce('ispag_nonce')); ?>"><?php echo $button_icon; ?> <?php echo esc_html($button_text); ?></button>
-                    <button type="button" class="ispag-btn ispag-btn-delete ispag-more-item" data-article-id="<?php echo $id; ?>"><i class="fas fa-trash"></i> <?php esc_html_e('Delete', 'creation-reservoir'); ?></button>
+                <?php endif; ?>
+                <?php if ($user_can_manage_order || ($own_articles_only && $user_can_edit_article)): ?>
+                    <button type="button" class="ispag-btn ispag-btn-delete ispag-more-item" data-article-id="<?php echo $id; ?>"<?php if ($own_articles_only) echo ' data-confirm="' . esc_attr__('Delete this item for good? Its insulation and welding lines are deleted with it.', 'creation-reservoir') . '"'; ?>><i class="fas fa-trash"></i> <?php esc_html_e('Delete', 'creation-reservoir'); ?></button>
                 <?php endif; ?>
             </div>
         </div>
