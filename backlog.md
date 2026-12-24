@@ -116,3 +116,4 @@ Rien n'est construit. Points connus :
 - Afficher l'auteur de l'article dans la fiche, pour voir d'un coup d'œil ce qu'un client a ajouté.
 - Prévenir le responsable du dossier par une notification dédiée quand un client ajoute un article.
 - Lignes d'achat : contrôler le droit côté serveur à l'enregistrement (`ispag_save_article` avec `poid`), qui n'en vérifie aucun.
+- Page « Rights » : outil « Tester un compte » (compte + projet → droits effectifs et raison de l'absence d'un bouton), réservé à l'administrateur.
