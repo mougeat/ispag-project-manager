@@ -60273,6 +60273,87 @@
     ]
   },
   {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Site work planned, tank not delivered",
+    "msgid_plural": "",
+    "fr": "Intervention prévue, cuve non livrée",
+    "de": "Einsatz geplant, Speicher nicht geliefert",
+    "it": "Intervento previsto, serbatoio non consegnato"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Deliveries today and next working day",
+    "msgid_plural": "",
+    "fr": "Livraisons d'aujourd'hui au prochain jour ouvrable",
+    "de": "Lieferungen heute bis zum nächsten Arbeitstag",
+    "it": "Consegne da oggi al prossimo giorno lavorativo"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Late tanks, not marked as delivered",
+    "msgid_plural": "",
+    "fr": "Cuves en retard, pas marquées livrées",
+    "de": "Verspätete Speicher, nicht als geliefert markiert",
+    "it": "Serbatoi in ritardo, non segnati come consegnati"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Tanks to deliver within %d days",
+    "msgid_plural": "",
+    "fr": "Cuves à livrer dans les %d jours",
+    "de": "Speicher, die innerhalb von %d Tagen zu liefern sind",
+    "it": "Serbatoi da consegnare entro %d giorni"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "delivery address missing",
+    "msgid_plural": "",
+    "fr": "adresse de livraison manquante",
+    "de": "Lieferadresse fehlt",
+    "it": "indirizzo di consegna mancante"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "⚠️ Deliveries to check",
+    "msgid_plural": "",
+    "fr": "⚠️ Livraisons à contrôler",
+    "de": "⚠️ Lieferungen zu prüfen",
+    "it": "⚠️ Consegne da controllare"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "📦 Upcoming deliveries",
+    "msgid_plural": "",
+    "fr": "📦 Livraisons à venir",
+    "de": "📦 Bevorstehende Lieferungen",
+    "it": "📦 Prossime consegne"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Delivery summary",
+    "msgid_plural": "",
+    "fr": "Résumé des livraisons",
+    "de": "Lieferübersicht",
+    "it": "Riepilogo delle consegne"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "One message on working mornings: deliveries of the day, late tanks and site work planned before the tank is delivered.",
+    "msgid_plural": "",
+    "fr": "Un message les matins ouvrables : livraisons du jour, cuves en retard et interventions prévues avant la livraison de la cuve.",
+    "de": "Eine Nachricht an Arbeitstagen am Morgen: Lieferungen des Tages, verspätete Speicher und Einsätze, die vor der Lieferung des Speichers geplant sind.",
+    "it": "Un messaggio nelle mattine lavorative: consegne del giorno, serbatoi in ritardo e interventi previsti prima della consegna del serbatoio."
+  },
+  {
     "domain": "ispag-crm",
     "msgctxt": "",
     "msgid": "First day",

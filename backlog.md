@@ -180,7 +180,7 @@ Rien n'est construit. Points connus :
 ## Notifications de l'équipe ISPAG : suites possibles
 
 **Fait le 24 décembre 2026** : un résumé des achats en attente par personne et par jour ouvrable, les demandes d'achat à la personne qui commande ; suivi des étapes de projet en cloche seule pour l'équipe ; un seul brouillon d'e-mail par étape ; préférences de la page Profil. **Constats et idées**, rien n'est construit :
-- Alertes jamais envoyées : livraisons du jour, à venir ou en retard, et « intervention prévue, cuve non livrée » utilisent les types `deal_followup` et `project_manager`, absents de `ISPAG_Notifications_Manager`. À corriger en un résumé par jour, sinon une notification par article s'ajoute.
+- Fait le 24 décembre 2026 (`ISPAG_Delivery_Digest`) : les alertes de livraison, jamais envoyées, sont regroupées en un résumé par personne les matins ouvrables. Idée : prévenir aussi le client avant la livraison, avec un texte fait pour lui.
 - « Projet à facturer » : un seul message par semaine avec la liste des projets, au lieu d'un par projet. Décider d'abord qui demande la facture.
 - Relances d'offres automatiques : un seul rappel à 8 h avec la liste, au lieu d'un par tâche.
 - Types affichés dans les préférences mais jamais envoyés : company_followup, form_submission, billing, email_notification, automation_workflow. À retirer de l'écran.

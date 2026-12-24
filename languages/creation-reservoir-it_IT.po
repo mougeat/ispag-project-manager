@@ -1089,6 +1089,38 @@ msgstr "Non è stato possibile recuperare il tasso EUR/CHF del mese (%s). Il tas
 msgid "EUR/CHF 6-month average to %1$s: %2$s"
 msgstr "Media EUR/CHF su 6 mesi al %1$s: %2$s"
 
+#: classes/class-ispag-delivery-digest.php:147
+msgid "Site work planned, tank not delivered"
+msgstr "Intervento previsto, serbatoio non consegnato"
+
+#: classes/class-ispag-delivery-digest.php:148
+msgid "Deliveries today and next working day"
+msgstr "Consegne da oggi al prossimo giorno lavorativo"
+
+#: classes/class-ispag-delivery-digest.php:149
+msgid "Late tanks, not marked as delivered"
+msgstr "Serbatoi in ritardo, non segnati come consegnati"
+
+#: classes/class-ispag-delivery-digest.php:150
+msgid "Tanks to deliver within %d days"
+msgstr "Serbatoi da consegnare entro %d giorni"
+
+#: classes/class-ispag-delivery-digest.php:162
+msgid "delivery address missing"
+msgstr "indirizzo di consegna mancante"
+
+#: classes/class-ispag-delivery-digest.php:175
+msgid "and %d more"
+msgstr "e altri %d"
+
+#: classes/class-ispag-delivery-digest.php:183
+msgid "⚠️ Deliveries to check"
+msgstr "⚠️ Consegne da controllare"
+
+#: classes/class-ispag-delivery-digest.php:183
+msgid "📦 Upcoming deliveries"
+msgstr "📦 Prossime consegne"
+
 #: classes/class-ispag-delivery-note-pdf.php:280
 msgid "Work completed"
 msgstr "Lavori terminati"
@@ -1400,10 +1432,6 @@ msgstr "Questi articoli hanno un prezzo pari a 0. Trasformare comunque l'offerta
 #: classes/class-ispag-detail-page.php:165
 msgid "Convert anyway"
 msgstr "Trasformare comunque"
-
-#: classes/class-ispag-detail-page.php:166
-msgid "and %d more"
-msgstr "e altri %d"
 
 #: classes/class-ispag-detail-page.php:167
 msgid "Which variants are ordered?"
@@ -4856,91 +4884,91 @@ msgstr "Sconto"
 msgid "Sales Coef."
 msgstr "Coeff. di vendita"
 
-#: classes/class-ispag-project-manager.php:1004
-msgid "N/A"
-msgstr "N/D"
-
-#: classes/class-ispag-project-manager.php:1007
-msgid "Not defined"
-msgstr "Non definito"
-
-#: classes/class-ispag-project-manager.php:1016
-msgid "Done"
-msgstr "Fatto"
-
-#: classes/class-ispag-project-manager.php:1019
-msgid "Delayed"
-msgstr "In ritardo"
-
-#: classes/class-ispag-project-manager.php:1022
-msgid "Planned"
-msgstr "Pianificato"
-
-#: classes/class-ispag-project-manager.php:178
+#: classes/class-ispag-project-manager.php:163
 msgid "Search by project name, number, company or contact..."
 msgstr "Cerca per nome del progetto, numero, azienda o contatto..."
 
-#: classes/class-ispag-project-manager.php:196
+#: classes/class-ispag-project-manager.php:181
 msgid "Project status"
 msgstr "Stato dei progetti"
 
-#: classes/class-ispag-project-manager.php:197
+#: classes/class-ispag-project-manager.php:182
 msgctxt "projects list filter"
 msgid "Active"
 msgstr "Attivi"
 
-#: classes/class-ispag-project-manager.php:198
+#: classes/class-ispag-project-manager.php:183
 msgctxt "projects list filter"
 msgid "Closed"
 msgstr "Chiusi"
 
-#: classes/class-ispag-project-manager.php:206
+#: classes/class-ispag-project-manager.php:191
 msgid "Handled by: everyone"
 msgstr "Pratica seguita da: tutti"
 
-#: classes/class-ispag-project-manager.php:216
+#: classes/class-ispag-project-manager.php:201
 msgid "Filter / Search"
 msgstr "Filtra / Cerca"
 
-#: classes/class-ispag-project-manager.php:224
+#: classes/class-ispag-project-manager.php:209
 msgid "Reset filters"
 msgstr "Reimposta i filtri"
 
-#: classes/class-ispag-project-manager.php:245
+#: classes/class-ispag-project-manager.php:230
 msgid "Total price"
 msgstr "Prezzo totale"
 
-#: classes/class-ispag-project-manager.php:248
+#: classes/class-ispag-project-manager.php:233
 msgid "Accessories"
 msgstr "Accessori"
 
-#: classes/class-ispag-project-manager.php:248
+#: classes/class-ispag-project-manager.php:233
 msgid "Insulation"
 msgstr "Isolamento"
 
-#: classes/class-ispag-project-manager.php:248
+#: classes/class-ispag-project-manager.php:233
 msgid "Tank"
 msgstr "Serbatoio"
 
-#: classes/class-ispag-project-manager.php:248
+#: classes/class-ispag-project-manager.php:233
 msgid "Welding"
 msgstr "Saldatura"
 
-#: classes/class-ispag-project-manager.php:251
+#: classes/class-ispag-project-manager.php:236
 msgid "Company"
 msgstr "Azienda"
 
-#: classes/class-ispag-project-manager.php:74
+#: classes/class-ispag-project-manager.php:488
+msgid "Handled by"
+msgstr "Pratica seguita da"
+
+#: classes/class-ispag-project-manager.php:543
+msgid "N/A"
+msgstr "N/D"
+
+#: classes/class-ispag-project-manager.php:546
+msgid "Not defined"
+msgstr "Non definito"
+
+#: classes/class-ispag-project-manager.php:555
+msgid "Done"
+msgstr "Fatto"
+
+#: classes/class-ispag-project-manager.php:558
+msgid "Delayed"
+msgstr "In ritardo"
+
+#: classes/class-ispag-project-manager.php:561
+msgid "Planned"
+msgstr "Pianificato"
+
+#: classes/class-ispag-project-manager.php:72
 msgid "Loading"
 msgstr "Caricamento"
 
-#: classes/class-ispag-project-manager.php:75
+#: classes/class-ispag-project-manager.php:73
 msgid "All projects are loaded"
 msgstr "Tutti i progetti sono caricati"
-
-#: classes/class-ispag-project-manager.php:949
-msgid "Handled by"
-msgstr "Pratica seguita da"
 
 #: classes/class-ispag-project-phase-display.php:143
 msgid "Product"
@@ -5409,18 +5437,6 @@ msgstr "0 = nessuno sconto registrato."
 #: classes/class-ispag-settings.php:71
 msgid "Discount of a new company (%)"
 msgstr "Sconto di una nuova azienda (%)"
-
-#: classes/class-ispag-site-work-alerts.php:84
-msgid "tank not delivered: %s"
-msgstr "serbatoio non consegnato: %s"
-
-#: classes/class-ispag-site-work-alerts.php:87
-msgid "⚠️ Intervention tomorrow, tank not delivered: %s"
-msgstr "⚠️ Intervento domani, serbatoio non consegnato: %s"
-
-#: classes/class-ispag-site-work-alerts.php:88
-msgid "⚠️ Intervention in %1$d days, tank not delivered: %2$s"
-msgstr "⚠️ Intervento tra %1$d giorni, serbatoio non consegnato: %2$s"
 
 #: classes/class-ispag-standard-article-description.php:104
 msgid "Max. service"
