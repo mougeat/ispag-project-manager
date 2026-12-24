@@ -218,3 +218,9 @@ Constats faits en cherchant pourquoi l'isolation ne s'ajoutait plus (lecture du 
 - **Duplication d'un projet** (`replicate_article()`) : `linked_tank` et `IdArticleMaster` gardent les Id du projet d'origine. Les sous-articles copiés (capots, plaquette) n'ont donc plus d'article principal et n'apparaissent pas dans la copie. À faire : remplacer ces Id par ceux des articles copiés, puis vérifier les prix de la copie.
 - **Soudure sans article correspondant** au catalogue (diamètre, matériau, nombre de soudures) : rien n'est ajouté et seul le journal le dit. À faire : un avertissement comme pour l'isolation.
 - **Type d'isolation choisi sans épaisseur** : rien n'est ajouté et aucun message ne le dit.
+
+## Panneau de la cloche : suites possibles
+
+**Fait le 24 décembre 2026** (ispag-crm) : « Voir plus » déplie sur place une notification dont le texte est coupé. **Constats et idées**, rien n'est construit :
+- Le panneau garde les couleurs de l'ancien thème (bouton « Tout marquer comme lu » bleu, onglet actif souligné en vert) : à accorder au nouveau thème.
+- Sur iPad et iPhone, les boutons ouvrir / lu / corbeille d'une notification courte n'apparaissent qu'après un toucher (ils sont prévus pour le survol à la souris).

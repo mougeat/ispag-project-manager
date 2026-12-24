@@ -35345,6 +35345,15 @@
   {
     "domain": "ispag-crm",
     "msgctxt": "",
+    "msgid": "Show more",
+    "msgid_plural": "",
+    "fr": "Voir plus",
+    "de": "Mehr anzeigen",
+    "it": "Mostra di più"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
     "msgid": "Show less",
     "msgid_plural": "",
     "fr": "Voir moins",
