@@ -631,7 +631,7 @@ class ISPAG_Standard_Articles_Pages {
         $rows = $kind === 'purchase' ? ISPAG_Standard_Article_Service::purchase_history($id) : ISPAG_Standard_Article_Service::sales_history($id);
 
         ob_start();
-        echo '<table class="ispag-project-table ispag-std-history"><thead><tr>';
+        echo '<table class="ispag-record-table ispag-std-history"' . ($rows ? ' data-ispag-record' : '') . '><thead><tr>';
         $heads = [__('From', 'creation-reservoir'), __('To', 'creation-reservoir'), __('Price', 'creation-reservoir')];
         if ($kind === 'purchase') {
             $heads[] = __('Discount', 'creation-reservoir') . ' %';
