@@ -1,7 +1,7 @@
 <?php
 /**
  * Fiche d'un article standard.
- * Variables : $article, $types, $type_name, $can_edit, $can_purch, $currency, $sales_price, $usage, $purchases, $suppliers, $list_url, $documents, $outdated_months, $nb_outdated
+ * Variables : $article, $types, $type_name, $can_edit, $can_purch, $can_prices, $can_edit_prices, $currency, $sales_price, $usage, $purchases, $suppliers, $list_url, $documents, $outdated_months, $nb_outdated
  */
 defined('ABSPATH') || exit;
 
@@ -21,7 +21,7 @@ $conception = trim((string) $article->conception);
                        value="<?php echo esc_attr($article->TitreArticle); ?>" <?php echo $ro; ?>>
                 <div class="ispag-std-sub">
                     #<?php echo $id; ?> · <?php echo esc_html($type_name[(int) $article->TypeArticle] ?? '—'); ?>
-                    · <?php echo esc_html(ISPAG_Standard_Articles_Pages::money($sales_price)); ?> <?php echo esc_html($currency); ?>
+                    <?php if ($can_prices): ?>· <?php echo esc_html(ISPAG_Standard_Articles_Pages::money($sales_price)); ?> <?php echo esc_html($currency); ?><?php endif; ?>
                     <?php if ($usage): ?>· <?php printf(esc_html(_n('used on %d project line', 'used on %d project lines', $usage, 'creation-reservoir')), $usage); ?><?php endif; ?>
                 </div>
                 <span class="ispag-std-msg" aria-live="polite"></span>
@@ -99,9 +99,10 @@ $conception = trim((string) $article->conception);
                 <textarea class="ispag-std-field" rows="6" data-scope="sales" data-id="<?php echo $id; ?>" data-field="description_ispag" <?php echo $ro; ?>><?php echo esc_textarea($article->description_ispag); ?></textarea></label>
         </div>
 
+        <?php if ($can_prices): ?>
         <div class="ispag-card">
             <h5><?php esc_html_e('Sales price', 'creation-reservoir'); ?>: <strong><?php echo esc_html(ISPAG_Standard_Articles_Pages::money($sales_price)); ?> <?php echo esc_html($currency); ?></strong></h5>
-            <?php if ($can_edit): ?>
+            <?php if ($can_edit_prices): ?>
                 <form class="ispag-std-inline-form ispag-std-price-form" data-kind="sales" data-id="<?php echo $id; ?>">
                     <input type="number" name="price" min="0" step="0.01" placeholder="<?php esc_attr_e('New price', 'creation-reservoir'); ?>" required>
                     <label><?php esc_html_e('Effective date', 'creation-reservoir'); ?>
@@ -114,6 +115,7 @@ $conception = trim((string) $article->conception);
             <button type="button" class="ispag-std-link ispag-std-history-btn" data-kind="sales" data-id="<?php echo $id; ?>"><?php esc_html_e('Price history', 'creation-reservoir'); ?></button>
             <div class="ispag-std-history-box" hidden></div>
         </div>
+        <?php endif; ?>
 
         <?php if ($can_edit): ?>
             <details class="ispag-card" <?php echo ($conception !== '' && $conception !== '{}') ? '' : 'open'; ?>>

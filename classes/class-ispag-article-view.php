@@ -64,8 +64,8 @@ class ISPAG_Article_View {
         foreach ($repo->get_all_article_documents($deal_id, (int) $article->Id) as $doc) {
             $documents[] = ['label' => __($doc['label'], 'creation-reservoir'), 'url' => $doc['url'], 'date' => $doc['date']];
         }
-        // Calcul de prix : note générée par le site (réservée à la gestion des commandes)
-        if ($is_staff) {
+        // Calcul de prix : note générée par le site (gestion des commandes et droit de voir les prix de vente)
+        if (ISPAG_Pricing_Files::can_view('project')) {
             if (ISPAG_Pricing_Files::exists((int) $article->Id, 'project')) {
                 $documents[] = ['label' => __('Price calculation note', 'creation-reservoir'), 'url' => ISPAG_Pricing_Files::url((int) $article->Id, 'project'), 'date' => date_i18n('d.m.Y', filemtime(ISPAG_Pricing_Files::path((int) $article->Id, 'project')))];
             }

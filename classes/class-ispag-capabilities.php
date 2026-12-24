@@ -181,6 +181,14 @@ class ISPAG_Capabilities {
         return $user_id && ISPAG_Edit_Unlock::lock_reason($article_id, $user_id) === '';
     }
 
+    /**
+     * Prix de vente du catalogue (articles standard) : droit « See sales prices », ou contact d'un revendeur, qui voit les prix de vente
+     * (décisions de Cyril du 12.12 et du 24.12.2026). Avoir accès au catalogue ou gérer les projets ne suffit pas.
+     */
+    public static function can_view_catalogue_prices() {
+        return current_user_can('display_sales_prices') || (class_exists('ISPAG_Reseller_Pricing') && ISPAG_Reseller_Pricing::is_reseller());
+    }
+
     /** Un des rôles de l'utilisateur accorde-t-il ce droit ? */
     public static function role_grants($user, $cap) {
         foreach ((array) $user->roles as $slug) {
