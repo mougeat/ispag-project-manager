@@ -139,3 +139,9 @@ Correction possible : exiger aussi `display_sales_prices`. Avant de le faire, v�
 **Idées (24 décembre 2026)**, après l'ajout des alertes « demandes d'achat manquantes » et « prix à 0 » (`ISPAG_Offer_Conversion_Check`). Rien n'est construit.
 - Variantes : à la transformation, une variante est commandée comme les autres articles (elle est signalée « Variante » dans l'alerte). Demander lesquelles sont retenues et laisser les autres de côté.
 - Contrôler aussi côté serveur le n° de commande ISPAG et la référence client (aujourd'hui vérifiés par la page seulement).
+
+## Article d'un client rouvert après la demande d'achat : suites possibles
+
+**Idées (24 décembre 2026)**, après l'ajout du message de blocage et de la demande de réouverture (`ISPAG_Edit_Unlock`). Rien n'est construit.
+- Régénérer la demande d'achat d'un article qui a déjà une ligne d'achat remet le prix d'achat à 0 et l'état au début, mais ne met à jour ni la quantité ni le texte de la ligne (`ISPAG_Purchase_Request_Generator::refresh_existing_line()`). Les reprendre de l'article. Attention aux quantités réservées sur le stock.
+- Ingénieurs et revendeurs : après la demande d'achat, le crayon disparaît sans explication. Leur proposer le même message et la même demande.

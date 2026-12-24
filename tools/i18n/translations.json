@@ -57868,5 +57868,356 @@
     "fr": "Les demandes d'achat n'ont pas pu être générées.",
     "de": "Die Einkaufsanfragen konnten nicht erstellt werden.",
     "it": "Non è stato possibile generare le richieste d'acquisto."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "This item belongs to an order: contact ISPAG to change it.",
+    "msgid_plural": "",
+    "fr": "Cet article fait partie d'une commande : contactez ISPAG pour le modifier.",
+    "de": "Dieser Artikel gehört zu einer Bestellung: Kontaktieren Sie ISPAG, um ihn zu ändern.",
+    "it": "Questo articolo fa parte di un ordine: contattate ISPAG per modificarlo."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Editing locked: ISPAG has started processing the price of this item.",
+    "msgid_plural": "",
+    "fr": "Modification bloquée : ISPAG a commencé à traiter le prix de cet article.",
+    "de": "Bearbeitung gesperrt: ISPAG hat mit der Preisbearbeitung dieses Artikels begonnen.",
+    "it": "Modifica bloccata: ISPAG ha iniziato a elaborare il prezzo di questo articolo."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "%1$s changed the reopened item \"%2$s\" (%3$s).",
+    "msgid_plural": "",
+    "fr": "%1$s a modifié l'article rouvert « %2$s » (%3$s).",
+    "de": "%1$s hat den wieder freigegebenen Artikel „%2$s“ geändert (%3$s).",
+    "it": "%1$s ha modificato l'articolo riaperto «%2$s» (%3$s)."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "The purchase request must be reviewed: the item is marked \"To order\" again.",
+    "msgid_plural": "",
+    "fr": "La demande d'achat est à revoir : l'article est de nouveau « À commander ».",
+    "de": "Die Einkaufsanfrage muss überprüft werden: Der Artikel ist wieder als „Zu bestellen“ markiert.",
+    "it": "La richiesta d'acquisto va rivista: l'articolo è di nuovo «Da ordinare»."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Generating the request again resets the purchase price and the status of the existing purchase, but does not update its quantity: check it.",
+    "msgid_plural": "",
+    "fr": "Régénérer la demande remet à zéro le prix d'achat et le statut de l'achat existant, mais ne met pas à jour sa quantité : vérifiez-la.",
+    "de": "Das erneute Erstellen der Anfrage setzt den Einkaufspreis und den Status des bestehenden Einkaufs zurück, aktualisiert aber nicht die Menge: Bitte prüfen.",
+    "it": "Rigenerare la richiesta azzera il prezzo d'acquisto e lo stato dell'acquisto esistente, ma non aggiorna la quantità: verificatela."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "🔁 Purchase request to review: %s",
+    "msgid_plural": "",
+    "fr": "🔁 Demande d'achat à revoir : %s",
+    "de": "🔁 Einkaufsanfrage zu überprüfen: %s",
+    "it": "🔁 Richiesta d'acquisto da rivedere: %s"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "No purchase is linked to this item.",
+    "msgid_plural": "",
+    "fr": "Aucun achat n'est lié à cet article.",
+    "de": "Mit diesem Artikel ist kein Einkauf verknüpft.",
+    "it": "Nessun acquisto è collegato a questo articolo."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "A purchase has already been sent to the supplier: inform the supplier of any change.",
+    "msgid_plural": "",
+    "fr": "Un achat est déjà parti chez le fournisseur : prévenez-le de tout changement.",
+    "de": "Ein Einkauf wurde bereits an den Lieferanten gesendet: Informieren Sie ihn über jede Änderung.",
+    "it": "Un acquisto è già stato inviato al fornitore: informatelo di ogni modifica."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Linked purchases:",
+    "msgid_plural": "",
+    "fr": "Achats liés :",
+    "de": "Verknüpfte Einkäufe:",
+    "it": "Acquisti collegati:"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Reopened for the customer until their next save.",
+    "msgid_plural": "",
+    "fr": "Rouvert pour le client jusqu'à son prochain enregistrement.",
+    "de": "Für den Kunden bis zum nächsten Speichern freigegeben.",
+    "it": "Riaperto per il cliente fino al prossimo salvataggio."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Lock again",
+    "msgid_plural": "",
+    "fr": "Bloquer à nouveau",
+    "de": "Wieder sperren",
+    "it": "Blocca di nuovo"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "%1$s asks to change \"%2$s\".",
+    "msgid_plural": "",
+    "fr": "%1$s demande à modifier « %2$s ».",
+    "de": "%1$s möchte „%2$s“ ändern.",
+    "it": "%1$s chiede di modificare «%2$s»."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "%1$s asks to change this item (%2$s).",
+    "msgid_plural": "",
+    "fr": "%1$s demande à modifier cet article (%2$s).",
+    "de": "%1$s möchte diesen Artikel ändern (%2$s).",
+    "it": "%1$s chiede di modificare questo articolo (%2$s)."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Answer",
+    "msgid_plural": "",
+    "fr": "Répondre",
+    "de": "Antworten",
+    "it": "Rispondere"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "ISPAG has reopened this item. Change the fittings and heat exchangers first, then the item itself: it locks again as soon as you save it.",
+    "msgid_plural": "",
+    "fr": "ISPAG a rouvert cet article. Modifiez d'abord les raccords et les échangeurs, puis l'article lui-même : il se bloque dès que vous l'enregistrez.",
+    "de": "ISPAG hat diesen Artikel wieder freigegeben. Ändern Sie zuerst die Anschlüsse und Wärmetauscher, dann den Artikel selbst: Er wird gesperrt, sobald Sie ihn speichern.",
+    "it": "ISPAG ha riaperto questo articolo. Modificate prima i raccordi e gli scambiatori, poi l'articolo stesso: si blocca appena lo salvate."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Item open until %s, or until you save it.",
+    "msgid_plural": "",
+    "fr": "Article ouvert jusqu'à %s, ou jusqu'à ce que vous l'enregistriez.",
+    "de": "Artikel offen bis %s oder bis Sie ihn speichern.",
+    "it": "Articolo aperto fino alle %s, o finché non lo salvate."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Your request was sent on %s, ISPAG will answer you.",
+    "msgid_plural": "",
+    "fr": "Votre demande a été envoyée le %s, ISPAG vous répondra.",
+    "de": "Ihre Anfrage wurde am %s gesendet, ISPAG wird Ihnen antworten.",
+    "it": "La vostra richiesta è stata inviata il %s, ISPAG vi risponderà."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "ISPAG has declined your request.",
+    "msgid_plural": "",
+    "fr": "ISPAG a refusé votre demande.",
+    "de": "ISPAG hat Ihre Anfrage abgelehnt.",
+    "it": "ISPAG ha rifiutato la vostra richiesta."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Ask to change it",
+    "msgid_plural": "",
+    "fr": "Demander à le modifier",
+    "de": "Änderung anfragen",
+    "it": "Chiedere di modificarlo"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "This item cannot be reopened. Reload the page.",
+    "msgid_plural": "",
+    "fr": "Cet article ne peut pas être rouvert. Rechargez la page.",
+    "de": "Dieser Artikel kann nicht wieder freigegeben werden. Laden Sie die Seite neu.",
+    "it": "Questo articolo non può essere riaperto. Ricaricate la pagina."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Your request has already been sent.",
+    "msgid_plural": "",
+    "fr": "Votre demande a déjà été envoyée.",
+    "de": "Ihre Anfrage wurde bereits gesendet.",
+    "it": "La vostra richiesta è già stata inviata."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Describe what you want to change.",
+    "msgid_plural": "",
+    "fr": "Décrivez ce que vous voulez changer.",
+    "de": "Beschreiben Sie, was Sie ändern möchten.",
+    "it": "Descrivete che cosa volete modificare."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "✋ Change requested: %s",
+    "msgid_plural": "",
+    "fr": "✋ Modification demandée : %s",
+    "de": "✋ Änderung angefragt: %s",
+    "it": "✋ Modifica richiesta: %s"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "%1$s (%2$s) asks to change the item \"%3$s\" of the offer \"%4$s\".",
+    "msgid_plural": "",
+    "fr": "%1$s (%2$s) demande à modifier l'article « %3$s » de l'offre « %4$s ».",
+    "de": "%1$s (%2$s) möchte den Artikel „%3$s“ der Offerte „%4$s“ ändern.",
+    "it": "%1$s (%2$s) chiede di modificare l'articolo «%3$s» dell'offerta «%4$s»."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Open the offer to allow or decline: the request is shown under the item.",
+    "msgid_plural": "",
+    "fr": "Ouvrez l'offre pour autoriser ou refuser : la demande est affichée sous l'article.",
+    "de": "Öffnen Sie die Offerte, um zuzustimmen oder abzulehnen: Die Anfrage wird unter dem Artikel angezeigt.",
+    "it": "Aprite l'offerta per autorizzare o rifiutare: la richiesta è mostrata sotto l'articolo."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Your request has been sent to ISPAG.",
+    "msgid_plural": "",
+    "fr": "Votre demande a été envoyée à ISPAG.",
+    "de": "Ihre Anfrage wurde an ISPAG gesendet.",
+    "it": "La vostra richiesta è stata inviata a ISPAG."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "This request has already been handled. Reload the page.",
+    "msgid_plural": "",
+    "fr": "Cette demande a déjà été traitée. Rechargez la page.",
+    "de": "Diese Anfrage wurde bereits bearbeitet. Laden Sie die Seite neu.",
+    "it": "Questa richiesta è già stata gestita. Ricaricate la pagina."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "The item is locked again.",
+    "msgid_plural": "",
+    "fr": "L'article est de nouveau bloqué.",
+    "de": "Der Artikel ist wieder gesperrt.",
+    "it": "L'articolo è di nuovo bloccato."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "🔓 You can change your item: %s",
+    "msgid_plural": "",
+    "fr": "🔓 Vous pouvez modifier votre article : %s",
+    "de": "🔓 Sie können Ihren Artikel ändern: %s",
+    "it": "🔓 Potete modificare il vostro articolo: %s"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "🔒 Change declined: %s",
+    "msgid_plural": "",
+    "fr": "🔒 Modification refusée : %s",
+    "de": "🔒 Änderung abgelehnt: %s",
+    "it": "🔒 Modifica rifiutata: %s"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "ISPAG has reopened the item \"%1$s\" of the offer \"%2$s\". Change the fittings and heat exchangers first, then the item itself: it locks again as soon as you save it.",
+    "msgid_plural": "",
+    "fr": "ISPAG a rouvert l'article « %1$s » de l'offre « %2$s ». Modifiez d'abord les raccords et les échangeurs, puis l'article lui-même : il se bloque dès que vous l'enregistrez.",
+    "de": "ISPAG hat den Artikel „%1$s“ der Offerte „%2$s“ wieder freigegeben. Ändern Sie zuerst die Anschlüsse und Wärmetauscher, dann den Artikel selbst: Er wird gesperrt, sobald Sie ihn speichern.",
+    "it": "ISPAG ha riaperto l'articolo «%1$s» dell'offerta «%2$s». Modificate prima i raccordi e gli scambiatori, poi l'articolo stesso: si blocca appena lo salvate."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "ISPAG has declined your request to change the item \"%1$s\" of the offer \"%2$s\".",
+    "msgid_plural": "",
+    "fr": "ISPAG a refusé votre demande de modification de l'article « %1$s » de l'offre « %2$s ».",
+    "de": "ISPAG hat Ihre Anfrage zur Änderung des Artikels „%1$s“ der Offerte „%2$s“ abgelehnt.",
+    "it": "ISPAG ha rifiutato la vostra richiesta di modificare l'articolo «%1$s» dell'offerta «%2$s»."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "The item is reopened for the customer.",
+    "msgid_plural": "",
+    "fr": "L'article est rouvert pour le client.",
+    "de": "Der Artikel ist für den Kunden freigegeben.",
+    "it": "L'articolo è riaperto per il cliente."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "The request is declined.",
+    "msgid_plural": "",
+    "fr": "La demande est refusée.",
+    "de": "Die Anfrage ist abgelehnt.",
+    "it": "La richiesta è rifiutata."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "The customer could not be notified: tell them yourself.",
+    "msgid_plural": "",
+    "fr": "Le client n'a pas pu être prévenu : informez-le vous-même.",
+    "de": "Der Kunde konnte nicht benachrichtigt werden: Informieren Sie ihn selbst.",
+    "it": "Non è stato possibile avvisare il cliente: informatelo voi stessi."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "What do you want to change?",
+    "msgid_plural": "",
+    "fr": "Que voulez-vous changer ?",
+    "de": "Was möchten Sie ändern?",
+    "it": "Che cosa volete modificare?"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Message for the customer (optional)",
+    "msgid_plural": "",
+    "fr": "Message pour le client (facultatif)",
+    "de": "Nachricht an den Kunden (optional)",
+    "it": "Messaggio per il cliente (facoltativo)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Allow the change",
+    "msgid_plural": "",
+    "fr": "Autoriser",
+    "de": "Zulassen",
+    "it": "Autorizza"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Decline",
+    "msgid_plural": "",
+    "fr": "Refuser",
+    "de": "Ablehnen",
+    "it": "Rifiuta"
   }
 ]

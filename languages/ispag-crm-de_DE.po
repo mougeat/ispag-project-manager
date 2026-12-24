@@ -189,11 +189,11 @@ msgstr "Besprechung vorbereiten"
 msgid "Save"
 msgstr "Speichern"
 
-#: ispag-project-manager.php:416
+#: ispag-project-manager.php:418
 msgid "AI Analysis..."
 msgstr "KI-Analyse..."
 
-#: ispag-project-manager.php:417
+#: ispag-project-manager.php:419
 msgid "Loading…"
 msgstr "Wird geladen…"
 
