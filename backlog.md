@@ -170,3 +170,10 @@ Rien n'est construit. Points connus :
 - Une entreprise sans coefficient enregistré (bureau d'ingénieurs, entreprise ancienne jamais réglée) donne un coefficient de 1 à ses nouveaux projets (`get_coef_by_company_id`, défaut 1.00), et non le coefficient standard : prix de vente divisé par 2,8. Reprendre `wpcb_sales_coef` à la place.
 - Revendeurs : à l'activation de l'interrupteur « Revendeur », proposer leur rabais (52 % décidé le 17.12.2026) au lieu des 45 % d'office.
 - Lister les entreprises actives sans coefficient ni rabais, pour les compléter en une fois.
+
+## Statistiques sur le site : suites possibles
+
+**Fait le 24 décembre 2026** (ispag-project-dashboard, `ISPAG_Stats_Site_Page`) : rapport mensuel, travaux en cours, ingénieurs & concurrents et factures ouvertes sur une page du site. **Constats et idées**, rien n'est construit :
+- À corriger en priorité : les rapports se fient encore aux anciens numéros d'étape des commandes fournisseur (19 = matériel reçu, 20 = facture validée). ispag-achats a depuis ajouté « Partiellement reçu » et « Facturé partiellement » : 19 = partiellement reçu, 20 = matériel reçu, 21 = facturé partiellement, 22 = facture validée. « Travaux en cours » compte donc le matériel reçu comme facture fournisseur reçue ; le contrôle douane et les statistiques fournisseurs et projets sont aussi touchés. Se fier à `ClassCss` plutôt qu'au numéro.
+- Mettre aussi sur le site les autres rapports de « ISPAG stats » (fournisseurs, suivi des projets, performance commerciale, contrôle de facturation, planning des livraisons, mes rapports).
+- Traduire le reste des textes d'ispag-project-dashboard (191 textes encore en anglais).

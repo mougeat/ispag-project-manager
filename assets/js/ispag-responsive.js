@@ -33,6 +33,8 @@
         document.querySelectorAll(TABLES).forEach(function (t) {
             // Tableaux ayant déjà leur propre mise en cartes (listes projets / achats) : on n'y touche pas
             if (t.classList.contains('ispag-project-table')) return;
+            // Page Statistiques (ispag-project-dashboard) : tableaux de chiffres, qui défilent dans leur cadre
+            if (t.closest('.ispag-stats, .ispag-wip-box')) return;
             labelTable(t);
             t.classList.add('ispag-cards-mobile');
         });

@@ -30443,7 +30443,7 @@
     "msgid": "ISPAG stats",
     "msgid_plural": "",
     "fr": "ISPAG stats",
-    "de": "",
+    "de": "ISPAG stats",
     "it": "ISPAG stats"
   },
   {
@@ -30479,7 +30479,7 @@
     "msgid": "Loading…",
     "msgid_plural": "",
     "fr": "Chargement…",
-    "de": "",
+    "de": "Wird geladen…",
     "it": "Caricamento…"
   },
   {
@@ -30632,7 +30632,7 @@
     "msgid": "Supplier",
     "msgid_plural": "",
     "fr": "Fournisseur",
-    "de": "",
+    "de": "Lieferant",
     "it": "Fornitore"
   },
   {
@@ -30713,7 +30713,7 @@
     "msgid": "Orders",
     "msgid_plural": "",
     "fr": "Commandes",
-    "de": "",
+    "de": "Bestellungen",
     "it": "Ordini"
   },
   {
@@ -30884,7 +30884,7 @@
     "msgid": "Year",
     "msgid_plural": "",
     "fr": "Année",
-    "de": "",
+    "de": "Jahr",
     "it": "Anno"
   },
   {
@@ -30893,7 +30893,7 @@
     "msgid": "Article",
     "msgid_plural": "",
     "fr": "Article",
-    "de": "",
+    "de": "Artikel",
     "it": "Articolo"
   },
   {
@@ -30920,7 +30920,7 @@
     "msgid": "Project",
     "msgid_plural": "",
     "fr": "Projet",
-    "de": "",
+    "de": "Projekt",
     "it": "Progetto"
   },
   {
@@ -30938,7 +30938,7 @@
     "msgid": "Date",
     "msgid_plural": "",
     "fr": "Date",
-    "de": "",
+    "de": "Datum",
     "it": "Data"
   },
   {
@@ -30947,7 +30947,7 @@
     "msgid": "Status",
     "msgid_plural": "",
     "fr": "Statut",
-    "de": "",
+    "de": "Status",
     "it": "Stato"
   },
   {
@@ -31046,7 +31046,7 @@
     "msgid": "Export CSV",
     "msgid_plural": "",
     "fr": "Exporter en CSV",
-    "de": "",
+    "de": "Als CSV exportieren",
     "it": "Esporta in CSV"
   },
   {
@@ -31118,7 +31118,7 @@
     "msgid": "Access denied.",
     "msgid_plural": "",
     "fr": "Accès refusé.",
-    "de": "",
+    "de": "Zugriff verweigert.",
     "it": "Accesso negato."
   },
   {
@@ -31145,7 +31145,7 @@
     "msgid": "Monthly report",
     "msgid_plural": "",
     "fr": "Rapport mensuel",
-    "de": "",
+    "de": "Monatsbericht",
     "it": "Rapporto mensile"
   },
   {
@@ -31154,7 +31154,7 @@
     "msgid": "Orders received",
     "msgid_plural": "",
     "fr": "Entrées de commandes",
-    "de": "",
+    "de": "Bestellungseingang",
     "it": "Ordini ricevuti"
   },
   {
@@ -31163,7 +31163,7 @@
     "msgid": "Invoicing",
     "msgid_plural": "",
     "fr": "Facturation",
-    "de": "",
+    "de": "Fakturierung",
     "it": "Fatturazione"
   },
   {
@@ -31172,7 +31172,7 @@
     "msgid": "Offers written",
     "msgid_plural": "",
     "fr": "Offres rédigées",
-    "de": "",
+    "de": "Erstellte Offerten",
     "it": "Offerte redatte"
   },
   {
@@ -31181,7 +31181,7 @@
     "msgid": "Credit notes",
     "msgid_plural": "",
     "fr": "Notes de crédit",
-    "de": "",
+    "de": "Gutschriften",
     "it": "Note di credito"
   },
   {
@@ -31190,7 +31190,7 @@
     "msgid": "Total",
     "msgid_plural": "",
     "fr": "Total",
-    "de": "",
+    "de": "Total",
     "it": "Totale"
   },
   {
@@ -31199,7 +31199,7 @@
     "msgid": "Conversion rate (%)",
     "msgid_plural": "",
     "fr": "Taux de transformation (%)",
-    "de": "",
+    "de": "Umwandlungsquote (%)",
     "it": "Tasso di trasformazione (%)"
   },
   {
@@ -31208,7 +31208,7 @@
     "msgid": "SQL error.",
     "msgid_plural": "",
     "fr": "Erreur SQL.",
-    "de": "",
+    "de": "SQL-Fehler.",
     "it": "Errore SQL."
   },
   {
@@ -31217,7 +31217,7 @@
     "msgid": "Annual goal %d",
     "msgid_plural": "",
     "fr": "Objectif annuel %d",
-    "de": "",
+    "de": "Jahresziel %d",
     "it": "Obiettivo annuale %d"
   },
   {
@@ -31226,7 +31226,7 @@
     "msgid": "Split by month on the average share of %s.",
     "msgid_plural": "",
     "fr": "Réparti par mois selon la part moyenne de %s.",
-    "de": "",
+    "de": "Nach Monaten verteilt gemäss dem durchschnittlichen Anteil von %s.",
     "it": "Ripartito per mese in base alla quota media di %s."
   },
   {
@@ -31235,7 +31235,7 @@
     "msgid": "No history to split on: equal share per month.",
     "msgid_plural": "",
     "fr": "Pas d'historique pour répartir : part égale chaque mois.",
-    "de": "",
+    "de": "Keine Vorjahresdaten für die Verteilung: gleicher Anteil pro Monat.",
     "it": "Nessuno storico su cui ripartire: quota uguale ogni mese."
   },
   {
@@ -31244,7 +31244,7 @@
     "msgid": "Goal %d",
     "msgid_plural": "",
     "fr": "Objectif %d",
-    "de": "",
+    "de": "Ziel %d",
     "it": "Obiettivo %d"
   },
   {
@@ -31253,7 +31253,7 @@
     "msgid": "% of total",
     "msgid_plural": "",
     "fr": "% du total",
-    "de": "",
+    "de": "% des Totals",
     "it": "% del totale"
   },
   {
@@ -31262,7 +31262,7 @@
     "msgid": "Actual total of the year as a share of the annual goal",
     "msgid_plural": "",
     "fr": "Total réel de l'année en part de l'objectif annuel",
-    "de": "",
+    "de": "Tatsächliches Jahrestotal im Verhältnis zum Jahresziel",
     "it": "Totale effettivo dell'anno come quota dell'obiettivo annuale"
   },
   {
@@ -31271,7 +31271,7 @@
     "msgid": "Conversion rate (orders vs offers written)",
     "msgid_plural": "",
     "fr": "Taux de transformation (commandes / offres rédigées)",
-    "de": "",
+    "de": "Umwandlungsquote (Bestellungen / erstellte Offerten)",
     "it": "Tasso di trasformazione (ordini / offerte redatte)"
   },
   {
@@ -31280,7 +31280,7 @@
     "msgid": "%1$d orders for %2$d offers",
     "msgid_plural": "",
     "fr": "%1$d commandes pour %2$d offres",
-    "de": "",
+    "de": "%1$d Bestellungen auf %2$d Offerten",
     "it": "%1$d ordini per %2$d offerte"
   },
   {
@@ -31289,7 +31289,7 @@
     "msgid": "Orders of the month (deals that have a \"Commande\" document, counted in the month of their first \"Commande\" document, as in Orders received) divided by the offers written that month (deals with an \"Offre\" document created that month). Invoices and progress invoices are not counted. A month can exceed 100% when orders come from offers of earlier months.",
     "msgid_plural": "",
     "fr": "Commandes du mois (deals qui ont un document « Commande », comptés au mois de leur premier document « Commande », comme dans « Entrées de commandes ») divisées par les offres rédigées ce mois-là (deals avec un document « Offre » créé ce mois-là). Les factures et situations ne comptent pas. Un mois peut dépasser 100 % quand les commandes viennent d'offres des mois précédents.",
-    "de": "",
+    "de": "Bestellungen des Monats (Deals mit einem Dokument «Commande», gezählt im Monat des ersten solchen Dokuments, wie beim Bestellungseingang) geteilt durch die in diesem Monat erstellten Offerten (Deals mit einem in diesem Monat erstellten Dokument «Offre»). Rechnungen und Teilrechnungen zählen nicht. Ein Monat kann 100 % übersteigen, wenn Bestellungen aus Offerten früherer Monate stammen.",
     "it": "Ordini del mese (trattative che hanno un documento «Commande», contate nel mese del loro primo documento «Commande», come in «Ordini ricevuti») divisi per le offerte redatte in quel mese (trattative con un documento «Offre» creato in quel mese). Le fatture e gli stati avanzamento non contano. Un mese può superare il 100 % quando gli ordini provengono da offerte dei mesi precedenti."
   },
   {
@@ -31298,7 +31298,7 @@
     "msgid": "Orders received, invoicing, offers written and credit notes, month by month and year by year.",
     "msgid_plural": "",
     "fr": "Entrées de commandes, facturation, offres rédigées et notes de crédit, mois par mois et année par année.",
-    "de": "",
+    "de": "Bestellungseingang, Fakturierung, erstellte Offerten und Gutschriften, nach Monat und Jahr.",
     "it": "Ordini ricevuti, fatturazione, offerte redatte e note di credito, mese per mese e anno per anno."
   },
   {
@@ -31307,7 +31307,7 @@
     "msgid": "Saved.",
     "msgid_plural": "",
     "fr": "Enregistré.",
-    "de": "",
+    "de": "Gespeichert.",
     "it": "Salvato."
   },
   {
@@ -31316,7 +31316,7 @@
     "msgid": "Orders received (%s)",
     "msgid_plural": "",
     "fr": "Entrées de commandes (%s)",
-    "de": "",
+    "de": "Bestellungseingang (%s)",
     "it": "Ordini ricevuti (%s)"
   },
   {
@@ -31325,7 +31325,7 @@
     "msgid": "Invoicing (%s)",
     "msgid_plural": "",
     "fr": "Facturation (%s)",
-    "de": "",
+    "de": "Fakturierung (%s)",
     "it": "Fatturazione (%s)"
   },
   {
@@ -31334,7 +31334,7 @@
     "msgid": "Credit notes (%s)",
     "msgid_plural": "",
     "fr": "Notes de crédit (%s)",
-    "de": "",
+    "de": "Gutschriften (%s)",
     "it": "Note di credito (%s)"
   },
   {
@@ -31343,7 +31343,7 @@
     "msgid": "Split goals using the previous",
     "msgid_plural": "",
     "fr": "Répartir les objectifs sur les",
-    "de": "",
+    "de": "Ziele verteilen anhand der letzten",
     "it": "Ripartire gli obiettivi sui"
   },
   {
@@ -31352,7 +31352,7 @@
     "msgid": "year(s)",
     "msgid_plural": "",
     "fr": "année(s) précédente(s)",
-    "de": "",
+    "de": "Jahr(e)",
     "it": "anno/i precedente/i"
   },
   {
@@ -31361,7 +31361,7 @@
     "msgid": "Save goals and credit notes",
     "msgid_plural": "",
     "fr": "Enregistrer les objectifs et les notes de crédit",
-    "de": "",
+    "de": "Ziele und Gutschriften speichern",
     "it": "Salva gli obiettivi e le note di credito"
   },
   {
@@ -31370,7 +31370,7 @@
     "msgid": "Everything comes from the CRM deal documents. Orders: \"Commande\" documents, one per deal (latest version), in the month the first order document was created. Invoicing: \"Situation\" and \"Facture\" documents (internal invoices excluded), in the month of their creation. Offers: one per deal, in the month of creation. Credit notes: documents whose type contains \"crédit\" or \"avoir\"; an amount typed in below replaces the CRM one for that month. Documents flagged \"ignore statistics\" are always excluded. Goals: type the annual goal; each month gets the annual goal multiplied by the average share of that month in the previous years (each year weighs the same).",
     "msgid_plural": "",
     "fr": "Tout vient des documents de deals du CRM. Commandes : documents « Commande », un par deal (dernière version), au mois de création du premier document de commande. Facturation : documents « Situation » et « Facture » (factures internes exclues), au mois de leur création. Offres : une par deal, au mois de création. Notes de crédit : documents dont le type contient « crédit » ou « avoir » ; un montant saisi ci-dessous remplace celui du CRM pour ce mois. Les documents marqués « ignorer les statistiques » sont toujours exclus. Objectifs : saisissez l'objectif annuel ; chaque mois reçoit l'objectif annuel multiplié par la part moyenne de ce mois dans les années précédentes (chaque année pèse autant).",
-    "de": "",
+    "de": "Alles stammt aus den Deal-Dokumenten des CRM. Bestellungen: Dokumente «Commande», eines pro Deal (letzte Version), im Monat des ersten Bestelldokuments. Fakturierung: Dokumente «Situation» und «Facture» (ohne interne Rechnungen), im Monat ihrer Erstellung. Offerten: eine pro Deal, im Monat der Erstellung. Gutschriften: Dokumente, deren Typ «crédit» oder «avoir» enthält; ein unten eingegebener Betrag ersetzt für diesen Monat den Betrag aus dem CRM. Als «Statistik ignorieren» markierte Dokumente sind immer ausgeschlossen. Ziele: Jahresziel eingeben; jeder Monat erhält das Jahresziel mal den durchschnittlichen Anteil dieses Monats in den Vorjahren (jedes Jahr zählt gleich viel).",
     "it": "Tutto proviene dai documenti delle trattative del CRM. Ordini: documenti «Commande», uno per trattativa (ultima versione), nel mese di creazione del primo documento d'ordine. Fatturazione: documenti «Situation» e «Facture» (fatture interne escluse), nel mese della loro creazione. Offerte: una per trattativa, nel mese di creazione. Note di credito: documenti il cui tipo contiene «crédit» o «avoir»; un importo inserito qui sotto sostituisce quello del CRM per quel mese. I documenti contrassegnati «ignora statistiche» sono sempre esclusi. Obiettivi: inserite l'obiettivo annuale; ogni mese riceve l'obiettivo annuale moltiplicato per la quota media di quel mese negli anni precedenti (ogni anno pesa allo stesso modo)."
   },
   {
@@ -31379,7 +31379,7 @@
     "msgid": "Document types found in the CRM for %d (to check the mapping)",
     "msgid_plural": "",
     "fr": "Types de documents trouvés dans le CRM pour %d (pour vérifier la correspondance)",
-    "de": "",
+    "de": "Im CRM gefundene Dokumenttypen für %d (zur Kontrolle der Zuordnung)",
     "it": "Tipi di documento trovati nel CRM per %d (per verificare la corrispondenza)"
   },
   {
@@ -31388,7 +31388,7 @@
     "msgid": "Type",
     "msgid_plural": "",
     "fr": "Type",
-    "de": "",
+    "de": "Typ",
     "it": "Tipo"
   },
   {
@@ -31397,7 +31397,7 @@
     "msgid": "Documents",
     "msgid_plural": "",
     "fr": "Documents",
-    "de": "",
+    "de": "Dokumente",
     "it": "Documenti"
   },
   {
@@ -31406,7 +31406,7 @@
     "msgid": "Ignored (statistics)",
     "msgid_plural": "",
     "fr": "Ignorés (statistiques)",
-    "de": "",
+    "de": "Ignoriert (Statistik)",
     "it": "Ignorati (statistiche)"
   },
   {
@@ -31415,7 +31415,7 @@
     "msgid": "Close",
     "msgid_plural": "",
     "fr": "Fermer",
-    "de": "",
+    "de": "Schliessen",
     "it": "Chiudi"
   },
   {
@@ -31424,7 +31424,7 @@
     "msgid": "Customer",
     "msgid_plural": "",
     "fr": "Client",
-    "de": "",
+    "de": "Kunde",
     "it": "Cliente"
   },
   {
@@ -31433,7 +31433,7 @@
     "msgid": "Document",
     "msgid_plural": "",
     "fr": "Document",
-    "de": "",
+    "de": "Dokument",
     "it": "Documento"
   },
   {
@@ -31442,7 +31442,7 @@
     "msgid": "Amount",
     "msgid_plural": "",
     "fr": "Montant",
-    "de": "",
+    "de": "Betrag",
     "it": "Importo"
   },
   {
@@ -31451,7 +31451,7 @@
     "msgid": "Open",
     "msgid_plural": "",
     "fr": "Ouvrir",
-    "de": "",
+    "de": "Öffnen",
     "it": "Apri"
   },
   {
@@ -31460,7 +31460,7 @@
     "msgid": "line(s)",
     "msgid_plural": "",
     "fr": "ligne(s)",
-    "de": "",
+    "de": "Zeile(n)",
     "it": "riga/righe"
   },
   {
@@ -31469,7 +31469,7 @@
     "msgid": "Goal",
     "msgid_plural": "",
     "fr": "Objectif",
-    "de": "",
+    "de": "Ziel",
     "it": "Obiettivo"
   },
   {
@@ -31568,7 +31568,7 @@
     "msgid": "Invoiced",
     "msgid_plural": "",
     "fr": "Facturé",
-    "de": "",
+    "de": "Verrechnet",
     "it": "Fatturato"
   },
   {
@@ -31721,7 +31721,7 @@
     "msgid": "Ordered",
     "msgid_plural": "",
     "fr": "Commandé",
-    "de": "",
+    "de": "Bestellt",
     "it": "Ordinato"
   },
   {
@@ -59254,5 +59254,1004 @@
     "fr": "Le menu n'a pas pu être enregistré.",
     "de": "Das Menü konnte nicht gespeichert werden.",
     "it": "Impossibile salvare il menu."
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Not allowed.",
+    "msgid_plural": "",
+    "fr": "Non autorisé.",
+    "de": "Nicht erlaubt.",
+    "it": "Non consentito."
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Partially paid",
+    "msgid_plural": "",
+    "fr": "Payée partiellement",
+    "de": "Teilweise bezahlt",
+    "it": "Pagata parzialmente"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Show",
+    "msgid_plural": "",
+    "fr": "Afficher",
+    "de": "Anzeigen",
+    "it": "Mostra"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Details",
+    "msgid_plural": "",
+    "fr": "Détails",
+    "de": "Details",
+    "it": "Dettagli"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "By",
+    "msgid_plural": "",
+    "fr": "Par",
+    "de": "Von",
+    "it": "Da"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Open the report",
+    "msgid_plural": "",
+    "fr": "Ouvrir le rapport",
+    "de": "Bericht öffnen",
+    "it": "Apri il rapporto"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "no valid recipient",
+    "msgid_plural": "",
+    "fr": "aucun destinataire valide",
+    "de": "kein gültiger Empfänger",
+    "it": "nessun destinatario valido"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Email sent.",
+    "msgid_plural": "",
+    "fr": "E-mail envoyé.",
+    "de": "E-Mail gesendet.",
+    "it": "E-mail inviata."
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Settings saved.",
+    "msgid_plural": "",
+    "fr": "Réglages enregistrés.",
+    "de": "Einstellungen gespeichert.",
+    "it": "Impostazioni salvate."
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Recipients (comma separated)",
+    "msgid_plural": "",
+    "fr": "Destinataires (séparés par une virgule)",
+    "de": "Empfänger (durch Komma getrennt)",
+    "it": "Destinatari (separati da virgola)"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Save",
+    "msgid_plural": "",
+    "fr": "Enregistrer",
+    "de": "Speichern",
+    "it": "Salva"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "All open",
+    "msgid_plural": "",
+    "fr": "Toutes les factures ouvertes",
+    "de": "Alle offenen",
+    "it": "Tutte le fatture aperte"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Open invoices",
+    "msgid_plural": "",
+    "fr": "Factures ouvertes",
+    "de": "Offene Rechnungen",
+    "it": "Fatture aperte"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Work in progress",
+    "msgid_plural": "",
+    "fr": "Travaux en cours",
+    "de": "Laufende Arbeiten",
+    "it": "Lavori in corso"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Invoiced to the customer, supplier invoice missing",
+    "msgid_plural": "",
+    "fr": "Facturé au client, facture fournisseur manquante",
+    "de": "Dem Kunden verrechnet, Lieferantenrechnung fehlt",
+    "it": "Fatturato al cliente, fattura fornitore mancante"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Supplier invoice received, not yet invoiced to the customer",
+    "msgid_plural": "",
+    "fr": "Facture fournisseur reçue, pas encore facturé au client",
+    "de": "Lieferantenrechnung erhalten, dem Kunden noch nicht verrechnet",
+    "it": "Fattura fornitore ricevuta, non ancora fatturato al cliente"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Owner",
+    "msgid_plural": "",
+    "fr": "Responsable",
+    "de": "Verantwortlich",
+    "it": "Responsabile"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Age (days)",
+    "msgid_plural": "",
+    "fr": "Âge (jours)",
+    "de": "Alter (Tage)",
+    "it": "Età (giorni)"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Invoices",
+    "msgid_plural": "",
+    "fr": "Factures",
+    "de": "Rechnungen",
+    "it": "Fatture"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Lines",
+    "msgid_plural": "",
+    "fr": "Lignes",
+    "de": "Positionen",
+    "it": "Righe"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Sales amount",
+    "msgid_plural": "",
+    "fr": "Montant de vente",
+    "de": "Verkaufsbetrag",
+    "it": "Importo di vendita"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Purchase amount",
+    "msgid_plural": "",
+    "fr": "Montant d'achat",
+    "de": "Einkaufsbetrag",
+    "it": "Importo d'acquisto"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Offers",
+    "msgid_plural": "",
+    "fr": "Offres",
+    "de": "Offerten",
+    "it": "Offerte"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Offered amount",
+    "msgid_plural": "",
+    "fr": "Montant des offres",
+    "de": "Offertbetrag",
+    "it": "Importo offerto"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Won",
+    "msgid_plural": "",
+    "fr": "Gagnées",
+    "de": "Gewonnen",
+    "it": "Vinte"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Send the email now",
+    "msgid_plural": "",
+    "fr": "Envoyer l'e-mail maintenant",
+    "de": "E-Mail jetzt senden",
+    "it": "Invia l'e-mail ora"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "0–%d days",
+    "msgid_plural": "",
+    "fr": "0–%d jours",
+    "de": "0–%d Tage",
+    "it": "0–%d giorni"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "%1$d–%2$d days",
+    "msgid_plural": "",
+    "fr": "%1$d–%2$d jours",
+    "de": "%1$d–%2$d Tage",
+    "it": "%1$d–%2$d giorni"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Over %d days",
+    "msgid_plural": "",
+    "fr": "Plus de %d jours",
+    "de": "Über %d Tage",
+    "it": "Oltre %d giorni"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Open amount (excl. VAT)",
+    "msgid_plural": "",
+    "fr": "Montant ouvert (HT)",
+    "de": "Offener Betrag (exkl. MWST)",
+    "it": "Importo aperto (IVA escl.)"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "No open invoice.",
+    "msgid_plural": "",
+    "fr": "Aucune facture ouverte.",
+    "de": "Keine offene Rechnung.",
+    "it": "Nessuna fattura aperta."
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Oldest open invoices",
+    "msgid_plural": "",
+    "fr": "Factures ouvertes les plus anciennes",
+    "de": "Älteste offene Rechnungen",
+    "it": "Fatture aperte più vecchie"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "days",
+    "msgid_plural": "",
+    "fr": "jours",
+    "de": "Tage",
+    "it": "giorni"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Full report",
+    "msgid_plural": "",
+    "fr": "Rapport complet",
+    "de": "Vollständiger Bericht",
+    "it": "Rapporto completo"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Ignored. It no longer appears here nor in the reminder email.",
+    "msgid_plural": "",
+    "fr": "Ignoré. N'apparaît plus ici ni dans l'e-mail de rappel.",
+    "de": "Ignoriert. Erscheint weder hier noch in der Erinnerungs-E-Mail.",
+    "it": "Ignorato. Non appare più qui né nell'e-mail di promemoria."
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Older than",
+    "msgid_plural": "",
+    "fr": "Plus de",
+    "de": "Älter als",
+    "it": "Più vecchie di"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "%d days",
+    "msgid_plural": "",
+    "fr": "%d jours",
+    "de": "%d Tage",
+    "it": "%d giorni"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Any age",
+    "msgid_plural": "",
+    "fr": "Tous les âges",
+    "de": "Jedes Alter",
+    "it": "Qualsiasi età"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Invoices and progress invoices (situations) of the CRM whose status is Invoiced or Partially paid. Amounts are excl. VAT; for a partially paid invoice the full invoice amount is shown, as the balance is not recorded. No due date is stored: the age counts from the document date.",
+    "msgid_plural": "",
+    "fr": "Factures et situations du CRM dont le statut est Facturé ou Payé partiellement. Montants HT ; pour une facture payée partiellement, le montant total est affiché, car le solde n'est pas enregistré. Aucune échéance n'est enregistrée : l'âge est compté depuis la date du document.",
+    "de": "Rechnungen und Teilrechnungen (Situationen) des CRM mit Status Verrechnet oder Teilweise bezahlt. Beträge exkl. MWST; bei einer teilweise bezahlten Rechnung wird der volle Rechnungsbetrag angezeigt, da der Restbetrag nicht erfasst ist. Es ist keine Fälligkeit gespeichert: Das Alter zählt ab dem Dokumentdatum.",
+    "it": "Fatture e situazioni del CRM con stato Fatturato o Pagato parzialmente. Importi IVA esclusa; per una fattura pagata parzialmente è indicato l'importo totale, perché il saldo non è registrato. Nessuna scadenza è registrata: l'età si conta dalla data del documento."
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "By customer",
+    "msgid_plural": "",
+    "fr": "Par client",
+    "de": "Nach Kunde",
+    "it": "Per cliente"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Oldest (days)",
+    "msgid_plural": "",
+    "fr": "Plus ancienne (jours)",
+    "de": "Älteste (Tage)",
+    "it": "Più vecchia (giorni)"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Ignore this customer",
+    "msgid_plural": "",
+    "fr": "Ignorer ce client",
+    "de": "Diesen Kunden ignorieren",
+    "it": "Ignora questo cliente"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Invoices (%d)",
+    "msgid_plural": "",
+    "fr": "Factures (%d)",
+    "de": "Rechnungen (%d)",
+    "it": "Fatture (%d)"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Ignore",
+    "msgid_plural": "",
+    "fr": "Ignorer",
+    "de": "Ignorieren",
+    "it": "Ignora"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Reminder tiers, recipients and ignored invoices (ISPAG Settings)",
+    "msgid_plural": "",
+    "fr": "Paliers de rappel, destinataires et factures ignorées (ISPAG Settings)",
+    "de": "Erinnerungsstufen, Empfänger und ignorierte Rechnungen (ISPAG Settings)",
+    "it": "Soglie di promemoria, destinatari e fatture ignorate (ISPAG Settings)"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "No email sent: no invoice reaches the threshold, or no valid recipient.",
+    "msgid_plural": "",
+    "fr": "Aucun e-mail envoyé : aucune facture n'atteint le palier, ou aucun destinataire valide.",
+    "de": "Keine E-Mail gesendet: Keine Rechnung erreicht die Stufe, oder kein gültiger Empfänger.",
+    "it": "Nessuna e-mail inviata: nessuna fattura raggiunge la soglia, o nessun destinatario valido."
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Restored.",
+    "msgid_plural": "",
+    "fr": "Restauré.",
+    "de": "Wiederhergestellt.",
+    "it": "Ripristinato."
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Open invoices — weekly reminder email",
+    "msgid_plural": "",
+    "fr": "Factures ouvertes — e-mail de rappel hebdomadaire",
+    "de": "Offene Rechnungen — wöchentliche Erinnerungs-E-Mail",
+    "it": "Fatture aperte — e-mail di promemoria settimanale"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Sent every Monday at %1$dh with the open invoices that reached the first tier, grouped by tier (tiers: %2$s days; nothing is sent when there are none). Next sending: %3$s.",
+    "msgid_plural": "",
+    "fr": "Envoyé chaque lundi à %1$d h avec les factures ouvertes qui ont atteint le premier palier, regroupées par palier (paliers : %2$s jours ; rien n'est envoyé s'il n'y en a aucune). Prochain envoi : %3$s.",
+    "de": "Jeden Montag um %1$d Uhr mit den offenen Rechnungen, die die erste Stufe erreicht haben, nach Stufe gruppiert (Stufen: %2$s Tage; ohne solche Rechnungen wird nichts gesendet). Nächster Versand: %3$s.",
+    "it": "Inviata ogni lunedì alle %1$d con le fatture aperte che hanno raggiunto la prima soglia, raggruppate per soglia (soglie: %2$s giorni; se non ce ne sono non viene inviato nulla). Prossimo invio: %3$s."
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Reminder tiers in days (comma separated, up to 6)",
+    "msgid_plural": "",
+    "fr": "Paliers de rappel en jours (séparés par une virgule, 6 au maximum)",
+    "de": "Erinnerungsstufen in Tagen (durch Komma getrennt, höchstens 6)",
+    "it": "Soglie di promemoria in giorni (separate da virgola, al massimo 6)"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Ignored invoices and customers (%d)",
+    "msgid_plural": "",
+    "fr": "Factures et clients ignorés (%d)",
+    "de": "Ignorierte Rechnungen und Kunden (%d)",
+    "it": "Fatture e clienti ignorati (%d)"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Ignored items are left out of this page, the dashboard widget and the reminder email (for example a customer in bankruptcy whose invoice will stay open).",
+    "msgid_plural": "",
+    "fr": "Les éléments ignorés n'apparaissent ni dans le rapport, ni dans le widget du tableau de bord, ni dans l'e-mail de rappel (par exemple un client en faillite dont la facture restera ouverte).",
+    "de": "Ignorierte Einträge erscheinen weder im Bericht noch im Dashboard-Widget noch in der Erinnerungs-E-Mail (zum Beispiel ein Kunde in Konkurs, dessen Rechnung offen bleibt).",
+    "it": "Gli elementi ignorati non appaiono nel rapporto, nel widget della bacheca né nell'e-mail di promemoria (per esempio un cliente in fallimento la cui fattura resterà aperta)."
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Nothing is ignored.",
+    "msgid_plural": "",
+    "fr": "Rien n'est ignoré.",
+    "de": "Nichts wird ignoriert.",
+    "it": "Nulla è ignorato."
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Ignored",
+    "msgid_plural": "",
+    "fr": "Ignoré",
+    "de": "Ignoriert",
+    "it": "Ignorato"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Reason",
+    "msgid_plural": "",
+    "fr": "Motif",
+    "de": "Grund",
+    "it": "Motivo"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Restore",
+    "msgid_plural": "",
+    "fr": "Restaurer",
+    "de": "Wiederherstellen",
+    "it": "Ripristina"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Reason for ignoring (optional):",
+    "msgid_plural": "",
+    "fr": "Motif (facultatif) :",
+    "de": "Grund (optional):",
+    "it": "Motivo (facoltativo):"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "no open invoice reaches the first tier (%d days)",
+    "msgid_plural": "",
+    "fr": "aucune facture ouverte n'atteint le premier palier (%d jours)",
+    "de": "keine offene Rechnung erreicht die erste Stufe (%d Tage)",
+    "it": "nessuna fattura aperta raggiunge la prima soglia (%d giorni)"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Open invoices to follow up",
+    "msgid_plural": "",
+    "fr": "Factures ouvertes à relancer",
+    "de": "Offene Rechnungen zum Nachfassen",
+    "it": "Fatture aperte da sollecitare"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "%1$d invoices, %2$s excl. VAT",
+    "msgid_plural": "",
+    "fr": "%1$d factures, %2$s HT",
+    "de": "%1$d Rechnungen, %2$s exkl. MWST",
+    "it": "%1$d fatture, %2$s IVA escl."
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "%d crossed a tier this week",
+    "msgid_plural": "",
+    "fr": "%d ont franchi un palier cette semaine",
+    "de": "%d haben diese Woche eine Stufe überschritten",
+    "it": "%d hanno superato una soglia questa settimana"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "new",
+    "msgid_plural": "",
+    "fr": "nouveau",
+    "de": "neu",
+    "it": "nuovo"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Open invoices to follow up (%d)",
+    "msgid_plural": "",
+    "fr": "Factures ouvertes à relancer (%d)",
+    "de": "Offene Rechnungen zum Nachfassen (%d)",
+    "it": "Fatture aperte da sollecitare (%d)"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Engineers & competitors",
+    "msgid_plural": "",
+    "fr": "Ingénieurs & concurrents",
+    "de": "Ingenieure & Mitbewerber",
+    "it": "Ingegneri e concorrenti"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "All years",
+    "msgid_plural": "",
+    "fr": "Toutes les années",
+    "de": "Alle Jahre",
+    "it": "Tutti gli anni"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "For each engineering office: the submissions (quotations and projects) it launched and the competitors entered in them. A submission counts as won when it became an ordered project. Several competitors in the same field are counted separately.",
+    "msgid_plural": "",
+    "fr": "Pour chaque bureau d'ingénieurs : les soumissions (offres et projets) qu'il a lancées et les concurrents qui y sont inscrits. Une soumission est gagnée quand elle est devenue un projet commandé. Plusieurs concurrents dans le même champ sont comptés séparément.",
+    "de": "Für jedes Ingenieurbüro: die ausgelösten Submissionen (Offerten und Projekte) und die darin erfassten Mitbewerber. Eine Submission gilt als gewonnen, wenn daraus ein bestelltes Projekt wurde. Mehrere Mitbewerber im selben Feld werden einzeln gezählt.",
+    "it": "Per ogni studio d'ingegneria: gli appalti (offerte e progetti) che ha avviato e i concorrenti indicati. Un appalto è vinto quando è diventato un progetto ordinato. Più concorrenti nello stesso campo sono contati separatamente."
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "No submission for this period.",
+    "msgid_plural": "",
+    "fr": "Aucune soumission pour cette période.",
+    "de": "Keine Submission in diesem Zeitraum.",
+    "it": "Nessun appalto in questo periodo."
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "By engineer (%d)",
+    "msgid_plural": "",
+    "fr": "Par ingénieur (%d)",
+    "de": "Nach Ingenieur (%d)",
+    "it": "Per ingegnere (%d)"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Engineer",
+    "msgid_plural": "",
+    "fr": "Ingénieur",
+    "de": "Ingenieur",
+    "it": "Ingegnere"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Submissions",
+    "msgid_plural": "",
+    "fr": "Soumissions",
+    "de": "Submissionen",
+    "it": "Appalti"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Win rate",
+    "msgid_plural": "",
+    "fr": "Taux de réussite",
+    "de": "Erfolgsquote",
+    "it": "Tasso di successo"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Competitors in submission",
+    "msgid_plural": "",
+    "fr": "Concurrents en soumission",
+    "de": "Mitbewerber in der Submission",
+    "it": "Concorrenti in appalto"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "%1$d submissions, %2$d won",
+    "msgid_plural": "",
+    "fr": "%1$d soumissions, %2$d gagnées",
+    "de": "%1$d Submissionen, %2$d gewonnen",
+    "it": "%1$d appalti, %2$d vinti"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "%d submissions",
+    "msgid_plural": "",
+    "fr": "%d soumissions",
+    "de": "%d Submissionen",
+    "it": "%d appalti"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Competitors",
+    "msgid_plural": "",
+    "fr": "Concurrents",
+    "de": "Mitbewerber",
+    "it": "Concorrenti"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Quotation",
+    "msgid_plural": "",
+    "fr": "Offre",
+    "de": "Offerte",
+    "it": "Offerta"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "By competitor (%d)",
+    "msgid_plural": "",
+    "fr": "Par concurrent (%d)",
+    "de": "Nach Mitbewerber (%d)",
+    "it": "Per concorrente (%d)"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Competitor",
+    "msgid_plural": "",
+    "fr": "Concurrent",
+    "de": "Mitbewerber",
+    "it": "Concorrente"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Won by ISPAG",
+    "msgid_plural": "",
+    "fr": "Gagnées par ISPAG",
+    "de": "Von ISPAG gewonnen",
+    "it": "Vinti da ISPAG"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Engineers who put them in submission",
+    "msgid_plural": "",
+    "fr": "Ingénieurs qui les mettent en soumission",
+    "de": "Ingenieure, die sie einladen",
+    "it": "Ingegneri che li mettono in appalto"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Orders received and invoicing",
+    "msgid_plural": "",
+    "fr": "Entrées de commandes et facturation",
+    "de": "Bestellungseingang und Fakturierung",
+    "it": "Ordini ricevuti e fatturazione"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Customers with the most offers (%d)",
+    "msgid_plural": "",
+    "fr": "Clients avec le plus d'offres (%d)",
+    "de": "Kunden mit den meisten Offerten (%d)",
+    "it": "Clienti con più offerte (%d)"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Offered amount (%s)",
+    "msgid_plural": "",
+    "fr": "Montant des offres (%s)",
+    "de": "Offertbetrag (%s)",
+    "it": "Importo offerto (%s)"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Customers with the most orders (%d)",
+    "msgid_plural": "",
+    "fr": "Clients avec le plus de commandes (%d)",
+    "de": "Kunden mit den meisten Bestellungen (%d)",
+    "it": "Clienti con più ordini (%d)"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Ordered amount (%s)",
+    "msgid_plural": "",
+    "fr": "Montant commandé (%s)",
+    "de": "Bestellbetrag (%s)",
+    "it": "Importo ordinato (%s)"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Click to sort",
+    "msgid_plural": "",
+    "fr": "Cliquer pour trier",
+    "de": "Zum Sortieren klicken",
+    "it": "Fare clic per ordinare"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Total of the customers listed",
+    "msgid_plural": "",
+    "fr": "Total des clients affichés",
+    "de": "Total der aufgeführten Kunden",
+    "it": "Totale dei clienti elencati"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Average time from first offer to order, or to loss (orders received / offers lost in the year)",
+    "msgid_plural": "",
+    "fr": "Délai moyen de la première offre à la commande, ou à la perte (commandes reçues / offres perdues dans l'année)",
+    "de": "Durchschnittliche Zeit von der ersten Offerte bis zur Bestellung oder zum Verlust (im Jahr erhaltene Bestellungen / verlorene Offerten)",
+    "it": "Tempo medio dalla prima offerta all'ordine, o alla perdita (ordini ricevuti / offerte perse nell'anno)"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Days (lost offers)",
+    "msgid_plural": "",
+    "fr": "Jours (offres perdues)",
+    "de": "Tage (verlorene Offerten)",
+    "it": "Giorni (offerte perse)"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "%d lost offers",
+    "msgid_plural": "",
+    "fr": "%d offres perdues",
+    "de": "%d verlorene Offerten",
+    "it": "%d offerte perse"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Lost offers: deals marked as lost in the CRM (with no order). The delay runs from the first offer to the closing date of the deal (last document if there is none), attributed to the year of that date.",
+    "msgid_plural": "",
+    "fr": "Offres perdues : deals marqués perdus dans le CRM (sans commande). Le délai va de la première offre à la date de clôture du deal (dernier document à défaut) et compte pour l'année de cette date.",
+    "de": "Verlorene Offerten: im CRM als verloren markierte Deals (ohne Bestellung). Die Zeit läuft von der ersten Offerte bis zum Abschlussdatum des Deals (sonst letztes Dokument) und zählt zum Jahr dieses Datums.",
+    "it": "Offerte perse: deal contrassegnati come persi nel CRM (senza ordine). Il tempo va dalla prima offerta alla data di chiusura del deal (altrimenti ultimo documento) ed è attribuito all'anno di tale data."
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Offered amount: excl. VAT amount of the latest \"Offre\" document of each deal, in the month it was created (same documents as the conversion rate). A deal that gets a new offer version in another month counts again that month.",
+    "msgid_plural": "",
+    "fr": "Montant des offres : montant HT du dernier document « Offre » de chaque deal, au mois de sa création (mêmes documents que le taux de transformation). Un deal qui reçoit une nouvelle version d'offre un autre mois y compte à nouveau.",
+    "de": "Offertbetrag: Betrag exkl. MWST des letzten Dokuments «Offre» jedes Deals, im Monat der Erstellung (gleiche Dokumente wie bei der Umwandlungsquote). Ein Deal, der in einem anderen Monat eine neue Offertversion erhält, zählt dort erneut.",
+    "it": "Importo offerto: importo IVA esclusa dell'ultimo documento «Offre» di ogni deal, nel mese di creazione (stessi documenti del tasso di conversione). Un deal che riceve una nuova versione dell'offerta in un altro mese vi è contato di nuovo."
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Contacts",
+    "msgid_plural": "",
+    "fr": "Contacts",
+    "de": "Kontakte",
+    "it": "Contatti"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Items already invoiced to the customer whose supplier order has no validated supplier invoice yet.",
+    "msgid_plural": "",
+    "fr": "Articles déjà facturés au client dont la commande fournisseur n'a pas encore de facture fournisseur validée.",
+    "de": "Dem Kunden bereits verrechnete Artikel, deren Lieferantenbestellung noch keine freigegebene Lieferantenrechnung hat.",
+    "it": "Articoli già fatturati al cliente il cui ordine fornitore non ha ancora una fattura fornitore convalidata."
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Items whose supplier invoice is validated but that have not been invoiced to the customer yet.",
+    "msgid_plural": "",
+    "fr": "Articles dont la facture fournisseur est validée mais qui ne sont pas encore facturés au client.",
+    "de": "Artikel mit freigegebener Lieferantenrechnung, die dem Kunden noch nicht verrechnet wurden.",
+    "it": "Articoli la cui fattura fornitore è convalidata ma non ancora fatturati al cliente."
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Supplier order",
+    "msgid_plural": "",
+    "fr": "Commande fournisseur",
+    "de": "Lieferantenbestellung",
+    "it": "Ordine fornitore"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Nothing to report.",
+    "msgid_plural": "",
+    "fr": "Rien à signaler.",
+    "de": "Nichts zu melden.",
+    "it": "Nulla da segnalare."
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "%d more projects…",
+    "msgid_plural": "",
+    "fr": "%d autres projets…",
+    "de": "%d weitere Projekte…",
+    "it": "Altri %d progetti…"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Lines: %d",
+    "msgid_plural": "",
+    "fr": "Lignes : %d",
+    "de": "Positionen: %d",
+    "it": "Righe: %d"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "sales %s",
+    "msgid_plural": "",
+    "fr": "ventes %s",
+    "de": "Verkauf %s",
+    "it": "vendite %s"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "purchases %s",
+    "msgid_plural": "",
+    "fr": "achats %s",
+    "de": "Einkauf %s",
+    "it": "acquisti %s"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Monthly email settings (ISPAG Settings)",
+    "msgid_plural": "",
+    "fr": "Réglages de l'e-mail mensuel (ISPAG Settings)",
+    "de": "Einstellungen der monatlichen E-Mail (ISPAG Settings)",
+    "it": "Impostazioni dell'e-mail mensile (ISPAG Settings)"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "The email could not be sent.",
+    "msgid_plural": "",
+    "fr": "L'e-mail n'a pas pu être envoyé.",
+    "de": "Die E-Mail konnte nicht gesendet werden.",
+    "it": "Impossibile inviare l'e-mail."
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Work in progress — monthly email",
+    "msgid_plural": "",
+    "fr": "Travaux en cours — e-mail mensuel",
+    "de": "Laufende Arbeiten — monatliche E-Mail",
+    "it": "Lavori in corso — e-mail mensile"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Sent on the %1$d of each month with the lines dated before the current month. Next sending: %2$s.",
+    "msgid_plural": "",
+    "fr": "Envoyé le %1$d de chaque mois avec les lignes antérieures au mois en cours. Prochain envoi : %2$s.",
+    "de": "Am %1$d. jedes Monats mit den Positionen vor dem laufenden Monat. Nächster Versand: %2$s.",
+    "it": "Inviata il %1$d di ogni mese con le righe anteriori al mese in corso. Prossimo invio: %2$s."
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Work in progress – %s",
+    "msgid_plural": "",
+    "fr": "Travaux en cours – %s",
+    "de": "Laufende Arbeiten – %s",
+    "it": "Lavori in corso – %s"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Lines dated before the current month.",
+    "msgid_plural": "",
+    "fr": "Lignes antérieures au mois en cours.",
+    "de": "Positionen vor dem laufenden Monat.",
+    "it": "Righe anteriori al mese in corso."
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Statistics",
+    "msgid_plural": "",
+    "fr": "Statistiques",
+    "de": "Statistiken",
+    "it": "Statistiche"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Other reports",
+    "msgid_plural": "",
+    "fr": "Autres rapports",
+    "de": "Weitere Berichte",
+    "it": "Altri rapporti"
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "You do not have the necessary rights to view this report.",
+    "msgid_plural": "",
+    "fr": "Vous n'avez pas les droits nécessaires pour voir ce rapport.",
+    "de": "Sie haben nicht die erforderlichen Rechte, um diesen Bericht anzuzeigen.",
+    "it": "Non ha i diritti necessari per visualizzare questo rapporto."
+  },
+  {
+    "domain": "ispag-dashboard",
+    "msgctxt": "",
+    "msgid": "Restricted access",
+    "msgid_plural": "",
+    "fr": "Accès restreint",
+    "de": "Eingeschränkter Zugriff",
+    "it": "Accesso limitato"
   }
 ]
