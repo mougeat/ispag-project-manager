@@ -959,9 +959,12 @@ class ISPAG_Detail_Page
         $prix_brut = number_format((float) $article->prix_total_calculé, 2, '.', ' ');
         $rabais = number_format((float) $article->discount, 2, '.', ' ');
         $prix_net = number_format((float) $article->prix_net_calculé, 2, '.', ' ');
-        $user_can_manage_order = current_user_can('manage_order');
+        // Un client ne modifie que les articles qu'il a créés (voir ISPAG_Capabilities::can_edit_article)
+        $own_articles_only = ISPAG_Capabilities::edits_own_articles_only();
+        $user_can_edit_article = ISPAG_Capabilities::can_edit_article($id);
+        $user_can_manage_order = current_user_can('manage_order') && $user_can_edit_article;
         $user_is_owner = $project->is_project_owner ?? ISPAG_Projet_Repository::is_user_project_owner($deal_id);
-        $user_can_generate_tank = current_user_can('generate_tank');
+        $user_can_generate_tank = current_user_can('generate_tank') && $user_can_edit_article;
 
         $class_secondary = $is_secondary ? ' ispag-article-secondary' : '';
         $class_archived = $is_archived ? ' ispag-archived' : '';

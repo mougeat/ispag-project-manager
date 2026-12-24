@@ -505,14 +505,14 @@ class ISPAG_Ajax_Handler
     }
 
     /**
-     * Ajout d'un article à un projet : un gestionnaire (manage_order) peut toujours en ajouter ; un client ou un ingénieur
-     * (generate_tank) seulement tant que le projet est encore une offre (isQotation = 1). Une fois en commande
-     * (isQotation vide), le contenu est figé pour eux.
+     * Ajout d'un article à un projet : il faut le droit create_articles (ISPAG Settings → Rights). Un gestionnaire (manage_order)
+     * peut alors toujours en ajouter ; les autres (client, ingénieur…) seulement tant que le projet est encore une offre
+     * (isQotation = 1). Une fois en commande (isQotation vide), le contenu est figé pour eux.
      */
     public static function can_add_article($deal_id)
     {
+        if (!current_user_can('create_articles')) return false;
         if (current_user_can('manage_order')) return true;
-        if (!current_user_can('generate_tank')) return false;
         global $wpdb;
         $is_qotation = $wpdb->get_var($wpdb->prepare(
             "SELECT isQotation FROM {$wpdb->prefix}achats_liste_commande WHERE hubspot_deal_id = %d LIMIT 1",
@@ -521,9 +521,23 @@ class ISPAG_Ajax_Handler
         return (int) $is_qotation === 1;
     }
 
+    /** Pourquoi l'ajout est refusé : droit manquant, ou projet déjà en commande. */
+    private static function add_refused_message()
+    {
+        return current_user_can('create_articles')
+            ? 'The project is now an order: articles can no longer be added.'
+            : __('You do not have the necessary rights for this action.', 'creation-reservoir');
+    }
+
+    /** Fenêtre « Nouvel article » : commune aux projets (create_articles) et aux achats (manage_order). */
+    private static function can_open_new_article_window()
+    {
+        return current_user_can('create_articles') || current_user_can('manage_order');
+    }
+
     public static function load_article_create_modal() 
     {
-        if (!current_user_can('manage_order') && !current_user_can('generate_tank'))
+        if (!self::can_open_new_article_window())
         {
             wp_send_json_error(['message' => 'Access denied.'], 403);
         }
@@ -539,9 +553,9 @@ class ISPAG_Ajax_Handler
             wp_send_json_error(['message' => 'This article type is not available.'], 403);
         }
 
-        if ($source === 'project' && $deal_id && !self::can_add_article($deal_id))
+        if ($source !== 'purchase' && $deal_id && !self::can_add_article($deal_id))
         {
-            wp_send_json_error(['message' => 'The project is now an order: articles can no longer be added.'], 403);
+            wp_send_json_error(['message' => self::add_refused_message()], 403);
         }
 
         self::$logger->log_user_action('ajax_handler', 'load_article_create_modal_start', ['type_id' => $type_id, 'deal_id' => $deal_id, 'achat_id' => $achat_id, 'source' => $source], $user_id);
@@ -644,7 +658,7 @@ class ISPAG_Ajax_Handler
      */
     public static function standard_picker()
     {
-        if (!current_user_can('manage_order') && !current_user_can('generate_tank'))
+        if (!self::can_open_new_article_window())
         {
             wp_send_json_error(['message' => 'Access denied.'], 403);
         }
@@ -743,6 +757,12 @@ class ISPAG_Ajax_Handler
 
         $repo = new ISPAG_Article_Repository();
         $article = $repo->get_standard_article_by_title($title_id, $type);
+        // Prix de vente et fournisseurs : seulement pour qui les voit déjà (gestion de projets, prix ou achats), pas pour un client qui ajoute un article
+        if (is_object($article) && !current_user_can('manage_order') && !current_user_can('display_sales_prices') && !current_user_can('edit_supplier_order'))
+        {
+            $article->sales_price = null;
+            $article->suppliers = [];
+        }
         self::$logger->log_db_change('ajax_handler', 'articles', 'FETCH_STANDARD_ARTICLE', ['title_id' => $title_id, 'type' => $type, 'article' => $article], $user_id);
 
         wp_send_json_success([
@@ -856,7 +876,7 @@ class ISPAG_Ajax_Handler
         ];
         // Hors équipe qui voit les prix (ingénieur, revendeur…) : la fenêtre n'a pas de champs de prix. Une modification ne doit donc
         // pas remettre le prix, le rabais et le « prix manuel » à zéro (le prix revendeur inscrit serait effacé à l'enregistrement).
-        if ($article_id && !current_user_can('display_sales_prices'))
+        if ($article_id && (!current_user_can('display_sales_prices') || ISPAG_Capabilities::edits_own_articles_only()))
         {
             unset($data['sales_price'], $data['discount'], $data['is_manual_price']);
         }
@@ -932,6 +952,7 @@ class ISPAG_Ajax_Handler
 
             $data['Type'] = $type;
             $data['hubspot_deal_id'] = $deal_id;
+            if (ISPAG_Article_Repository::has_author_column()) $data['created_by'] = $user_id;   // auteur : un client ne modifie que ses articles
 
             self::$logger->log_user_action('ajax_handler', 'article_data_with_type_and_deal', ['type' => $type, 'deal_id' => $deal_id], $user_id);
 
@@ -981,8 +1002,17 @@ class ISPAG_Ajax_Handler
 
         if (!$id && !empty($_POST['deal_id']) && !self::can_add_article(intval($_POST['deal_id'])))
         {
-            self::$logger->log('ajax_handler', 'ERROR: article creation refused (project is an order) deal ' . intval($_POST['deal_id']), $user_id);
-            wp_send_json_error(['message' => 'The project is now an order: articles can no longer be added.'], 403);
+            self::$logger->log('ajax_handler', 'ERROR: article creation refused (no right, or project is an order) deal ' . intval($_POST['deal_id']), $user_id);
+            wp_send_json_error(['message' => self::add_refused_message()], 403);
+        }
+
+        // Compte limité à ses articles (client) : prix, rabais, fournisseur et suivi ne sont pas dans sa fenêtre ; envoyés quand même, ils sont ignorés
+        if (ISPAG_Capabilities::edits_own_articles_only())
+        {
+            foreach (['sales_price', 'discount', 'is_manual_price', 'supplier', 'supplier_id', 'DemandeAchatOk', 'DrawingApproved', 'Livre', 'invoiced', 'has_variant_field', 'has_full_cost_field'] as $field)
+            {
+                unset($_POST[$field]);
+            }
         }
 
         if (!empty($_POST['deal_id']) && intval($_POST['deal_id']) > 0)
@@ -1103,7 +1133,7 @@ class ISPAG_Ajax_Handler
 
     public static function open_new_article_modal()
     {
-        if (!current_user_can('manage_order') && !current_user_can('generate_tank'))
+        if (!self::can_open_new_article_window())
         {
             wp_send_json_error(['message' => 'Access denied.'], 403);
         }
@@ -1571,7 +1601,7 @@ class ISPAG_Ajax_Handler
             wp_send_json_error("Article introuvable");
         }
 
-        if (!current_user_can('manage_order') && !current_user_can('generate_tank') && !ISPAG_Projet_Repository::is_user_project_owner($row['hubspot_deal_id'] ?? 0))
+        if (!self::can_add_article($row['hubspot_deal_id'] ?? 0))
         {
             self::$logger->log('ajax_handler', 'ERROR: User not authorized to duplicate article ' . $id, $user_id);
             wp_send_json_error('Not authorized');
@@ -1582,6 +1612,8 @@ class ISPAG_Ajax_Handler
         $row['DemandeAchatOk'] = null;
         // Nouvel article : date de création du jour (prix de liste du jour, règle de prix par fournisseur en vigueur — décision de Cyril du 19.12.2026)
         if (array_key_exists('created_at', $row)) $row['created_at'] = current_time('mysql');
+
+        if (array_key_exists('created_by', $row)) $row['created_by'] = $user_id;
 
         $inserted = $wpdb->insert($table, $row);
         self::$logger->log_db_change('ajax_handler', $table, 'INSERT_DUPLICATE', ['data' => $row, 'result' => $inserted], $user_id);

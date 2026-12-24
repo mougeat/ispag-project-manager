@@ -54,6 +54,14 @@ class ISPAG_Access_Guard {
         if ($action !== '' && isset($map[$action]) && !current_user_can($map[$action])) {
             wp_send_json_error(['message' => __('You do not have the necessary rights for this action.', 'creation-reservoir')], 403);
         }
+        // Client (ou compte sans droit de gestion) : il ne modifie que les articles qu'il a créés
+        if (ISPAG_Capabilities::edits_own_articles_only()) {
+            foreach (self::edited_article_ids($action) as $id) {
+                if (!ISPAG_Capabilities::can_edit_article($id)) {
+                    wp_send_json_error(['message' => __('You can only edit the articles you created.', 'creation-reservoir')], 403);
+                }
+            }
+        }
         // Compte limité à ses projets : seulement les actions sur ceux-ci (le projet est identifié par deal_id / hubspot_deal_id)
         if (ISPAG_Capabilities::is_own_projects_only()) {
             foreach (['deal_id', 'hubspot_deal_id'] as $key) {
@@ -65,6 +73,47 @@ class ISPAG_Access_Guard {
                 wp_send_json_error(['message' => __('You do not have the necessary rights for this action.', 'creation-reservoir')], 403);
             }
         }
+    }
+
+    /**
+     * Articles de projet qu'une action AJAX modifie (vide pour une création, une lecture ou une ligne d'achat).
+     * Un piquage ou un réservoir est ramené à son article. @return int[]
+     */
+    private static function edited_article_ids($action) {
+        $int = function ($key) { return isset($_REQUEST[$key]) && is_scalar($_REQUEST[$key]) ? (int) $_REQUEST[$key] : 0; };
+        global $wpdb;
+        switch ($action) {
+            case 'ispag_load_article_edit_modal':
+            case 'ispag_delete_article':
+                return ($_REQUEST['source'] ?? 'project') === 'purchase' ? [] : array_filter([$int('article_id')]);
+            case 'ispag_save_article':
+                return empty($_REQUEST['deal_id']) ? [] : array_filter([$int('article_id')]);
+            case 'ispag_toggle_article_archive':
+            case 'ispag_toggle_article_variant':
+            case 'ispag_move_article_group':
+            case 'ispag_save_tank_data':
+            case 'ispag_save_exchanger_data':
+            case 'ispag_save_fittings':
+            case 'ispag_recalc_heights':
+            case 'ispag_apply_standard_fittings':
+            case 'ispag_sim_save_positions':
+                return array_filter([$int('article_id')]);
+            case 'ispag_bulk_update_articles':
+            case 'ispag_bulk_delete_articles':
+                $raw = $_REQUEST['articles'] ?? '';
+                return array_filter(array_map('intval', is_array($raw) ? $raw : explode(',', (string) $raw)));
+            case 'ispag_delete_fitting':
+            case 'ispag_toggle_fitting_auto':
+                if (!$int('fitting_id')) return [];
+                return [(int) $wpdb->get_var($wpdb->prepare(
+                    "SELECT d.customerTankId FROM {$wpdb->prefix}achats_tank_connection c INNER JOIN {$wpdb->prefix}achats_tank_dimensions d ON c.TankId = d.Id WHERE c.Id = %d",
+                    $int('fitting_id')
+                ))];
+            case 'ispag_save_heat_exchangers':
+                if (!$int('tank_id')) return [];
+                return [(int) $wpdb->get_var($wpdb->prepare("SELECT customerTankId FROM {$wpdb->prefix}achats_tank_dimensions WHERE Id = %d", $int('tank_id')))];
+        }
+        return [];
     }
 
     /** Fiche, modification ou ligne d'un article (identifié par article_id seul) qui appartient au projet de quelqu'un d'autre. */

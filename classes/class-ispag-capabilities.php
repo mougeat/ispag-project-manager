@@ -14,15 +14,16 @@ defined('ABSPATH') || exit;
  */
 class ISPAG_Capabilities {
 
-    const REGISTRY_VERSION = 13;
+    const REGISTRY_VERSION = 14;
     const OPT_MEMBER_SYNC  = 'ispag_member_rights_synced';
     const OPT_VERSION      = 'ispag_caps_registry_version';
     const PAGE             = 'ispag-rights';
 
-    /** droit => [libellé, plugin, description, ajouté à la version, rôles qui le reçoivent à l'ajout (facultatif), droit dont les rôles héritent à l'ajout (facultatif)] */
+    /** droit => [libellé, plugin, description, ajouté à la version, rôles qui le reçoivent à l'ajout (facultatif), droit(s) dont les rôles héritent à l'ajout (facultatif)] */
     public static function registry() {
         return [
             'manage_order'                              => ['Manage projects and orders', 'Project Manager', 'Create and edit projects, articles and prices; access to project actions.', 1],
+            'create_articles'                           => ['Create articles', 'Project Manager', 'Add articles to a project or an offer. Without “Manage projects and orders”, only while it is still an offer. A customer, or anyone without the right to manage projects, purchases or tanks, then edits only the articles they created. Tanks also need “Design tanks” (fittings, coils). Roles and accounts that could already add articles receive it when it is added.', 14, [], ['manage_order', 'generate_tank']],
             'display_sales_prices'                      => ['See sales prices', 'Project Manager', 'Display sales prices, totals and margins.', 1],
             'view_projects'                             => ['See projects and offers', 'Project Manager', 'Open the project and offer lists and the project page, limited to the user\'s own projects without the right below. Accounts that had “See own purchase orders” receive it when it is added.', 13, [], 'read_orders'],
             'real_all_orders'                           => ['See all projects', 'Project Manager', 'Project and offer lists show every project, not only the user\'s own.', 1],
@@ -133,6 +134,34 @@ class ISPAG_Capabilities {
         return user_can($u, 'manage_options') || (bool) array_intersect(self::INTERNAL_ROLES, (array) $u->roles);
     }
 
+    /**
+     * Compte qui ne modifie que les articles qu'il a créés : le client (seul rôle « client »), quels que soient ses autres droits,
+     * et tout compte qui ne gère ni les projets, ni les achats, ni les réservoirs. Un administrateur n'est jamais limité.
+     */
+    public static function edits_own_articles_only($user_id = 0) {
+        $user_id = (int) ($user_id ?: get_current_user_id());
+        $u = $user_id ? get_userdata($user_id) : null;
+        if (!$u) return true;
+        if (user_can($u, 'manage_options')) return false;
+        $roles = (array) $u->roles;
+        if ($roles && !array_diff($roles, ['client'])) return true;
+        return !user_can($u, 'manage_order') && !user_can($u, 'edit_supplier_order') && !user_can($u, 'generate_tank');
+    }
+
+    /**
+     * Ce compte peut-il modifier cet article de projet ? Pour un compte limité à ses articles : le droit create_articles, être l'auteur
+     * (created_by) et aucune demande d'achat faite. Les articles d'avant le 24.12.2026 n'ont pas d'auteur connu. Pour les autres comptes,
+     * les règles propres à chaque action s'appliquent.
+     */
+    public static function can_edit_article($article_id, $user_id = 0) {
+        $user_id = (int) ($user_id ?: get_current_user_id());
+        if (!self::edits_own_articles_only($user_id)) return true;
+        if (!$user_id || !user_can($user_id, 'create_articles')) return false;
+        global $wpdb;
+        $row = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$wpdb->prefix}achats_details_commande WHERE Id = %d", (int) $article_id));
+        return $row && (int) ($row->created_by ?? 0) === $user_id && empty($row->DemandeAchatOk);
+    }
+
     /** Un des rôles de l'utilisateur accorde-t-il ce droit ? */
     private static function role_grants($user, $cap) {
         foreach ((array) $user->roles as $slug) {
@@ -217,13 +246,13 @@ class ISPAG_Capabilities {
                     }
                 }
                 // Droit qui en remplace un autre pour une partie de ses usages : les rôles qui avaient celui-là gardent leurs possibilités
-                if (!empty($def[5])) {
+                foreach ((array) ($def[5] ?? []) as $from) {
                     foreach (wp_roles()->role_objects as $role) {
-                        if ($role->has_cap($def[5]) && !$role->has_cap($cap)) {
+                        if ($role->has_cap($from) && !$role->has_cap($cap)) {
                             $role->add_cap($cap);
                         }
                     }
-                    self::inherit_individual_right($def[5], $cap);
+                    self::inherit_individual_right($from, $cap);
                 }
             }
             // Le compte connecté a été chargé avant ces ajouts : on relit ses droits pour qu'il ne soit pas refusé sur cette requête
