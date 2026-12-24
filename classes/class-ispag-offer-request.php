@@ -143,7 +143,7 @@ class ISPAG_Offer_Request {
     }
 
     /** Owners ISPAG actifs du contact (le demandeur) ; sinon la personne ISPAG qui suit l'offre ; sinon administrateur. */
-    private static function recipient_ids($requester_id, $purchase) {
+    public static function recipient_ids($requester_id, $purchase) {
         global $wpdb;
         // Seulement des comptes qui existent, et jamais le demandeur lui-même
         $valid = function ($ids) use ($requester_id) {

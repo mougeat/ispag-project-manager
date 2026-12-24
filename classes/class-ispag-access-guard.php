@@ -58,7 +58,7 @@ class ISPAG_Access_Guard {
         if (ISPAG_Capabilities::edits_own_articles_only()) {
             foreach (self::edited_article_ids($action) as $id) {
                 if (!ISPAG_Capabilities::can_edit_article($id)) {
-                    wp_send_json_error(['message' => __('You can only edit the articles you created.', 'creation-reservoir')], 403);
+                    wp_send_json_error(['message' => ISPAG_Edit_Unlock::refusal_message($id, get_current_user_id())], 403);
                 }
             }
         }

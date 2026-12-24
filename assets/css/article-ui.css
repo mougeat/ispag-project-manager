@@ -186,3 +186,6 @@
     padding: 10px 12px; background: #111827; color: #f9fafb; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.25);
     font-size: 13px; font-weight: 400; line-height: 1.45; text-align: left; white-space: pre-line;
 }
+
+/* Article bloqué après la demande d'achat : raison et demande de réouverture (ISPAG_Edit_Unlock) */
+.ispag-lock-note { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; padding: 6px 10px; border-radius: 6px; background: #fef3c7; color: #92400e; font-size: 13px; line-height: 1.4; }

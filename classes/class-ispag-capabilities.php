@@ -172,16 +172,13 @@ class ISPAG_Capabilities {
 
     /**
      * Ce compte peut-il modifier cet article de projet ? Pour un compte limité à ses articles : le droit create_articles, être l'auteur
-     * (created_by) et aucune demande d'achat faite. Les articles d'avant le 24.12.2026 n'ont pas d'auteur connu. Pour les autres comptes,
-     * les règles propres à chaque action s'appliquent.
+     * (created_by), que ce soit une offre, et aucune demande d'achat faite, sauf réouverture accordée par ISPAG (voir ISPAG_Edit_Unlock).
+     * Les articles d'avant le 24.12.2026 n'ont pas d'auteur connu. Pour les autres comptes, les règles propres à chaque action s'appliquent.
      */
     public static function can_edit_article($article_id, $user_id = 0) {
         $user_id = (int) ($user_id ?: get_current_user_id());
         if (!self::edits_own_articles_only($user_id)) return true;
-        if (!$user_id || !user_can($user_id, 'create_articles')) return false;
-        global $wpdb;
-        $row = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$wpdb->prefix}achats_details_commande WHERE Id = %d", (int) $article_id));
-        return $row && (int) ($row->created_by ?? 0) === $user_id && empty($row->DemandeAchatOk);
+        return $user_id && ISPAG_Edit_Unlock::lock_reason($article_id, $user_id) === '';
     }
 
     /** Un des rôles de l'utilisateur accorde-t-il ce droit ? */
