@@ -325,6 +325,10 @@ if(class_exists('ISPAG_Projet_Repository')){
                         <button class="ispag-tab-btn" data-tab="details">
                             <?php esc_html_e('Details', 'ispag-crm'); ?>
                         </button>
+                    <?php elseif (ISPAG_Project_Details_Renderer::can_edit_delivery($deal_id)): // client sur son projet : adresse de livraison seulement ?>
+                        <button class="ispag-tab-btn" data-tab="details">
+                            <?php esc_html_e('Delivery', 'creation-reservoir'); ?>
+                        </button>
                     <?php endif; ?>
                     
                     <button class="ispag-tab-btn" data-tab="fallowup">

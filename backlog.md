@@ -105,5 +105,6 @@ Rien n'est construit. Points connus :
 ## Droits des comptes hors ISPAG : suites possibles
 
 **Idées (24 décembre 2026)**, après le blocage de « Dossier suivi par » et de la suppression de documents pour les comptes externes. Rien n'est construit.
-- Contrôler les droits côté serveur au renommage d'un groupe d'articles (`update_group_name`) et à la modification de l'adresse de livraison (`ispag_inline_edit_field`, source `delivery`) : aujourd'hui, aucun droit n'y est vérifié. À décider : un client peut-il corriger lui-même son adresse de livraison ?
+- Fait le 24.12.2026 : nom de groupe réservé à ISPAG ; adresse de livraison modifiable par un client sur ses projets.
+- Fenêtre d'article d'une offre : un client y choisit encore le groupe de son article (texte libre). À fermer si les noms de groupe doivent rester entièrement à ISPAG.
 - Liste « Dossier suivi par » : deux lignes vides (« Select... » et « Sélectionner... »), une seule suffit.

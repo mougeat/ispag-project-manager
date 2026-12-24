@@ -107,6 +107,11 @@ class ISPAG_Ajax_Handler
         // Vérification du nonce pour la sécurité
         check_ajax_referer('ispag_ajax_nonce', 'security');
 
+        // Un client, un ingénieur… ne renomme pas un groupe d'articles
+        if (!ISPAG_Capabilities::is_ispag_user()) {
+            wp_send_json_error(array('message' => __('Not authorized', 'creation-reservoir')), 403);
+        }
+
         global $wpdb;
         $table_name = $wpdb->prefix . 'achats_details_commande'; // Ou 'wor9711_achats_details_commande' directement
 
@@ -160,6 +165,12 @@ class ISPAG_Ajax_Handler
         if ($source === 'project' && !current_user_can('manage_order') && !ISPAG_Projet_Repository::is_user_project_owner($deal_id))
         {
             self::$logger->log('ajax_handler', 'ERROR: User not authorized for project source', $user_id);
+            wp_send_json_error('Not authorized');
+        }
+
+        if ($source === 'delivery' && !ISPAG_Project_Details_Renderer::can_edit_delivery($deal_id))
+        {
+            self::$logger->log('ajax_handler', 'ERROR: User not authorized for delivery source', $user_id);
             wp_send_json_error('Not authorized');
         }
 

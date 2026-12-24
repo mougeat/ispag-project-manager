@@ -153,11 +153,15 @@ class ISPAG_Projet_Repository {
             // Vérification de sécurité (adaptez le nom du nonce selon ce que vous passez en JS)
             check_ajax_referer('ispag_crm_nonce', '_ajax_nonce');
 
+            $hubspot_deal_id = isset($_POST['hubspot_deal_id']) ? intval($_POST['hubspot_deal_id']) : 0;
+
             if (!current_user_can('manage_order')) {
+                // Client sur son propre projet : l'adresse de livraison seulement
+                if ($hubspot_deal_id && ISPAG_Project_Details_Renderer::can_edit_delivery($hubspot_deal_id)) {
+                    wp_send_json_success(array('html' => ISPAG_Project_Details_Renderer::display_delivery_only($hubspot_deal_id)));
+                }
                 wp_send_json_error(array('message' => __('User not allowed.', 'creation-reservoir')));
             }
-
-            $hubspot_deal_id = isset($_POST['hubspot_deal_id']) ? intval($_POST['hubspot_deal_id']) : 0;
 
             if (empty($hubspot_deal_id)) {
                 wp_send_json_error(array('message' => 'No deal ID provided.'));

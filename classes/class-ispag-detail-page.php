@@ -765,6 +765,9 @@ class ISPAG_Detail_Page
         $user_id = get_current_user_id();
         self::$logger->log_user_action('detail_page', 'render_articles_list_start', [], $user_id);
 
+        // Nom de groupe modifiable par les collaborateurs ISPAG seulement
+        $can_rename_group = ISPAG_Capabilities::is_ispag_user();
+
         ob_start();
         echo '<div class="ispag-articles-list' . ($is_archive ? ' ispag-list-archived' : '') . '">';
 
@@ -791,12 +794,10 @@ class ISPAG_Detail_Page
             echo '<button type="button" class="ispag-group-toggle" aria-expanded="true" title="' . esc_attr__('Collapse / expand', 'creation-reservoir') . '"><i class="fas fa-chevron-down"></i></button>';
             echo '<h3
                     id="' . esc_attr($id) . '"
-                    class="ispag-editable-title"
-                    contenteditable="true"
-                    spellcheck="false"
+                    ' . ($can_rename_group ? 'class="ispag-editable-title" contenteditable="true" spellcheck="false"' : '') . '
                     data-value="' . $escaped_group . '"
                     data-deal-id="'. $project->deal_id . '"
-                    style="margin:0; border-bottom: 1px dashed transparent; cursor: pointer;"
+                    style="margin:0;' . ($can_rename_group ? ' border-bottom: 1px dashed transparent; cursor: pointer;' : '') . '"
                     >' . $escaped_group . '</h3>';
             echo '<span class="ispag-group-count">' . count($articles_principaux) . '</span>';
             if ($group_variants > 0) {
