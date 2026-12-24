@@ -9,16 +9,8 @@ document.addEventListener('DOMContentLoaded', function () {
     const loader = document.getElementById('scroll-loader');
     const listContainer = document.getElementById('projets-list');
     const searchInput = document.getElementById('ispag-projects-search');
-    const creatorSelect = document.getElementById('ispag-projects-creator-filter');
-    const activeSwitch = document.getElementById('ispag-status-active');
-    const closedSwitch = document.getElementById('ispag-status-closed');
-    // Tant que les interrupteurs ne sont pas touchés : « auto » (actifs ; tous pendant une recherche). Ensuite : le choix explicite.
-    let statusTouched = !!(document.getElementById('projets-meta') && ['active', 'closed', 'all'].indexOf(document.getElementById('projets-meta').dataset.status) !== -1);
-    function statusValue() {
-        if (!activeSwitch || !closedSwitch || !statusTouched) return 'auto';
-        if (activeSwitch.checked && closedSwitch.checked) return 'all';
-        return closedSwitch.checked ? 'closed' : 'active';
-    }
+    // Filtres, onglets et tri rechargent la page (barre commune d'ISPAG CRM, comme la liste des contacts) : le serveur les donne dans #projets-meta.
+    // Seule la recherche filtre pendant la frappe.
 
     if (!loader || !listContainer) return;
 
@@ -47,8 +39,8 @@ document.addEventListener('DOMContentLoaded', function () {
         currentRequest = new AbortController();
 
         const search = searchInput ? searchInput.value : '';
-        const creator = creatorSelect ? creatorSelect.value : 'all';
         const meta = document.getElementById('projets-meta');
+        const creator = (meta && meta.dataset.creator) || 'all';
         const contact_id = meta ? meta.dataset.contactid : '0';
         const qotation = meta ? meta.dataset.qotation : '0';
         const only_activ = meta ? meta.dataset.onlyactiv : '0';
@@ -61,11 +53,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 url.searchParams.set('search', search);
             } else {
                 url.searchParams.delete('search'); // Nettoie l'URL si le champ est vidé
-            }
-            if (statusTouched) {
-                url.searchParams.set('status', statusValue());
-            } else {
-                url.searchParams.delete('status');
             }
             // Modifie la barre d'adresse sans recharger
             window.history.replaceState({}, '', url);
@@ -88,7 +75,9 @@ document.addEventListener('DOMContentLoaded', function () {
         formData.append('select_state', select_state);
         formData.append('ingenieur_id', ingenieurId);
         formData.append('filter_creator', creator);
-        formData.append('status', statusValue());
+        formData.append('status', (meta && meta.dataset.status) || 'auto');
+        formData.append('sort', (meta && meta.dataset.sort) || '');
+        formData.append('dir', (meta && meta.dataset.dir) || 'desc');
         formData.append('nonce', ispagVars.nonce);
 
         fetch(ajaxurl, {
@@ -123,7 +112,6 @@ document.addEventListener('DOMContentLoaded', function () {
             if (myId === requestId) loading = false;
         });
     }
-    window.loadProjects = loadProjects;   // le bouton « Filtrer / Rechercher » l'appelle depuis le HTML (onclick)
 
     // Écouteurs d'événements pour les filtres
     if (searchInput) {
@@ -142,24 +130,6 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
     }
-
-    if (creatorSelect) {
-        creatorSelect.addEventListener('change', function() {
-            loadProjects(true);
-        });
-    }
-
-    // Interrupteurs Actifs / Clos : au moins un reste allumé (éteindre le dernier allume l'autre) ; la liste se recharge sans recharger la page
-    [activeSwitch, closedSwitch].forEach(function (sw) {
-        if (!sw) return;
-        sw.addEventListener('change', function () {
-            statusTouched = true;
-            if (!activeSwitch.checked && !closedSwitch.checked) {
-                (sw === activeSwitch ? closedSwitch : activeSwitch).checked = true;
-            }
-            loadProjects(true);
-        });
-    });
 
     // Infinite scroll
     function handleScroll() {

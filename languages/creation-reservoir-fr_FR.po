@@ -2296,12 +2296,12 @@ msgid "Type a project name, number or customer: the list filters as you type."
 msgstr "Saisissez un nom de projet, un numéro ou un client : la liste se filtre pendant la saisie."
 
 #: classes/class-ispag-guided-tour.php:103
-msgid "Filter by creator"
-msgstr "Filtrer par créateur"
+msgid "Filter and sort"
+msgstr "Filtrer et trier"
 
 #: classes/class-ispag-guided-tour.php:104
-msgid "Show only the projects created by one person."
-msgstr "N'affiche que les projets créés par une personne."
+msgid "“Filter” narrows the list, “Sort by” changes the order. A click on a column title sorts too."
+msgstr "« Filtrer » réduit la liste, « Trier par » change l’ordre. Un clic sur un titre de colonne trie aussi."
 
 #: classes/class-ispag-guided-tour.php:105
 msgid "Your projects"
@@ -2410,14 +2410,6 @@ msgstr "La liste des achats"
 #: classes/class-ispag-guided-tour.php:154
 msgid "Find a purchase order by its reference, project or supplier."
 msgstr "Retrouvez une commande d'achat par sa référence, son projet ou son fournisseur."
-
-#: classes/class-ispag-guided-tour.php:155
-msgid "Filters"
-msgstr "Filtres"
-
-#: classes/class-ispag-guided-tour.php:156
-msgid "Narrow the list by status, supplier or the person in charge. The Reset button clears all filters."
-msgstr "Affinez la liste par statut, fournisseur ou responsable. Le bouton Réinitialiser efface tous les filtres."
 
 #: classes/class-ispag-guided-tour.php:157
 msgid "Purchase orders"
@@ -2698,6 +2690,10 @@ msgstr "Le tableau des affaires"
 #: classes/class-ispag-guided-tour.php:272
 msgid "Find a deal by its name or company."
 msgstr "Retrouvez une affaire par son nom ou son entreprise."
+
+#: classes/class-ispag-guided-tour.php:273
+msgid "Filters"
+msgstr "Filtres"
 
 #: classes/class-ispag-guided-tour.php:274
 msgid "Filter by closing date, creation date or owner. Clear Filters shows everything again."
@@ -4884,81 +4880,73 @@ msgstr "Remise"
 msgid "Sales Coef."
 msgstr "Coef. de vente"
 
-#: classes/class-ispag-project-manager.php:163
-msgid "Search by project name, number, company or contact..."
-msgstr "Rechercher par nom de projet, numéro, entreprise ou contact..."
-
-#: classes/class-ispag-project-manager.php:181
-msgid "Project status"
-msgstr "État des projets"
-
-#: classes/class-ispag-project-manager.php:182
+#: classes/class-ispag-project-manager.php:173
 msgctxt "projects list filter"
 msgid "Active"
 msgstr "Actifs"
 
-#: classes/class-ispag-project-manager.php:183
+#: classes/class-ispag-project-manager.php:174
 msgctxt "projects list filter"
 msgid "Closed"
 msgstr "Clos"
 
-#: classes/class-ispag-project-manager.php:191
+#: classes/class-ispag-project-manager.php:175
+msgid "All"
+msgstr "Tous"
+
+#: classes/class-ispag-project-manager.php:183
 msgid "Handled by: everyone"
 msgstr "Dossier suivi par : tous"
 
-#: classes/class-ispag-project-manager.php:201
-msgid "Filter / Search"
-msgstr "Filtrer / Rechercher"
-
-#: classes/class-ispag-project-manager.php:209
-msgid "Reset filters"
-msgstr "Réinitialiser les filtres"
-
-#: classes/class-ispag-project-manager.php:230
-msgid "Total price"
-msgstr "Prix total"
-
-#: classes/class-ispag-project-manager.php:233
-msgid "Accessories"
-msgstr "Accessoires"
-
-#: classes/class-ispag-project-manager.php:233
-msgid "Insulation"
-msgstr "Isolation"
-
-#: classes/class-ispag-project-manager.php:233
-msgid "Tank"
-msgstr "Réservoir"
-
-#: classes/class-ispag-project-manager.php:233
-msgid "Welding"
-msgstr "Soudure"
-
-#: classes/class-ispag-project-manager.php:236
-msgid "Company"
-msgstr "Entreprise"
-
-#: classes/class-ispag-project-manager.php:488
+#: classes/class-ispag-project-manager.php:185
 msgid "Handled by"
 msgstr "Dossier suivi par"
 
-#: classes/class-ispag-project-manager.php:543
+#: classes/class-ispag-project-manager.php:192
+msgid "Search by project name, number, company or contact..."
+msgstr "Rechercher par nom de projet, numéro, entreprise ou contact..."
+
+#: classes/class-ispag-project-manager.php:198
+msgid "Company"
+msgstr "Entreprise"
+
+#: classes/class-ispag-project-manager.php:227
+msgid "Total price"
+msgstr "Prix total"
+
+#: classes/class-ispag-project-manager.php:230
+msgid "Accessories"
+msgstr "Accessoires"
+
+#: classes/class-ispag-project-manager.php:230
+msgid "Insulation"
+msgstr "Isolation"
+
+#: classes/class-ispag-project-manager.php:230
+msgid "Tank"
+msgstr "Réservoir"
+
+#: classes/class-ispag-project-manager.php:230
+msgid "Welding"
+msgstr "Soudure"
+
+#: classes/class-ispag-project-manager.php:541
 msgid "N/A"
 msgstr "N/D"
 
-#: classes/class-ispag-project-manager.php:546
+#: classes/class-ispag-project-manager.php:544
 msgid "Not defined"
 msgstr "Non défini"
 
-#: classes/class-ispag-project-manager.php:555
+#: classes/class-ispag-project-manager.php:553
 msgid "Done"
 msgstr "Terminé"
 
-#: classes/class-ispag-project-manager.php:558
+#: classes/class-ispag-project-manager.php:556
 msgid "Delayed"
 msgstr "En retard"
 
-#: classes/class-ispag-project-manager.php:561
+#: classes/class-ispag-project-manager.php:559
 msgid "Planned"
 msgstr "Planifié"
 
@@ -6811,10 +6799,6 @@ msgstr "Familles d'articles"
 #: classes/templates/standard-articles-list.php:127
 msgid "All Types"
 msgstr "Tous les types"
-
-#: classes/templates/standard-articles-list.php:140
-msgid "All"
-msgstr "Tous"
 
 #: classes/templates/standard-articles-list.php:155
 msgid "Sub-family"

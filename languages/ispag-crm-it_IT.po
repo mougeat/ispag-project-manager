@@ -93,11 +93,27 @@ msgstr "⚠️ Disegno da approvare"
 msgid "ATTENTION, drawings are still waiting for the customer approval on project %1$s (deadline %2$s, %3$d day(s) ago)."
 msgstr "ATTENZIONE, dei disegni attendono ancora l'approvazione del cliente sul progetto %1$s (scadenza %2$s, %3$d giorno/i fa)."
 
-#: classes/class-ispag-project-manager.php:335
+#: classes/class-ispag-project-manager.php:188
+msgid "A → Z"
+msgstr "A → Z"
+
+#: classes/class-ispag-project-manager.php:188
+msgid "Z → A"
+msgstr "Z → A"
+
+#: classes/class-ispag-project-manager.php:195
+msgid "Newest first"
+msgstr "Più recenti prima"
+
+#: classes/class-ispag-project-manager.php:195
+msgid "Oldest first"
+msgstr "Più vecchi prima"
+
+#: classes/class-ispag-project-manager.php:332
 msgid "⏳ Project to be billed"
 msgstr "⏳ Progetto da fatturare"
 
-#: classes/class-ispag-project-manager.php:338
+#: classes/class-ispag-project-manager.php:335
 msgid "ATTENTION, the project %s is to be billed"
 msgstr "ATTENZIONE, il progetto %s è da fatturare"
 
