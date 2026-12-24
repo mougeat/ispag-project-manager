@@ -127,7 +127,6 @@ Rien n'est construit. Points connus :
 - Laisser un client supprimer ou dupliquer ses propres articles tant que le projet est une offre (aujourd'hui, il faut « Manage projects and orders »).
 - Afficher l'auteur de l'article dans la fiche, pour voir d'un coup d'œil ce qu'un client a ajouté.
 - Prévenir le responsable du dossier par une notification dédiée quand un client ajoute un article.
-- Lignes d'achat : contrôler le droit côté serveur à l'enregistrement (`ispag_save_article` avec `poid`), qui n'en vérifie aucun.
 - Rôle unique « Chef de projet » : une fois le transfert confirmé, supprimer les rôles `customer` et `client` et leurs restes dans le code.
 - Page « Rights » : outil « Tester un compte » (compte + projet → droits effectifs et raison de l'absence d'un bouton), réservé à l'administrateur.
 
@@ -154,8 +153,9 @@ Rien n'est construit. Points connus :
 **Fait le 24 décembre 2026** (ispag-achats, `ISPAG_Achat_Order_Request`) : la personne qui prépare les achats demande à celle qui commande (réglage) de passer une ou plusieurs commandes. **Idées**, rien n'est construit :
 - Relancer automatiquement une demande restée sans suite après quelques jours.
 - Faire la demande depuis la page projet, juste après la génération des demandes d'achat.
-- Réserver « Envoyer la commande » à la personne qui passe les commandes (aujourd'hui, toute personne qui voit l'achat a le bouton).
-- Sécurité : le changement d'état d'un achat (`ispag_update_status`) ne vérifie ni droit ni jeton côté serveur ; tout compte connecté peut l'appeler.
+- Commande réservée à la personne du réglage (décision du 24 décembre 2026, faite) : prévoir un remplaçant avec des dates, pour ne pas changer le réglage à la main pendant les vacances.
+- Saisir le numéro de confirmation du fournisseur fait encore passer une demande d'achat à « Commande confirmée » automatiquement, quelle que soit la personne : à réserver aussi si besoin.
+- Sécurité : les actions d'achat vérifient maintenant le droit côté serveur (`ISPAG_Achat_Manager::can_act_on_purchase()`). Reste à ajouter un jeton (nonce) au changement d'état, aux messages et à l'analyse de documents.
 
 ## Fenêtre réservoir : suites possibles
 
