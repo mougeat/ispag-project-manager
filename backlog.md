@@ -109,6 +109,12 @@ Rien n'est construit. Points connus :
 - Fenêtre d'article d'une offre : un client y choisit encore le groupe de son article (texte libre). À fermer si les noms de groupe doivent rester entièrement à ISPAG.
 - Liste « Dossier suivi par » : deux lignes vides (« Select... » et « Sélectionner... »), une seule suffit.
 
+## Rôles des contacts dans le CRM : suites possibles
+
+**Idées (24 décembre 2026)**, après la limite des rôles qu'un collaborateur ISPAG peut donner depuis la fiche contact (`ISPAG_Contact_Roles`, ispag-crm). Rien n'est construit.
+- Protéger l'adresse e-mail des comptes administrateur et ISPAG : tout compte ayant « Manage projects and orders » peut la modifier depuis la fiche contact, puis demander un nouveau mot de passe et prendre le compte.
+- Pouvoir retirer un seul rôle à un contact qui en a plusieurs, au lieu de tous les remplacer.
+
 ## Droit « Create articles » : suites possibles
 
 **Idées (24 décembre 2026)**, après l'ajout du droit `create_articles` et la règle « un client ne modifie que les articles qu'il a créés ». Rien n'est construit.
