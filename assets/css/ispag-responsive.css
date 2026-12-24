@@ -77,9 +77,11 @@
     .ispag-av { grid-template-columns: 1fr; }
 }
 
-/* Petite tablette : tableaux larges défilant dans leur cadre */
+/* Petite tablette : tableaux larges défilant dans leur cadre. Un tableau en « display: block » ne remplit plus la largeur :
+   les listes qui ont déjà un cadre défilant (contacts, entreprises, tâches, modèles de message) n'en ont pas besoin. */
 @media (max-width: 1280px) and (min-width: 641px) {
-    table.ispag-company-list-table, table.ispag-contact-list-table, table.ispag-task-table, table.widefat, table.ispag-table {
+    table.ispag-company-list-table:not(.ispag-entity-table), table.ispag-contact-list-table:not(.ispag-entity-table),
+    table.widefat:not(.ispag-task-table), table.ispag-table:not(.ispag-task-table) {
         display: block; overflow-x: auto; -webkit-overflow-scrolling: touch;
     }
 }

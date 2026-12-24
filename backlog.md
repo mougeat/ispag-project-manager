@@ -194,3 +194,12 @@ Rien n'est construit. Points connus :
 - Créer le mot de passe d'application de l'iPhone directement dans la page, sans passer par l'administration WordPress.
 - La fenêtre des préférences de la cloche garde son ancienne présentation : la remplacer par un lien vers la page Profil.
 - Liste des entreprises en allemand et en italien : les noms des cantons restent en français (« Argovie », « Bâle-Ville »).
+
+## Listes en pleine largeur sur iPad : suites possibles
+
+**Fait le 24 décembre 2026** (ispag-crm, ispag-app-theme, ispag-project-manager) : tableau de tâches et listes sur toute la largeur à droite du menu. **Constats et idées**, rien n'est construit :
+- Articles standard sur iPad debout : le tableau reste plus large que l'écran et défile dans son cadre. Choisir les colonnes à masquer.
+- Contacts et entreprises sur iPad debout : des colonnes secondaires sont masquées. Idée : laisser chacun choisir ses colonnes.
+- « Contact list » et « Project list » s'affichent en anglais sur une page en français : le titre vient du nom de la page WordPress.
+- Stock et Articles standard : le titre apparaît deux fois (page et plugin).
+- Dates en anglais dans la liste des entreprises et le tableau de tâches (« December 24, 2026 », « Sat 26 Dec ») sur une page en français (vu en local).
