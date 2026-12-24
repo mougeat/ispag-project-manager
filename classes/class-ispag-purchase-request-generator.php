@@ -99,17 +99,18 @@ class ISPAG_Purchase_Request_Generator {
      * @param int  $deal_id
      * @param bool $keep_prices true à la transformation d'une offre en commande : le prix d'achat déjà obtenu pour une ligne
      *                          existante est gardé, au lieu d'être remis à 0 pour une nouvelle demande de prix.
+     * @param int[] $exclude    Articles à laisser de côté (variantes non retenues).
      * @return array Commandes créées/mises à jour, indexées par IdFournisseur
      * @throws Exception si une écriture échoue : rien n'est alors enregistré.
      */
-    public function generate_for_deal($deal_id, $keep_prices = false) {
+    public function generate_for_deal($deal_id, $keep_prices = false, array $exclude = []) {
         $this->deal_id = intval($deal_id);
         $this->keep_prices = (bool) $keep_prices;
         $this->notices = [];
         $logger  = ISPAG_Logger::get_instance();
         $user_id = get_current_user_id();
 
-        $articles = self::pending_articles($this->deal_id);
+        $articles = self::pending_articles($this->deal_id, $exclude);
         if (empty($articles)) {
             $logger->log_user_action('purchase_requests', 'no_articles_to_process', ['deal_id' => $this->deal_id], $user_id);
             return [];
@@ -159,8 +160,9 @@ class ISPAG_Purchase_Request_Generator {
      * Articles du projet pas encore envoyés en demande d'achat (badge « À commander »). Un article archivé, ou rattaché à un article
      * archivé, n'est pas affiché dans le projet : il n'est pas commandé.
      */
-    public static function pending_articles($deal_id) {
+    public static function pending_articles($deal_id, array $exclude = []) {
         global $wpdb;
+        $not = $exclude ? 'AND a.Id NOT IN (' . implode(',', array_map('intval', $exclude)) . ')' : '';
         $t = $wpdb->prefix . 'achats_details_commande';
         return (array) $wpdb->get_results(
             $wpdb->prepare(
@@ -168,7 +170,7 @@ class ISPAG_Purchase_Request_Generator {
                  LEFT JOIN {$t} m ON m.Id = a.IdArticleMaster AND a.IdArticleMaster > 0
                  WHERE a.hubspot_deal_id = %d
                    AND (a.DemandeAchatOk IS NULL OR a.DemandeAchatOk != 1)
-                   AND COALESCE(a.archive, 0) = 0 AND COALESCE(m.archive, 0) = 0
+                   AND COALESCE(a.archive, 0) = 0 AND COALESCE(m.archive, 0) = 0 {$not}
                  ORDER BY a.IdFournisseur",
                 (int) $deal_id
             )

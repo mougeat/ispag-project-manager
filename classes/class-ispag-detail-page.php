@@ -163,7 +163,8 @@ class ISPAG_Detail_Page
             'convert_zero_price'            => __('These articles have a price of 0. Convert the offer into a project anyway?', 'creation-reservoir'),
             'convert_anyway'                => __('Convert anyway', 'creation-reservoir'),
             'convert_and_others'            => __('and %d more', 'creation-reservoir'),
-            'variant'                       => __('Variant', 'creation-reservoir'),
+            'convert_variants'              => __('Which variants are ordered?', 'creation-reservoir'),
+            'convert_variants_note'         => __('Checked variants join the project and count in its total. The others are archived and not ordered.', 'creation-reservoir'),
             'no'                            => __('No', 'creation-reservoir'),
             'would_you_convert'             => __('Would you convert this project into an order ?', 'creation-reservoir'),
             'need_order_number'             => __('Please note: The ISPAG order number and customer reference are mandatory prior to conversion.', 'creation-reservoir'),
@@ -1057,7 +1058,7 @@ class ISPAG_Detail_Page
      * L'ancienne boucle passait par ispag_update_status, dont la réponse JSON mettait fin à la requête dès la
      * première demande traitée : les autres restaient inchangées. Ici les mises à jour se font sans réponse JSON.
      */
-    private static function convert_purchase_requests_to_orders($deal_id, $project, $user_id)
+    private static function convert_purchase_requests_to_orders($deal_id, $project, $user_id, array $skip = [])
     {
         global $wpdb;
         $deal_id = (int) $deal_id;
@@ -1071,6 +1072,7 @@ class ISPAG_Detail_Page
         )) : null;
 
         $order_ids = $wpdb->get_col($wpdb->prepare("SELECT Id FROM {$orders_table} WHERE hubspot_deal_id = %s", (string) $deal_id));
+        $order_ids = array_diff(array_map('intval', $order_ids), $skip);   // $skip : demandes annulées des variantes non retenues
         self::$logger->log_user_action('detail_page', 'converting_purchase_requests', ['deal_id' => $deal_id, 'orders' => $order_ids, 'etat' => $etat_id], $user_id);
 
         foreach ($order_ids as $order_id)
@@ -1109,14 +1111,15 @@ class ISPAG_Detail_Page
         }
 
         // Contrôles avant transformation. check_only = 1 : la page demande quoi signaler, rien n'est modifié.
-        $check = ISPAG_Offer_Conversion_Check::run($deal_id);
+        $ids  = function ($key) { return array_values(array_filter(array_map('intval', explode(',', (string) ($_POST[$key] ?? ''))))); };
+        $keep = $ids('keep_variants');
+        $check = ISPAG_Offer_Conversion_Check::run($deal_id, $keep);
         if (!empty($_POST['check_only'])) {
-            wp_send_json_success(['purchase' => array_values($check['purchase']), 'zero' => array_values($check['zero'])]);
+            wp_send_json_success(['variants' => array_values($check['variants']), 'purchase' => array_values($check['purchase']), 'zero' => array_values($check['zero'])]);
         }
         // La personne doit avoir accepté chaque article signalé ; un article apparu entre-temps arrête la transformation
-        $accepted = function ($key) { return array_map('intval', explode(',', (string) ($_POST[$key] ?? ''))); };
-        if (array_diff(array_keys($check['purchase']), $accepted('accept_purchase')) || array_diff(array_keys($check['zero']), $accepted('accept_zero'))) {
-            wp_send_json_error(['message' => __('Some articles still need a purchase request or have a price of 0. Reload the page and start again.', 'creation-reservoir')]);
+        if (array_diff(array_keys($check['variants']), $ids('seen_variants')) || array_diff(array_keys($check['purchase']), $ids('accept_purchase')) || array_diff(array_keys($check['zero']), $ids('accept_zero'))) {
+            wp_send_json_error(['message' => __('The articles of this offer have changed. Reload the page and start again.', 'creation-reservoir')]);
         }
 
         // Prix de vente à figer : lus avant la génération, qui peut modifier des prix d'achat
@@ -1127,8 +1130,8 @@ class ISPAG_Detail_Page
         {
             try
             {
-                (new ISPAG_Purchase_Request_Generator())->generate_for_deal($deal_id, true);
-                $left = ISPAG_Purchase_Request_Generator::pending_articles($deal_id);
+                (new ISPAG_Purchase_Request_Generator())->generate_for_deal($deal_id, true, $check['excluded']);
+                $left = ISPAG_Purchase_Request_Generator::pending_articles($deal_id, $check['excluded']);
             }
             catch (Throwable $e)
             {
@@ -1138,6 +1141,21 @@ class ISPAG_Detail_Page
             if ($left)
             {
                 wp_send_json_error(['message' => __('The purchase requests could not be generated. The offer has not been converted.', 'creation-reservoir')]);
+            }
+        }
+
+        // Variantes : retenues → articles du projet, les autres → archivées, demandes d'achat annulées
+        $canceled_orders = [];
+        if ($check['variants'])
+        {
+            try
+            {
+                $canceled_orders = ISPAG_Offer_Conversion_Check::apply_variants($deal_id, $check, $keep);
+            }
+            catch (Throwable $e)
+            {
+                self::$logger->log_error('detail_page', 'Variants choice failed: ' . $e->getMessage(), ['deal_id' => $deal_id], $user_id);
+                wp_send_json_error(['message' => __('The choice of variants could not be saved. The offer has not been converted.', 'creation-reservoir')]);
             }
         }
 
@@ -1204,7 +1222,7 @@ class ISPAG_Detail_Page
             // Toutes les demandes d'achat du projet passent en commande (nom, statut, date de commande)
             try
             {
-                self::convert_purchase_requests_to_orders($deal_id, $project, $user_id);
+                self::convert_purchase_requests_to_orders($deal_id, $project, $user_id, $canceled_orders);
             }
             catch (Throwable $e)
             {
