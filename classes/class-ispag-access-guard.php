@@ -54,6 +54,7 @@ class ISPAG_Access_Guard {
         if ($action !== '' && isset($map[$action]) && !current_user_can($map[$action])) {
             wp_send_json_error(['message' => __('You do not have the necessary rights for this action.', 'creation-reservoir')], 403);
         }
+        if (!ISPAG_Capabilities::is_ispag_user()) self::limit_external_search($action);
         // Client (ou compte sans droit de gestion) : il ne modifie que les articles qu'il a créés
         if (ISPAG_Capabilities::edits_own_articles_only()) {
             foreach (self::edited_article_ids($action) as $id) {
@@ -72,6 +73,40 @@ class ISPAG_Access_Guard {
             if (self::is_foreign_article_request($action)) {
                 wp_send_json_error(['message' => __('You do not have the necessary rights for this action.', 'creation-reservoir')], 403);
             }
+        }
+    }
+
+    /**
+     * Recherches du CRM pour un compte hors ISPAG (décision de Cyril, 24.12.2026 : seulement ses projets et son nom).
+     * Fenêtre de tâche : lui-même et sa propre entreprise ; les autres recherches de contacts et d'entreprises lui sont refusées.
+     */
+    private static function limit_external_search($action) {
+        $user = wp_get_current_user();
+        $term = isset($_REQUEST['search_term']) && is_scalar($_REQUEST['search_term']) ? sanitize_text_field(wp_unslash($_REQUEST['search_term'])) : '';
+        $matches = function ($text) use ($term) { return $term !== '' && mb_stripos($text, $term) !== false; };
+        switch ($action) {
+            case 'ispag_search_contacts_select2':
+                $contacts = [];
+                if ($matches($user->display_name . ' ' . $user->user_email)) {
+                    $contacts[] = ['id' => (string) $user->ID, 'text' => $user->display_name, 'email' => $user->user_email, 'phone' => (string) get_user_meta($user->ID, 'billing_phone', true)];
+                }
+                wp_send_json_success(['contacts' => $contacts]);
+            case 'ispag_search_company_select2':
+                global $wpdb;
+                $companies = [];
+                $meta_key = class_exists('ISPAG_Crm_Contact_Constants') ? ISPAG_Crm_Contact_Constants::META_COMPANY_ID : '';
+                foreach ($meta_key ? array_filter(array_map('absint', (array) get_user_meta($user->ID, $meta_key, false))) : [] as $id) {
+                    $name = (string) $wpdb->get_var($wpdb->prepare("SELECT company_name FROM {$wpdb->prefix}ispag_companies WHERE Id = %d", $id));
+                    if ($matches($name)) $companies[] = ['id' => (string) $id, 'text' => $name, 'company_name' => $name];
+                }
+                wp_send_json_success(['companies' => $companies]);
+            case 'ispag_search_contacts':
+            case 'ispag_search_companies':
+            case 'ispag_project_assoc_search':
+            case 'ispag_deal_assoc_search':
+            case 'ispag_crm_delete_merge_search':
+            case 'ispag_bulk_deals_company_search':
+                wp_send_json_error(['message' => __('You do not have the necessary rights for this action.', 'creation-reservoir')], 403);
         }
     }
 

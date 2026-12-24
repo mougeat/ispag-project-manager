@@ -26,7 +26,7 @@ class ISPAG_Capabilities {
             'create_articles'                           => ['Create articles', 'Project Manager', 'Add articles to a project or an offer. Without “Manage projects and orders”, only while it is still an offer. A customer, or anyone without the right to manage projects, purchases or tanks, then edits only the articles they created. Tanks also need “Design tanks” (fittings, coils). Roles and accounts that could already add articles receive it when it is added.', 14, [], ['manage_order', 'generate_tank']],
             'display_sales_prices'                      => ['See sales prices', 'Project Manager', 'Display sales prices, totals and margins. Does not control the prices marked “indicative” on the project page (see “Project page: see indicative tank prices”).', 1],
             'view_projects'                             => ['See projects and offers', 'Project Manager', 'Open the project and offer lists and the project page, limited to the user\'s own projects without the right below. Accounts that had “See own purchase orders” receive it when it is added.', 13, [], 'read_orders'],
-            'real_all_orders'                           => ['See all projects', 'Project Manager', 'Project and offer lists show every project, not only the user\'s own.', 1],
+            'real_all_orders'                           => ['See all projects', 'Project Manager', 'Project and offer lists show every project, not only the user\'s own. ISPAG staff only: no effect for an external account.', 1],
             'navigate_new_project_details_presentation' => ['New project view', 'Project Manager', 'Use the 3-column project details view and its links.', 1],
             'read_orders'                               => ['See own purchase orders', 'Purchasing', 'Purchases only: purchase orders assigned to the user. No longer opens projects and offers (see “See projects and offers”).', 1],
             'view_supplier_order'                        => ['See all purchase orders', 'Purchasing', 'Access to the purchase list and to purchase order details.', 1],
@@ -95,6 +95,7 @@ class ISPAG_Capabilities {
     }
 
     public static function init() {
+        add_filter('user_has_cap', [self::class, 'limit_external_caps'], 100, 4);
         add_action('init', [self::class, 'relabel_roles'], 1);
         add_action('wp_roles_init', [self::class, 'relabel_roles']);   // rôles rechargés plus tard (changement de site, de langue…)
         add_action('change_locale', function () { self::relabel_roles(); });
@@ -154,6 +155,34 @@ class ISPAG_Capabilities {
         $u = $user_id ? get_userdata($user_id) : null;
         if (!$u) return false;
         return user_can($u, 'manage_options') || (bool) array_intersect(self::INTERNAL_ROLES, (array) $u->roles);
+    }
+
+    /**
+     * Décision de Cyril (24.12.2026) : un compte hors ISPAG ne voit que ses projets et son nom. « Voir tous les projets » n'a donc aucun effet
+     * pour lui, même coché dans la page « Rights » ou dans sa fiche. Les rôles sont lus directement : is_ispag_user() repasserait par ce filtre.
+     */
+    public static function limit_external_caps($allcaps, $caps, $args, $user) {
+        if (!empty($allcaps['real_all_orders']) && empty($allcaps['manage_options']) && !array_intersect(self::INTERNAL_ROLES, (array) $user->roles)) {
+            unset($allcaps['real_all_orders']);
+        }
+        return $allcaps;
+    }
+
+    /**
+     * Condition SQL « ses projets » d'un compte (même règle que can_access_project) sur la table des projets, ex. own_projects_sql('p').
+     */
+    public static function own_projects_sql($alias, $user_id = 0) {
+        global $wpdb;
+        $user_id = (int) ($user_id ?: get_current_user_id());
+        return $wpdb->prepare(
+            "($alias.created_by = %d OR $alias.project_manager = %d OR FIND_IN_SET(%d, REPLACE(REPLACE(CONCAT_WS(',', $alias.AssociatedContactIDs, $alias.Abonne), ';', ','), ' ', '')) > 0)",
+            $user_id, $user_id, $user_id
+        );
+    }
+
+    /** Restriction à ajouter aux recherches de projets : « ses projets » pour un compte hors ISPAG, aucune pour un collaborateur. */
+    public static function visible_projects_sql($alias) {
+        return self::is_ispag_user() ? '1=1' : self::own_projects_sql($alias);
     }
 
     /**
@@ -377,7 +406,7 @@ class ISPAG_Capabilities {
         return in_array('membre_ispag', $roles, true) || !array_intersect(self::STAFF_ROLES, $roles);
     }
 
-    /** Ce compte peut-il ouvrir ce projet / cette offre ? Les siens : créateur, chef de projet, ingénieur, contact associé ou abonné. */
+    /** Ce compte peut-il ouvrir ce projet / cette offre ? Les siens : créateur, chef de projet, contact associé ou abonné. */
     public static function can_access_project($deal_id, $user_id = 0) {
         $user_id = (int) ($user_id ?: get_current_user_id());
         if (!self::is_own_projects_only($user_id)) return true;
@@ -385,9 +414,10 @@ class ISPAG_Capabilities {
         $deal_id = (int) $deal_id;
         if (!$deal_id) return true;
         $table = $wpdb->prefix . 'achats_liste_commande';
-        $row = $wpdb->get_row($wpdb->prepare("SELECT created_by, project_manager, ingenieur_id, AssociatedContactIDs, Abonne FROM $table WHERE hubspot_deal_id = %d LIMIT 1", $deal_id));
+        $row = $wpdb->get_row($wpdb->prepare("SELECT created_by, project_manager, AssociatedContactIDs, Abonne FROM $table WHERE hubspot_deal_id = %d LIMIT 1", $deal_id));
         if (!$row) return true; // projet inconnu : rien à protéger
-        if ((int) $row->created_by === $user_id || (int) $row->project_manager === $user_id || (int) $row->ingenieur_id === $user_id) return true;
+        // « ingenieur_id » n'est pas comparé : c'est le numéro d'une entreprise (bureau d'ingénieurs), pas celui d'un compte
+        if ((int) $row->created_by === $user_id || (int) $row->project_manager === $user_id) return true;
         // Contacts associés « 12,34 » et abonnés « ;12;34; »
         $linked = preg_split('/[\s;,]+/', $row->AssociatedContactIDs . ';' . $row->Abonne, -1, PREG_SPLIT_NO_EMPTY);
         return in_array((string) $user_id, $linked, true);
