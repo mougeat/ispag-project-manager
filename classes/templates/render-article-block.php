@@ -114,6 +114,12 @@ $is_variant = !empty($article->is_variant);   // variante : ni dans le prix de v
                 <span class="ispag-chip ispag-chip--warn" title="<?php echo esc_attr__('Purchase not requested yet', 'creation-reservoir'); ?>">🛒 <?php esc_html_e('To order', 'creation-reservoir'); ?></span>
             <?php endif; ?>
 
+            <?php // Cuve hors catalogue : isolation demandée, sans prix tant qu'ISPAG n'a pas ajouté sa ligne (ispag-tank-builder) ?>
+            <?php $insulation_to_price = (int) $article->Type === 1 && ISPAG_Capabilities::is_ispag_user() ? (string) apply_filters('ispag_insulation_to_price', '', $id) : ''; ?>
+            <?php if ($insulation_to_price !== ''): ?>
+                <span class="ispag-chip ispag-chip--warn" title="<?php echo esc_attr($insulation_to_price . ' : ' . __('not in the price yet. Add an insulation line to the group of this tank.', 'creation-reservoir')); ?>">⚠ <?php esc_html_e('Insulation to be priced', 'creation-reservoir'); ?></span>
+            <?php endif; ?>
+
             <?php if (!empty($article->last_drawing_url) && !empty($article->last_doc_type['slug'])):
                 $is_to_approve = ($plan_can_be_validated && ($user_can_manage_order || $user_is_owner) && $article->last_doc_type['slug'] == 'product_drawing');
                 $url_plan = $is_to_approve

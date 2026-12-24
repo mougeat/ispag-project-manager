@@ -3,6 +3,7 @@ defined('ABSPATH') || exit;
 /**
  * Contrôles avant « Transform to project » :
  *  - articles sans demande d'achat (badge « À commander ») : la personne accepte de les générer, sinon rien ne se passe ;
+ *  - isolations « sur demande » (cuve hors catalogue) sans ligne d'isolation : alerte à confirmer, sinon elles seraient oubliées ;
  *  - articles à prix 0 (réservoir pas encore calculé…) : alerte à confirmer. Pas de blocage : un article peut être offert volontairement.
  *
  *  - variantes : la personne coche celles qui sont commandées. Elles deviennent des articles normaux du projet ; les autres sont archivées
@@ -15,7 +16,7 @@ class ISPAG_Offer_Conversion_Check {
 
     /**
      * @param int[] $keep Variantes retenues par la personne.
-     * @return array{variants: array<int, array>, excluded: int[], purchase: array<int, array>, zero: array<int, array>}
+     * @return array{variants: array<int, array>, excluded: int[], purchase: array<int, array>, insulation: array<int, array>, zero: array<int, array>}
      *         Variantes à choisir et articles à signaler, indexés par Id ; excluded : variantes non retenues et leurs sous-articles.
      */
     public static function run($deal_id, array $keep = []) {
@@ -46,17 +47,21 @@ class ISPAG_Offer_Conversion_Check {
         }
 
         $pricing = new ISPAG_Article_Pricing();
-        $zero = [];
+        $zero = $insulation = [];
         foreach ($rows as $a) {
             if (!empty($a->master_archive)) continue;
             if (in_array((int) $a->Id, $excluded, true)) continue;
+            if ((int) $a->Type === 1 && ($wanted = (string) apply_filters('ispag_insulation_to_price', '', (int) $a->Id)) !== '') {
+                $insulation[(int) $a->Id] = self::describe($a);
+                $insulation[(int) $a->Id]['title'] .= ' → ' . $wanted;
+            }
             // Prix manuel de l'article principal = prix complet, sous-articles compris
             if ((int) $a->IdArticleMaster > 0 && !empty($a->master_manual)) continue;
             if ($pricing->own_price((int) $a->Id) > 0) continue;
             $zero[(int) $a->Id] = self::describe($a);
         }
 
-        return ['variants' => $variants, 'excluded' => $excluded, 'purchase' => $purchase, 'zero' => $zero];
+        return ['variants' => $variants, 'excluded' => $excluded, 'purchase' => $purchase, 'insulation' => $insulation, 'zero' => $zero];
     }
 
     /**

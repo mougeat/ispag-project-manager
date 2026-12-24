@@ -161,7 +161,8 @@ Rien n'est construit. Points connus :
 
 **Constats (24 décembre 2026)**, relevés dans le code. Rien n'est construit.
 - Deux personnes sur le même article : celui qui enregistre en dernier écrase le travail de l'autre, sans avertissement. Contrôler à l'enregistrement si l'article a changé depuis l'ouverture de la fenêtre.
-- Isolation sans article au catalogue pour le volume ou la hauteur de la cuve : les listes « Type de manteau » et « Épaisseur » ne proposent que « Aucune », sans explication. Afficher pourquoi.
+- Fait le 24.12.2026 : cuve hors catalogue, manteau et épaisseur proposés « sur demande », badge « Isolation à chiffrer » et alerte avant transformation en projet.
+- Isolation « sur demande » : ISPAG ajoute la ligne à la main. Un bouton sur le badge pourrait la créer, liée à la cuve et avec le texte rempli.
 
 ## Coefficient et rabais d'office des nouvelles entreprises : suites possibles
 
