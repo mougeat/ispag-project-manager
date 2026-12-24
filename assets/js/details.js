@@ -860,17 +860,6 @@ document.addEventListener("click", async function (e) {
 
     const deal_id = convertBtn.dataset.id;
 
-    const confirmed = await ispagConfirm(
-        ispag_texts.would_you_convert,
-        {
-            labelOk: ispag_texts.convert,
-            labelCancel: ispag_texts.cancel,
-            danger: true,
-        }
-    );
-
-    if (!confirmed) return;
-
     const numCommandeEl = document.querySelector('.ispag-inline-edit[data-name="NumCommande"]');
     const customerOrderIdEl = document.querySelector('.ispag-inline-edit[data-name="customer_order_id"]');
     const valNumCommande = numCommandeEl ? numCommandeEl.dataset.value.trim() : "";
@@ -887,46 +876,97 @@ document.addEventListener("click", async function (e) {
         return;
     }
 
-    executeConversion(deal_id);
+    // Articles à signaler : sans demande d'achat, ou à prix 0. Rien n'est modifié avant la dernière confirmation.
+    convertBtn.disabled = true;
+    let check;
+    try {
+        check = await postConversion(deal_id, { check_only: 1 });
+    } catch (error) {
+        console.error("🔥 [CONVERSION] Check failed :", error);
+        ispagAlert(ispagT("Error: ") + error.message);
+        return;
+    } finally {
+        convertBtn.disabled = false;
+    }
+
+    const accepted = {};
+    if (check.purchase.length) {
+        const ok = await ispagConfirm(conversionMessage(ispag_texts.convert_missing_requests, check.purchase), {
+            labelOk: ispag_texts.convert_generate,
+            labelCancel: ispag_texts.no,
+            danger: true,
+        });
+        if (ok !== true) return;
+        accepted.accept_purchase = check.purchase.map(a => a.id).join(',');
+    }
+    if (check.zero.length) {
+        const ok = await ispagConfirm(conversionMessage(ispag_texts.convert_zero_price, check.zero), {
+            labelOk: ispag_texts.convert_anyway,
+            labelCancel: ispag_texts.cancel,
+            danger: true,
+        });
+        if (ok !== true) return;
+        accepted.accept_zero = check.zero.map(a => a.id).join(',');
+    }
+    // Rien à signaler : confirmation habituelle
+    if (!check.purchase.length && !check.zero.length) {
+        const ok = await ispagConfirm(ispag_texts.would_you_convert, {
+            labelOk: ispag_texts.convert,
+            labelCancel: ispag_texts.cancel,
+            danger: true,
+        });
+        if (ok !== true) return;
+    }
+
+    executeConversion(deal_id, accepted);
 });
 
-/**
- * Exécute la conversion d'une offre en commande.
- */
-function executeConversion(deal_id) {
-    const btn = document.getElementById("convert-to-project");
-    if (!btn) return;
+/** Question suivie de la liste des articles concernés (HTML pour ispagConfirm). */
+function conversionMessage(question, articles) {
+    const esc = t => jQuery('<i>').text(t).html();
+    const max = 12;
+    const lines = articles.slice(0, max).map(a =>
+        '• ' + esc(a.title) + (a.group ? ' (' + esc(a.group) + ')' : '') + (a.variant ? ' – ' + esc(ispag_texts.variant) : ''));
+    if (articles.length > max) lines.push(esc(ispag_texts.convert_and_others.replace('%d', articles.length - max)));
+    return esc(question) + '<span style="display:block;margin-top:12px;max-height:40vh;overflow:auto;text-align:left;font-size:14px">' + lines.join('<br>') + '</span>';
+}
 
-    btn.innerHTML = "🔄 " + ispag_texts.converting + "...";
-    btn.disabled = true;
-
-    fetch(ispagVars.ajaxurl, {
+/** Appel serveur de la transformation ; rejette avec le message du serveur en cas de refus. */
+function postConversion(deal_id, params) {
+    return fetch(ispagVars.ajaxurl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({ action: 'ispag_convert_to_project', id: deal_id })
+        body: new URLSearchParams({ action: 'ispag_convert_to_project', id: deal_id, ...params })
     })
     .then(res => res.json())
     .then(response => {
-        if (response.success) {
-            const url = new URL(window.location);
-            url.searchParams.delete("qotation");
-            window.location.href = url.toString();
-        } else {
-            console.error("❌ [CONVERSION] Server error :", response.data);
-            ispagAlert(ispagT("Error: ") + response.data);
-            if (btn) {
-                btn.innerHTML = ispag_texts.transform_to_project;
-                btn.disabled = false;
-            }
-        }
+        if (!response.success) throw new Error((response.data && response.data.message) || response.data || '');
+        return response.data;
+    });
+}
+
+/**
+ * Exécute la conversion d'une offre en commande, avec les articles signalés que la personne a acceptés.
+ */
+function executeConversion(deal_id, accepted) {
+    const btn = document.getElementById("convert-to-project");
+    if (!btn) return;
+
+    const originalHtml = btn.innerHTML;
+    btn.innerHTML = "🔄 " + ispag_texts.converting + "...";
+    btn.disabled = true;
+
+    postConversion(deal_id, accepted)
+    .then(() => {
+        const url = new URL(window.location);
+        url.searchParams.delete("qotation");
+        window.location.href = url.toString();
     })
     .catch(error => {
-        console.error("🔥 [CONVERSION] Error AJAX :", error);
-        ispagAlert(ispagT("AJAX error: ") + error.message);
-        if (btn) {
-            btn.innerHTML = ispag_texts.transform_to_project;
-            btn.disabled = false;
-        }
+        console.error("❌ [CONVERSION] Error :", error);
+        ispagAlert(ispagT("Error: ") + error.message);
+        btn.innerHTML = originalHtml;
+        btn.disabled = false;
     });
 }
 

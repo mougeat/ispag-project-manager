@@ -26,6 +26,9 @@ class ISPAG_Purchase_Request_Generator {
 
     protected static $instance = null;
 
+    private $keep_prices = false;          // garder le prix d'achat déjà saisi sur les lignes existantes
+    private $notices = [];                 // notifications à envoyer une fois la transaction validée
+
     // État "achat" (table achats_etat_commandes_fournisseur) : tous les articles
     // sont catalogue -> on saute directement à "prêt à commander"
     private const ETAT_STANDARD_OK = 18;
@@ -93,15 +96,20 @@ class ISPAG_Purchase_Request_Generator {
     /**
      * Génère (ou met à jour) les demandes d'achat pour un deal donné.
      *
-     * @param int $deal_id
+     * @param int  $deal_id
+     * @param bool $keep_prices true à la transformation d'une offre en commande : le prix d'achat déjà obtenu pour une ligne
+     *                          existante est gardé, au lieu d'être remis à 0 pour une nouvelle demande de prix.
      * @return array Commandes créées/mises à jour, indexées par IdFournisseur
+     * @throws Exception si une écriture échoue : rien n'est alors enregistré.
      */
-    public function generate_for_deal($deal_id) {
+    public function generate_for_deal($deal_id, $keep_prices = false) {
         $this->deal_id = intval($deal_id);
+        $this->keep_prices = (bool) $keep_prices;
+        $this->notices = [];
         $logger  = ISPAG_Logger::get_instance();
         $user_id = get_current_user_id();
 
-        $articles = $this->get_pending_articles();
+        $articles = self::pending_articles($this->deal_id);
         if (empty($articles)) {
             $logger->log_user_action('purchase_requests', 'no_articles_to_process', ['deal_id' => $this->deal_id], $user_id);
             return [];
@@ -131,6 +139,10 @@ class ISPAG_Purchase_Request_Generator {
             throw $e;
         }
 
+        foreach ($this->notices as $notice) {
+            $this->send_purchase_order_notification(...$notice);
+        }
+
         $logger->log_user_action('purchase_requests', 'generate_purchase_requests_complete', [
             'deal_id' => $this->deal_id,
             'result'  => $result,
@@ -143,17 +155,31 @@ class ISPAG_Purchase_Request_Generator {
      * Étapes internes
      * ------------------------------------------------------------------ */
 
-    /** Articles du projet pas encore envoyés en demande d'achat. */
-    private function get_pending_articles() {
-        return $this->wpdb->get_results(
-            $this->wpdb->prepare(
-                "SELECT * FROM {$this->table_articles}
-                 WHERE hubspot_deal_id = %d
-                   AND (DemandeAchatOk IS NULL OR DemandeAchatOk != 1)
-                 ORDER BY IdFournisseur",
-                $this->deal_id
+    /**
+     * Articles du projet pas encore envoyés en demande d'achat (badge « À commander »). Un article archivé, ou rattaché à un article
+     * archivé, n'est pas affiché dans le projet : il n'est pas commandé.
+     */
+    public static function pending_articles($deal_id) {
+        global $wpdb;
+        $t = $wpdb->prefix . 'achats_details_commande';
+        return (array) $wpdb->get_results(
+            $wpdb->prepare(
+                "SELECT a.* FROM {$t} a
+                 LEFT JOIN {$t} m ON m.Id = a.IdArticleMaster AND a.IdArticleMaster > 0
+                 WHERE a.hubspot_deal_id = %d
+                   AND (a.DemandeAchatOk IS NULL OR a.DemandeAchatOk != 1)
+                   AND COALESCE(a.archive, 0) = 0 AND COALESCE(m.archive, 0) = 0
+                 ORDER BY a.IdFournisseur",
+                (int) $deal_id
             )
         );
+    }
+
+    /** Une écriture refusée par la base arrête la génération, qui est alors annulée en entier. */
+    private function must($result) {
+        if ($result === false) {
+            throw new Exception(__('The purchase requests could not be generated.', 'creation-reservoir'));
+        }
     }
 
     /** Récupère en une seule requête les lignes d'achat déjà existantes pour ces articles. */
@@ -260,11 +286,12 @@ class ISPAG_Purchase_Request_Generator {
 
     /** Met à jour le prix/remise d'une ligne existante et rafraîchit l'entête (une seule fois par commande). */
     private function refresh_existing_line($existing_line, $article, $etat, array &$commandes_deja_rafraichies) {
+        $keep        = $this->keep_prices && (float) $existing_line->UnitPrice > 0;
         $update_data = ['UnitPrice' => 0];
         $format      = ['%f'];
 
         // Si l'article est standard, on récupère son prix et sa remise via le repository
-        if (!empty($article->IdArticleStandard) && !empty($article->IdFournisseur)) {
+        if (!$keep && !empty($article->IdArticleStandard) && !empty($article->IdFournisseur)) {
             $price_data = ISPAG_Article_Repository::get_standard_article_purchase_price(
                 $article->IdArticleStandard, 
                 $article->IdFournisseur
@@ -281,16 +308,18 @@ class ISPAG_Purchase_Request_Generator {
             }
         }
 
-        $this->wpdb->update(
-            $this->table_commandes,
-            $update_data,
-            ['Id' => $existing_line->Id],
-            $format,
-            ['%d']
-        );
+        if (!$keep) {
+            $this->must($this->wpdb->update(
+                $this->table_commandes,
+                $update_data,
+                ['Id' => $existing_line->Id],
+                $format,
+                ['%d']
+            ));
+        }
 
         if (!isset($commandes_deja_rafraichies[$existing_line->IdCommande])) {
-            $this->wpdb->update(
+            $this->must($this->wpdb->update(
                 $this->table_liste_commandes,
                 [
                     'EtatCommande'          => $etat,
@@ -299,7 +328,7 @@ class ISPAG_Purchase_Request_Generator {
                 ['Id' => $existing_line->IdCommande],
                 ['%d', '%d'],
                 ['%d']
-            );
+            ));
             $commandes_deja_rafraichies[$existing_line->IdCommande] = true;
         }
     }
@@ -312,7 +341,7 @@ class ISPAG_Purchase_Request_Generator {
             return $commandes_par_fournisseur[$fournisseur_id];
         }
 
-        $this->wpdb->insert(
+        $this->must($this->wpdb->insert(
             $this->table_liste_commandes,
             [
                 'hubspot_deal_id'       => $this->deal_id,
@@ -324,13 +353,13 @@ class ISPAG_Purchase_Request_Generator {
                 'created_by'            => $user_id,
             ],
             ['%d', '%d', '%d', '%d', '%s', '%s', '%d']
-        );
+        ));
 
         $commande_id = $this->wpdb->insert_id;
         $commandes_par_fournisseur[$fournisseur_id] = $commande_id;
         $result[$fournisseur_id] = ['created', $commande_id];
 
-        $this->send_purchase_order_notification($commande_id, $fournisseur_id, $project, $ref, $user_id);
+        $this->notices[] = [$commande_id, $fournisseur_id, $project, $ref, $user_id];
 
         return $commande_id;
     }
@@ -365,21 +394,21 @@ class ISPAG_Purchase_Request_Generator {
             }
         }
 
-        $this->wpdb->insert(
+        $this->must($this->wpdb->insert(
             $this->table_commandes,
             $line_data,
             $format
-        );
+        ));
     }
 
     private function mark_article_as_processed($article_id) {
-        $this->wpdb->update(
+        $this->must($this->wpdb->update(
             $this->table_articles,
             ['DemandeAchatOk' => 1],
             ['Id' => $article_id],
             ['%d'],
             ['%d']
-        );
+        ));
     }
 
     /* ------------------------------------------------------------------ *
