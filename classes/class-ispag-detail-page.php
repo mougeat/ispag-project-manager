@@ -160,6 +160,7 @@ class ISPAG_Detail_Page
             'modal_missing_fields_warning'  => __('The Diameter, Volume, and Height fields are mandatory. Do you want to leave without filling them in?', 'creation-reservoir'),
             'convert_missing_requests'      => __('These articles have no purchase request yet. Generate the requests and convert the offer into a project?', 'creation-reservoir'),
             'convert_generate'              => __('Yes, generate', 'creation-reservoir'),
+            'convert_insulation'            => __('The insulation requested for these tanks has not been priced. Convert the offer into a project without it?', 'creation-reservoir'),
             'convert_zero_price'            => __('These articles have a price of 0. Convert the offer into a project anyway?', 'creation-reservoir'),
             'convert_anyway'                => __('Convert anyway', 'creation-reservoir'),
             'convert_and_others'            => __('and %d more', 'creation-reservoir'),
@@ -1115,10 +1116,10 @@ class ISPAG_Detail_Page
         $keep = $ids('keep_variants');
         $check = ISPAG_Offer_Conversion_Check::run($deal_id, $keep);
         if (!empty($_POST['check_only'])) {
-            wp_send_json_success(['variants' => array_values($check['variants']), 'purchase' => array_values($check['purchase']), 'zero' => array_values($check['zero'])]);
+            wp_send_json_success(['variants' => array_values($check['variants']), 'purchase' => array_values($check['purchase']), 'insulation' => array_values($check['insulation']), 'zero' => array_values($check['zero'])]);
         }
         // La personne doit avoir accepté chaque article signalé ; un article apparu entre-temps arrête la transformation
-        if (array_diff(array_keys($check['variants']), $ids('seen_variants')) || array_diff(array_keys($check['purchase']), $ids('accept_purchase')) || array_diff(array_keys($check['zero']), $ids('accept_zero'))) {
+        if (array_diff(array_keys($check['variants']), $ids('seen_variants')) || array_diff(array_keys($check['purchase']), $ids('accept_purchase')) || array_diff(array_keys($check['insulation']), $ids('accept_insulation')) || array_diff(array_keys($check['zero']), $ids('accept_zero'))) {
             wp_send_json_error(['message' => __('The articles of this offer have changed. Reload the page and start again.', 'creation-reservoir')]);
         }
 

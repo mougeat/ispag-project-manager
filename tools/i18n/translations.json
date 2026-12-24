@@ -58300,5 +58300,41 @@
     "fr": "Le choix des variantes n'a pas pu être enregistré. L'offre n'a pas été transformée.",
     "de": "Die Auswahl der Varianten konnte nicht gespeichert werden. Die Offerte wurde nicht umgewandelt.",
     "it": "Non è stato possibile salvare la scelta delle varianti. L'offerta non è stata trasformata."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "On request: no standard insulation for this tank size. Choose what you want, ISPAG prices it separately.",
+    "msgid_plural": "",
+    "fr": "Sur demande : pas d'isolation standard pour cette taille de cuve. Choisissez ce que vous souhaitez, ISPAG la chiffre à part.",
+    "de": "Auf Anfrage: keine Standardisolation für diese Behältergrösse. Wählen Sie die gewünschte Ausführung, ISPAG offeriert sie separat.",
+    "it": "Su richiesta: nessun isolamento standard per questa dimensione di serbatoio. Scegliete ciò che desiderate, ISPAG lo quota a parte."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Insulation to be priced",
+    "msgid_plural": "",
+    "fr": "Isolation à chiffrer",
+    "de": "Isolation zu kalkulieren",
+    "it": "Isolamento da quotare"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "not in the price yet. Add an insulation line to the group of this tank.",
+    "msgid_plural": "",
+    "fr": "pas encore dans le prix. Ajoutez une ligne d'isolation dans le groupe de cette cuve.",
+    "de": "noch nicht im Preis enthalten. Fügen Sie eine Isolationszeile in der Gruppe dieses Behälters hinzu.",
+    "it": "non ancora nel prezzo. Aggiungete una riga di isolamento nel gruppo di questo serbatoio."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "The insulation requested for these tanks has not been priced. Convert the offer into a project without it?",
+    "msgid_plural": "",
+    "fr": "L'isolation demandée pour ces cuves n'est pas chiffrée. Transformer quand même l'offre en projet, sans elle ?",
+    "de": "Die für diese Behälter gewünschte Isolation ist nicht kalkuliert. Offerte trotzdem ohne sie in ein Projekt umwandeln?",
+    "it": "L'isolamento richiesto per questi serbatoi non è stato quotato. Convertire comunque l'offerta in progetto, senza di esso?"
   }
 ]

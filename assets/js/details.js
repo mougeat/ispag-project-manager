@@ -908,6 +908,15 @@ document.addEventListener("click", async function (e) {
         if (ok !== true) return;
         accepted.accept_purchase = check.purchase.map(a => a.id).join(',');
     }
+    if (check.insulation.length) {
+        const ok = await ispagConfirm(conversionMessage(ispag_texts.convert_insulation, check.insulation), {
+            labelOk: ispag_texts.convert_anyway,
+            labelCancel: ispag_texts.cancel,
+            danger: true,
+        });
+        if (ok !== true) return;
+        accepted.accept_insulation = check.insulation.map(a => a.id).join(',');
+    }
     if (check.zero.length) {
         const ok = await ispagConfirm(conversionMessage(ispag_texts.convert_zero_price, check.zero), {
             labelOk: ispag_texts.convert_anyway,
@@ -918,7 +927,7 @@ document.addEventListener("click", async function (e) {
         accepted.accept_zero = check.zero.map(a => a.id).join(',');
     }
     // Rien à signaler : confirmation habituelle
-    if (!check.purchase.length && !check.zero.length) {
+    if (!check.purchase.length && !check.insulation.length && !check.zero.length) {
         const ok = await ispagConfirm(ispag_texts.would_you_convert, {
             labelOk: ispag_texts.convert,
             labelCancel: ispag_texts.cancel,
