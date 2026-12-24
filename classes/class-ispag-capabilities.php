@@ -135,7 +135,7 @@ class ISPAG_Capabilities {
     }
 
     /**
-     * Compte qui ne modifie que les articles qu'il a créés : le client (seul rôle « client »), quels que soient ses autres droits,
+     * Compte qui ne modifie que les articles qu'il a créés : le client (seuls rôles « client » / « customer »), quels que soient ses autres droits,
      * et tout compte qui ne gère ni les projets, ni les achats, ni les réservoirs. Un administrateur n'est jamais limité.
      */
     public static function edits_own_articles_only($user_id = 0) {
@@ -144,7 +144,7 @@ class ISPAG_Capabilities {
         if (!$u) return true;
         if (user_can($u, 'manage_options')) return false;
         $roles = (array) $u->roles;
-        if ($roles && !array_diff($roles, ['client'])) return true;
+        if ($roles && !array_diff($roles, ['client', 'customer'])) return true;
         return !user_can($u, 'manage_order') && !user_can($u, 'edit_supplier_order') && !user_can($u, 'generate_tank');
     }
 
@@ -331,6 +331,21 @@ class ISPAG_Capabilities {
         return self::can_access_project($deal_id, $user_id);
     }
 
+    /**
+     * Rôles réglables dans la page « Rights » : ceux d'ISPAG, puis tout autre rôle du site qui porte déjà un droit ISPAG
+     * (« ispag_commercial », « customer »…). Sans cela, un compte de ces rôles ouvre les projets mais ses droits ne se règlent nulle part.
+     * @return array slug => libellé
+     */
+    public static function editable_roles() {
+        $out  = self::roles();
+        $caps = array_keys(self::registry());
+        foreach (wp_roles()->roles as $slug => $def) {
+            if ($slug === 'administrator' || isset($out[$slug])) continue;
+            if (array_intersect($caps, array_keys(array_filter((array) ($def['capabilities'] ?? []))))) $out[$slug] = $def['name'] ?? $slug;
+        }
+        return $out;
+    }
+
     // ── Page d'administration ────────────────────────────────────────────────
 
     public static function menu() {
@@ -342,7 +357,7 @@ class ISPAG_Capabilities {
             wp_die(esc_html__('Access denied', 'creation-reservoir'));
         }
         $registry = self::registry();
-        $columns  = ['administrator' => 'Administrator'] + self::roles();
+        $columns  = ['administrator' => 'Administrator'] + self::editable_roles();
         $user     = wp_get_current_user();
         $missing  = [];
         foreach ($registry as $cap => $def) {
@@ -368,7 +383,7 @@ class ISPAG_Capabilities {
         echo '<input type="hidden" name="action" value="ispag_save_rights">';
         echo '<table class="widefat striped" style="max-width:1100px"><thead><tr><th>Right</th><th>Used by</th>';
         foreach ($columns as $slug => $label) {
-            echo '<th style="text-align:center">' . esc_html($label) . '<br><code style="font-weight:normal">' . esc_html($slug) . '</code></th>';
+            echo '<th style="text-align:center">' . ($slug === 'administrator' ? '' : '<input type="hidden" name="rights_roles[]" value="' . esc_attr($slug) . '">') . esc_html($label) . '<br><code style="font-weight:normal">' . esc_html($slug) . '</code></th>';
         }
         echo '</tr></thead><tbody>';
         foreach ($registry as $cap => $def) {
@@ -409,7 +424,9 @@ class ISPAG_Capabilities {
         }
 
         $posted = isset($_POST['rights']) && is_array($_POST['rights']) ? wp_unslash($_POST['rights']) : [];
-        foreach (array_keys(self::roles()) as $slug) {
+        // Seulement les rôles affichés dans la page envoyée : un rôle absent du formulaire garde ses droits
+        $shown = isset($_POST['rights_roles']) && is_array($_POST['rights_roles']) ? array_map('sanitize_key', wp_unslash($_POST['rights_roles'])) : [];
+        foreach (array_intersect(array_keys(self::editable_roles()), $shown) as $slug) {
             $role = get_role($slug);
             if (!$role) {
                 continue;

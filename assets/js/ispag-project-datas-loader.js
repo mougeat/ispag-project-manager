@@ -134,6 +134,8 @@ jQuery(document).ready(function($) {
             })
             .fail(function (xhr, status, error) {
                 console.error('[ISPAG Button] échec AJAX :', status, error);
+                // Carte vide sans explication sinon (droit refusé, réponse illisible…)
+                $card.append($('<p class="ispag-error-message"></p>').text(ispagT('Network or server error.')));
             });
         }
     }
