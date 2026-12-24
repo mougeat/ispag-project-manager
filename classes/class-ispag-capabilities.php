@@ -40,8 +40,8 @@ class ISPAG_Capabilities {
             'edit_company'                               => ['Edit companies', 'CRM', 'Edit companies in the CRM (admin menu and company page).', 1],
             'add_company'                                => ['Add companies', 'CRM', 'Create companies from the CRM.', 1],
             'create_offer'                               => ['Create offers', 'Project Manager', 'Create offers and projects (creation pages).', 2, ['vente_ispag', 'achat_ispag', 'membre_ispag', 'chiffreur', 'ingenieur']],
-            'view_company'                               => ['See companies', 'CRM', 'Company list and company detail pages.', 2, ['vente_ispag', 'achat_ispag', 'membre_ispag', 'chiffreur']],
-            'view_contact'                               => ['See contacts', 'CRM', 'Contact list and contact detail pages.', 2, ['vente_ispag', 'achat_ispag', 'membre_ispag', 'chiffreur']],
+            'view_company'                               => ['See companies', 'CRM', 'Company list and company detail pages. ISPAG staff only: an external account only sees the company of its own projects.', 2, ['vente_ispag', 'achat_ispag', 'membre_ispag', 'chiffreur']],
+            'view_contact'                               => ['See contacts', 'CRM', 'Contact list and contact detail pages. ISPAG staff only: an external account only sees the contacts of its own projects.', 2, ['vente_ispag', 'achat_ispag', 'membre_ispag', 'chiffreur']],
             'add_contact'                                => ['Add contacts', 'CRM', 'Create contacts from the CRM.', 2, ['vente_ispag', 'achat_ispag', 'membre_ispag', 'chiffreur']],
             'manage_templates'                           => ['Manage templates', 'CRM', 'List and edit message / comment templates.', 2, ['vente_ispag', 'membre_ispag']],
             'view_standard_articles'                     => ['See standard articles', 'Project Manager', 'Standard article list and detail pages.', 2, ['vente_ispag', 'achat_ispag', 'membre_ispag', 'chiffreur', 'ingenieur', 'purchase']],
@@ -157,15 +157,32 @@ class ISPAG_Capabilities {
         return user_can($u, 'manage_options') || (bool) array_intersect(self::INTERNAL_ROLES, (array) $u->roles);
     }
 
+    /** Droits sans effet pour un compte hors ISPAG, même cochés dans la page « Rights » ou dans sa fiche. */
+    const INTERNAL_ONLY_CAPS = ['real_all_orders', 'view_contact', 'view_company', 'edit_company'];
+
+    /** [ID du compte externe => [droit retiré => true]] : lu par can_see_project_card(). */
+    private static $withheld_caps = [];
+
     /**
-     * Décision de Cyril (24.12.2026) : un compte hors ISPAG ne voit que ses projets et son nom. « Voir tous les projets » n'a donc aucun effet
-     * pour lui, même coché dans la page « Rights » ou dans sa fiche. Les rôles sont lus directement : is_ispag_user() repasserait par ce filtre.
+     * Décisions de Cyril (24.12.2026) : un compte hors ISPAG ne voit que ses projets et son nom, et n'ouvre ni les listes ni les fiches
+     * contacts et entreprises. Les rôles sont lus directement : is_ispag_user() repasserait par ce filtre.
      */
     public static function limit_external_caps($allcaps, $caps, $args, $user) {
-        if (!empty($allcaps['real_all_orders']) && empty($allcaps['manage_options']) && !array_intersect(self::INTERNAL_ROLES, (array) $user->roles)) {
-            unset($allcaps['real_all_orders']);
+        if (!empty($allcaps['manage_options']) || array_intersect(self::INTERNAL_ROLES, (array) $user->roles)) return $allcaps;
+        foreach (self::INTERNAL_ONLY_CAPS as $cap) {
+            if (empty($allcaps[$cap])) continue;
+            self::$withheld_caps[$user->ID][$cap] = true;
+            unset($allcaps[$cap]);
         }
         return $allcaps;
+    }
+
+    /**
+     * Cartes « Entreprise » (view_company) et « Contacts » (view_contact) de la fiche projet : un compte externe à qui le droit est donné
+     * les garde sur ses propres projets, seuls projets qu'il peut ouvrir. Il n'accède pas aux fiches pour autant.
+     */
+    public static function can_see_project_card($cap) {
+        return current_user_can($cap) || !empty(self::$withheld_caps[get_current_user_id()][$cap]);
     }
 
     /**
