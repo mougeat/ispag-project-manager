@@ -118,3 +118,12 @@ Rien n'est construit. Points connus :
 - Lignes d'achat : contrôler le droit côté serveur à l'enregistrement (`ispag_save_article` avec `poid`), qui n'en vérifie aucun.
 - Rôle unique « Chef de projet » : une fois le transfert confirmé, supprimer les rôles `customer` et `client` et leurs restes dans le code.
 - Page « Rights » : outil « Tester un compte » (compte + projet → droits effectifs et raison de l'absence d'un bouton), réservé à l'administrateur.
+
+## Droit « See sales prices » : suites possibles
+
+**Constat (24 décembre 2026)**, proposé à Cyril, sans réponse pour l'instant : trois endroits montrent un prix sans contrôler `display_sales_prices`.
+- Articles standard (liste, fiche, historique des prix de vente) : `view_standard_articles` suffit.
+- Choix d'un article standard lors d'un ajout : `manage_order` suffit.
+- Note de calcul de prix : `manage_order` suffit.
+
+Correction possible : exiger aussi `display_sales_prices`. Avant de le faire, vérifier quels collègues n'ont pas ce droit, ils n'y verraient plus les prix.

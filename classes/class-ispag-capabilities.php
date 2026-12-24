@@ -24,7 +24,7 @@ class ISPAG_Capabilities {
         return [
             'manage_order'                              => ['Manage projects and orders', 'Project Manager', 'Create and edit projects, articles and prices; access to project actions.', 1],
             'create_articles'                           => ['Create articles', 'Project Manager', 'Add articles to a project or an offer. Without “Manage projects and orders”, only while it is still an offer. A customer, or anyone without the right to manage projects, purchases or tanks, then edits only the articles they created. Tanks also need “Design tanks” (fittings, coils). Roles and accounts that could already add articles receive it when it is added.', 14, [], ['manage_order', 'generate_tank']],
-            'display_sales_prices'                      => ['See sales prices', 'Project Manager', 'Display sales prices, totals and margins.', 1],
+            'display_sales_prices'                      => ['See sales prices', 'Project Manager', 'Display sales prices, totals and margins. Does not control the prices marked “indicative” on the project page (see “Project page: see indicative tank prices”).', 1],
             'view_projects'                             => ['See projects and offers', 'Project Manager', 'Open the project and offer lists and the project page, limited to the user\'s own projects without the right below. Accounts that had “See own purchase orders” receive it when it is added.', 13, [], 'read_orders'],
             'real_all_orders'                           => ['See all projects', 'Project Manager', 'Project and offer lists show every project, not only the user\'s own.', 1],
             'navigate_new_project_details_presentation' => ['New project view', 'Project Manager', 'Use the 3-column project details view and its links.', 1],
@@ -33,9 +33,9 @@ class ISPAG_Capabilities {
             'edit_supplier_order'                        => ['Edit purchase orders', 'Purchasing', 'Edit purchase orders, generate and send supplier documents.', 1],
             'generate_tank'                              => ['Design tanks', 'Tank Builder', 'Create and modify tank designs and drawings.', 1],
             'manage_site_welding_datas'                  => ['Manage on-site welding sheets', 'Tank Builder', 'Fill in and export the on-site welding data sheets.', 1],
-            'view_tank_price'                            => ['See tank prices', 'Tank Builder', 'Show the indicative tank price in the tank design / edit window (hidden entirely without this right).', 3, ['vente_ispag', 'membre_ispag', 'chiffreur']],
+            'view_tank_price'                            => ['Tank design window: see the calculated price', 'Tank Builder', 'Price calculated in the tank design / edit window. ISPAG staff only: no effect for a customer or an engineer. Does not control the project page.', 3, ['vente_ispag', 'membre_ispag', 'chiffreur']],
             'view_tank_list'                             => ['See tank list', 'Tank Builder', 'Page listing the tanks designed in the projects, with a detail page per tank (specifications and description). Prices only with the right below or the right to see sales prices.', 8, ['vente_ispag', 'membre_ispag', 'chiffreur']],
-            'view_tank_gross_price'                      => ['See tank prices without discounts', 'Tank Builder', 'For engineering offices: the tank and insulation prices before any discount, in the tank list, the tank detail page and the project page (lines of tank and insulation only, no totals, no margins). Given person by person (user profile) or to a role.', 8],
+            'view_tank_gross_price'                      => ['Project page: see indicative tank prices', 'Tank Builder', 'For engineering offices: the tank and insulation prices before any discount, marked “indicative” on the project page (no totals, no margins), and also shown in the tank list and the tank detail page. Given person by person (user profile) or to a role.', 8],
             'display_beta'                               => ['See beta features', 'Tank Builder', 'Show features still in testing (e.g. 3D view).', 1],
             'edit_company'                               => ['Edit companies', 'CRM', 'Edit companies in the CRM (admin menu and company page).', 1],
             'add_company'                                => ['Add companies', 'CRM', 'Create companies from the CRM.', 1],
@@ -193,6 +193,39 @@ class ISPAG_Capabilities {
         return false;
     }
 
+    /**
+     * Personnes qui ont un droit ISPAG à titre individuel (fiche utilisateur), en plus de leur rôle : décocher le droit pour un rôle
+     * ne le leur retire pas. Administrateurs exclus, ils ont tous les droits.
+     * @return array droit => [ID utilisateur => nom affiché], noms triés
+     */
+    public static function individual_holders() {
+        global $wpdb;
+        $rows = $wpdb->get_results($wpdb->prepare(
+            "SELECT u.ID, u.display_name, m.meta_value FROM {$wpdb->usermeta} m INNER JOIN {$wpdb->users} u ON u.ID = m.user_id WHERE m.meta_key = %s ORDER BY u.display_name, u.ID",
+            $wpdb->get_blog_prefix() . 'capabilities'
+        ));
+        $registry = self::registry();
+        $out = [];
+        foreach ((array) $rows as $row) {
+            $caps = maybe_unserialize($row->meta_value);
+            if (!is_array($caps) || !empty($caps['administrator'])) continue;
+            foreach (array_intersect_key(array_filter($caps), $registry) as $cap => $grant) {
+                $out[$cap][(int) $row->ID] = $row->display_name;
+            }
+        }
+        return $out;
+    }
+
+    /** Liste repliée, sous un droit de la page « Rights », des personnes qui l'ont à titre individuel (lien vers leur fiche). */
+    private static function individual_holders_html(array $holders) {
+        if (!$holders) return '';
+        $links = [];
+        foreach ($holders as $id => $name) {
+            $links[] = '<a href="' . esc_url(admin_url('user-edit.php?user_id=' . (int) $id . '#ispag-individual-rights')) . '">' . esc_html($name !== '' ? $name : '#' . $id) . '</a>';
+        }
+        return '<details style="margin-top:4px"><summary style="cursor:pointer;color:#b45309"><strong>' . count($holders) . ' person(s) also have it individually</strong></summary>' . implode(', ', $links) . '</details>';
+    }
+
     /** Section « Droits ISPAG individuels » de la fiche utilisateur : visible et modifiable par un administrateur seulement. */
     public static function render_user_rights($user) {
         if (!current_user_can('manage_options') || !($user instanceof WP_User) || in_array('administrator', (array) $user->roles, true)) {
@@ -201,7 +234,7 @@ class ISPAG_Capabilities {
         $by_plugin = [];
         foreach (self::registry() as $cap => $def) $by_plugin[$def[1]][$cap] = $def;
         wp_nonce_field('ispag_user_rights_' . $user->ID, 'ispag_user_rights_nonce');
-        echo '<h2>ISPAG individual rights</h2><p class="description">Rights granted to this person in addition to those of their role. A ticked and greyed right already comes from the role (change it in ISPAG Settings → Rights).</p>';
+        echo '<h2 id="ispag-individual-rights">ISPAG individual rights</h2><p class="description">Rights granted to this person in addition to those of their role. A ticked and greyed right already comes from the role (change it in ISPAG Settings → Rights).</p>';
         echo '<table class="form-table" role="presentation"><tbody>';
         foreach ($by_plugin as $plugin => $caps) {
             echo '<tr><th scope="row">' . esc_html($plugin) . '</th><td>';
@@ -384,6 +417,7 @@ class ISPAG_Capabilities {
         $registry = self::registry();
         $columns  = ['administrator' => 'Administrator'] + self::editable_roles();
         $accounts = (array) (count_users()['avail_roles'] ?? []);
+        $holders  = self::individual_holders();
         $user     = wp_get_current_user();
         $missing  = [];
         foreach ($registry as $cap => $def) {
@@ -404,7 +438,7 @@ class ISPAG_Capabilities {
         echo '</p></div>';
 
         ISPAG_Role_Merge::render_panel();
-        echo '<p>Tick the rights each role must have. The Administrator column is locked so that you cannot lock yourself out.</p>';
+        echo '<p>Tick the rights each role must have. The Administrator column is locked so that you cannot lock yourself out. Unticking a right for a role does not remove it from people who have it individually: they are listed under the right, with a link to their profile.</p>';
         echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '">';
         wp_nonce_field('ispag_save_rights');
         echo '<input type="hidden" name="action" value="ispag_save_rights">';
@@ -415,7 +449,7 @@ class ISPAG_Capabilities {
         }
         echo '</tr></thead><tbody>';
         foreach ($registry as $cap => $def) {
-            echo '<tr><td><strong>' . esc_html($def[0]) . '</strong><br><code>' . esc_html($cap) . '</code><br><span class="description">' . esc_html($def[2]) . '</span></td>';
+            echo '<tr><td><strong>' . esc_html($def[0]) . '</strong><br><code>' . esc_html($cap) . '</code><br><span class="description">' . esc_html($def[2]) . '</span>' . self::individual_holders_html($holders[$cap] ?? []) . '</td>';
             echo '<td>' . esc_html($def[1]) . '</td>';
             foreach ($columns as $slug => $label) {
                 $role = get_role($slug);
