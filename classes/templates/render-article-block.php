@@ -109,7 +109,8 @@ $is_variant = !empty($article->is_variant);   // variante : ni dans le prix de v
                 <span class="ispag-chip ispag-chip--warn">💲 <?php esc_html_e('To be invoiced', 'creation-reservoir'); ?></span>
             <?php endif; ?>
 
-            <?php if (!$article->DemandeAchatOk && current_user_can('manage_order')): ?>
+            <?php // Toute l'équipe ISPAG, avec ou sans manage_order ; jamais un compte externe, même s'il a ce droit ?>
+            <?php if (empty($article->DemandeAchatOk) && ISPAG_Capabilities::is_ispag_user()): ?>
                 <span class="ispag-chip ispag-chip--warn" title="<?php echo esc_attr__('Purchase not requested yet', 'creation-reservoir'); ?>">🛒 <?php esc_html_e('To order', 'creation-reservoir'); ?></span>
             <?php endif; ?>
 
