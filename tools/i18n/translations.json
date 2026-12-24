@@ -6329,6 +6329,42 @@
   {
     "domain": "creation-reservoir",
     "msgctxt": "",
+    "msgid": "On request: no standard insulation for this tank size. Choose what you want, ISPAG prices it separately.",
+    "msgid_plural": "",
+    "fr": "Sur demande : pas d'isolation standard pour cette taille de cuve. Choisissez ce que vous souhaitez, ISPAG la chiffre à part.",
+    "de": "Auf Anfrage: keine Standardisolation für diese Behältergrösse. Wählen Sie die gewünschte Ausführung, ISPAG offeriert sie separat.",
+    "it": "Su richiesta: nessun isolamento standard per questa dimensione di serbatoio. Scegliete ciò che desiderate, ISPAG lo quota a parte."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Insulation to be priced",
+    "msgid_plural": "",
+    "fr": "Isolation à chiffrer",
+    "de": "Isolation zu kalkulieren",
+    "it": "Isolamento da quotare"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "not in the price yet. Add an insulation line to the group of this tank.",
+    "msgid_plural": "",
+    "fr": "pas encore dans le prix. Ajoutez une ligne d'isolation dans le groupe de cette cuve.",
+    "de": "noch nicht im Preis enthalten. Fügen Sie eine Isolationszeile in der Gruppe dieses Behälters hinzu.",
+    "it": "non ancora nel prezzo. Aggiungete una riga di isolamento nel gruppo di questo serbatoio."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "The insulation requested for these tanks has not been priced. Convert the offer into a project without it?",
+    "msgid_plural": "",
+    "fr": "L'isolation demandée pour ces cuves n'est pas chiffrée. Transformer quand même l'offre en projet, sans elle ?",
+    "de": "Die für diese Behälter gewünschte Isolation ist nicht kalkuliert. Offerte trotzdem ohne sie in ein Projekt umwandeln?",
+    "it": "L'isolamento richiesto per questi serbatoi non è stato quotato. Convertire comunque l'offerta in progetto, senza di esso?"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
     "msgid": "Check drawing for validation",
     "msgid_plural": "",
     "fr": "Vérifier le plan pour validation",
@@ -58556,15 +58592,6 @@
   {
     "domain": "creation-reservoir",
     "msgctxt": "",
-    "msgid": "Receives the requests sent with “Ask to place the order” on a purchase or in the purchase list. Without a choice: the main administrator account.",
-    "msgid_plural": "",
-    "fr": "Reçoit les demandes envoyées avec « Demander de passer la commande » depuis un achat ou la liste des achats. Sans choix : le compte administrateur principal.",
-    "de": "Erhält die Anfragen, die mit «Bestellung anfordern» in einem Einkauf oder in der Einkaufsliste gesendet werden. Ohne Auswahl: das Haupt-Administratorkonto.",
-    "it": "Riceve le richieste inviate con «Chiedere di effettuare l'ordine» da un acquisto o dalla lista acquisti. Senza scelta: l'account amministratore principale."
-  },
-  {
-    "domain": "creation-reservoir",
-    "msgctxt": "",
     "msgid": "Ask %s to place this order?",
     "msgid_plural": "",
     "fr": "Demander à %s de passer cette commande ?",
@@ -58592,37 +58619,55 @@
   {
     "domain": "creation-reservoir",
     "msgctxt": "",
-    "msgid": "On request: no standard insulation for this tank size. Choose what you want, ISPAG prices it separately.",
+    "msgid": "The only person who can place an order while a purchase is a “Purchase request”; the others use “Ask to place the order”. During an absence, choose somebody else here. Without a choice, or if the chosen account can no longer order: any administrator can place the orders.",
     "msgid_plural": "",
-    "fr": "Sur demande : pas d'isolation standard pour cette taille de cuve. Choisissez ce que vous souhaitez, ISPAG la chiffre à part.",
-    "de": "Auf Anfrage: keine Standardisolation für diese Behältergrösse. Wählen Sie die gewünschte Ausführung, ISPAG offeriert sie separat.",
-    "it": "Su richiesta: nessun isolamento standard per questa dimensione di serbatoio. Scegliete ciò che desiderate, ISPAG lo quota a parte."
+    "fr": "La seule personne qui peut commander un achat à l'état « Demande d'achat » ; les autres utilisent « Demander de passer la commande ». Pendant une absence, choisissez ici quelqu'un d'autre. Sans choix, ou si le compte choisi n'a plus le droit de commander : tout administrateur peut passer les commandes.",
+    "de": "Nur diese Person kann einen Einkauf im Status «Einkaufsanfrage» bestellen; die anderen verwenden «Bestellung anfordern». Wählen Sie bei einer Abwesenheit hier jemand anderen. Ohne Auswahl oder wenn das gewählte Konto nicht mehr bestellen darf: Jeder Administrator kann die Bestellungen auslösen.",
+    "it": "L'unica persona che può ordinare un acquisto nello stato «Richiesta d'acquisto»; gli altri usano «Chiedere di effettuare l'ordine». Durante un'assenza, scegliere qui un'altra persona. Senza scelta, o se l'account scelto non può più ordinare: qualsiasi amministratore può effettuare gli ordini."
   },
   {
     "domain": "creation-reservoir",
     "msgctxt": "",
-    "msgid": "Insulation to be priced",
+    "msgid": "Only %s can place this order. Use “Ask to place the order”.",
     "msgid_plural": "",
-    "fr": "Isolation à chiffrer",
-    "de": "Isolation zu kalkulieren",
-    "it": "Isolamento da quotare"
+    "fr": "Seule la personne qui passe les commandes (%s) peut commander cet achat. Utilisez « Demander de passer la commande ».",
+    "de": "Nur die für Bestellungen zuständige Person (%s) kann diese Bestellung auslösen. Verwenden Sie «Bestellung anfordern».",
+    "it": "Solo la persona che effettua gli ordini (%s) può effettuare questo ordine. Usare «Chiedere di effettuare l'ordine»."
   },
   {
     "domain": "creation-reservoir",
     "msgctxt": "",
-    "msgid": "not in the price yet. Add an insulation line to the group of this tank.",
+    "msgid": "an administrator",
     "msgid_plural": "",
-    "fr": "pas encore dans le prix. Ajoutez une ligne d'isolation dans le groupe de cette cuve.",
-    "de": "noch nicht im Preis enthalten. Fügen Sie eine Isolationszeile in der Gruppe dieses Behälters hinzu.",
-    "it": "non ancora nel prezzo. Aggiungete una riga di isolamento nel gruppo di questo serbatoio."
+    "fr": "un administrateur",
+    "de": "ein Administrator",
+    "it": "un amministratore"
   },
   {
     "domain": "creation-reservoir",
     "msgctxt": "",
-    "msgid": "The insulation requested for these tanks has not been priced. Convert the offer into a project without it?",
+    "msgid": "Change the person who places the orders",
     "msgid_plural": "",
-    "fr": "L'isolation demandée pour ces cuves n'est pas chiffrée. Transformer quand même l'offre en projet, sans elle ?",
-    "de": "Die für diese Behälter gewünschte Isolation ist nicht kalkuliert. Offerte trotzdem ohne sie in ein Projekt umwandeln?",
-    "it": "L'isolamento richiesto per questi serbatoi non è stato quotato. Convertire comunque l'offerta in progetto, senza di esso?"
+    "fr": "Changer la personne qui passe les commandes",
+    "de": "Person ändern, die die Bestellungen auslöst",
+    "it": "Cambiare la persona che effettua gli ordini"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "%1$d purchase left unchanged: only %2$s can place the order.",
+    "msgid_plural": "%1$d purchases left unchanged: only %2$s can place the orders.",
+    "fr": [
+      "%1$d achat laissé tel quel : seule la personne qui passe les commandes (%2$s) peut le commander.",
+      "%1$d achats laissés tels quels : seule la personne qui passe les commandes (%2$s) peut les commander."
+    ],
+    "de": [
+      "%1$d Einkauf unverändert: Nur die zuständige Person (%2$s) kann ihn bestellen.",
+      "%1$d Einkäufe unverändert: Nur die zuständige Person (%2$s) kann sie bestellen."
+    ],
+    "it": [
+      "%1$d acquisto non modificato: solo la persona che effettua gli ordini (%2$s) può ordinarlo.",
+      "%1$d acquisti non modificati: solo la persona che effettua gli ordini (%2$s) può ordinarli."
+    ]
   }
 ]
