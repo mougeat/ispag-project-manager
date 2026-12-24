@@ -24,9 +24,6 @@ class ISPAG_Access_Guard {
             'ispag_create_company'                => 'add_company',
             'ispag_create_contact'                => 'add_contact',
             'save_company_field'                  => 'edit_company',
-            // CRM : fiches entreprise / contact chargées sur un projet ou une offre
-            'ispag_load_companies_datas'          => 'view_company',
-            'ispag_load_contacts_datas'           => 'view_contact',
             // CRM : offres (deals) en lecture
             'ispag_kanban_load_more'              => 'real_all_orders',
             'ispag_export_deals'                  => 'real_all_orders',
@@ -54,7 +51,13 @@ class ISPAG_Access_Guard {
         if ($action !== '' && isset($map[$action]) && !current_user_can($map[$action])) {
             wp_send_json_error(['message' => __('You do not have the necessary rights for this action.', 'creation-reservoir')], 403);
         }
-        if (!ISPAG_Capabilities::is_ispag_user()) self::limit_external_search($action);
+        // Cartes entreprise / contacts d'un projet ou d'une offre
+        $cards = ['ispag_load_companies_datas' => 'view_company', 'ispag_load_contacts_datas' => 'view_contact'];
+        if (isset($cards[$action]) && !ISPAG_Capabilities::can_see_project_card($cards[$action])) self::deny_ajax();
+        if (!ISPAG_Capabilities::is_ispag_user()) {
+            self::limit_external_search($action);
+            self::deny_external_crm_records($action);
+        }
         // Client (ou compte sans droit de gestion) : il ne modifie que les articles qu'il a créés
         if (ISPAG_Capabilities::edits_own_articles_only()) {
             foreach (self::edited_article_ids($action) as $id) {
@@ -73,6 +76,32 @@ class ISPAG_Access_Guard {
             if (self::is_foreign_article_request($action)) {
                 wp_send_json_error(['message' => __('You do not have the necessary rights for this action.', 'creation-reservoir')], 403);
             }
+        }
+    }
+
+    private static function deny_ajax() {
+        wp_send_json_error(['message' => __('You do not have the necessary rights for this action.', 'creation-reservoir')], 403);
+    }
+
+    /**
+     * Actions des fiches contacts et entreprises, fermées aux comptes hors ISPAG comme les pages (décision de Cyril, 24.12.2026).
+     * Sur un contact, un compte externe ne peut agir que sur le sien.
+     */
+    private static function deny_external_crm_records($action) {
+        $closed = [
+            'ispag_render_add_company_modal', 'ispag_associate_company_to_contact', 'ispag_remove_company_association',
+            'ispag_render_add_contact_modal', 'ispag_associate_contacts', 'ispag_associate_contacts_to_company', 'ispag_remove_contact_association',
+            'ispag_apply_company_lang_to_contact', 'ispag_align_company_contacts_lang',
+            'save_company_favicon', 'update_company_discount_or_coef', 'ispag_crm_save_supplier_field', 'ispag_crm_set_supplier', 'ispag_crm_set_reseller',
+            'ispag_load_gemini_company_summary', 'ispag_load_gemini_contact_summary', 'ispag_load_contact_meeting_prep',
+            'ispag_bulk_entities_edit', 'ispag_bulk_entities_owner', 'ispag_bulk_entities_tasks', 'ispag_bulk_entities_delete', 'ispag_bulk_entities_delete_preview',
+            'ispag_get_activity_details', 'ispag_whatsapp_get_conversation', 'ispag_whatsapp_send',
+        ];
+        $own_only = ['save_contact_field', 'save_contact_avatar', 'ispag_set_contact_formality', 'ispag_get_contact_civility', 'ispag_set_contact_civility'];
+        if (in_array($action, $closed, true)) self::deny_ajax();
+        if (in_array($action, $own_only, true)) {
+            $id = isset($_REQUEST['contact_id']) && is_scalar($_REQUEST['contact_id']) ? absint($_REQUEST['contact_id']) : 0;
+            if ($id !== get_current_user_id()) self::deny_ajax();
         }
     }
 

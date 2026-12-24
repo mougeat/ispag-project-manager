@@ -500,7 +500,7 @@ if(class_exists('ISPAG_Projet_Repository')){
                 </button>
                 <div class="ispag-right-panel" data-panel="right" data-layout-page="project">
 
-                    <?php if ( current_user_can( 'view_company' ) ) : // les utilisateurs standard ne voient pas la fiche entreprise ?>
+                    <?php if ( ISPAG_Capabilities::can_see_project_card( 'view_company' ) ) : // les utilisateurs standard ne voient pas la fiche entreprise ?>
                     <div class="ispag-card ispag-company-card" data-deal-id="<?php echo absint($deal_id); ?>">
                         <h5>
                             <?php _e( 'Company', 'ispag-crm' ); ?> 
@@ -528,7 +528,7 @@ if(class_exists('ISPAG_Projet_Repository')){
                     ?> 
 
 
-                    <?php if ( current_user_can( 'view_contact' ) ) : // idem pour les contacts ?>
+                    <?php if ( ISPAG_Capabilities::can_see_project_card( 'view_contact' ) ) : // idem pour les contacts ?>
                     <div class="ispag-card ispag-contact-card" data-deal-id="<?php echo absint($deal_id); ?>">
                         <h5>
                             <?php _e('Contacts', 'ispag-crm'); ?>
