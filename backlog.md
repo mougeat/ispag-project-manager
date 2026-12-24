@@ -116,6 +116,5 @@ Rien n'est construit. Points connus :
 - Afficher l'auteur de l'article dans la fiche, pour voir d'un coup d'œil ce qu'un client a ajouté.
 - Prévenir le responsable du dossier par une notification dédiée quand un client ajoute un article.
 - Lignes d'achat : contrôler le droit côté serveur à l'enregistrement (`ispag_save_article` avec `poid`), qui n'en vérifie aucun.
-- Question de workflow « chiffreur ou chef de projet ? » : la réponse « chef de projet » ajoute le rôle `client` au contact, donc aussi les droits de ce rôle. À trancher : noter la réponse sans toucher au rôle WordPress.
-- Relances par rôle (ispag-crm) : le rôle `customer` n'est pas proposé dans la liste des rôles, alors que c'est celui des comptes clients.
+- Rôle unique « Chef de projet » : une fois le transfert confirmé, supprimer les rôles `customer` et `client` et leurs restes dans le code.
 - Page « Rights » : outil « Tester un compte » (compte + projet → droits effectifs et raison de l'absence d'un bouton), réservé à l'administrateur.
