@@ -2,15 +2,15 @@
 defined('ABSPATH') || exit;
 
 /**
- * Demande d'offre faite par un ingénieur depuis la page d'une offre.
+ * Demande d'offre faite par un ingénieur ou un chef de projet (client) depuis la page d'une offre.
  *
- * - Bouton « Request an offer » dans le bloc de boutons de la page, pour les ingénieurs seulement (rôle « ingenieur », jamais un membre ISPAG)
- *   et seulement sur une offre.
+ * - Bouton « Request an offer » dans le bloc de boutons de la page, jamais pour un membre ISPAG, et seulement sur une offre :
+ *   ingénieur (rôle « ingenieur ») toujours ; chef de projet dès qu'il a créé un article dans cette offre (demande de Cyril, 24.12.2026).
  * - Au clic : fenêtre avec un message libre (facultatif), puis envoi AJAX.
- * - Destinataire : le ou les owners ISPAG actifs du contact de l'ingénieur (CRM, table ispag_contacts_owners) ;
- *   à défaut le chef de projet de l'offre, puis l'administrateur.
+ * - Destinataire : le ou les owners ISPAG actifs du contact du demandeur (CRM, table ispag_contacts_owners) ;
+ *   à défaut la personne ISPAG qui suit l'offre, puis l'administrateur.
  * - Notification à l'owner sur les trois canaux (cloche, push appli, e-mail), imposés : ils ne dépendent pas de ses préférences.
- * - L'ingénieur voit la confirmation à l'écran ; le bouton passe à « Request sent » (une demande par offre et par ingénieur).
+ * - Le demandeur voit la confirmation à l'écran ; le bouton passe à « Request sent » (une demande par offre et par demandeur).
  */
 class ISPAG_Offer_Request {
 
@@ -32,18 +32,36 @@ class ISPAG_Offer_Request {
         return !ISPAG_Capabilities::can_manage_project_actions($user_id);
     }
 
-    /** Le bouton est proposé à un ingénieur qui a accès à cette offre (et seulement tant que c'est une offre). */
+    /** Compte « chef de projet » (client), sans être un membre ISPAG. */
+    public static function is_customer($user_id = 0) {
+        $user_id = (int) ($user_id ?: get_current_user_id());
+        $user = $user_id ? get_userdata($user_id) : null;
+        if (!$user || !array_intersect(ISPAG_Capabilities::CUSTOMER_ROLES, (array) $user->roles)) return false;
+        return !ISPAG_Capabilities::is_ispag_user($user_id) && !ISPAG_Capabilities::can_manage_project_actions($user_id);
+    }
+
+    /** Ce compte a-t-il créé au moins un article dans cette offre ? */
+    private static function has_own_article($deal_id, $user_id) {
+        if (!ISPAG_Article_Repository::has_author_column()) return false;
+        global $wpdb;
+        return (bool) $wpdb->get_var($wpdb->prepare(
+            "SELECT 1 FROM {$wpdb->prefix}achats_details_commande WHERE hubspot_deal_id = %d AND created_by = %d AND archive = 0 LIMIT 1",
+            (int) $deal_id, (int) $user_id
+        ));
+    }
+
+    /** Le bouton est proposé à un ingénieur, ou à un chef de projet qui a créé un article, s'il a accès à cette offre (et seulement tant que c'est une offre). */
     public static function can_request($deal_id, $is_qotation, $user_id = 0) {
         $user_id = (int) ($user_id ?: get_current_user_id());
-        if (!$deal_id || !$is_qotation || !self::is_engineer($user_id)) return false;
-        return ISPAG_Capabilities::can_access_project($deal_id, $user_id);
+        if (!$deal_id || !$is_qotation || !ISPAG_Capabilities::can_access_project($deal_id, $user_id)) return false;
+        return self::is_engineer($user_id) || (self::is_customer($user_id) && self::has_own_article($deal_id, $user_id));
     }
 
     private static function option_key($deal_id, $user_id) {
         return 'ispag_offer_request_' . (int) $deal_id . '_' . (int) $user_id;
     }
 
-    /** Demande déjà envoyée par cet ingénieur pour cette offre : ['time' => timestamp WP] ou null. */
+    /** Demande déjà envoyée par ce compte pour cette offre : ['time' => timestamp WP] ou null. */
     private static function get_sent($deal_id, $user_id) {
         $data = get_option(self::option_key($deal_id, $user_id), null);
         return (is_array($data) && !empty($data['time'])) ? $data : null;
@@ -72,7 +90,7 @@ class ISPAG_Offer_Request {
     }
 
     public static function enqueue() {
-        if (!is_user_logged_in() || !self::is_engineer()) return;
+        if (!is_user_logged_in() || (!self::is_engineer() && !self::is_customer())) return;
         $rel = '../assets/js/offer-request.js';
         wp_enqueue_script(
             'ispag-offer-request',
@@ -88,29 +106,30 @@ class ISPAG_Offer_Request {
         ]);
     }
 
-    /** Owners ISPAG actifs du contact (l'ingénieur) ; sinon chef de projet de l'offre ; sinon administrateur. */
-    private static function recipient_ids($engineer_id, $purchase) {
+    /** Owners ISPAG actifs du contact (le demandeur) ; sinon la personne ISPAG qui suit l'offre ; sinon administrateur. */
+    private static function recipient_ids($requester_id, $purchase) {
         global $wpdb;
-        $ids = [];
+        // Seulement des comptes qui existent, et jamais le demandeur lui-même
+        $valid = function ($ids) use ($requester_id) {
+            return array_values(array_filter(array_unique(array_map('intval', (array) $ids)), function ($id) use ($requester_id) {
+                return $id && $id !== (int) $requester_id && get_userdata($id);
+            }));
+        };
 
         $table = $wpdb->prefix . 'ispag_contacts_owners';
         if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $table)) === $table) {
-            $ids = array_map('intval', (array) $wpdb->get_col($wpdb->prepare(
+            $ids = $valid($wpdb->get_col($wpdb->prepare(
                 "SELECT DISTINCT user_id FROM {$table} WHERE contact_id = %d AND status = 'active'",
-                (int) $engineer_id
+                (int) $requester_id
             )));
+            if ($ids) return $ids;
         }
 
-        if (!$ids && $purchase) {
-            $pm = ISPAG_Project_Phase_Resolver::get_project_manager_id($purchase);
-            if ($pm) $ids[] = (int) $pm;
-        }
-        if (!$ids) $ids[] = 1;
+        // Une offre créée par un client ou un ingénieur porte son propre nom dans project_manager : ce n'est pas un destinataire
+        $pm = $purchase ? (int) ISPAG_Project_Phase_Resolver::get_project_manager_id($purchase) : 0;
+        if ($pm && ISPAG_Capabilities::is_ispag_user($pm) && ($ids = $valid([$pm]))) return $ids;
 
-        // Seulement des comptes qui existent, et jamais l'ingénieur lui-même
-        return array_values(array_filter(array_unique($ids), function ($id) use ($engineer_id) {
-            return $id && (int) $id !== (int) $engineer_id && get_userdata($id);
-        }));
+        return $valid([1]) ?: $valid(get_users(['role' => 'administrator', 'fields' => 'ID']));
     }
 
     public static function ajax_request() {
@@ -144,14 +163,17 @@ class ISPAG_Offer_Request {
 
         $purchase     = ISPAG_Project_Phase_Resolver::get_purchase($deal_id);
         $project_name = $purchase && !empty($purchase->ObjetCommande) ? trim(wp_strip_all_tags($purchase->ObjetCommande)) : ('#' . $deal_id);
-        $engineer     = get_userdata($user_id);
-        $engineer_name = $engineer ? $engineer->display_name : __('An engineer', 'creation-reservoir');
+        $requester     = get_userdata($user_id);
+        $requester_name = $requester ? $requester->display_name : '#' . $user_id;
         $recipients   = self::recipient_ids($user_id, $purchase);
+        if (!$recipients) {
+            wp_send_json_error(['message' => __('The notification service is not available. Please try again later.', 'creation-reservoir')]);
+        }
 
         $lines = [sprintf(
             __('%1$s (%2$s) asks for an offer on "%3$s".', 'creation-reservoir'),
-            esc_html($engineer_name),
-            esc_html($engineer ? $engineer->user_email : ''),
+            esc_html($requester_name),
+            esc_html($requester ? $requester->user_email : ''),
             esc_html($project_name)
         )];
         if ($message !== '') {
