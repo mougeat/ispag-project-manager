@@ -194,11 +194,11 @@ class ISPAG_Capabilities {
     }
 
     /**
-     * Personnes qui ont un droit ISPAG à titre individuel (fiche utilisateur), en plus de leur rôle : décocher le droit pour un rôle
+     * Comptes qui portent des droits ISPAG à titre individuel (fiche utilisateur), en plus de leur rôle : décocher le droit pour un rôle
      * ne le leur retire pas. Administrateurs exclus, ils ont tous les droits.
-     * @return array droit => [ID utilisateur => nom affiché], noms triés
+     * @return array ID utilisateur => ['name' => nom affiché, 'caps' => [droit => true (donné) | false (refusé)]], triés par nom
      */
-    public static function individual_holders() {
+    public static function individual_accounts() {
         global $wpdb;
         $rows = $wpdb->get_results($wpdb->prepare(
             "SELECT u.ID, u.display_name, m.meta_value FROM {$wpdb->usermeta} m INNER JOIN {$wpdb->users} u ON u.ID = m.user_id WHERE m.meta_key = %s ORDER BY u.display_name, u.ID",
@@ -209,9 +209,17 @@ class ISPAG_Capabilities {
         foreach ((array) $rows as $row) {
             $caps = maybe_unserialize($row->meta_value);
             if (!is_array($caps) || !empty($caps['administrator'])) continue;
-            foreach (array_intersect_key(array_filter($caps), $registry) as $cap => $grant) {
-                $out[$cap][(int) $row->ID] = $row->display_name;
-            }
+            $caps = array_map('boolval', array_intersect_key($caps, $registry));
+            if ($caps) $out[(int) $row->ID] = ['name' => (string) $row->display_name, 'caps' => $caps];
+        }
+        return $out;
+    }
+
+    /** Même liste, par droit donné : droit => [ID utilisateur => nom affiché]. */
+    public static function individual_holders() {
+        $out = [];
+        foreach (self::individual_accounts() as $id => $account) {
+            foreach (array_filter($account['caps']) as $cap => $grant) $out[$cap][$id] = $account['name'];
         }
         return $out;
     }
@@ -235,6 +243,9 @@ class ISPAG_Capabilities {
         foreach (self::registry() as $cap => $def) $by_plugin[$def[1]][$cap] = $def;
         wp_nonce_field('ispag_user_rights_' . $user->ID, 'ispag_user_rights_nonce');
         echo '<h2 id="ispag-individual-rights">ISPAG individual rights</h2><p class="description">Rights granted to this person in addition to those of their role. A ticked and greyed right already comes from the role (change it in ISPAG Settings → Rights).</p>';
+        if (ISPAG_Rights_Reset::individual_caps($user)) {
+            echo '<p><a class="button" href="' . esc_url(ISPAG_Rights_Reset::url($user->ID)) . '">Reset to the rights of the role…</a> <span class="description">Shows what will be removed before you confirm.</span></p>';
+        }
         echo '<table class="form-table" role="presentation"><tbody>';
         foreach ($by_plugin as $plugin => $caps) {
             echo '<tr><th scope="row">' . esc_html($plugin) . '</th><td>';
@@ -414,6 +425,10 @@ class ISPAG_Capabilities {
         if (!current_user_can('manage_options')) {
             wp_die(esc_html__('Access denied', 'creation-reservoir'));
         }
+        if (sanitize_key($_GET['view'] ?? '') === ISPAG_Rights_Reset::VIEW) {
+            ISPAG_Rights_Reset::render();
+            return;
+        }
         $registry = self::registry();
         $columns  = ['administrator' => 'Administrator'] + self::editable_roles();
         $accounts = (array) (count_users()['avail_roles'] ?? []);
@@ -438,7 +453,7 @@ class ISPAG_Capabilities {
         echo '</p></div>';
 
         ISPAG_Role_Merge::render_panel();
-        echo '<p>Tick the rights each role must have. The Administrator column is locked so that you cannot lock yourself out. Unticking a right for a role does not remove it from people who have it individually: they are listed under the right, with a link to their profile.</p>';
+        echo '<p>Tick the rights each role must have. The Administrator column is locked so that you cannot lock yourself out. Unticking a right for a role does not remove it from people who have it individually: they are listed under the right, with a link to their profile. <a class="button button-small" href="' . esc_url(ISPAG_Rights_Reset::url()) . '">Reset individual rights…</a></p>';
         echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '">';
         wp_nonce_field('ispag_save_rights');
         echo '<input type="hidden" name="action" value="ispag_save_rights">';
