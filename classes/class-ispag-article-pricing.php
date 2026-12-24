@@ -594,6 +594,14 @@ class ISPAG_Article_Pricing {
         return (float) $this->calculate_sales_price($m->Id, $unused);
     }
 
+    /** Prix propre d'un article, sans ses sous-articles : un réservoir non calculé reste à 0 même si ses accessoires ont un prix. */
+    public function own_price($article_id) {
+        $master_id = (int) $this->wpdb->get_var($this->wpdb->prepare("SELECT IdArticleMaster FROM {$this->table_articles} WHERE Id = %d", (int) $article_id));
+        $pct = $master_id > 0 ? $this->line_percent($article_id) : 0.0;
+        $price = $pct > 0 ? $this->master_base_price($master_id, 'default') * $pct / 100 : $this->master_base_price($article_id, 'default');
+        return round((float) $price, 2);
+    }
+
     public function calculate_total_sales_price($article_id, $unused = null) {
         $total = $this->compute_total_sales_price($article_id, $unused);
         self::$last_total = ['id' => (int) $article_id, 'coef' => (string) $unused, 'value' => $total, 't' => microtime(true)];

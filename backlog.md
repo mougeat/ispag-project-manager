@@ -133,3 +133,9 @@ Rien n'est construit. Points connus :
 - Note de calcul de prix : `manage_order` suffit.
 
 Correction possible : exiger aussi `display_sales_prices`. Avant de le faire, vérifier quels collègues n'ont pas ce droit, ils n'y verraient plus les prix.
+
+## Transformation d'une offre en projet : suites possibles
+
+**Idées (24 décembre 2026)**, après l'ajout des alertes « demandes d'achat manquantes » et « prix à 0 » (`ISPAG_Offer_Conversion_Check`). Rien n'est construit.
+- Variantes : à la transformation, une variante est commandée comme les autres articles (elle est signalée « Variante » dans l'alerte). Demander lesquelles sont retenues et laisser les autres de côté.
+- Contrôler aussi côté serveur le n° de commande ISPAG et la référence client (aujourd'hui vérifiés par la page seulement).
