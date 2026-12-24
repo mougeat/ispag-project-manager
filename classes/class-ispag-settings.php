@@ -64,6 +64,14 @@ class ISPAG_Settings {
         ];
     }
 
+    /** Conditions de vente enregistrées sur chaque nouvelle entreprise, lues par ispag-crm (ISPAG_Crm_Company_Default_Terms). */
+    public static function new_company_fields() {
+        return [
+            'ispag_new_company_coef'     => [__('Coefficient of a new company', 'creation-reservoir'), 'number', 2.8, __('0 = no coefficient recorded.', 'creation-reservoir')],
+            'ispag_new_company_discount' => [__('Discount of a new company (%)', 'creation-reservoir'), 'number', 45, __('0 = no discount recorded.', 'creation-reservoir')],
+        ];
+    }
+
     /** Coefficients proposés à la création (modifiables, à vérifier avant usage). */
     public static function default_coefs() {
         return [
@@ -305,6 +313,14 @@ class ISPAG_Settings {
         echo '</tbody></table><p><button type="button" class="button" id="ispag-coef-add">Add a coefficient</button> '
             . '<span class="description">Name: lowercase letters, digits and underscores (e.g. <code>partner</code>). Leave the name empty to ignore a row.</span></p>';
 
+        echo '<h2>' . esc_html__('New companies', 'creation-reservoir') . '</h2><p>'
+            . esc_html__('Recorded on each new company when it is created, except engineering offices. They can then be changed on the company page. Existing companies are not modified.', 'creation-reservoir')
+            . '</p><table class="form-table">';
+        foreach (self::new_company_fields() as $key => $def) {
+            self::row($key, $def, get_option($key, $def[2]), $states);
+        }
+        echo '</table>';
+
         submit_button('Save settings');
         echo '</form>';
         ISPAG_Price_List_Export::render_section();
@@ -378,7 +394,7 @@ class ISPAG_Settings {
         }
         check_admin_referer('ispag_save_settings');
 
-        foreach (array_merge(self::company_fields(), self::order_fields(), self::mail_fields(), ISPAG_Full_Cost_Pricing::fields(), ISPAG_Currency_Rate::fields()) as $key => $def) {
+        foreach (array_merge(self::company_fields(), self::order_fields(), self::mail_fields(), ISPAG_Full_Cost_Pricing::fields(), ISPAG_Currency_Rate::fields(), self::new_company_fields()) as $key => $def) {
             if (!isset($_POST[$key])) {
                 continue;
             }
