@@ -57733,5 +57733,86 @@
     "fr": "Vous ne pouvez pas attribuer ce rôle. Adressez-vous à un administrateur.",
     "de": "Sie können diese Rolle nicht vergeben. Wenden Sie sich an einen Administrator.",
     "it": "Non può assegnare questo ruolo. Si rivolga a un amministratore."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "These articles have no purchase request yet. Generate the requests and convert the offer into a project?",
+    "msgid_plural": "",
+    "fr": "Ces articles n'ont pas encore de demande d'achat. Générer les demandes et transformer l'offre en projet ?",
+    "de": "Für diese Artikel gibt es noch keine Einkaufsanfrage. Anfragen erstellen und die Offerte in ein Projekt umwandeln?",
+    "it": "Questi articoli non hanno ancora una richiesta d'acquisto. Generare le richieste e trasformare l'offerta in progetto?"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Yes, generate",
+    "msgid_plural": "",
+    "fr": "Oui, générer",
+    "de": "Ja, erstellen",
+    "it": "Sì, generare"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "These articles have a price of 0. Convert the offer into a project anyway?",
+    "msgid_plural": "",
+    "fr": "Ces articles ont un prix à 0. Transformer quand même l'offre en projet ?",
+    "de": "Diese Artikel haben einen Preis von 0. Offerte trotzdem in ein Projekt umwandeln?",
+    "it": "Questi articoli hanno un prezzo pari a 0. Trasformare comunque l'offerta in progetto?"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Convert anyway",
+    "msgid_plural": "",
+    "fr": "Transformer quand même",
+    "de": "Trotzdem umwandeln",
+    "it": "Trasformare comunque"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "and %d more",
+    "msgid_plural": "",
+    "fr": "et %d de plus",
+    "de": "und %d weitere",
+    "it": "e altri %d"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "This offer has already been converted into a project, or no longer exists.",
+    "msgid_plural": "",
+    "fr": "Cette offre a déjà été transformée en projet, ou n'existe plus.",
+    "de": "Diese Offerte wurde bereits in ein Projekt umgewandelt oder existiert nicht mehr.",
+    "it": "Questa offerta è già stata trasformata in progetto o non esiste più."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Some articles still need a purchase request or have a price of 0. Reload the page and start again.",
+    "msgid_plural": "",
+    "fr": "Des articles n'ont pas de demande d'achat ou ont un prix à 0. Rechargez la page et recommencez.",
+    "de": "Einige Artikel haben noch keine Einkaufsanfrage oder einen Preis von 0. Laden Sie die Seite neu und beginnen Sie von vorn.",
+    "it": "Alcuni articoli non hanno ancora una richiesta d'acquisto o hanno un prezzo pari a 0. Ricarichi la pagina e ricominci."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "The purchase requests could not be generated. The offer has not been converted.",
+    "msgid_plural": "",
+    "fr": "Les demandes d'achat n'ont pas pu être générées. L'offre n'a pas été transformée.",
+    "de": "Die Einkaufsanfragen konnten nicht erstellt werden. Die Offerte wurde nicht umgewandelt.",
+    "it": "Non è stato possibile generare le richieste d'acquisto. L'offerta non è stata trasformata."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "The purchase requests could not be generated.",
+    "msgid_plural": "",
+    "fr": "Les demandes d'achat n'ont pas pu être générées.",
+    "de": "Die Einkaufsanfragen konnten nicht erstellt werden.",
+    "it": "Non è stato possibile generare le richieste d'acquisto."
   }
 ]

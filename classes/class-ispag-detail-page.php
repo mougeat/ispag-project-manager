@@ -158,6 +158,13 @@ class ISPAG_Detail_Page
             'warning_nb_welding_number'     => __('Warning: Incorrect number of welds for %d section(s) (Recommended: %d welds)', 'creation-reservoir'),
             'convert'                       => __('Convert', 'creation-reservoir'),
             'modal_missing_fields_warning'  => __('The Diameter, Volume, and Height fields are mandatory. Do you want to leave without filling them in?', 'creation-reservoir'),
+            'convert_missing_requests'      => __('These articles have no purchase request yet. Generate the requests and convert the offer into a project?', 'creation-reservoir'),
+            'convert_generate'              => __('Yes, generate', 'creation-reservoir'),
+            'convert_zero_price'            => __('These articles have a price of 0. Convert the offer into a project anyway?', 'creation-reservoir'),
+            'convert_anyway'                => __('Convert anyway', 'creation-reservoir'),
+            'convert_and_others'            => __('and %d more', 'creation-reservoir'),
+            'variant'                       => __('Variant', 'creation-reservoir'),
+            'no'                            => __('No', 'creation-reservoir'),
             'would_you_convert'             => __('Would you convert this project into an order ?', 'creation-reservoir'),
             'need_order_number'             => __('Please note: The ISPAG order number and customer reference are mandatory prior to conversion.', 'creation-reservoir'),
             'transform_to_project'          => __('Transform to project', 'creation-reservoir'),
@@ -1043,10 +1050,9 @@ class ISPAG_Detail_Page
     /**
      * À la transformation d'une offre en commande : TOUTES les demandes d'achat du projet sont converties.
      *
-     *  1. les articles qui n'ont encore aucune demande d'achat en reçoivent une (génération, une seule fois) ;
-     *  2. chaque demande d'achat du projet (table des commandes fournisseurs, quel que soit son état actuel)
-     *     reçoit : le nom de la commande (KST/n° de commande - projet), le premier état « commande » (réglage
-     *     wpcb_first_order_state) et la date de commande du jour.
+     * Chacune (table des commandes fournisseurs, quel que soit son état actuel) reçoit le nom de la commande
+     * (KST/n° de commande - projet), le premier état « commande » (réglage wpcb_first_order_state) et la date de commande du jour.
+     * Les demandes manquantes ont été générées avant, avec l'accord de la personne (convert_to_project).
      *
      * L'ancienne boucle passait par ispag_update_status, dont la réponse JSON mettait fin à la requête dès la
      * première demande traitée : les autres restaient inchangées. Ici les mises à jour se font sans réponse JSON.
@@ -1056,23 +1062,8 @@ class ISPAG_Detail_Page
         global $wpdb;
         $deal_id = (int) $deal_id;
         $orders_table = $wpdb->prefix . 'achats_commande_liste_fournisseurs';
-        $lines_table  = $wpdb->prefix . 'achats_articles_cmd_fournisseurs';
-        $articles_table = $wpdb->prefix . 'achats_details_commande';
 
-        // 1. Articles du projet sans aucune ligne d'achat : on génère les demandes manquantes (une seule fois)
-        $missing = (int) $wpdb->get_var($wpdb->prepare(
-            "SELECT COUNT(*) FROM {$articles_table} a
-             WHERE a.hubspot_deal_id = %d AND (a.archive IS NULL OR a.archive = 0)
-               AND NOT EXISTS (SELECT 1 FROM {$lines_table} l WHERE l.IdCommandeClient = a.Id)",
-            $deal_id
-        ));
-        if ($missing > 0)
-        {
-            self::$logger->log_user_action('detail_page', 'generating_missing_purchase_requests', ['deal_id' => $deal_id, 'missing' => $missing], $user_id);
-            do_action('ispag_generate_purchase_requests', null, $deal_id);
-        }
-
-        // 2. Toutes les demandes d'achat du projet : nom, statut, date de commande
+        // Toutes les demandes d'achat du projet : nom, statut, date de commande
         $etat_id = (int) get_option('wpcb_first_order_state');
         $ref     = get_option('wpcb_kst') . '/' . ($project->NumCommande ?? '') . ' - ' . ($project->ObjetCommande ?? '');
         $slug    = $etat_id ? $wpdb->get_var($wpdb->prepare(
@@ -1112,6 +1103,43 @@ class ISPAG_Detail_Page
         global $wpdb;
         $deal_id = intval($_POST['id']);
         self::$logger->log_user_action('detail_page', 'convert_to_project_params', ['deal_id' => $deal_id], $user_id);
+
+        if (!$deal_id || !ISPAG_Projet_Repository::get_is_qotation_by_deal_id($deal_id)) {
+            wp_send_json_error(['message' => __('This offer has already been converted into a project, or no longer exists.', 'creation-reservoir')]);
+        }
+
+        // Contrôles avant transformation. check_only = 1 : la page demande quoi signaler, rien n'est modifié.
+        $check = ISPAG_Offer_Conversion_Check::run($deal_id);
+        if (!empty($_POST['check_only'])) {
+            wp_send_json_success(['purchase' => array_values($check['purchase']), 'zero' => array_values($check['zero'])]);
+        }
+        // La personne doit avoir accepté chaque article signalé ; un article apparu entre-temps arrête la transformation
+        $accepted = function ($key) { return array_map('intval', explode(',', (string) ($_POST[$key] ?? ''))); };
+        if (array_diff(array_keys($check['purchase']), $accepted('accept_purchase')) || array_diff(array_keys($check['zero']), $accepted('accept_zero'))) {
+            wp_send_json_error(['message' => __('Some articles still need a purchase request or have a price of 0. Reload the page and start again.', 'creation-reservoir')]);
+        }
+
+        // Prix de vente à figer : lus avant la génération, qui peut modifier des prix d'achat
+        $prices = self::sales_prices_to_fix($deal_id);
+
+        // Demandes d'achat manquantes : générées avant la transformation. En cas d'échec, l'offre reste une offre.
+        if ($check['purchase'])
+        {
+            try
+            {
+                (new ISPAG_Purchase_Request_Generator())->generate_for_deal($deal_id, true);
+                $left = ISPAG_Purchase_Request_Generator::pending_articles($deal_id);
+            }
+            catch (Throwable $e)
+            {
+                self::$logger->log_error('detail_page', 'Purchase requests generation failed: ' . $e->getMessage(), ['deal_id' => $deal_id], $user_id);
+                $left = true;
+            }
+            if ($left)
+            {
+                wp_send_json_error(['message' => __('The purchase requests could not be generated. The offer has not been converted.', 'creation-reservoir')]);
+            }
+        }
 
         $updated = $wpdb->update(
             $wpdb->prefix . 'achats_liste_commande',
@@ -1169,7 +1197,7 @@ class ISPAG_Detail_Page
             //     ['%d'],
             //     ['%d']
             // );
-            self::fix_sales_price($deal_id);
+            self::fix_sales_price($prices);
 
             
 
@@ -1189,14 +1217,12 @@ class ISPAG_Detail_Page
         {
             $last_error = $wpdb->last_error;
             self::$logger->log('detail_page', 'ERROR: Convert to project failed - ' . $last_error, $user_id);
-            wp_send_json_error(__('Error while updating project', 'creation-reservoir'));
+            wp_send_json_error(['message' => __('Error while updating project', 'creation-reservoir')]);
         }
     }
 
-    private static function fix_sales_price($deal_id = null){
-        if(empty($deal_id)){
-            return;
-        }
+    /** Prix de vente des articles principaux de l'offre, sous-articles compris : [Id => prix]. */
+    private static function sales_prices_to_fix($deal_id) {
         global $wpdb;
         $user_id = get_current_user_id();
 
@@ -1219,8 +1245,9 @@ class ISPAG_Detail_Page
             'articles_retrieved' => $articles
         ], $user_id);
 
+        $prices = [];
         if (empty($articles)) {
-            return;
+            return $prices;
         }
 
         // On parcourt chaque groupe (ex: la clé "" ou d'autres groupes potentiels)
@@ -1236,24 +1263,31 @@ class ISPAG_Detail_Page
                     continue;
                 }
 
-                $wpdb->update(
-                    $table_details,
-                    [
-                        'is_manual_price' => 1,
-                        'sales_price'     => $article->prix_total_calculé
-                    ],
-                    ['Id' => $article->Id],
-                    ['%d', '%f'],
-                    ['%d']
-                );
-
-                // Log de la mise à jour avec le bon ID et le bon prix
-                self::$logger->log_db_change('detail_page', $table_details, 'UPDATE_MANUAL_PRICE', [
-                    'article_id'      => $article->Id, 
-                    'is_manual_price' => 1,
-                    'sales_price'     => $article->prix_total_calculé
-                ], $user_id);
+                $prices[(int) $article->Id] = $article->prix_total_calculé;
             }
+        }
+        return $prices;
+    }
+
+    /** Fige les prix de vente de l'offre en prix manuels. */
+    private static function fix_sales_price(array $prices) {
+        global $wpdb;
+        $user_id = get_current_user_id();
+        $table_details = $wpdb->prefix . 'achats_details_commande';
+
+        foreach ($prices as $article_id => $price) {
+            $wpdb->update(
+                $table_details,
+                ['is_manual_price' => 1, 'sales_price' => $price],
+                ['Id' => $article_id],
+                ['%d', '%f'],
+                ['%d']
+            );
+            self::$logger->log_db_change('detail_page', $table_details, 'UPDATE_MANUAL_PRICE', [
+                'article_id'      => $article_id,
+                'is_manual_price' => 1,
+                'sales_price'     => $price
+            ], $user_id);
         }
     }
 
