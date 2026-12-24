@@ -60271,5 +60271,536 @@
       "%d acquisto la attende",
       "%d acquisti la attendono"
     ]
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "First day",
+    "msgid_plural": "",
+    "fr": "Premier jour",
+    "de": "Erster Tag",
+    "it": "Primo giorno"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Last day",
+    "msgid_plural": "",
+    "fr": "Dernier jour",
+    "de": "Letzter Tag",
+    "it": "Ultimo giorno"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "%1$s of %2$s active",
+    "msgid_plural": "",
+    "fr": "%1$s sur %2$s actives",
+    "de": "%1$s von %2$s aktiv",
+    "it": "%1$s su %2$s attive"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "My day at 5:00",
+    "msgid_plural": "",
+    "fr": "Ma journée à 5 h",
+    "de": "Mein Tag um 5 Uhr",
+    "it": "La mia giornata alle 5"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Next holidays: %1$s to %2$s",
+    "msgid_plural": "",
+    "fr": "Prochaines vacances : du %1$s au %2$s",
+    "de": "Nächste Ferien: %1$s bis %2$s",
+    "it": "Prossime vacanze: dal %1$s al %2$s"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "No holidays planned",
+    "msgid_plural": "",
+    "fr": "Aucune vacance prévue",
+    "de": "Keine Ferien geplant",
+    "it": "Nessuna vacanza prevista"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "weekends included",
+    "msgid_plural": "",
+    "fr": "week-end compris",
+    "de": "auch am Wochenende",
+    "it": "weekend compresi"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "nothing on weekends",
+    "msgid_plural": "",
+    "fr": "rien le week-end",
+    "de": "nichts am Wochenende",
+    "it": "niente nel weekend"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "This change was not saved. Reload the page and try again.",
+    "msgid_plural": "",
+    "fr": "Ce changement n'a pas été enregistré. Rechargez la page et réessayez.",
+    "de": "Diese Änderung wurde nicht gespeichert. Laden Sie die Seite neu und versuchen Sie es noch einmal.",
+    "it": "Questa modifica non è stata salvata. Ricaricate la pagina e riprovate."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Your session has expired. Reload the page and try again.",
+    "msgid_plural": "",
+    "fr": "Votre session a expiré. Rechargez la page et réessayez.",
+    "de": "Ihre Sitzung ist abgelaufen. Laden Sie die Seite neu und versuchen Sie es noch einmal.",
+    "it": "La sessione è scaduta. Ricaricate la pagina e riprovate."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "The last day must be after the first day.",
+    "msgid_plural": "",
+    "fr": "Le dernier jour doit être après le premier.",
+    "de": "Der letzte Tag muss nach dem ersten liegen.",
+    "it": "L'ultimo giorno deve essere successivo al primo."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Enter a name.",
+    "msgid_plural": "",
+    "fr": "Indiquez un nom.",
+    "de": "Geben Sie einen Namen ein.",
+    "it": "Indicate un nome."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "This e-mail address is not valid.",
+    "msgid_plural": "",
+    "fr": "Cette adresse e-mail n'est pas valable.",
+    "de": "Diese E-Mail-Adresse ist ungültig.",
+    "it": "Questo indirizzo e-mail non è valido."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Another account already uses this e-mail address.",
+    "msgid_plural": "",
+    "fr": "Un autre compte utilise déjà cette adresse e-mail.",
+    "de": "Ein anderes Konto verwendet diese E-Mail-Adresse bereits.",
+    "it": "Un altro account usa già questo indirizzo e-mail."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "The current password is wrong.",
+    "msgid_plural": "",
+    "fr": "Le mot de passe actuel est faux.",
+    "de": "Das aktuelle Passwort ist falsch.",
+    "it": "La password attuale è errata."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "The two new passwords are different.",
+    "msgid_plural": "",
+    "fr": "Les deux nouveaux mots de passe sont différents.",
+    "de": "Die beiden neuen Passwörter stimmen nicht überein.",
+    "it": "Le due nuove password sono diverse."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Use at least %d characters, with no space at the start or the end.",
+    "msgid_plural": "",
+    "fr": "Utilisez au moins %d caractères, sans espace au début ni à la fin.",
+    "de": "Verwenden Sie mindestens %d Zeichen, ohne Leerzeichen am Anfang oder Ende.",
+    "it": "Usate almeno %d caratteri, senza spazi all'inizio o alla fine."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "This photo could not be saved. Use a JPG, PNG, GIF or WebP file of 8 MB at most.",
+    "msgid_plural": "",
+    "fr": "Cette photo n'a pas pu être enregistrée. Utilisez un fichier JPG, PNG, GIF ou WebP de 8 Mo au maximum.",
+    "de": "Dieses Foto konnte nicht gespeichert werden. Verwenden Sie eine JPG-, PNG-, GIF- oder WebP-Datei von höchstens 8 MB.",
+    "it": "Impossibile salvare questa foto. Usate un file JPG, PNG, GIF o WebP di 8 MB al massimo."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Change the photo",
+    "msgid_plural": "",
+    "fr": "Changer la photo",
+    "de": "Foto ändern",
+    "it": "Cambia la foto"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "A line without a tick is switched off. \"Window\" shows a message on the screen when you are logged in. Each change is saved at once.",
+    "msgid_plural": "",
+    "fr": "Une ligne sans coche est coupée. « Fenêtre » ouvre un message à l'écran quand vous êtes connecté. Chaque changement est enregistré tout de suite.",
+    "de": "Eine Zeile ohne Häkchen ist ausgeschaltet. «Fenster» zeigt eine Meldung auf dem Bildschirm, wenn Sie angemeldet sind. Jede Änderung wird sofort gespeichert.",
+    "it": "Una riga senza spunta è disattivata. «Finestra» mostra un messaggio sullo schermo quando siete connessi. Ogni modifica viene salvata subito."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "My day, every morning at 5:00",
+    "msgid_plural": "",
+    "fr": "Ma journée, chaque matin à 5 h",
+    "de": "Mein Tag, jeden Morgen um 5 Uhr",
+    "it": "La mia giornata, ogni mattina alle 5"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Agenda, visits, tasks and offers to close",
+    "msgid_plural": "",
+    "fr": "Agenda, visites, tâches et offres à conclure",
+    "de": "Kalender, Besuche, Aufgaben und abzuschliessende Offerten",
+    "it": "Agenda, visite, attività e offerte da concludere"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Holidays and weekends",
+    "msgid_plural": "",
+    "fr": "Vacances et week-end",
+    "de": "Ferien und Wochenende",
+    "it": "Vacanze e weekend"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "While you are away, push notifications and e-mails wait for your return. The CRM bell always shows everything.",
+    "msgid_plural": "",
+    "fr": "Pendant une absence, push et e-mails attendent votre retour. La cloche du CRM affiche toujours tout.",
+    "de": "Während Ihrer Abwesenheit warten Push-Nachrichten und E-Mails auf Ihre Rückkehr. Die CRM-Glocke zeigt immer alles an.",
+    "it": "Durante un'assenza, notifiche push ed e-mail attendono il vostro ritorno. La campanella del CRM mostra sempre tutto."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Notify me on weekends too",
+    "msgid_plural": "",
+    "fr": "Recevoir aussi le week-end",
+    "de": "Auch am Wochenende benachrichtigen",
+    "it": "Ricevere anche nel weekend"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Otherwise, push notifications and e-mails wait until Monday",
+    "msgid_plural": "",
+    "fr": "Sinon, push et e-mails attendent le lundi",
+    "de": "Sonst warten Push-Nachrichten und E-Mails bis Montag",
+    "it": "Altrimenti notifiche push ed e-mail attendono il lunedì"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "My holidays",
+    "msgid_plural": "",
+    "fr": "Mes vacances",
+    "de": "Meine Ferien",
+    "it": "Le mie vacanze"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Add holidays",
+    "msgid_plural": "",
+    "fr": "Ajouter des vacances",
+    "de": "Ferien hinzufügen",
+    "it": "Aggiungi vacanze"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Phone and agenda",
+    "msgid_plural": "",
+    "fr": "Téléphone et agenda",
+    "de": "Telefon und Kalender",
+    "it": "Telefono e agenda"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "My agenda",
+    "msgid_plural": "",
+    "fr": "Mon agenda",
+    "de": "Mein Kalender",
+    "it": "La mia agenda"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Deliveries and your task reminders in the calendar of your iPhone, Mac or Outlook.",
+    "msgid_plural": "",
+    "fr": "Les livraisons et vos rappels de tâches dans l'agenda de l'iPhone, du Mac ou d'Outlook.",
+    "de": "Lieferungen und Ihre Aufgabenerinnerungen im Kalender von iPhone, Mac oder Outlook.",
+    "it": "Le consegne e i promemoria delle vostre attività nel calendario di iPhone, Mac o Outlook."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Add to my agenda",
+    "msgid_plural": "",
+    "fr": "Ajouter à mon agenda",
+    "de": "Zu meinem Kalender hinzufügen",
+    "it": "Aggiungi alla mia agenda"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Copy the link (Outlook, Google)",
+    "msgid_plural": "",
+    "fr": "Copier le lien (Outlook, Google)",
+    "de": "Link kopieren (Outlook, Google)",
+    "it": "Copia il link (Outlook, Google)"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Contacts on the iPhone",
+    "msgid_plural": "",
+    "fr": "Contacts sur l'iPhone",
+    "de": "Kontakte auf dem iPhone",
+    "it": "Contatti sull'iPhone"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Your CRM contacts, with their photo, in Phone and Messages.",
+    "msgid_plural": "",
+    "fr": "Vos contacts du CRM, avec leur photo, dans Téléphone et Messages.",
+    "de": "Ihre CRM-Kontakte, mit Foto, in Telefon und Nachrichten.",
+    "it": "I vostri contatti del CRM, con foto, in Telefono e Messaggi."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Create an application password named iPhone and copy it.",
+    "msgid_plural": "",
+    "fr": "Créez un mot de passe d'application nommé iPhone et copiez-le.",
+    "de": "Erstellen Sie ein Anwendungspasswort mit dem Namen iPhone und kopieren Sie es.",
+    "it": "Create una password per applicazione di nome iPhone e copiatela."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "User:",
+    "msgid_plural": "",
+    "fr": "Utilisateur :",
+    "de": "Benutzer:",
+    "it": "Utente:"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Password: the application password.",
+    "msgid_plural": "",
+    "fr": "Mot de passe : le mot de passe d'application.",
+    "de": "Passwort: das Anwendungspasswort.",
+    "it": "Password: la password per applicazione."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Create the application password",
+    "msgid_plural": "",
+    "fr": "Créer le mot de passe d'application",
+    "de": "Anwendungspasswort erstellen",
+    "it": "Crea la password per applicazione"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Name and e-mail address",
+    "msgid_plural": "",
+    "fr": "Nom et adresse e-mail",
+    "de": "Name und E-Mail-Adresse",
+    "it": "Nome e indirizzo e-mail"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "E-mail address",
+    "msgid_plural": "",
+    "fr": "Adresse e-mail",
+    "de": "E-Mail-Adresse",
+    "it": "Indirizzo e-mail"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Your e-mail notifications arrive here.",
+    "msgid_plural": "",
+    "fr": "Vos notifications par e-mail arrivent ici.",
+    "de": "Ihre E-Mail-Benachrichtigungen kommen hier an.",
+    "it": "Le vostre notifiche e-mail arrivano qui."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Needed to change the e-mail address.",
+    "msgid_plural": "",
+    "fr": "Nécessaire pour changer l'adresse e-mail.",
+    "de": "Nötig, um die E-Mail-Adresse zu ändern.",
+    "it": "Necessaria per cambiare l'indirizzo e-mail."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Password",
+    "msgid_plural": "",
+    "fr": "Mot de passe",
+    "de": "Passwort",
+    "it": "Password"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "At least %d characters",
+    "msgid_plural": "",
+    "fr": "%d caractères au moins",
+    "de": "Mindestens %d Zeichen",
+    "it": "Almeno %d caratteri"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Projects and offers",
+    "msgid_plural": "",
+    "fr": "Projets et offres",
+    "de": "Projekte und Offerten",
+    "it": "Progetti e offerte"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Purchases and stock",
+    "msgid_plural": "",
+    "fr": "Achats et stock",
+    "de": "Einkauf und Lager",
+    "it": "Acquisti e magazzino"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Contacts and companies",
+    "msgid_plural": "",
+    "fr": "Contacts et entreprises",
+    "de": "Kontakte und Firmen",
+    "it": "Contatti e aziende"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Tasks and messages",
+    "msgid_plural": "",
+    "fr": "Tâches et messages",
+    "de": "Aufgaben und Nachrichten",
+    "it": "Attività e messaggi"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Reports and documents",
+    "msgid_plural": "",
+    "fr": "Rapports et documents",
+    "de": "Berichte und Dokumente",
+    "it": "Rapporti e documenti"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Automations and e-mails",
+    "msgid_plural": "",
+    "fr": "Automatisations et e-mails",
+    "de": "Automatisierungen und E-Mails",
+    "it": "Automazioni ed e-mail"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Bell",
+    "msgid_plural": "",
+    "fr": "Cloche",
+    "de": "Glocke",
+    "it": "Campanella"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Push",
+    "msgid_plural": "",
+    "fr": "Push",
+    "de": "Push",
+    "it": "Push"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Window",
+    "msgid_plural": "",
+    "fr": "Fenêtre",
+    "de": "Fenster",
+    "it": "Finestra"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Offer requested by an engineer",
+    "msgid_plural": "",
+    "fr": "Offre demandée par un ingénieur",
+    "de": "Von einem Ingenieur angeforderte Offerte",
+    "it": "Offerta richiesta da un ingegnere"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Holidays and weekends",
+    "msgid_plural": "",
+    "fr": "Vacances et week-end",
+    "de": "Ferien und Wochenende",
+    "it": "Vacanze e weekend"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Enter your holidays here: push notifications and e-mails wait for your return.",
+    "msgid_plural": "",
+    "fr": "Indiquez vos vacances ici : push et e-mails attendent votre retour.",
+    "de": "Tragen Sie hier Ihre Ferien ein: Push-Nachrichten und E-Mails warten auf Ihre Rückkehr.",
+    "it": "Inserite qui le vostre vacanze: notifiche push ed e-mail attendono il vostro ritorno."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Deliveries, tasks and contacts on your phone",
+    "msgid_plural": "",
+    "fr": "Livraisons, tâches et contacts sur votre téléphone",
+    "de": "Lieferungen, Aufgaben und Kontakte auf Ihrem Telefon",
+    "it": "Consegne, attività e contatti sul vostro telefono"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Change it",
+    "msgid_plural": "",
+    "fr": "Le changer",
+    "de": "Ändern",
+    "it": "Cambiarla"
   }
 ]

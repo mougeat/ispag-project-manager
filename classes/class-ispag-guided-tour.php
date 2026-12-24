@@ -292,16 +292,19 @@ class ISPAG_Guided_Tour {
             ],
             'profile' => [
                 'page'  => 'profile',
+                'ver'   => 2,   // page refaite le 24.12.2026
                 'title' => __('Your profile', 'creation-reservoir'),
                 'steps' => [
-                    ['sel' => '#display_name', 'title' => __('Your information', 'creation-reservoir'),
+                    ['sel' => '#account', 'title' => __('Your information', 'creation-reservoir'),
                      'text' => __('The name shown to your colleagues and your e-mail address.', 'creation-reservoir')],
-                    ['sel' => '#avatar_upload', 'title' => __('Your photo', 'creation-reservoir'),
+                    ['sel' => '#up-photo', 'title' => __('Your photo', 'creation-reservoir'),
                      'text' => __('Add a photo so that colleagues recognize you.', 'creation-reservoir')],
-                    ['sel' => '#current_password', 'title' => __('Password', 'creation-reservoir'),
+                    ['sel' => '#password', 'title' => __('Password', 'creation-reservoir'),
                      'text' => __('Change your password here: enter the current one, then the new one twice.', 'creation-reservoir')],
-                    ['sel' => '.ispag-cards-mobile', 'title' => __('Notification preferences', 'creation-reservoir'),
+                    ['sel' => '#notifications', 'title' => __('Notification preferences', 'creation-reservoir'),
                      'text' => __('Choose for each type of notification how you want to receive it: bell, e-mail or other channels.', 'creation-reservoir')],
+                    ['sel' => '#absences', 'title' => __('Holidays and weekends', 'creation-reservoir'),
+                     'text' => __('Enter your holidays here: push notifications and e-mails wait for your return.', 'creation-reservoir')],
                 ],
             ],
             'article_modal' => [

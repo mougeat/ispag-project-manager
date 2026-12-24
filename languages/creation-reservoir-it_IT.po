@@ -1421,11 +1421,11 @@ msgstr "Volete convertire questo progetto in ordine?"
 msgid "Please note: The ISPAG order number and customer reference are mandatory prior to conversion."
 msgstr "Attenzione: il numero d'ordine ISPAG e il riferimento cliente sono obbligatori prima della conversione."
 
-#: classes/class-ispag-detail-page.php:1733
+#: classes/class-ispag-detail-page.php:1735
 msgid "Triggers email sending"
 msgstr "Attiva l'invio di un'e-mail"
 
-#: classes/class-ispag-detail-page.php:1737
+#: classes/class-ispag-detail-page.php:1739
 msgid "Automatic step"
 msgstr "Fase automatica"
 
@@ -1433,7 +1433,7 @@ msgstr "Fase automatica"
 msgid "Later"
 msgstr "Più tardi"
 
-#: classes/class-ispag-detail-page.php:1740
+#: classes/class-ispag-detail-page.php:1742
 msgid "Realized on: "
 msgstr "Realizzato il: "
 
@@ -1445,7 +1445,7 @@ msgstr "Avvia le analisi"
 msgid "The AI will analyze the document in the background. You can continue navigating the CRM; a push notification will inform you once processing is complete."
 msgstr "L'IA analizzerà il documento in background. Potete continuare a navigare nel CRM; una notifica push vi informerà al termine dell'elaborazione."
 
-#: classes/class-ispag-detail-page.php:1763
+#: classes/class-ispag-detail-page.php:1765
 msgid "No phase defined for this project"
 msgstr "Nessuna fase definita per questo progetto"
 
@@ -1509,7 +1509,7 @@ msgstr "Mostra il calcolo del prezzo"
 msgid "Add subscriber"
 msgstr "Aggiungi un abbonato"
 
-#: classes/class-ispag-detail-page.php:1933
+#: classes/class-ispag-detail-page.php:1935
 msgid "Generate purchase request"
 msgstr "Genera la richiesta d'acquisto"
 
@@ -1533,23 +1533,23 @@ msgstr "Inserite un motivo prima di confermare."
 msgid "you are modifying"
 msgstr "state modificando"
 
-#: classes/class-ispag-detail-page.php:1998
+#: classes/class-ispag-detail-page.php:2000
 msgid "Send final invoice"
 msgstr "Invia la fattura finale"
 
-#: classes/class-ispag-detail-page.php:2008
+#: classes/class-ispag-detail-page.php:2010
 msgid "Send partial invoice request"
 msgstr "Invia la richiesta di fattura parziale"
 
-#: classes/class-ispag-detail-page.php:2184
+#: classes/class-ispag-detail-page.php:2186
 msgid "No items selected"
 msgstr "Nessun articolo selezionato"
 
-#: classes/class-ispag-detail-page.php:2195
+#: classes/class-ispag-detail-page.php:2197
 msgid "Check the delivery information: it is used for this document only."
 msgstr "Verificate le informazioni di consegna: servono solo per questo documento."
 
-#: classes/class-ispag-detail-page.php:2224
+#: classes/class-ispag-detail-page.php:2226
 msgid "Generate the delivery note"
 msgstr "Genera la bolla di consegna"
 
@@ -2719,432 +2719,440 @@ msgstr "Cartelle"
 msgid "Organise your templates in folders."
 msgstr "Organizzate i vostri modelli in cartelle."
 
-#: classes/class-ispag-guided-tour.php:295
+#: classes/class-ispag-guided-tour.php:296
 msgid "Your profile"
 msgstr "Il vostro profilo"
 
-#: classes/class-ispag-guided-tour.php:297
+#: classes/class-ispag-guided-tour.php:298
 msgid "Your information"
 msgstr "Le vostre informazioni"
 
-#: classes/class-ispag-guided-tour.php:298
+#: classes/class-ispag-guided-tour.php:299
 msgid "The name shown to your colleagues and your e-mail address."
 msgstr "Il nome mostrato ai vostri colleghi e il vostro indirizzo e-mail."
 
-#: classes/class-ispag-guided-tour.php:299
+#: classes/class-ispag-guided-tour.php:300
 msgid "Your photo"
 msgstr "La vostra foto"
 
-#: classes/class-ispag-guided-tour.php:300
+#: classes/class-ispag-guided-tour.php:301
 msgid "Add a photo so that colleagues recognize you."
 msgstr "Aggiungete una foto in modo che i colleghi vi riconoscano."
 
-#: classes/class-ispag-guided-tour.php:302
+#: classes/class-ispag-guided-tour.php:303
 msgid "Change your password here: enter the current one, then the new one twice."
 msgstr "Cambiate qui la vostra password: inserite quella attuale, poi la nuova due volte."
 
-#: classes/class-ispag-guided-tour.php:303
+#: classes/class-ispag-guided-tour.php:304
 msgid "Notification preferences"
 msgstr "Preferenze di notifica"
 
-#: classes/class-ispag-guided-tour.php:304
+#: classes/class-ispag-guided-tour.php:305
 msgid "Choose for each type of notification how you want to receive it: bell, e-mail or other channels."
 msgstr "Scegliete per ogni tipo di notifica come riceverla: campanella, e-mail o altri canali."
 
-#: classes/class-ispag-guided-tour.php:311
+#: classes/class-ispag-guided-tour.php:306
+msgid "Holidays and weekends"
+msgstr "Vacanze e weekend"
+
+#: classes/class-ispag-guided-tour.php:307
+msgid "Enter your holidays here: push notifications and e-mails wait for your return."
+msgstr "Inserite qui le vostre vacanze: notifiche push ed e-mail attendono il vostro ritorno."
+
+#: classes/class-ispag-guided-tour.php:314
 msgid "Create or edit an article"
 msgstr "Creare o modificare un articolo"
 
-#: classes/class-ispag-guided-tour.php:313
+#: classes/class-ispag-guided-tour.php:316
 msgid "The article window"
 msgstr "La finestra dell'articolo"
 
-#: classes/class-ispag-guided-tour.php:314
+#: classes/class-ispag-guided-tour.php:317
 msgid "Here you create a product or change an existing one. Fill in the fields you need, then save with the button at the bottom. Closing the window without saving cancels your changes."
 msgstr "Qui create un prodotto o modificate un prodotto esistente. Compilate i campi utili, poi salvate con il pulsante in basso. Chiudere la finestra senza salvare annulla le vostre modifiche."
 
-#: classes/class-ispag-guided-tour.php:316
+#: classes/class-ispag-guided-tour.php:319
 msgid "The name shown in the lists and on the documents. Start typing to pick a standard title: its description and prices are filled in for you."
 msgstr "Il nome mostrato negli elenchi e sui documenti. Iniziate a digitare per scegliere un titolo standard: la sua descrizione e i suoi prezzi vengono compilati per voi."
 
-#: classes/class-ispag-guided-tour.php:318
+#: classes/class-ispag-guided-tour.php:321
 msgid "The text printed on offers, delivery notes and purchase orders. Make it clear for the person who reads it."
 msgstr "Il testo stampato su offerte, bolle di consegna e ordini d'acquisto. Redigetelo in modo chiaro per chi lo leggerà."
 
-#: classes/class-ispag-guided-tour.php:319
+#: classes/class-ispag-guided-tour.php:322
 msgid "Logistics"
 msgstr "Logistica"
 
-#: classes/class-ispag-guided-tour.php:320
+#: classes/class-ispag-guided-tour.php:323
 msgid "The supplier, the departure date and the ETA (arrival). These dates feed the delivery schedule and the calendar."
 msgstr "Il fornitore, la data di partenza e l'ETA (arrivo). Queste date alimentano il planning delle consegne e il calendario."
 
-#: classes/class-ispag-guided-tour.php:321
+#: classes/class-ispag-guided-tour.php:324
 msgid "Group"
 msgstr "Gruppo"
 
-#: classes/class-ispag-guided-tour.php:322
+#: classes/class-ispag-guided-tour.php:325
 msgid "Articles with the same group are shown together in the project, with a subtotal. Pick an existing group or type a new one."
 msgstr "Gli articoli dello stesso gruppo vengono mostrati insieme nel progetto, con un subtotale. Scegliete un gruppo esistente o digitatene uno nuovo."
 
-#: classes/class-ispag-guided-tour.php:323
+#: classes/class-ispag-guided-tour.php:326
 msgid "Main article"
 msgstr "Articolo principale"
 
-#: classes/class-ispag-guided-tour.php:324
+#: classes/class-ispag-guided-tour.php:327
 msgid "Choose a main article to make this one a sub-article: it is shown under its main article, linked by a line."
 msgstr "Scegliete un articolo principale per rendere questo un sotto-articolo: viene mostrato sotto il suo articolo principale, collegato da un tratto."
 
-#: classes/class-ispag-guided-tour.php:326
+#: classes/class-ispag-guided-tour.php:329
 msgid "The number of units. The total price is calculated from it."
 msgstr "Il numero di unità. Il prezzo totale ne deriva."
 
-#: classes/class-ispag-guided-tour.php:328
+#: classes/class-ispag-guided-tour.php:331
 msgid "Opens the fittings (connections) of this tank to add or change them. Your changes to this window can be saved first."
 msgstr "Apre i raccordi (collegamenti) di questo serbatoio per aggiungerli o modificarli. Le vostre modifiche in questa finestra possono essere salvate prima."
 
-#: classes/class-ispag-guided-tour.php:329
+#: classes/class-ispag-guided-tour.php:332
 msgid "Workflow"
 msgstr "Flusso di lavoro"
 
-#: classes/class-ispag-guided-tour.php:330
+#: classes/class-ispag-guided-tour.php:333
 msgid "Tick the steps as the article moves forward: purchase requested, drawing approved, delivered, invoiced. Ticking Delivered marks it as delivered in the project and in the purchase."
 msgstr "Spuntate le fasi man mano che l'articolo avanza: acquisto richiesto, disegno approvato, consegnato, fatturato. Spuntare Consegnato segna l'articolo come consegnato nel progetto e nell'acquisto."
 
-#: classes/class-ispag-guided-tour.php:331
+#: classes/class-ispag-guided-tour.php:334
 msgid "Pricing"
 msgstr "Tariffazione"
 
-#: classes/class-ispag-guided-tour.php:332
+#: classes/class-ispag-guided-tour.php:335
 msgid "The unit price and the discount. Tick Manual price to keep your price: it is then no longer recalculated from the purchase price."
 msgstr "Il prezzo unitario e lo sconto. Spuntate Prezzo manuale per mantenere il vostro prezzo: non viene più ricalcolato a partire dal prezzo d'acquisto."
 
-#: classes/class-ispag-guided-tour.php:334
+#: classes/class-ispag-guided-tour.php:337
 msgid "Save to apply your changes. Colleagues who also work on the article are informed of the modification."
 msgstr "Salvate per applicare le vostre modifiche. I colleghi che lavorano anch'essi sull'articolo vengono informati della modifica."
 
-#: classes/class-ispag-guided-tour.php:340
+#: classes/class-ispag-guided-tour.php:343
 msgid "Create a tank: design"
 msgstr "Creare un serbatoio: progettazione"
 
-#: classes/class-ispag-guided-tour.php:342
+#: classes/class-ispag-guided-tour.php:345
 msgid "Six steps"
 msgstr "Sei fasi"
 
-#: classes/class-ispag-guided-tour.php:343
+#: classes/class-ispag-guided-tour.php:346
 msgid "A tank is created in six steps: design, dimensions, welding, fittings, insulation, details and save. The highlighted step is where you are; the green ones are done."
 msgstr "Un serbatoio si crea in sei fasi: progettazione, dimensioni, saldatura, raccordi, isolamento, dettagli e salvataggio. La fase evidenziata è quella in cui vi trovate; quelle verdi sono completate."
 
-#: classes/class-ispag-guided-tour.php:345
+#: classes/class-ispag-guided-tour.php:348
 msgid "Choose the material of the tank. The choices of the next steps depend on it."
 msgstr "Scegliete il materiale del serbatoio. Le scelte delle fasi successive dipendono da esso."
 
-#: classes/class-ispag-guided-tour.php:347
+#: classes/class-ispag-guided-tour.php:350
 msgid "Next checks this step and moves on. The tank is created when you leave the Dimensions step; after that you can go back to the other steps but not to the design."
 msgstr "«Avanti» verifica la fase e passa alla successiva. Il serbatoio viene creato quando lasciate la fase Dimensioni; dopo potete tornare alle altre fasi ma non più alla progettazione."
 
-#: classes/class-ispag-guided-tour.php:353
+#: classes/class-ispag-guided-tour.php:356
 msgid "Create a tank: dimensions"
 msgstr "Creare un serbatoio: dimensioni"
 
-#: classes/class-ispag-guided-tour.php:356
+#: classes/class-ispag-guided-tour.php:359
 msgid "Pick the diameter of the tank; the other dimensions depend on it."
 msgstr "Scegliete il diametro del serbatoio; le altre dimensioni ne dipendono."
 
-#: classes/class-ispag-guided-tour.php:358
+#: classes/class-ispag-guided-tour.php:361
 msgid "Enter the nominal volume of the tank in litres."
 msgstr "Inserite il volume nominale del serbatoio in litri."
 
-#: classes/class-ispag-guided-tour.php:359
+#: classes/class-ispag-guided-tour.php:362
 msgid "Pressure and temperature"
 msgstr "Pressione e temperatura"
 
-#: classes/class-ispag-guided-tour.php:360
+#: classes/class-ispag-guided-tour.php:363
 msgid "The design pressure and the maximum temperature the tank must withstand."
 msgstr "La pressione di esercizio e la temperatura massima che il serbatoio deve sopportare."
 
-#: classes/class-ispag-guided-tour.php:368
+#: classes/class-ispag-guided-tour.php:371
 msgid "Create a tank: welding"
 msgstr "Creare un serbatoio: saldatura"
 
-#: classes/class-ispag-guided-tour.php:370
+#: classes/class-ispag-guided-tour.php:373
 msgid "No welding"
 msgstr "Senza saldatura"
 
-#: classes/class-ispag-guided-tour.php:371
+#: classes/class-ispag-guided-tour.php:374
 msgid "Tick this box when the tank is delivered in one piece: no on-site welding line is added to the project."
 msgstr "Spuntate questa casella quando il serbatoio è consegnato in un solo pezzo: nessuna riga di saldatura in cantiere viene aggiunta al progetto."
 
-#: classes/class-ispag-guided-tour.php:372
+#: classes/class-ispag-guided-tour.php:375
 msgid "Number of welds"
 msgstr "Numero di saldature"
 
-#: classes/class-ispag-guided-tour.php:373
+#: classes/class-ispag-guided-tour.php:376
 msgid "The number of welds to do on site. The tank is delivered in this number plus one pieces, and the welding line of the project is created from it."
 msgstr "Il numero di saldature da eseguire in cantiere. Il serbatoio è consegnato in questo numero più uno di pezzi e la riga di saldatura del progetto ne deriva."
 
-#: classes/class-ispag-guided-tour.php:381
+#: classes/class-ispag-guided-tour.php:384
 msgid "Create a tank: fittings"
 msgstr "Creare un serbatoio: raccordi"
 
-#: classes/class-ispag-guided-tour.php:384
+#: classes/class-ispag-guided-tour.php:387
 msgid "The tank is saved. Add its connections here with the fittings editor; the drawing next to it shows them. Continue when the list is complete: without any fitting you are asked to confirm."
 msgstr "Il serbatoio è salvato. Aggiungete qui i suoi collegamenti con l'editor dei raccordi; il disegno accanto li mostra. Continuate quando l'elenco è completo: senza alcun raccordo vi viene chiesta una conferma."
 
-#: classes/class-ispag-guided-tour.php:392
+#: classes/class-ispag-guided-tour.php:395
 msgid "Create a tank: insulation"
 msgstr "Creare un serbatoio: isolamento"
 
-#: classes/class-ispag-guided-tour.php:394
+#: classes/class-ispag-guided-tour.php:397
 msgid "No insulation"
 msgstr "Senza isolamento"
 
-#: classes/class-ispag-guided-tour.php:395
+#: classes/class-ispag-guided-tour.php:398
 msgid "Tick this box when the tank is not insulated: no insulation line is added to the project."
 msgstr "Spuntate questa casella quando il serbatoio non è isolato: nessuna riga di isolamento viene aggiunta al progetto."
 
-#: classes/class-ispag-guided-tour.php:397
+#: classes/class-ispag-guided-tour.php:400
 msgid "The type of insulation. Its thickness and the type of jacket are chosen below; an insulation line is added to the project automatically."
 msgstr "Il tipo di isolamento. Il suo spessore e il tipo di mantello si scelgono qui sotto; una riga di isolamento viene aggiunta automaticamente al progetto."
 
-#: classes/class-ispag-guided-tour.php:398
+#: classes/class-ispag-guided-tour.php:401
 msgid "Thickness"
 msgstr "Spessore"
 
-#: classes/class-ispag-guided-tour.php:399
+#: classes/class-ispag-guided-tour.php:402
 msgid "The thickness of the insulation in millimetres. If no matching standard insulation exists, the step tells you and you stay here."
 msgstr "Lo spessore dell'isolamento in millimetri. Se non esiste alcun isolamento standard corrispondente, la fase ve lo segnala e restate qui."
 
-#: classes/class-ispag-guided-tour.php:407
+#: classes/class-ispag-guided-tour.php:410
 msgid "Create a tank: details and save"
 msgstr "Creare un serbatoio: dettagli e salvataggio"
 
-#: classes/class-ispag-guided-tour.php:409
+#: classes/class-ispag-guided-tour.php:412
 msgid "Comments"
 msgstr "Commenti"
 
-#: classes/class-ispag-guided-tour.php:410
+#: classes/class-ispag-guided-tour.php:413
 msgid "Anything the workshop or the customer should know about this tank."
 msgstr "Tutto ciò che l'officina o il cliente deve sapere su questo serbatoio."
 
-#: classes/class-ispag-guided-tour.php:412
+#: classes/class-ispag-guided-tour.php:415
 msgid "Save to finish: the tank is complete and the window closes. The tank, its welding and its insulation then appear in the project."
 msgstr "Salvate per terminare: il serbatoio è completo e la finestra si chiude. Il serbatoio, la sua saldatura e il suo isolamento appaiono quindi nel progetto."
 
-#: classes/class-ispag-guided-tour.php:417
+#: classes/class-ispag-guided-tour.php:420
 msgid "The delivery schedule"
 msgstr "Il planning delle consegne"
 
-#: classes/class-ispag-guided-tour.php:419
+#: classes/class-ispag-guided-tour.php:422
 msgid "Navigate"
 msgstr "Naviga"
 
-#: classes/class-ispag-guided-tour.php:420
+#: classes/class-ispag-guided-tour.php:423
 msgid "Go to the previous or next month, or come back to today."
 msgstr "Passate al mese precedente o successivo, oppure tornate a oggi."
 
-#: classes/class-ispag-guided-tour.php:421
+#: classes/class-ispag-guided-tour.php:424
 msgid "Month or list"
 msgstr "Mese o elenco"
 
-#: classes/class-ispag-guided-tour.php:422
+#: classes/class-ispag-guided-tour.php:425
 msgid "Switch between the calendar view and a list of the deliveries."
 msgstr "Passate dalla vista calendario all'elenco delle consegne."
 
-#: classes/class-ispag-guided-tour.php:424
+#: classes/class-ispag-guided-tour.php:427
 msgid "Find a project in the schedule by typing a part of its name."
 msgstr "Ritrovate un progetto nel planning digitando una parte del suo nome."
 
-#: classes/class-ispag-guided-tour.php:425
+#: classes/class-ispag-guided-tour.php:428
 msgid "Deliveries"
 msgstr "Consegne"
 
-#: classes/class-ispag-guided-tour.php:426
+#: classes/class-ispag-guided-tour.php:429
 msgid "Each coloured entry is a delivery. Click it to open the project. The colour shows the type of product."
 msgstr "Ogni voce colorata è una consegna. Fate clic su di essa per aprire il progetto. Il colore indica il tipo di prodotto."
 
-#: classes/class-ispag-guided-tour.php:431
+#: classes/class-ispag-guided-tour.php:434
 msgid "Your tasks"
 msgstr "Le vostre attività"
 
-#: classes/class-ispag-guided-tour.php:433
+#: classes/class-ispag-guided-tour.php:436
 msgid "Urgency"
 msgstr "Urgenza"
 
-#: classes/class-ispag-guided-tour.php:434
+#: classes/class-ispag-guided-tour.php:437
 msgid "Tasks are grouped by urgency: late, today, this week… Click a chip to filter."
 msgstr "Le attività sono raggruppate per urgenza: in ritardo, oggi, questa settimana… Fate clic su un'etichetta per filtrare."
 
-#: classes/class-ispag-guided-tour.php:436
+#: classes/class-ispag-guided-tour.php:439
 msgid "Find a task by its title or the project it belongs to."
 msgstr "Ritrovate un'attività dal suo titolo o dal progetto a cui appartiene."
 
-#: classes/class-ispag-guided-tour.php:438
+#: classes/class-ispag-guided-tour.php:441
 msgid "Show only calls, e-mails, meetings or other kinds of task."
 msgstr "Mostra solo chiamate, e-mail, riunioni o altri tipi di attività."
 
-#: classes/class-ispag-guided-tour.php:439
+#: classes/class-ispag-guided-tour.php:442
 msgid "The list"
 msgstr "L'elenco"
 
-#: classes/class-ispag-guided-tour.php:440
+#: classes/class-ispag-guided-tour.php:443
 msgid "Tick a task when it is done. You can also postpone it quickly from its line."
 msgstr "Spuntate un'attività quando è fatta. Potete anche rinviarla rapidamente dalla sua riga."
 
-#: classes/class-ispag-guided-tour.php:445
+#: classes/class-ispag-guided-tour.php:448
 msgid "The contact list"
 msgstr "L'elenco dei contatti"
 
-#: classes/class-ispag-guided-tour.php:448
+#: classes/class-ispag-guided-tour.php:451
 msgid "Search by name, e-mail or company, and filter by status, owner or company."
 msgstr "Cercate per nome, e-mail o azienda, e filtrate per stato, responsabile o azienda."
 
-#: classes/class-ispag-guided-tour.php:450
+#: classes/class-ispag-guided-tour.php:453
 msgid "Click a contact to open its page. Tick several contacts to change them in bulk."
 msgstr "Fate clic su un contatto per aprirne la pagina. Spuntate più contatti per modificarli in blocco."
 
-#: classes/class-ispag-guided-tour.php:455
+#: classes/class-ispag-guided-tour.php:458
 msgid "The company list"
 msgstr "L'elenco delle aziende"
 
-#: classes/class-ispag-guided-tour.php:458
+#: classes/class-ispag-guided-tour.php:461
 msgid "Search a company by name or city."
 msgstr "Cercate un'azienda per nome o città."
 
-#: classes/class-ispag-guided-tour.php:460
+#: classes/class-ispag-guided-tour.php:463
 msgid "Click a company to see its contacts, projects and history."
 msgstr "Fate clic su un'azienda per vederne i contatti, i progetti e la cronologia."
 
-#: classes/class-ispag-guided-tour.php:465
+#: classes/class-ispag-guided-tour.php:468
 msgid "A contact page"
 msgstr "La pagina di un contatto"
 
-#: classes/class-ispag-guided-tour.php:467
+#: classes/class-ispag-guided-tour.php:470
 msgid "Quick actions"
 msgstr "Azioni rapide"
 
-#: classes/class-ispag-guided-tour.php:468
+#: classes/class-ispag-guided-tour.php:471
 msgid "Write a note, call, send an e-mail, create a task or schedule a meeting with this contact. Other actions (WhatsApp, SMS, LinkedIn…) are in the \"More\" menu, which also receives the buttons that do not fit the width."
 msgstr "Scrivete una nota, chiamate, inviate un'e-mail, create un'attività o pianificate una riunione con questo contatto. Le altre azioni (WhatsApp, SMS, LinkedIn…) si trovano nel menu «Altro», che riceve anche i pulsanti che non entrano nella larghezza."
 
-#: classes/class-ispag-guided-tour.php:469
+#: classes/class-ispag-guided-tour.php:472
 msgid "Key figures"
 msgstr "Cifre chiave"
 
-#: classes/class-ispag-guided-tour.php:470
+#: classes/class-ispag-guided-tour.php:473
 msgid "Last contact, next task and open deals. The red alert \"No contact for over N days\" depends on the priority and role of the contact; the delays are set in ISPAG CRM → Sales follow-up."
 msgstr "Ultimo contatto, prossima attività e trattative aperte. L'avviso rosso «Nessun contatto da oltre N giorni» dipende dalla priorità e dal ruolo del contatto; i termini si impostano in ISPAG CRM → Seguito commerciale."
 
-#: classes/class-ispag-guided-tour.php:471
+#: classes/class-ispag-guided-tour.php:474
 msgid "Information"
 msgstr "Informazioni"
 
-#: classes/class-ispag-guided-tour.php:472
+#: classes/class-ispag-guided-tour.php:475
 msgid "Click a field with a pencil to edit it: phone, e-mail, role, language…"
 msgstr "Fate clic su un campo con una matita per modificarlo: telefono, e-mail, ruolo, lingua…"
 
-#: classes/class-ispag-guided-tour.php:473
+#: classes/class-ispag-guided-tour.php:476
 msgid "History"
 msgstr "Cronologia"
 
-#: classes/class-ispag-guided-tour.php:474
+#: classes/class-ispag-guided-tour.php:477
 msgid "Activities, documents and projects linked to the contact."
 msgstr "Le attività, i documenti e i progetti collegati al contatto."
 
-#: classes/class-ispag-guided-tour.php:479
+#: classes/class-ispag-guided-tour.php:482
 msgid "A company page"
 msgstr "La pagina di un'azienda"
 
-#: classes/class-ispag-guided-tour.php:481
+#: classes/class-ispag-guided-tour.php:484
 msgid "The company"
 msgstr "L'azienda"
 
-#: classes/class-ispag-guided-tour.php:482
+#: classes/class-ispag-guided-tour.php:485
 msgid "Name, address and key information. Click a field with a pencil to edit it."
 msgstr "Nome, indirizzo e informazioni chiave. Fate clic su un campo con una matita per modificarlo."
 
-#: classes/class-ispag-guided-tour.php:484
+#: classes/class-ispag-guided-tour.php:487
 msgid "Write a note, call, send an e-mail, create a task or schedule a meeting. The \"More\" menu holds the other actions and the buttons that do not fit."
 msgstr "Scrivete una nota, chiamate, inviate un'e-mail, create un'attività o pianificate una riunione. Il menu «Altro» contiene le altre azioni e i pulsanti che non entrano."
 
-#: classes/class-ispag-guided-tour.php:486
+#: classes/class-ispag-guided-tour.php:489
 msgid "Last contact, next task and open deals, with alerts when a follow-up is missing."
 msgstr "Ultimo contatto, prossima attività e trattative aperte, con avvisi quando manca un follow-up."
 
-#: classes/class-ispag-guided-tour.php:487
+#: classes/class-ispag-guided-tour.php:490
 msgid "History and projects"
 msgstr "Cronologia e progetti"
 
-#: classes/class-ispag-guided-tour.php:488
+#: classes/class-ispag-guided-tour.php:491
 msgid "Contacts, projects and activities of this company."
 msgstr "Contatti, progetti e attività di questa azienda."
 
-#: classes/class-ispag-guided-tour.php:493
+#: classes/class-ispag-guided-tour.php:496
 msgid "A deal page"
 msgstr "La pagina di una trattativa"
 
-#: classes/class-ispag-guided-tour.php:496
+#: classes/class-ispag-guided-tour.php:499
 msgid "Amount, expected decision, last contact and next task. The decision tile turns red when the date is past and green once the deal is won."
 msgstr "Importo, decisione attesa, ultimo contatto e prossima attività. Il riquadro della decisione diventa rosso quando la data è trascorsa e verde una volta vinta la trattativa."
 
-#: classes/class-ispag-guided-tour.php:497
+#: classes/class-ispag-guided-tour.php:500
 msgid "Expected decision"
 msgstr "Decisione attesa"
 
-#: classes/class-ispag-guided-tour.php:498
+#: classes/class-ispag-guided-tour.php:501
 msgid "Click the pencil to enter the date you expect the customer to decide. It is optional: without it, the closing date is used. The automatic follow-up tasks are planned around this date."
 msgstr "Fate clic sulla matita per inserire la data in cui prevedete che il cliente deciderà. È facoltativo: senza di essa si usa la data di chiusura. Le attività di sollecito automatico sono pianificate intorno a questa data."
 
-#: classes/class-ispag-guided-tour.php:500
+#: classes/class-ispag-guided-tour.php:503
 msgid "Write a note, call, send an e-mail, create a task or schedule a meeting about this deal."
 msgstr "Scrivete una nota, chiamate, inviate un'e-mail, create un'attività o pianificate una riunione riguardo a questa trattativa."
 
-#: classes/class-ispag-guided-tour.php:501
+#: classes/class-ispag-guided-tour.php:504
 msgid "Stage"
 msgstr "Fase"
 
-#: classes/class-ispag-guided-tour.php:502
+#: classes/class-ispag-guided-tour.php:505
 msgid "Move the deal along the pipeline here. Won and lost deals no longer raise follow-up alerts."
 msgstr "Fate avanzare qui la trattativa nella pipeline. Le trattative vinte o perse non generano più avvisi di sollecito."
 
-#: classes/class-ispag-guided-tour.php:591
+#: classes/class-ispag-guided-tour.php:594
 msgid "Back"
 msgstr "Indietro"
 
-#: classes/class-ispag-guided-tour.php:592
+#: classes/class-ispag-guided-tour.php:595
 msgctxt "guided tour"
 msgid "Finish"
 msgstr "Termina"
 
-#: classes/class-ispag-guided-tour.php:593
+#: classes/class-ispag-guided-tour.php:596
 msgid "Skip the guide"
 msgstr "Salta la guida"
 
-#: classes/class-ispag-guided-tour.php:594
+#: classes/class-ispag-guided-tour.php:597
 msgid "Step %1$d of %2$d"
 msgstr "Fase %1$d di %2$d"
 
-#: classes/class-ispag-guided-tour.php:595
+#: classes/class-ispag-guided-tour.php:598
 msgid "Guide"
 msgstr "Guida"
 
-#: classes/class-ispag-guided-tour.php:596
+#: classes/class-ispag-guided-tour.php:599
 msgid "Replay the guide of this page"
 msgstr "Rilancia la guida di questa pagina"
 
-#: classes/class-ispag-guided-tour.php:597
+#: classes/class-ispag-guided-tour.php:600
 msgid "Replay the welcome guide"
 msgstr "Rilancia la guida di benvenuto"
 
-#: classes/class-ispag-guided-tour.php:598
+#: classes/class-ispag-guided-tour.php:601
 msgid "Show all guides again"
 msgstr "Mostra di nuovo tutte le guide"
 
-#: classes/class-ispag-guided-tour.php:599
+#: classes/class-ispag-guided-tour.php:602
 msgid "The guides will be shown again as you visit the pages."
 msgstr "Le guide verranno mostrate di nuovo man mano che visitate le pagine."
 
-#: classes/class-ispag-guided-tour.php:600
+#: classes/class-ispag-guided-tour.php:603
 msgid "Guides ignored. You can show them again with the ? button."
 msgstr "Guide ignorate. Potete mostrarle di nuovo con il pulsante ?."
 
@@ -3712,147 +3720,147 @@ msgstr "La vostra richiesta di offerta è stata inoltrata."
 msgid "Several items"
 msgstr "Diversi articoli"
 
-#: classes/class-ispag-phase-mail.php:449
+#: classes/class-ispag-phase-mail.php:464
 msgid "E-mail to send: %s"
 msgstr "E-mail da inviare: %s"
 
-#: classes/class-ispag-phase-mail.php:450
+#: classes/class-ispag-phase-mail.php:465
 msgid "The e-mail for this step is ready: download it from the Follow-up tab of the project%s."
 msgstr "L'e-mail di questa fase è pronta: scaricatela dalla scheda Seguito del progetto%s."
 
-#: classes/class-ispag-phase-mail.php:485
+#: classes/class-ispag-phase-mail.php:500
 msgid "This step has no e-mail."
 msgstr "Questa fase non ha un'e-mail."
 
-#: classes/class-ispag-phase-mail.php:491
+#: classes/class-ispag-phase-mail.php:506
 msgid "No contact is linked to this project."
 msgstr "Nessun contatto è collegato a questo progetto."
 
-#: classes/class-ispag-phase-mail.php:494
+#: classes/class-ispag-phase-mail.php:509
 msgid "The e-mail could not be prepared."
 msgstr "Non è stato possibile preparare l'e-mail."
 
-#: classes/class-ispag-phase-mail.php:567
+#: classes/class-ispag-phase-mail.php:582
 msgid "Recipient first name"
 msgstr "Nome del destinatario"
 
-#: classes/class-ispag-phase-mail.php:568
+#: classes/class-ispag-phase-mail.php:583
 msgid "Recipient last name"
 msgstr "Cognome del destinatario"
 
-#: classes/class-ispag-phase-mail.php:571
+#: classes/class-ispag-phase-mail.php:586
 msgid "Link to the project (address only)"
 msgstr "Link al progetto (solo indirizzo)"
 
-#: classes/class-ispag-phase-mail.php:572
+#: classes/class-ispag-phase-mail.php:587
 msgid "Link to the project (clickable: \"view the project\" in the recipient language)"
 msgstr "Link al progetto (cliccabile: «vedi il progetto» nella lingua del destinatario)"
 
-#: classes/class-ispag-phase-mail.php:573
+#: classes/class-ispag-phase-mail.php:588
 msgid "Text kept only if the order contains a type 1 item (special tank, drawings to approve)"
 msgstr "Testo mantenuto solo se l'ordine contiene un articolo di tipo 1 (serbatoio speciale, disegni da approvare)"
 
-#: classes/class-ispag-phase-mail.php:574
+#: classes/class-ispag-phase-mail.php:589
 msgid "Text kept only if the order has no type 1 item"
 msgstr "Testo mantenuto solo se l'ordine non contiene alcun articolo di tipo 1"
 
-#: classes/class-ispag-phase-mail.php:575
+#: classes/class-ispag-phase-mail.php:590
 msgid "Text kept only if at least one document is attached to the e-mail"
 msgstr "Testo mantenuto solo se almeno un documento è allegato all'e-mail"
 
-#: classes/class-ispag-phase-mail.php:576
+#: classes/class-ispag-phase-mail.php:591
 msgid "Text kept only if no document is attached"
 msgstr "Testo mantenuto solo se nessun documento è allegato"
 
-#: classes/class-ispag-phase-mail.php:578
+#: classes/class-ispag-phase-mail.php:593
 msgid "Items not delivered yet that have a delivery date, grouped, with their planned delivery"
 msgstr "Articoli non ancora consegnati con una data di consegna, raggruppati, con la consegna prevista"
 
-#: classes/class-ispag-phase-mail.php:579
+#: classes/class-ispag-phase-mail.php:594
 msgid "Planned delivery date (or period)"
 msgstr "Data (o periodo) di consegna prevista"
 
-#: classes/class-ispag-phase-mail.php:583
+#: classes/class-ispag-phase-mail.php:598
 msgid "On-site contact"
 msgstr "Contatto in cantiere"
 
-#: classes/class-ispag-phase-mail.php:584
+#: classes/class-ispag-phase-mail.php:599
 msgid "On-site contact phone"
 msgstr "Telefono del contatto in cantiere"
 
-#: classes/class-ispag-phase-mail.php:586
+#: classes/class-ispag-phase-mail.php:601
 msgid "Number of working days given to return the drawings (set in Plan reminders)"
 msgstr "Numero di giorni lavorativi per restituire i disegni (definito in Solleciti disegni)"
 
-#: classes/class-ispag-phase-mail.php:587
+#: classes/class-ispag-phase-mail.php:602
 msgid "Deadline to return the approved drawings (working days from sending, set in Plan reminders). In a reminder: the date of the next reminder"
 msgstr "Termine per restituire i disegni approvati (giorni lavorativi dall'invio, definito in Solleciti disegni). In un sollecito: la data del prossimo sollecito"
 
-#: classes/class-ispag-phase-mail.php:588
+#: classes/class-ispag-phase-mail.php:603
 msgid "Satisfaction survey link (set below)"
 msgstr "Link del questionario di soddisfazione (definito qui sotto)"
 
-#: classes/class-ispag-phase-mail.php:589
+#: classes/class-ispag-phase-mail.php:604
 msgid "Name of the person who triggered the e-mail"
 msgstr "Nome della persona che ha attivato l'e-mail"
 
-#: classes/class-ispag-phase-mail.php:754
+#: classes/class-ispag-phase-mail.php:769
 msgid "to be confirmed"
 msgstr "da confermare"
 
-#: classes/class-ispag-phase-mail.php:858
+#: classes/class-ispag-phase-mail.php:873
 msgid "Phase e-mails"
 msgstr "E-mail di fase"
 
-#: classes/class-ispag-phase-mail.php:909
+#: classes/class-ispag-phase-mail.php:924
 msgid "Templates could not be created:"
 msgstr "Impossibile creare i modelli:"
 
-#: classes/class-ispag-phase-mail.php:915
+#: classes/class-ispag-phase-mail.php:930
 msgid "Tank sketches (PDF generated for each tank without a drawing yet)"
 msgstr "Schizzi dei serbatoi (PDF generato per ogni serbatoio senza disegno)"
 
-#: classes/class-ispag-phase-mail.php:916
+#: classes/class-ispag-phase-mail.php:931
 msgid "Latest drawing of each item not yet approved"
 msgstr "Ultimo disegno di ogni articolo non ancora approvato"
 
-#: classes/class-ispag-phase-mail.php:921
+#: classes/class-ispag-phase-mail.php:936
 msgid "E-mails sent to the customer when a project step is completed (sent from this site, no Brevo). The texts are edited like the supplier order e-mails, in ISPAG Settings → Email templates (one template per step and language). The language is the one of the recipient; French is used when a translation is missing."
 msgstr "E-mail inviate al cliente al completamento di una fase del progetto (inviate da questo sito, senza Brevo). I testi si modificano come quelli delle e-mail d'ordine fornitore, in Impostazioni ISPAG → Modelli e-mail (un modello per fase e per lingua). La lingua è quella del destinatario; se manca una traduzione si usa il francese."
 
-#: classes/class-ispag-phase-mail.php:926
+#: classes/class-ispag-phase-mail.php:941
 msgid "Sending mode"
 msgstr "Modalità di invio"
 
-#: classes/class-ispag-phase-mail.php:927
+#: classes/class-ispag-phase-mail.php:942
 msgid "Prepare a draft (.eml) to download and send from your mailbox"
 msgstr "Preparare una bozza (.eml) da scaricare e inviare dalla vostra casella di posta"
 
-#: classes/class-ispag-phase-mail.php:928
+#: classes/class-ispag-phase-mail.php:943
 msgid "When a step with an e-mail is completed, nothing is sent: the project manager is notified and downloads the e-mail (recipient, copies, text and attachments filled in) from the Follow-up tab."
 msgstr "Quando una fase con e-mail è completata, non viene inviato nulla: il capoprogetto viene avvisato e scarica l'e-mail (destinatario, copie, testo e allegati compilati) dalla scheda Seguito."
 
-#: classes/class-ispag-phase-mail.php:929
+#: classes/class-ispag-phase-mail.php:944
 msgid "Send automatically from this site"
 msgstr "Invia automaticamente da questo sito"
 
-#: classes/class-ispag-phase-mail.php:930
+#: classes/class-ispag-phase-mail.php:945
 msgid "Satisfaction survey URL"
 msgstr "URL del sondaggio di soddisfazione"
 
-#: classes/class-ispag-phase-mail.php:932
+#: classes/class-ispag-phase-mail.php:947
 msgid "Used by the {SURVEY_LINK} tag. Empty = link to the project."
 msgstr "Usato dal tag {SURVEY_LINK}. Vuoto = link al progetto."
 
-#: classes/class-ispag-phase-mail.php:944
+#: classes/class-ispag-phase-mail.php:959
 msgid "Templates:"
 msgstr "Modelli:"
 
-#: classes/class-ispag-phase-mail.php:946
+#: classes/class-ispag-phase-mail.php:961
 msgid "Send this e-mail when the step is completed"
 msgstr "Invia questa e-mail al completamento della fase"
 
-#: classes/class-ispag-phase-mail.php:947
+#: classes/class-ispag-phase-mail.php:962
 msgid "Attached documents"
 msgstr "Documenti allegati"
 
