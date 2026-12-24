@@ -12224,11 +12224,11 @@
   {
     "domain": "ispag-crm",
     "msgctxt": "",
-    "msgid": "If unchecked, notifications will be delayed until Monday.",
+    "msgid": "If unchecked, push notifications and e-mails wait until Monday. The CRM bell shows everything right away.",
     "msgid_plural": "",
-    "fr": "Si la case est décochée, les notifications seront différées jusqu'au lundi.",
-    "de": "Ist das Kontrollkästchen deaktiviert, werden Benachrichtigungen bis Montag verzögert.",
-    "it": "Se la casella è deselezionata, le notifiche saranno rinviate a lunedì."
+    "fr": "Si la case est décochée, les notifications push et les e-mails attendent le lundi. La cloche du CRM affiche tout immédiatement.",
+    "de": "Ist das Kästchen deaktiviert, warten Push-Benachrichtigungen und E-Mails bis Montag. Die CRM-Glocke zeigt alles sofort an.",
+    "it": "Se la casella è deselezionata, le notifiche push e le e-mail attendono il lunedì. La campanella del CRM mostra tutto subito."
   },
   {
     "domain": "ispag-crm",
@@ -16607,15 +16607,6 @@
   {
     "domain": "ispag-crm",
     "msgctxt": "",
-    "msgid": "If left unchecked, notifications will be delayed until Monday.",
-    "msgid_plural": "",
-    "fr": "Si la case est décochée, les notifications seront différées jusqu'au lundi.",
-    "de": "Ist das Kontrollkästchen deaktiviert, werden Benachrichtigungen bis Montag verzögert.",
-    "it": "Se la casella è deselezionata, le notifiche saranno rinviate a lunedì."
-  },
-  {
-    "domain": "ispag-crm",
-    "msgctxt": "",
     "msgid": "From :",
     "msgid_plural": "",
     "fr": "De :",
@@ -17192,11 +17183,11 @@
   {
     "domain": "ispag-crm",
     "msgctxt": "",
-    "msgid": "Add periods during which you do not want to receive notifications.",
+    "msgid": "Add your holidays: push notifications and e-mails wait until you are back. The CRM bell shows everything right away.",
     "msgid_plural": "",
-    "fr": "Ajoutez les périodes pendant lesquelles vous ne souhaitez pas recevoir de notifications.",
-    "de": "Fügen Sie Zeiträume hinzu, in denen Sie keine Benachrichtigungen erhalten möchten.",
-    "it": "Aggiungete i periodi durante i quali non desiderate ricevere notifiche."
+    "fr": "Indiquez vos vacances : les notifications push et les e-mails attendent votre retour. La cloche du CRM affiche tout immédiatement.",
+    "de": "Tragen Sie Ihre Ferien ein: Push-Benachrichtigungen und E-Mails warten bis zu Ihrer Rückkehr. Die CRM-Glocke zeigt alles sofort an.",
+    "it": "Inserite le vostre vacanze: le notifiche push e le e-mail attendono il vostro rientro. La campanella del CRM mostra tutto subito."
   },
   {
     "domain": "ispag-crm",
@@ -47689,6 +47680,15 @@
     "fr": "Votre demande d'offre a été transmise.",
     "de": "Ihre Angebotsanfrage wurde weitergeleitet.",
     "it": "La vostra richiesta di offerta è stata inoltrata."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Your request will be handled when your ISPAG contact is back, on %s.",
+    "msgid_plural": "",
+    "fr": "Votre demande sera traitée au retour de votre interlocuteur ISPAG, le %s.",
+    "de": "Ihre Anfrage wird nach der Rückkehr Ihrer ISPAG-Kontaktperson am %s bearbeitet.",
+    "it": "La vostra richiesta sarà trattata al rientro del vostro interlocutore ISPAG, il %s."
   },
   {
     "domain": "creation-reservoir",

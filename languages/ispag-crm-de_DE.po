@@ -13,19 +13,19 @@ msgstr ""
 msgid "To login page"
 msgstr "Zur Anmeldeseite"
 
-#: classes/class-ispag-change-notifier.php:209
+#: classes/class-ispag-change-notifier.php:218
 msgid "✅ Plan Validated: %s"
 msgstr "✅ Zeichnung genehmigt: %s"
 
-#: classes/class-ispag-change-notifier.php:211
+#: classes/class-ispag-change-notifier.php:220
 msgid "A plan has been validated by <strong>%1$s</strong> on %2$s.<br>- <strong>Article ID</strong>: %3$s<br>- <strong>Deal ID</strong>: %4$s"
 msgstr "Eine Zeichnung wurde von <strong>%1$s</strong> am %2$s genehmigt.<br>- <strong>Artikel-ID</strong>: %3$s<br>- <strong>Deal-ID</strong>: %4$s"
 
-#: classes/class-ispag-change-notifier.php:215
+#: classes/class-ispag-change-notifier.php:224
 msgid "✏️ Modifications requested: %s"
 msgstr "✏️ Änderungen angefordert: %s"
 
-#: classes/class-ispag-change-notifier.php:217
+#: classes/class-ispag-change-notifier.php:226
 msgid "<strong>%1$s</strong> uploaded a document requesting modifications.<br>- <strong>Article ID</strong>: %2$s<br>- <strong>Deal ID</strong>: %3$s"
 msgstr "<strong>%1$s</strong> hat ein Dokument mit Änderungswünschen hochgeladen.<br>- <strong>Artikel-ID</strong>: %2$s<br>- <strong>Deal-ID</strong>: %3$s"
 
@@ -65,11 +65,11 @@ msgstr "Der Lieferschein wurde von <strong>%s</strong> unterschrieben. Das unter
 msgid "%d article(s) marked as delivered."
 msgstr "%d Artikel als geliefert markiert."
 
-#: classes/class-ispag-detail-page.php:444
+#: classes/class-ispag-detail-page.php:451
 msgid "To home"
 msgstr "Zur Startseite"
 
-#: classes/class-ispag-detail-page.php:473
+#: classes/class-ispag-detail-page.php:480
 msgid "No registered activity"
 msgstr "Keine erfasste Aktivität"
 
@@ -189,11 +189,11 @@ msgstr "Besprechung vorbereiten"
 msgid "Save"
 msgstr "Speichern"
 
-#: ispag-project-manager.php:412
+#: ispag-project-manager.php:418
 msgid "AI Analysis..."
 msgstr "KI-Analyse..."
 
-#: ispag-project-manager.php:413
+#: ispag-project-manager.php:419
 msgid "Loading…"
 msgstr "Wird geladen…"
 
@@ -213,11 +213,11 @@ msgstr "Erstellungsdatum"
 msgid "Unknown"
 msgstr "Unbekannt"
 
-#: page-templates/page-project-detail-viewer.php:224
+#: page-templates/page-project-detail-viewer.php:227
 msgid "Handled by"
 msgstr "Betreut von"
 
-#: page-templates/page-project-detail-viewer.php:237
+#: page-templates/page-project-detail-viewer.php:244
 msgid "Next step"
 msgstr "Nächster Schritt"
 
@@ -225,59 +225,59 @@ msgstr "Nächster Schritt"
 msgid "Restricted access"
 msgstr "Eingeschränkter Zugriff"
 
-#: page-templates/page-project-detail-viewer.php:263
-msgid "Force price display"
-msgstr "Preisanzeige erzwingen"
-
-#: page-templates/page-project-detail-viewer.php:266
-msgid "Hide prices"
-msgstr "Preise ausblenden"
-
 #: page-templates/page-project-detail-viewer.php:27
 msgid "You do not have the necessary rights to view this order."
 msgstr "Sie haben nicht die erforderlichen Rechte, um diese Bestellung anzuzeigen."
 
-#: page-templates/page-project-detail-viewer.php:289
+#: page-templates/page-project-detail-viewer.php:270
+msgid "Force price display"
+msgstr "Preisanzeige erzwingen"
+
+#: page-templates/page-project-detail-viewer.php:273
+msgid "Hide prices"
+msgstr "Preise ausblenden"
+
+#: page-templates/page-project-detail-viewer.php:296
 msgid "To purchase"
 msgstr "Zu bestellen"
 
-#: page-templates/page-project-detail-viewer.php:312
+#: page-templates/page-project-detail-viewer.php:319
 msgid "Overview"
 msgstr "Übersicht"
 
-#: page-templates/page-project-detail-viewer.php:315
+#: page-templates/page-project-detail-viewer.php:322
 msgid "Activities"
 msgstr "Aktivitäten"
 
-#: page-templates/page-project-detail-viewer.php:319
+#: page-templates/page-project-detail-viewer.php:326
 msgid "Details"
 msgstr "Details"
 
-#: page-templates/page-project-detail-viewer.php:324
+#: page-templates/page-project-detail-viewer.php:335
 msgid "Follow up"
 msgstr "Nachverfolgung"
 
-#: page-templates/page-project-detail-viewer.php:327
+#: page-templates/page-project-detail-viewer.php:338
 msgid "Documents"
 msgstr "Dokumente"
-
-#: page-templates/page-project-detail-viewer.php:481
-msgid "Display / Mask panel"
-msgstr "Panel ein- / ausblenden"
-
-#: page-templates/page-project-detail-viewer.php:482
-msgid "Mask panel"
-msgstr "Panel ausblenden"
 
 #: page-templates/page-project-detail-viewer.php:49
 msgid "Deal data are missing or not found for ID : %s"
 msgstr "Die Deal-Daten fehlen oder wurden für die ID nicht gefunden: %s"
 
-#: page-templates/page-project-detail-viewer.php:495
+#: page-templates/page-project-detail-viewer.php:492
+msgid "Display / Mask panel"
+msgstr "Panel ein- / ausblenden"
+
+#: page-templates/page-project-detail-viewer.php:493
+msgid "Mask panel"
+msgstr "Panel ausblenden"
+
+#: page-templates/page-project-detail-viewer.php:506
 msgid "Company"
 msgstr "Unternehmen"
 
-#: page-templates/page-project-detail-viewer.php:523
+#: page-templates/page-project-detail-viewer.php:534
 msgid "Contacts"
 msgstr "Kontakte"
 

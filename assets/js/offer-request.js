@@ -23,18 +23,20 @@ jQuery(document).ready(function ($) {
             '.ispag-or-box p{margin:0 0 14px;font-size:14px;color:#444;line-height:1.5}' +
             '.ispag-or-box label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}' +
             '.ispag-or-box textarea{width:100%;min-height:120px;box-sizing:border-box;font:inherit;padding:8px;border:1px solid #bbb;border-radius:6px;resize:vertical}' +
+            '.ispag-or-box p.ispag-or-notice{background:#fff8e5;border-left:4px solid #dba617;padding:10px 12px;color:#333}' +
             '.ispag-or-error{color:#b32d2e;font-size:13px;margin-top:8px;min-height:18px}' +
             '.ispag-or-actions{display:flex;gap:12px;justify-content:flex-end;margin-top:14px}';
         (document.head || document.documentElement).appendChild(st);
     }
 
-    function openModal(isUpdate, onSend) {
+    function openModal(isUpdate, notice, onSend) {
         injectStyle();
         var $overlay = $('<div class="ispag-or-overlay" role="dialog" aria-modal="true"></div>');
         var $box = $('<div class="ispag-or-box"></div>').appendTo($overlay);
         $('<h3></h3>').text(isUpdate ? ispagT('Request an updated offer') : ispagT('Request an offer')).appendTo($box);
         if (isUpdate) $('<p></p>').text(ispagT('The items you changed since your last request will be listed automatically. Finish all your changes first, then send a single request.')).appendTo($box);
         $('<p></p>').text(ispagT('Your request will be sent to the ISPAG team. You can add a message (quantities, deadline, special requirements...).')).appendTo($box);
+        if (notice) $('<p class="ispag-or-notice"></p>').text(notice).appendTo($box);
         $('<label for="ispag-or-message"></label>').text(ispagT('Message (optional)')).appendTo($box);
         var $text = $('<textarea id="ispag-or-message"></textarea>').attr('maxlength', ispag_offer_request.max || 2000).appendTo($box);
         var $error = $('<div class="ispag-or-error"></div>').appendTo($box);
@@ -70,7 +72,7 @@ jQuery(document).ready(function ($) {
         var dealId = $btn.data('deal-id');
         if (!dealId) { showInfo(ispagT('Error: Missing project ID.')); return; }
 
-        openModal(String($btn.attr('data-update')) === '1', function (message, done) {
+        openModal(String($btn.attr('data-update')) === '1', $btn.attr('data-notice') || '', function (message, done) {
             $.ajax({
                 url: ispag_offer_request.ajax_url,
                 type: 'POST',

@@ -1915,75 +1915,75 @@ msgstr "La vostra richiesta è stata inviata il %s, ISPAG vi risponderà."
 msgid "ISPAG has declined your request."
 msgstr "ISPAG ha rifiutato la vostra richiesta."
 
-#: classes/class-ispag-edit-unlock.php:244
+#: classes/class-ispag-edit-unlock.php:246
 msgid "Ask to change it"
 msgstr "Chiedere di modificarlo"
 
-#: classes/class-ispag-edit-unlock.php:281
+#: classes/class-ispag-edit-unlock.php:284
 msgid "This item cannot be reopened. Reload the page."
 msgstr "Questo articolo non può essere riaperto. Ricaricate la pagina."
 
-#: classes/class-ispag-edit-unlock.php:284
+#: classes/class-ispag-edit-unlock.php:287
 msgid "Your request has already been sent."
 msgstr "La vostra richiesta è già stata inviata."
 
-#: classes/class-ispag-edit-unlock.php:287
+#: classes/class-ispag-edit-unlock.php:290
 msgid "Describe what you want to change."
 msgstr "Descrivete che cosa volete modificare."
 
-#: classes/class-ispag-edit-unlock.php:293
+#: classes/class-ispag-edit-unlock.php:296
 msgid "✋ Change requested: %s"
 msgstr "✋ Modifica richiesta: %s"
 
-#: classes/class-ispag-edit-unlock.php:295
+#: classes/class-ispag-edit-unlock.php:298
 msgid "%1$s (%2$s) asks to change the item \"%3$s\" of the offer \"%4$s\"."
 msgstr "%1$s (%2$s) chiede di modificare l'articolo «%3$s» dell'offerta «%4$s»."
 
-#: classes/class-ispag-edit-unlock.php:298
+#: classes/class-ispag-edit-unlock.php:301
 msgid "Open the offer to allow or decline: the request is shown under the item."
 msgstr "Aprite l'offerta per autorizzare o rifiutare: la richiesta è mostrata sotto l'articolo."
 
-#: classes/class-ispag-edit-unlock.php:303
+#: classes/class-ispag-edit-unlock.php:306
 msgid "The notification service is not available. Please try again later."
 msgstr "Il servizio di notifica non è disponibile. Riprovate più tardi."
 
-#: classes/class-ispag-edit-unlock.php:306
+#: classes/class-ispag-edit-unlock.php:310
 msgid "Your request has been sent to ISPAG."
 msgstr "La vostra richiesta è stata inviata a ISPAG."
 
-#: classes/class-ispag-edit-unlock.php:320
+#: classes/class-ispag-edit-unlock.php:324
 msgid "This request has already been handled. Reload the page."
 msgstr "Questa richiesta è già stata gestita. Ricaricate la pagina."
 
-#: classes/class-ispag-edit-unlock.php:324
+#: classes/class-ispag-edit-unlock.php:328
 msgid "The item is locked again."
 msgstr "L'articolo è di nuovo bloccato."
 
-#: classes/class-ispag-edit-unlock.php:334
+#: classes/class-ispag-edit-unlock.php:338
 msgid "🔒 Change declined: %s"
 msgstr "🔒 Modifica rifiutata: %s"
 
-#: classes/class-ispag-edit-unlock.php:334
+#: classes/class-ispag-edit-unlock.php:338
 msgid "🔓 You can change your item: %s"
 msgstr "🔓 Potete modificare il vostro articolo: %s"
 
-#: classes/class-ispag-edit-unlock.php:337
+#: classes/class-ispag-edit-unlock.php:341
 msgid "ISPAG has reopened the item \"%1$s\" of the offer \"%2$s\". Change the fittings and heat exchangers first, then the item itself: it locks again as soon as you save it."
 msgstr "ISPAG ha riaperto l'articolo «%1$s» dell'offerta «%2$s». Modificate prima i raccordi e gli scambiatori, poi l'articolo stesso: si blocca appena lo salvate."
 
-#: classes/class-ispag-edit-unlock.php:338
+#: classes/class-ispag-edit-unlock.php:342
 msgid "ISPAG has declined your request to change the item \"%1$s\" of the offer \"%2$s\"."
 msgstr "ISPAG ha rifiutato la vostra richiesta di modificare l'articolo «%1$s» dell'offerta «%2$s»."
 
-#: classes/class-ispag-edit-unlock.php:343
+#: classes/class-ispag-edit-unlock.php:347
 msgid "The item is reopened for the customer."
 msgstr "L'articolo è riaperto per il cliente."
 
-#: classes/class-ispag-edit-unlock.php:343
+#: classes/class-ispag-edit-unlock.php:347
 msgid "The request is declined."
 msgstr "La richiesta è rifiutata."
 
-#: classes/class-ispag-edit-unlock.php:346
+#: classes/class-ispag-edit-unlock.php:350
 msgid "The customer could not be notified: tell them yourself."
 msgstr "Non è stato possibile avvisare il cliente: informatelo voi stessi."
 
@@ -3608,63 +3608,67 @@ msgstr "Progetto non trovato"
 msgid "The offer PDF is only available for offers."
 msgstr "Il PDF dell'offerta è disponibile solo per le offerte."
 
-#: classes/class-ispag-offer-request.php:115
+#: classes/class-ispag-offer-request.php:116
 msgid "Request sent on %s"
 msgstr "Richiesta inviata il %s"
 
-#: classes/class-ispag-offer-request.php:116
+#: classes/class-ispag-offer-request.php:117
 msgid "Request sent"
 msgstr "Richiesta inviata"
 
-#: classes/class-ispag-offer-request.php:124
+#: classes/class-ispag-offer-request.php:126
 msgid "Request an offer"
 msgstr "Richiedi un'offerta"
 
-#: classes/class-ispag-offer-request.php:124
+#: classes/class-ispag-offer-request.php:126
 msgid "Request an updated offer"
 msgstr "Richiedi un'offerta aggiornata"
 
-#: classes/class-ispag-offer-request.php:180
+#: classes/class-ispag-offer-request.php:157
+msgid "Your request will be handled when your ISPAG contact is back, on %s."
+msgstr "La vostra richiesta sarà trattata al rientro del vostro interlocutore ISPAG, il %s."
+
+#: classes/class-ispag-offer-request.php:195
 msgid "Invalid request."
 msgstr "Richiesta non valida."
 
-#: classes/class-ispag-offer-request.php:185
+#: classes/class-ispag-offer-request.php:200
 msgid "You are not allowed to request an offer here."
 msgstr "Non siete autorizzati a richiedere un'offerta qui."
 
-#: classes/class-ispag-offer-request.php:192
+#: classes/class-ispag-offer-request.php:207
 msgid "Your request was already sent on %s."
 msgstr "La vostra richiesta è già stata inviata il %s."
 
-#: classes/class-ispag-offer-request.php:211
+#: classes/class-ispag-offer-request.php:226
 msgid "%1$s (%2$s) asks for an offer on \"%3$s\"."
 msgstr "%1$s (%2$s) richiede un'offerta per «%3$s»."
 
-#: classes/class-ispag-offer-request.php:211
+#: classes/class-ispag-offer-request.php:226
 msgid "%1$s (%2$s) asks for an updated offer on \"%3$s\"."
 msgstr "%1$s (%2$s) richiede un'offerta aggiornata per «%3$s»."
 
-#: classes/class-ispag-offer-request.php:218
+#: classes/class-ispag-offer-request.php:233
 msgid "Changes since the request of %s:"
 msgstr "Modifiche dalla richiesta del %s:"
 
-#: classes/class-ispag-offer-request.php:233
+#: classes/class-ispag-offer-request.php:248
 msgid "📩 Offer requested: %s"
 msgstr "📩 Offerta richiesta: %s"
 
-#: classes/class-ispag-offer-request.php:233
+#: classes/class-ispag-offer-request.php:248
 msgid "📩 Updated offer requested: %s"
 msgstr "📩 Offerta aggiornata richiesta: %s"
 
-#: classes/class-ispag-offer-request.php:258
+#: classes/class-ispag-offer-request.php:274
 msgid "Your offer request has been sent to %s."
 msgstr "La vostra richiesta di offerta è stata inoltrata a %s."
 
-#: classes/class-ispag-offer-request.php:259
+#: classes/class-ispag-offer-request.php:275
 msgid "Your offer request has been sent."
 msgstr "La vostra richiesta di offerta è stata inoltrata."
 
-#: classes/class-ispag-offer-request.php:95
+#: classes/class-ispag-offer-request.php:96
 msgid "Several items"
 msgstr "Diversi articoli"
 

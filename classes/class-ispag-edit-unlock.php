@@ -241,7 +241,10 @@ class ISPAG_Edit_Unlock {
         if ($status === 'refused') {
             $locked .= ' ' . __('ISPAG has declined your request.', 'creation-reservoir') . (($state['answer'] ?? '') !== '' ? ' « ' . $state['answer'] . ' »' : '');
         }
-        return self::note($article_id, '🔒', $locked, __('Ask to change it', 'creation-reservoir'), 'request');
+        // Destinataires tous en vacances programmées : la fenêtre annonce leur date de retour avant l'envoi
+        $article = self::article($article_id);
+        return self::note($article_id, '🔒', $locked, __('Ask to change it', 'creation-reservoir'), 'request',
+            esc_html(ISPAG_Offer_Request::return_notice(self::staff_ids($user_id, $article), (int) $article->hubspot_deal_id)));
     }
 
     /** $details : HTML déjà échappé. htmlspecialchars et non esc_attr, qui n'encode pas deux fois : le message du client redeviendrait du HTML. */
@@ -303,7 +306,8 @@ class ISPAG_Edit_Unlock {
             wp_send_json_error(['message' => __('The notification service is not available. Please try again later.', 'creation-reservoir')]);
         }
         self::put($article_id, ['status' => 'requested', 'user' => $user_id, 'time' => time(), 'message' => $message]);
-        wp_send_json_success(['html' => self::note_html($article_id), 'message' => __('Your request has been sent to ISPAG.', 'creation-reservoir')]);
+        $notice = ISPAG_Offer_Request::return_notice(self::staff_ids($user_id, $article), (int) $article->hubspot_deal_id);
+        wp_send_json_success(['html' => self::note_html($article_id), 'message' => trim(__('Your request has been sent to ISPAG.', 'creation-reservoir') . ' ' . $notice)]);
     }
 
     public static function ajax_decide() {

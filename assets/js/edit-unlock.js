@@ -40,7 +40,10 @@ jQuery(function ($) {
         var $btn = $(this), $note = $btn.closest('.ispag-lock-note'), id = $note.data('article-id'), todo = $btn.data('do'), answer;
 
         if (todo === 'request') {
-            answer = window.ispagConfirm(field(id, ispagT('What do you want to change?')), { labelOk: ispagT('Send request'), labelCancel: ispagT('Cancel') });
+            // Date de retour d'ISPAG, préparée et échappée par le serveur (vide si quelqu'un est présent)
+            var notice = $btn.attr('data-details') || '';
+            if (notice) notice = '<span style="display:block;text-align:left;font-size:14px;background:#fff8e5;border-left:4px solid #dba617;padding:10px 12px">' + notice + '</span>';
+            answer = window.ispagConfirm(notice + field(id, ispagT('What do you want to change?')), { labelOk: ispagT('Send request'), labelCancel: ispagT('Cancel') });
             $('.ispag-lock-text').last().trigger('focus');
             if (await answer !== true) return;
             if (!(typed[id] || '').trim()) { window.ispagAlert(ispagT('Describe what you want to change.')); return; }
