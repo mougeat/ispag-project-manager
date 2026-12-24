@@ -21,10 +21,6 @@ msgstr "Eingeschränkter Zugriff"
 msgid "You do not have the necessary rights to view this page."
 msgstr "Sie haben nicht die erforderlichen Rechte, um diese Seite anzuzeigen."
 
-#: classes/class-ispag-access-guard.php:61
-msgid "You can only edit the articles you created."
-msgstr "Sie können nur die Artikel bearbeiten, die Sie selbst erstellt haben."
-
 #: classes/class-ispag-admin-groups.php:44
 msgid "Requests & tenders"
 msgstr "Anfragen und Ausschreibungen"
@@ -1855,6 +1851,154 @@ msgstr "Keine Gruppe"
 msgid "No title"
 msgstr "Kein Titel"
 
+#: classes/class-ispag-edit-unlock.php:123
+msgid "%1$s changed the reopened item \"%2$s\" (%3$s)."
+msgstr "%1$s hat den wieder freigegebenen Artikel „%2$s“ geändert (%3$s)."
+
+#: classes/class-ispag-edit-unlock.php:124
+msgid "The purchase request must be reviewed: the item is marked \"To order\" again."
+msgstr "Die Einkaufsanfrage muss überprüft werden: Der Artikel ist wieder als „Zu bestellen“ markiert."
+
+#: classes/class-ispag-edit-unlock.php:126
+msgid "Generating the request again resets the purchase price and the status of the existing purchase, but does not update its quantity: check it."
+msgstr "Das erneute Erstellen der Anfrage setzt den Einkaufspreis und den Status des bestehenden Einkaufs zurück, aktualisiert aber nicht die Menge: Bitte prüfen."
+
+#: classes/class-ispag-edit-unlock.php:130
+msgid "🔁 Purchase request to review: %s"
+msgstr "🔁 Einkaufsanfrage zu überprüfen: %s"
+
+#: classes/class-ispag-edit-unlock.php:192
+msgid "No purchase is linked to this item."
+msgstr "Mit diesem Artikel ist kein Einkauf verknüpft."
+
+#: classes/class-ispag-edit-unlock.php:202
+msgid "A purchase has already been sent to the supplier: inform the supplier of any change."
+msgstr "Ein Einkauf wurde bereits an den Lieferanten gesendet: Informieren Sie ihn über jede Änderung."
+
+#: classes/class-ispag-edit-unlock.php:203
+msgid "Linked purchases:"
+msgstr "Verknüpfte Einkäufe:"
+
+#: classes/class-ispag-edit-unlock.php:219
+msgid "Lock again"
+msgstr "Wieder sperren"
+
+#: classes/class-ispag-edit-unlock.php:219
+msgid "Reopened for the customer until their next save."
+msgstr "Für den Kunden bis zum nächsten Speichern freigegeben."
+
+#: classes/class-ispag-edit-unlock.php:221
+msgid "%1$s asks to change \"%2$s\"."
+msgstr "%1$s möchte „%2$s“ ändern."
+
+#: classes/class-ispag-edit-unlock.php:223
+msgid "%1$s asks to change this item (%2$s)."
+msgstr "%1$s möchte diesen Artikel ändern (%2$s)."
+
+#: classes/class-ispag-edit-unlock.php:223
+msgid "Answer"
+msgstr "Antworten"
+
+#: classes/class-ispag-edit-unlock.php:231
+msgid "ISPAG has reopened this item. Change the fittings and heat exchangers first, then the item itself: it locks again as soon as you save it."
+msgstr "ISPAG hat diesen Artikel wieder freigegeben. Ändern Sie zuerst die Anschlüsse und Wärmetauscher, dann den Artikel selbst: Er wird gesperrt, sobald Sie ihn speichern."
+
+#: classes/class-ispag-edit-unlock.php:234
+msgid "Item open until %s, or until you save it."
+msgstr "Artikel offen bis %s oder bis Sie ihn speichern."
+
+#: classes/class-ispag-edit-unlock.php:239
+msgid "Your request was sent on %s, ISPAG will answer you."
+msgstr "Ihre Anfrage wurde am %s gesendet, ISPAG wird Ihnen antworten."
+
+#: classes/class-ispag-edit-unlock.php:242
+msgid "ISPAG has declined your request."
+msgstr "ISPAG hat Ihre Anfrage abgelehnt."
+
+#: classes/class-ispag-edit-unlock.php:244
+msgid "Ask to change it"
+msgstr "Änderung anfragen"
+
+#: classes/class-ispag-edit-unlock.php:281
+msgid "This item cannot be reopened. Reload the page."
+msgstr "Dieser Artikel kann nicht wieder freigegeben werden. Laden Sie die Seite neu."
+
+#: classes/class-ispag-edit-unlock.php:284
+msgid "Your request has already been sent."
+msgstr "Ihre Anfrage wurde bereits gesendet."
+
+#: classes/class-ispag-edit-unlock.php:287
+msgid "Describe what you want to change."
+msgstr "Beschreiben Sie, was Sie ändern möchten."
+
+#: classes/class-ispag-edit-unlock.php:293
+msgid "✋ Change requested: %s"
+msgstr "✋ Änderung angefragt: %s"
+
+#: classes/class-ispag-edit-unlock.php:295
+msgid "%1$s (%2$s) asks to change the item \"%3$s\" of the offer \"%4$s\"."
+msgstr "%1$s (%2$s) möchte den Artikel „%3$s“ der Offerte „%4$s“ ändern."
+
+#: classes/class-ispag-edit-unlock.php:298
+msgid "Open the offer to allow or decline: the request is shown under the item."
+msgstr "Öffnen Sie die Offerte, um zuzustimmen oder abzulehnen: Die Anfrage wird unter dem Artikel angezeigt."
+
+#: classes/class-ispag-edit-unlock.php:303
+msgid "The notification service is not available. Please try again later."
+msgstr "Der Benachrichtigungsdienst ist nicht verfügbar. Bitte versuchen Sie es später erneut."
+
+#: classes/class-ispag-edit-unlock.php:306
+msgid "Your request has been sent to ISPAG."
+msgstr "Ihre Anfrage wurde an ISPAG gesendet."
+
+#: classes/class-ispag-edit-unlock.php:320
+msgid "This request has already been handled. Reload the page."
+msgstr "Diese Anfrage wurde bereits bearbeitet. Laden Sie die Seite neu."
+
+#: classes/class-ispag-edit-unlock.php:324
+msgid "The item is locked again."
+msgstr "Der Artikel ist wieder gesperrt."
+
+#: classes/class-ispag-edit-unlock.php:334
+msgid "🔒 Change declined: %s"
+msgstr "🔒 Änderung abgelehnt: %s"
+
+#: classes/class-ispag-edit-unlock.php:334
+msgid "🔓 You can change your item: %s"
+msgstr "🔓 Sie können Ihren Artikel ändern: %s"
+
+#: classes/class-ispag-edit-unlock.php:337
+msgid "ISPAG has reopened the item \"%1$s\" of the offer \"%2$s\". Change the fittings and heat exchangers first, then the item itself: it locks again as soon as you save it."
+msgstr "ISPAG hat den Artikel „%1$s“ der Offerte „%2$s“ wieder freigegeben. Ändern Sie zuerst die Anschlüsse und Wärmetauscher, dann den Artikel selbst: Er wird gesperrt, sobald Sie ihn speichern."
+
+#: classes/class-ispag-edit-unlock.php:338
+msgid "ISPAG has declined your request to change the item \"%1$s\" of the offer \"%2$s\"."
+msgstr "ISPAG hat Ihre Anfrage zur Änderung des Artikels „%1$s“ der Offerte „%2$s“ abgelehnt."
+
+#: classes/class-ispag-edit-unlock.php:343
+msgid "The item is reopened for the customer."
+msgstr "Der Artikel ist für den Kunden freigegeben."
+
+#: classes/class-ispag-edit-unlock.php:343
+msgid "The request is declined."
+msgstr "Die Anfrage ist abgelehnt."
+
+#: classes/class-ispag-edit-unlock.php:346
+msgid "The customer could not be notified: tell them yourself."
+msgstr "Der Kunde konnte nicht benachrichtigt werden: Informieren Sie ihn selbst."
+
+#: classes/class-ispag-edit-unlock.php:86
+msgid "This item belongs to an order: contact ISPAG to change it."
+msgstr "Dieser Artikel gehört zu einer Bestellung: Kontaktieren Sie ISPAG, um ihn zu ändern."
+
+#: classes/class-ispag-edit-unlock.php:88
+msgid "Editing locked: ISPAG has started processing the price of this item."
+msgstr "Bearbeitung gesperrt: ISPAG hat mit der Preisbearbeitung dieses Artikels begonnen."
+
+#: classes/class-ispag-edit-unlock.php:90
+msgid "You can only edit the articles you created."
+msgstr "Sie können nur die Artikel bearbeiten, die Sie selbst erstellt haben."
+
 #: classes/class-ispag-full-cost-pricing.php:188
 msgid "New price rule: in force from"
 msgstr "Neue Preisregel: gültig ab"
@@ -3491,10 +3635,6 @@ msgstr "Sie dürfen hier kein Angebot anfragen."
 #: classes/class-ispag-offer-request.php:192
 msgid "Your request was already sent on %s."
 msgstr "Ihre Anfrage wurde bereits am %s gesendet."
-
-#: classes/class-ispag-offer-request.php:198
-msgid "The notification service is not available. Please try again later."
-msgstr "Der Benachrichtigungsdienst ist nicht verfügbar. Bitte versuchen Sie es später erneut."
 
 #: classes/class-ispag-offer-request.php:211
 msgid "%1$s (%2$s) asks for an offer on \"%3$s\"."
@@ -6200,47 +6340,47 @@ msgstr "Durchgeführter Einsatz"
 msgid "Planned intervention"
 msgstr "Geplanter Einsatz"
 
-#: classes/templates/render-article-block.php:151
+#: classes/templates/render-article-block.php:152
 msgid "Gross unit price"
 msgstr "Brutto-Einzelpreis"
 
-#: classes/templates/render-article-block.php:153
+#: classes/templates/render-article-block.php:154
 msgid "pcs"
 msgstr "Stk."
 
-#: classes/templates/render-article-block.php:164
+#: classes/templates/render-article-block.php:165
 msgid "Not counted"
 msgstr "Nicht gezählt"
 
-#: classes/templates/render-article-block.php:166
+#: classes/templates/render-article-block.php:167
 msgid "Indicative price: only an offer from ISPAG gives a valid price."
 msgstr "Richtpreis: nur ein Angebot von ISPAG liefert einen gültigen Preis."
 
-#: classes/templates/render-article-block.php:166
+#: classes/templates/render-article-block.php:167
 msgid "indicative"
 msgstr "unverbindlich"
 
-#: classes/templates/render-article-block.php:174
+#: classes/templates/render-article-block.php:175
 msgid "See product"
 msgstr "Produkt ansehen"
 
-#: classes/templates/render-article-block.php:177
+#: classes/templates/render-article-block.php:178
 msgid "Edit product"
 msgstr "Produkt bearbeiten"
 
-#: classes/templates/render-article-block.php:181
+#: classes/templates/render-article-block.php:182
 msgid "More actions"
 msgstr "Weitere Aktionen"
 
-#: classes/templates/render-article-block.php:204
+#: classes/templates/render-article-block.php:205
 msgid "Download usermanueal"
 msgstr "Bedienungsanleitung herunterladen"
 
-#: classes/templates/render-article-block.php:216
+#: classes/templates/render-article-block.php:217
 msgid "Count in the total"
 msgstr "Im Total berücksichtigen"
 
-#: classes/templates/render-article-block.php:216
+#: classes/templates/render-article-block.php:217
 msgid "Set as variant"
 msgstr "Als Variante festlegen"
 
@@ -6996,11 +7136,27 @@ msgstr "Die Unterartikel werden mitverschoben."
 msgid "Move"
 msgstr "Verschieben"
 
-#: includes/js-strings.php:88
+#: includes/js-strings.php:87
+msgid "What do you want to change?"
+msgstr "Was möchten Sie ändern?"
+
+#: includes/js-strings.php:89
+msgid "Message for the customer (optional)"
+msgstr "Nachricht an den Kunden (optional)"
+
+#: includes/js-strings.php:90
+msgid "Allow the change"
+msgstr "Zulassen"
+
+#: includes/js-strings.php:91
+msgid "Decline"
+msgstr "Ablehnen"
+
+#: includes/js-strings.php:93
 msgid "Unknown error"
 msgstr "Unbekannter Fehler"
 
-#: includes/js-strings.php:89
+#: includes/js-strings.php:94
 msgid "❌ Network error"
 msgstr "❌ Netzwerkfehler"
 

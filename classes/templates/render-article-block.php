@@ -143,6 +143,7 @@ $is_variant = !empty($article->is_variant);   // variante : ni dans le prix de v
                 <span class="ispag-chip ispag-chip--date" title="<?php echo esc_attr($article->Livre ? __('Delivered on', 'creation-reservoir') : __('Delivery ETA', 'creation-reservoir')); ?>">📦 <?php echo esc_html($article->date_livraison); ?></span>
             <?php endif; ?>
         </div>
+        <?php echo ISPAG_Edit_Unlock::note_html($id); ?>
     </div>
 
     <?php if(!$is_qotation): ?>

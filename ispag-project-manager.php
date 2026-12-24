@@ -71,6 +71,8 @@ ISPAG_Change_Notifier::init();
 
 // Demande d'offre d'un ingénieur à l'owner ISPAG (bouton sur la page d'une offre)
 ISPAG_Offer_Request::init();
+// Article bloqué après la demande d'achat : message au client, demande de réouverture, accord ou refus d'ISPAG
+ISPAG_Edit_Unlock::init();
 ISPAG_Public_Quote_Request::init();
 
 // Droits et rôles ISPAG (page « ISPAG Rights »)
