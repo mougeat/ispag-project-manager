@@ -5,20 +5,22 @@ defined('ABSPATH') || exit;
  *  - articles sans demande d'achat (badge « À commander ») : la personne accepte de les générer, sinon rien ne se passe ;
  *  - articles à prix 0 (réservoir pas encore calculé…) : alerte à confirmer. Pas de blocage : un article peut être offert volontairement.
  *
+ *  - variantes : la personne coche celles qui sont commandées. Elles deviennent des articles normaux du projet ; les autres sont archivées
+ *    et leurs demandes d'achat annulées, rien n'est supprimé (discard_variants).
+ *
  * ISPAG_Detail_Page::convert_to_project() refait ces contrôles : la page renvoie les articles que la personne a acceptés, et tout article
  * apparu entre-temps arrête la transformation.
  */
 class ISPAG_Offer_Conversion_Check {
 
-    /** @return array{purchase: array<int, array>, zero: array<int, array>} Articles à signaler, indexés par Id. */
-    public static function run($deal_id) {
+    /**
+     * @param int[] $keep Variantes retenues par la personne.
+     * @return array{variants: array<int, array>, excluded: int[], purchase: array<int, array>, zero: array<int, array>}
+     *         Variantes à choisir et articles à signaler, indexés par Id ; excluded : variantes non retenues et leurs sous-articles.
+     */
+    public static function run($deal_id, array $keep = []) {
         global $wpdb;
         $articles = $wpdb->prefix . 'achats_details_commande';
-
-        $purchase = [];
-        foreach (ISPAG_Purchase_Request_Generator::pending_articles($deal_id) as $a) {
-            $purchase[(int) $a->Id] = self::describe($a);
-        }
 
         $rows = (array) $wpdb->get_results($wpdb->prepare(
             "SELECT a.*, m.is_manual_price AS master_manual, m.is_variant AS master_variant, m.archive AS master_archive
@@ -27,19 +29,99 @@ class ISPAG_Offer_Conversion_Check {
              ORDER BY a.Groupe, a.tri, a.Id",
             (int) $deal_id
         ));
+
+        $variants = $excluded = [];
+        foreach ($rows as $a) {
+            // Le sous-article d'une variante suit son article principal
+            if (!empty($a->is_variant) && empty($a->master_variant) && empty($a->master_archive)) $variants[(int) $a->Id] = self::describe($a);
+        }
+        foreach ($rows as $a) {
+            $top = isset($variants[(int) $a->IdArticleMaster]) ? (int) $a->IdArticleMaster : (int) $a->Id;
+            if (isset($variants[$top]) && !in_array($top, $keep, true)) $excluded[] = (int) $a->Id;
+        }
+
+        $purchase = [];
+        foreach (ISPAG_Purchase_Request_Generator::pending_articles($deal_id, $excluded) as $a) {
+            $purchase[(int) $a->Id] = self::describe($a);
+        }
+
         $pricing = new ISPAG_Article_Pricing();
         $zero = [];
         foreach ($rows as $a) {
             if (!empty($a->master_archive)) continue;
-            // Une variante n'entre pas dans le total de l'offre
-            if (!empty($a->is_variant) || !empty($a->master_variant)) continue;
+            if (in_array((int) $a->Id, $excluded, true)) continue;
             // Prix manuel de l'article principal = prix complet, sous-articles compris
             if ((int) $a->IdArticleMaster > 0 && !empty($a->master_manual)) continue;
             if ($pricing->own_price((int) $a->Id) > 0) continue;
             $zero[(int) $a->Id] = self::describe($a);
         }
 
-        return ['purchase' => $purchase, 'zero' => $zero];
+        return ['variants' => $variants, 'excluded' => $excluded, 'purchase' => $purchase, 'zero' => $zero];
+    }
+
+    /**
+     * Applique le choix des variantes : les retenues deviennent des articles normaux, les autres sont archivées. Les lignes d'achat des
+     * variantes écartées restent consultables dans une demande d'achat annulée ; une demande qui contient aussi des articles commandés
+     * est scindée.
+     *
+     * @return int[] Demandes d'achat annulées : à ne pas passer en commande.
+     * @throws Exception si une écriture échoue : rien n'est alors enregistré.
+     */
+    public static function apply_variants($deal_id, array $check, array $keep) {
+        global $wpdb;
+        $articles = $wpdb->prefix . 'achats_details_commande';
+        $orders   = $wpdb->prefix . 'achats_commande_liste_fournisseurs';
+        $lines    = $wpdb->prefix . 'achats_articles_cmd_fournisseurs';
+        $must = function ($result) use ($wpdb) {
+            if ($result === false) throw new Exception('Variants: ' . $wpdb->last_error);
+            return $result;
+        };
+        $canceled = [];
+        $in = implode(',', array_map('intval', $check['excluded']) ?: [0]);
+
+        $wpdb->query('START TRANSACTION');
+        try {
+            foreach (array_intersect(array_keys($check['variants']), $keep) as $id) {
+                $must($wpdb->query($wpdb->prepare("UPDATE {$articles} SET is_variant = 0 WHERE Id = %d OR IdArticleMaster = %d", $id, $id)));
+            }
+            if ($check['excluded']) {
+                // DemandeAchatOk vidé : désarchivée plus tard, la variante redevient « À commander »
+                $must($wpdb->query("UPDATE {$articles} SET archive = 1, DemandeAchatOk = NULL WHERE Id IN ({$in})"));
+
+                $state = (int) $wpdb->get_var($wpdb->prepare(
+                    "SELECT Id FROM {$wpdb->prefix}achats_etat_commandes_fournisseur WHERE ClassCss = %s LIMIT 1", 'order_canceled'
+                ));
+                $found = (array) $wpdb->get_results($wpdb->prepare(
+                    "SELECT o.Id, SUM(l.IdCommandeClient IN ({$in})) AS dropped, COUNT(*) AS total
+                     FROM {$orders} o INNER JOIN {$lines} l ON l.IdCommande = o.Id
+                     WHERE o.hubspot_deal_id = %d GROUP BY o.Id HAVING dropped > 0",
+                    (int) $deal_id
+                ));
+                foreach ($found as $o) {
+                    $order_id = (int) $o->Id;
+                    if ((int) $o->dropped < (int) $o->total) {
+                        $copy = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$orders} WHERE Id = %d", $order_id), ARRAY_A);
+                        unset($copy['Id']);
+                        $must($wpdb->insert($orders, $copy));
+                        $new_id = (int) $wpdb->insert_id;
+                        $must($wpdb->query($wpdb->prepare("UPDATE {$lines} SET IdCommande = %d WHERE IdCommande = %d AND IdCommandeClient IN ({$in})", $new_id, $order_id)));
+                        $order_id = $new_id;
+                    }
+                    if ($state) $must($wpdb->update($orders, ['EtatCommande' => $state], ['Id' => $order_id], ['%d'], ['%d']));
+                    $canceled[] = $order_id;
+                }
+            }
+            $wpdb->query('COMMIT');
+        } catch (Throwable $e) {
+            $wpdb->query('ROLLBACK');
+            throw $e;
+        }
+
+        // Pièces de stock réservées pour une variante écartée : rendues au stock
+        if (class_exists('ISPAG_Stock_Rules') && method_exists('ISPAG_Stock_Rules', 'release_line')) {
+            foreach ($check['excluded'] as $id) ISPAG_Stock_Rules::release_line($id);
+        }
+        return $canceled;
     }
 
     private static function describe($a) {
@@ -57,7 +139,6 @@ class ISPAG_Offer_Conversion_Check {
             'id'      => (int) $a->Id,
             'title'   => $title !== '' ? $title : '#' . (int) $a->Id,
             'group'   => trim(stripslashes((string) $a->Groupe)),
-            'variant' => !empty($a->is_variant),
         ];
     }
 }

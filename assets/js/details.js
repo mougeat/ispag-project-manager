@@ -879,8 +879,17 @@ document.addEventListener("click", async function (e) {
     // Articles à signaler : sans demande d'achat, ou à prix 0. Rien n'est modifié avant la dernière confirmation.
     convertBtn.disabled = true;
     let check;
+    const accepted = {};
     try {
         check = await postConversion(deal_id, { check_only: 1 });
+        if (check.variants.length) {
+            const keep = await askVariants(check.variants);
+            if (keep === null) return;
+            accepted.seen_variants = check.variants.map(a => a.id).join(',');
+            accepted.keep_variants = keep.join(',');
+            // Le choix change les articles à signaler
+            if (keep.length) check = await postConversion(deal_id, { check_only: 1, keep_variants: accepted.keep_variants });
+        }
     } catch (error) {
         console.error("🔥 [CONVERSION] Check failed :", error);
         ispagAlert(ispagT("Error: ") + error.message);
@@ -889,7 +898,6 @@ document.addEventListener("click", async function (e) {
         convertBtn.disabled = false;
     }
 
-    const accepted = {};
     if (check.purchase.length) {
         const ok = await ispagConfirm(conversionMessage(ispag_texts.convert_missing_requests, check.purchase), {
             labelOk: ispag_texts.convert_generate,
@@ -921,12 +929,29 @@ document.addEventListener("click", async function (e) {
     executeConversion(deal_id, accepted);
 });
 
+/** Cases à cocher des variantes, aucune cochée d'avance : elles ne sont pas dans le total de l'offre. Renvoie les Id retenus, null si annulé. */
+async function askVariants(variants) {
+    const esc = t => jQuery('<i>').text(t).html();
+    const lines = variants.map(a =>
+        '<label style="display:flex;gap:8px;align-items:flex-start;margin:6px 0;cursor:pointer"><input type="checkbox" class="ispag-convert-variant" value="' + a.id + '" style="margin-top:4px">'
+        + '<span>' + esc(a.title) + (a.group ? ' (' + esc(a.group) + ')' : '') + '</span></label>').join('');
+    const answer = ispagConfirm('<strong>' + esc(ispag_texts.convert_variants) + '</strong><br>' + esc(ispag_texts.convert_variants_note)
+        + '<span style="display:block;margin-top:12px;max-height:40vh;overflow:auto;text-align:left;font-size:14px">' + lines + '</span>', {
+        labelOk: ispag_texts.confirm,
+        labelCancel: ispag_texts.cancel,
+        danger: true,
+    });
+    const boxes = Array.from(document.querySelectorAll('.ispag-convert-variant'));
+    if (await answer !== true) return null;
+    return boxes.filter(b => b.checked).map(b => b.value);
+}
+
 /** Question suivie de la liste des articles concernés (HTML pour ispagConfirm). */
 function conversionMessage(question, articles) {
     const esc = t => jQuery('<i>').text(t).html();
     const max = 12;
     const lines = articles.slice(0, max).map(a =>
-        '• ' + esc(a.title) + (a.group ? ' (' + esc(a.group) + ')' : '') + (a.variant ? ' – ' + esc(ispag_texts.variant) : ''));
+        '• ' + esc(a.title) + (a.group ? ' (' + esc(a.group) + ')' : ''));
     if (articles.length > max) lines.push(esc(ispag_texts.convert_and_others.replace('%d', articles.length - max)));
     return esc(question) + '<span style="display:block;margin-top:12px;max-height:40vh;overflow:auto;text-align:left;font-size:14px">' + lines.join('<br>') + '</span>';
 }

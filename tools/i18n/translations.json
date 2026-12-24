@@ -57845,15 +57845,6 @@
   {
     "domain": "creation-reservoir",
     "msgctxt": "",
-    "msgid": "Some articles still need a purchase request or have a price of 0. Reload the page and start again.",
-    "msgid_plural": "",
-    "fr": "Des articles n'ont pas de demande d'achat ou ont un prix à 0. Rechargez la page et recommencez.",
-    "de": "Einige Artikel haben noch keine Einkaufsanfrage oder einen Preis von 0. Laden Sie die Seite neu und beginnen Sie von vorn.",
-    "it": "Alcuni articoli non hanno ancora una richiesta d'acquisto o hanno un prezzo pari a 0. Ricarichi la pagina e ricominci."
-  },
-  {
-    "domain": "creation-reservoir",
-    "msgctxt": "",
     "msgid": "The purchase requests could not be generated. The offer has not been converted.",
     "msgid_plural": "",
     "fr": "Les demandes d'achat n'ont pas pu être générées. L'offre n'a pas été transformée.",
@@ -58219,5 +58210,41 @@
     "fr": "Refuser",
     "de": "Ablehnen",
     "it": "Rifiuta"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Which variants are ordered?",
+    "msgid_plural": "",
+    "fr": "Quelles variantes sont commandées ?",
+    "de": "Welche Varianten werden bestellt?",
+    "it": "Quali varianti vengono ordinate?"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Checked variants join the project and count in its total. The others are archived and not ordered.",
+    "msgid_plural": "",
+    "fr": "Les variantes cochées rejoignent le projet et comptent dans son total. Les autres sont archivées et ne sont pas commandées.",
+    "de": "Angekreuzte Varianten kommen ins Projekt und zählen in dessen Total. Die anderen werden archiviert und nicht bestellt.",
+    "it": "Le varianti selezionate entrano nel progetto e contano nel totale. Le altre vengono archiviate e non ordinate."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "The articles of this offer have changed. Reload the page and start again.",
+    "msgid_plural": "",
+    "fr": "Les articles de cette offre ont changé. Rechargez la page et recommencez.",
+    "de": "Die Artikel dieser Offerte haben sich geändert. Laden Sie die Seite neu und beginnen Sie von vorn.",
+    "it": "Gli articoli di questa offerta sono cambiati. Ricarichi la pagina e ricominci."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "The choice of variants could not be saved. The offer has not been converted.",
+    "msgid_plural": "",
+    "fr": "Le choix des variantes n'a pas pu être enregistré. L'offre n'a pas été transformée.",
+    "de": "Die Auswahl der Varianten konnte nicht gespeichert werden. Die Offerte wurde nicht umgewandelt.",
+    "it": "Non è stato possibile salvare la scelta delle varianti. L'offerta non è stata trasformata."
   }
 ]

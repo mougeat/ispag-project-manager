@@ -137,7 +137,8 @@ Correction possible : exiger aussi `display_sales_prices`. Avant de le faire, v�
 ## Transformation d'une offre en projet : suites possibles
 
 **Idées (24 décembre 2026)**, après l'ajout des alertes « demandes d'achat manquantes » et « prix à 0 » (`ISPAG_Offer_Conversion_Check`). Rien n'est construit.
-- Variantes : à la transformation, une variante est commandée comme les autres articles (elle est signalée « Variante » dans l'alerte). Demander lesquelles sont retenues et laisser les autres de côté.
+- Fait le 24.12.2026 : choix des variantes à commander à la transformation (les autres sont archivées).
+- Variante qui remplace un article de base : aujourd'hui, archiver soi-même l'article remplacé avant la transformation. Un lien « remplace l'article X » le ferait tout seul.
 - Contrôler aussi côté serveur le n° de commande ISPAG et la référence client (aujourd'hui vérifiés par la page seulement).
 
 ## Article d'un client rouvert après la demande d'achat : suites possibles
