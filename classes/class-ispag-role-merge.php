@@ -10,16 +10,22 @@ defined('ABSPATH') || exit;
  *  - Les autres rôles d'un compte, ses droits individuels et l'ordre de ses rôles sont gardés (le premier rôle sert aux relances et à Brevo).
  *  - L'ancien rôle de chaque compte est noté (usermeta) : le transfert s'annule depuis la même page.
  *  - Après le transfert, un compte qui recevrait encore un ancien rôle (boutique, autre extension, import) est converti aussitôt.
+ *  - Les entrées de menu réservées à des rôles (extension Nav Menu Roles) suivent : l'ancien rôle y est remplacé, avec la même annulation.
  * Les anciens rôles restent définis en base, sans compte : l'annulation en a besoin.
  */
 class ISPAG_Role_Merge {
 
     const ROLE      = 'project_manager';
     const OLD_ROLES = ['customer', 'client'];
-    const OPTION    = 'ispag_role_merge';            // ['active' => bool, 'at' => date, 'by' => id, 'default_role' => ancien rôle par défaut ou '']
+    const OPTION    = 'ispag_role_merge';            // ['active' => bool, 'at' => date, 'by' => id, 'default_role' => ancien rôle par défaut ou '', 'menus' => menus convertis]
     const META      = 'ispag_role_before_merge';     // ['roles' => anciens rôles, 'at' => date]
 
+    const MENU_META  = '_nav_menu_role';             // extension Nav Menu Roles : 'in', 'out' ou liste de rôles
+    const MENU_TRACE = '_ispag_menu_roles_before_merge';   // ['before' => liste d'origine, 'after' => liste écrite]
+
     public static function init() {
+        add_action('init', [self::class, 'maybe_convert_menus'], 20);
+        add_filter('nav_menu_roles', [self::class, 'menu_role_choices'], 10, 2);
         add_action('admin_post_ispag_role_merge', [self::class, 'handle_merge']);
         add_action('admin_post_ispag_role_merge_undo', [self::class, 'handle_undo']);
         add_filter('editable_roles', [self::class, 'without_retired']);
@@ -94,6 +100,117 @@ class ISPAG_Role_Merge {
         clean_user_cache($user->ID);
     }
 
+    /** Transfert lancé avant que les menus soient pris en charge : ils sont convertis à la première visite. */
+    public static function maybe_convert_menus() {
+        $o = get_option(self::OPTION, []);
+        if (self::is_active() && empty($o['menus'])) self::convert_menus();
+    }
+
+    /**
+     * Cases proposées dans l'écran des menus : sans les anciens rôles. Seulement à l'affichage (l'entrée de menu est alors fournie) :
+     * le même filtre sert au contrôle des valeurs enregistrées, et y retirer un rôle ouvrirait à tous une entrée non convertie.
+     */
+    public static function menu_role_choices($roles, $item = null) {
+        return $item ? self::without_retired($roles) : $roles;
+    }
+
+    /** Remplace les anciens rôles par le nouveau dans les entrées de menu. @return int entrées modifiées */
+    private static function convert_menus() {
+        global $wpdb;
+        $n   = 0;
+        $ids = $wpdb->get_col($wpdb->prepare("SELECT DISTINCT post_id FROM {$wpdb->postmeta} WHERE meta_key = %s", self::MENU_META));
+        foreach (array_map('intval', $ids) as $id) {
+            $before = get_post_meta($id, self::MENU_META, true);
+            if (!is_array($before) || !array_intersect(self::OLD_ROLES, $before)) continue;
+            $after = array_values(array_unique(array_merge(array_diff($before, self::OLD_ROLES), [self::ROLE])));
+            update_post_meta($id, self::MENU_TRACE, ['before' => $before, 'after' => $after]);
+            update_post_meta($id, self::MENU_META, $after);
+            $n++;
+        }
+        update_option(self::OPTION, ['menus' => true] + (array) get_option(self::OPTION, []));
+        return $n;
+    }
+
+    /** @return int[] entrées de menu converties */
+    private static function traced_menus() {
+        global $wpdb;
+        return array_map('intval', $wpdb->get_col($wpdb->prepare("SELECT DISTINCT post_id FROM {$wpdb->postmeta} WHERE meta_key = %s", self::MENU_TRACE)));
+    }
+
+    /** Rend leurs anciens rôles aux entrées de menu ; les autres cases changées à la main depuis le transfert sont gardées. */
+    private static function restore_menus() {
+        foreach (self::traced_menus() as $id) {
+            $trace = get_post_meta($id, self::MENU_TRACE, true);
+            $now   = get_post_meta($id, self::MENU_META, true);
+            if (is_array($trace) && is_array($now) && in_array(self::ROLE, $now, true)) {
+                $old = array_intersect(self::OLD_ROLES, (array) $trace['before']);
+                $new = $now === $trace['after'] ? $trace['before'] : array_values(array_unique(array_merge(array_diff($now, [self::ROLE]), $old)));
+                update_post_meta($id, self::MENU_META, $new);
+            }
+            delete_post_meta($id, self::MENU_TRACE);
+        }
+    }
+
+    /**
+     * Réglages enregistrés qui citent encore « customer » ou « client » entre guillemets, ou qui valent exactement ce mot.
+     * Une simple recherche de texte : ces mots désignent aussi autre chose (type d'entreprise…), rien n'est donc modifié.
+     * @return array [ [où, nom, nombre], … ]
+     */
+    private static function scan_settings() {
+        global $wpdb;
+        $where = function ($col) use ($wpdb) {
+            $parts = [];
+            foreach (self::OLD_ROLES as $slug) {
+                $parts[] = $wpdb->prepare("{$col} LIKE %s OR {$col} = %s", '%' . $wpdb->esc_like('"' . $slug . '"') . '%', $slug);
+            }
+            return '(' . implode(' OR ', $parts) . ')';
+        };
+        $skip = $wpdb->prepare('%s, %s', self::OPTION, $wpdb->get_blog_prefix() . 'user_roles');
+        $out  = [];
+        foreach ($wpdb->get_col("SELECT option_name FROM {$wpdb->options} WHERE option_name NOT IN ($skip) AND option_name NOT LIKE '%\_transient\_%' AND " . $where('option_value') . ' ORDER BY option_name LIMIT 200') as $name) {
+            $out[] = ['Option', $name, 1];
+        }
+        $keys = $wpdb->prepare('%s', self::MENU_TRACE);
+        foreach ($wpdb->get_results("SELECT meta_key, COUNT(*) n, MIN(post_id) id FROM {$wpdb->postmeta} WHERE meta_key NOT IN ($keys) AND " . $where('meta_value') . ' GROUP BY meta_key ORDER BY meta_key LIMIT 200') as $r) {
+            $out[] = ['Content setting', $r->meta_key . ' (e.g. “' . get_the_title((int) $r->id) . '”, #' . (int) $r->id . ')', (int) $r->n];
+        }
+        foreach ($wpdb->get_results("SELECT ID, post_title, post_type FROM {$wpdb->posts} WHERE post_type <> 'revision' AND post_status <> 'trash' AND " . $where('post_content') . ' ORDER BY ID LIMIT 200') as $r) {
+            $out[] = ['Text of a page or content', $r->post_type . ' “' . $r->post_title . '”, #' . (int) $r->ID, 1];
+        }
+        return $out;
+    }
+
+    private static function render_scan() {
+        $url = admin_url('admin.php?page=' . ISPAG_Capabilities::PAGE);
+        if (empty($_GET['role_scan'])) {
+            echo '<p><a class="button" href="' . esc_url(add_query_arg('role_scan', 1, $url)) . '">Search settings that still name the previous roles</a></p>';
+            return;
+        }
+        $rows = self::scan_settings();
+        if (!$rows) {
+            echo '<p>No stored setting names <code>customer</code> or <code>client</code> any more.</p>';
+            return;
+        }
+        echo '<p>These stored settings contain the word <code>customer</code> or <code>client</code>. It may have nothing to do with a role (company type…): nothing is changed, check them one by one.</p>'
+            . '<table class="widefat striped" style="max-width:900px"><thead><tr><th>Where</th><th>Name</th><th>Number</th></tr></thead><tbody>';
+        foreach ($rows as $r) echo '<tr><td>' . esc_html($r[0]) . '</td><td><code>' . esc_html($r[1]) . '</code></td><td>' . (int) $r[2] . '</td></tr>';
+        echo '</tbody></table>';
+    }
+
+    /** Entrées de menu converties qui visaient l'ancien « client » sans « customer » : les comptes clients ne les voyaient pas (ou l'inverse en mode « masquer »). */
+    private static function menus_to_check() {
+        $out = [];
+        foreach (self::traced_menus() as $id) {
+            $trace = get_post_meta($id, self::MENU_TRACE, true);
+            $b     = (array) ($trace['before'] ?? []);
+            if (in_array('client', $b, true) && !array_intersect(['customer', self::ROLE], $b)) {
+                $item  = wp_setup_nav_menu_item(get_post($id));
+                $out[] = $item->title ?: '#' . $id;
+            }
+        }
+        return $out;
+    }
+
     /** @return int[] comptes qui portent encore un ancien rôle */
     private static function remaining() {
         return array_map('intval', (array) get_users(['role__in' => self::OLD_ROLES, 'fields' => 'ID']));
@@ -134,6 +251,7 @@ class ISPAG_Role_Merge {
             if ($moved) update_option('default_role', self::ROLE);
         }
         if (function_exists('set_time_limit')) @set_time_limit(300);
+        self::convert_menus();
         $n = 0;
         foreach (self::remaining() as $uid) if (self::convert($uid)) $n++;
         return $n;
@@ -141,9 +259,10 @@ class ISPAG_Role_Merge {
 
     public static function undo() {
         $o = (array) get_option(self::OPTION, []);
-        update_option(self::OPTION, ['active' => false] + $o);   // d'abord : le filet ne doit plus convertir
+        update_option(self::OPTION, ['active' => false, 'menus' => false] + $o);   // d'abord : le filet ne doit plus convertir
         if (!empty($o['default_role']) && get_option('default_role') === self::ROLE) update_option('default_role', $o['default_role']);
         if (function_exists('set_time_limit')) @set_time_limit(300);
+        self::restore_menus();
         $n = 0;
         foreach (self::traced() as $uid) if (self::restore($uid)) $n++;
         return $n;
@@ -204,6 +323,10 @@ class ISPAG_Role_Merge {
             $traced = count(self::traced());
             echo '<div class="notice notice-info inline"><p>Customer accounts now have the single role <strong>Project manager</strong> (<code>' . esc_html(self::ROLE) . '</code>). '
                 . 'The previous role of ' . (int) $traced . ' account(s) is kept, so the transfer can be undone.</p>';
+            echo '<p>' . count(self::traced_menus()) . ' menu item(s) limited to a previous role now target Project manager.</p>';
+            $check = self::menus_to_check();
+            if ($check) echo '<p><strong>Check these menu items:</strong> they were limited to the previous <code>client</code> role only, which customer accounts did not have: ' . esc_html(implode(', ', $check)) . '.</p>';
+            self::render_scan();
             if ($left) {
                 self::form_open('ispag_role_merge', 'Transfer the remaining accounts?');
                 echo '<p>' . (int) $left . ' account(s) still have a previous role. <button type="submit" class="button">Transfer them</button></p></form>';
