@@ -210,3 +210,11 @@ Rien n'est construit. Points connus :
 - Projets : aucun message quand la liste est vide.
 - Téléphone : les badges d'étape coupent les mots longs.
 - Export CSV des articles standard : il ignore les filtres « Statut » et « Stock ».
+
+## Lignes automatiques d'une cuve : suites (24 décembre 2026)
+
+Constats faits en cherchant pourquoi l'isolation ne s'ajoutait plus (lecture du code, rien vérifié sur le vrai site).
+
+- **Duplication d'un projet** (`replicate_article()`) : `linked_tank` et `IdArticleMaster` gardent les Id du projet d'origine. Les sous-articles copiés (capots, plaquette) n'ont donc plus d'article principal et n'apparaissent pas dans la copie. À faire : remplacer ces Id par ceux des articles copiés, puis vérifier les prix de la copie.
+- **Soudure sans article correspondant** au catalogue (diamètre, matériau, nombre de soudures) : rien n'est ajouté et seul le journal le dit. À faire : un avertissement comme pour l'isolation.
+- **Type d'isolation choisi sans épaisseur** : rien n'est ajouté et aucun message ne le dit.
