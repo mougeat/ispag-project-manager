@@ -49259,6 +49259,15 @@
   {
     "domain": "creation-reservoir",
     "msgctxt": "",
+    "msgid": "%d articles",
+    "msgid_plural": "",
+    "fr": "%d articles",
+    "de": "%d Artikel",
+    "it": "%d articoli"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
     "msgid": "Sub-family",
     "msgid_plural": "",
     "fr": "Sous-famille",

@@ -361,12 +361,13 @@ class ISPAG_Standard_Articles_Pages {
         }
         self::enqueue();
 
-        $type     = isset($_GET['type']) ? absint($_GET['type']) : 0;
+        $type_get = isset($_GET['type']) ? sanitize_key(wp_unslash($_GET['type'])) : '';   // « 12 », ou « 12-own » : sans ses sous-familles
+        $type     = absint($type_get);
         $search   = isset($_GET['q']) ? sanitize_text_field(wp_unslash($_GET['q'])) : '';
-        $supplier = isset($_GET['supplier']) ? absint($_GET['supplier']) : 0;
-        $no_purch = !empty($_GET['no_purchase']);
+        $no_purch = !empty($_GET['no_purchase']) || ($_GET['supplier'] ?? '') === 'none';   // « none » : article sans fournisseur
+        $supplier = !$no_purch && isset($_GET['supplier']) ? absint($_GET['supplier']) : 0;
         $outdated = self::can_purchase() && !empty($_GET['outdated']);
-        $page     = isset($_GET['pg']) ? max(1, absint($_GET['pg'])) : 1;
+        $page     = max(1, absint($_GET['paged'] ?? $_GET['pg'] ?? 1));
         $status   = isset($_GET['status']) && in_array($_GET['status'], ['active', 'inactive'], true) ? $_GET['status'] : '';
         // Tri par colonne (clic sur l'en-tête) : ?sort=ref&dir=desc
         $sort     = isset($_GET['sort']) ? sanitize_key(wp_unslash($_GET['sort'])) : '';
@@ -374,17 +375,16 @@ class ISPAG_Standard_Articles_Pages {
         $dir      = $sort && isset($_GET['dir']) && $_GET['dir'] === 'desc' ? 'desc' : 'asc';
 
         $types     = ISPAG_Standard_Article_Service::types();
+        // Famille choisie dans les filtres. Un type d'une autre famille est ignoré : changer de famille ne donne jamais une liste vide.
+        $family    = isset($_GET['family']) ? ISPAG_Standard_Article_Service::clean_family(wp_unslash($_GET['family'])) : '';
+        $type_fam  = '';
+        foreach ($types as $t) {
+            if ($type && (int) $t->Id === $type) { $type_fam = $t->family !== '' ? $t->family : 'other'; break; }
+        }
+        if ($type && $family !== '' && $type_fam !== $family) $type = 0;
         // Type parent choisi : ses articles et ceux de ses sous-familles ; « own » = seulement ceux posés directement sur lui
         $children  = $type ? ISPAG_Reference_Tables::children_of($type) : [];
-        $own       = $children && !empty($_GET['own']);
-        // Famille : celle du type choisi si un type est choisi, sinon celle de l'adresse (liste des types de la famille)
-        $family    = isset($_GET['family']) ? ISPAG_Standard_Article_Service::clean_family(wp_unslash($_GET['family'])) : '';
-        if ($type) {
-            $family = '';
-            foreach ($types as $t) {
-                if ((int) $t->Id === $type) { $family = $t->family !== '' ? $t->family : 'other'; break; }
-            }
-        }
+        $own       = $children && (!empty($_GET['own']) || substr($type_get, -4) === '-own');
 
         $show_stock = self::can_view_stock();
         $low        = $show_stock && !empty($_GET['low']);

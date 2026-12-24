@@ -9,15 +9,15 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: creation-reservoir\n"
 
-#: classes/class-ispag-access-guard.php:191
+#: classes/class-ispag-access-guard.php:226
 msgid "You can only open the projects you created or are assigned to."
 msgstr "Sie können nur Projekte öffnen, die Sie erstellt haben oder denen Sie zugeordnet sind."
 
-#: classes/class-ispag-access-guard.php:192
+#: classes/class-ispag-access-guard.php:227
 msgid "Restricted access"
 msgstr "Eingeschränkter Zugriff"
 
-#: classes/class-ispag-access-guard.php:200
+#: classes/class-ispag-access-guard.php:235
 msgid "You do not have the necessary rights to view this page."
 msgstr "Sie haben nicht die erforderlichen Rechte, um diese Seite anzuzeigen."
 
@@ -841,11 +841,11 @@ msgstr "Keine Lieferung entspricht Ihren Filtern."
 msgid "Fermer"
 msgstr "Schliessen"
 
-#: classes/class-ispag-calendar-livraisons.php:216
+#: classes/class-ispag-calendar-livraisons.php:225
 msgid "Livraison"
 msgstr "Lieferung"
 
-#: classes/class-ispag-calendar-livraisons.php:321
+#: classes/class-ispag-calendar-livraisons.php:330
 msgid "Aucune livraison ce mois-ci."
 msgstr "Keine Lieferung in diesem Monat."
 
@@ -4880,73 +4880,73 @@ msgstr "Rabatt"
 msgid "Sales Coef."
 msgstr "Verkaufskoeff."
 
-#: classes/class-ispag-project-manager.php:173
+#: classes/class-ispag-project-manager.php:179
 msgctxt "projects list filter"
 msgid "Active"
 msgstr "Aktiv"
 
-#: classes/class-ispag-project-manager.php:174
+#: classes/class-ispag-project-manager.php:180
 msgctxt "projects list filter"
 msgid "Closed"
 msgstr "Abgeschlossen"
 
-#: classes/class-ispag-project-manager.php:175
+#: classes/class-ispag-project-manager.php:181
 msgid "All"
 msgstr "Alle"
 
-#: classes/class-ispag-project-manager.php:183
+#: classes/class-ispag-project-manager.php:189
 msgid "Handled by: everyone"
 msgstr "Betreut von: alle"
 
-#: classes/class-ispag-project-manager.php:185
+#: classes/class-ispag-project-manager.php:193
 msgid "Handled by"
 msgstr "Betreut von"
 
-#: classes/class-ispag-project-manager.php:192
+#: classes/class-ispag-project-manager.php:200
 msgid "Search by project name, number, company or contact..."
 msgstr "Nach Projektname, Nummer, Unternehmen oder Kontakt suchen..."
 
-#: classes/class-ispag-project-manager.php:198
+#: classes/class-ispag-project-manager.php:206
 msgid "Company"
 msgstr "Unternehmen"
 
-#: classes/class-ispag-project-manager.php:227
+#: classes/class-ispag-project-manager.php:235
 msgid "Total price"
 msgstr "Gesamtpreis"
 
-#: classes/class-ispag-project-manager.php:230
+#: classes/class-ispag-project-manager.php:238
 msgid "Accessories"
 msgstr "Zubehör"
 
-#: classes/class-ispag-project-manager.php:230
+#: classes/class-ispag-project-manager.php:238
 msgid "Insulation"
 msgstr "Isolation"
 
-#: classes/class-ispag-project-manager.php:230
+#: classes/class-ispag-project-manager.php:238
 msgid "Tank"
 msgstr "Behälter"
 
-#: classes/class-ispag-project-manager.php:230
+#: classes/class-ispag-project-manager.php:238
 msgid "Welding"
 msgstr "Schweissung"
 
-#: classes/class-ispag-project-manager.php:541
+#: classes/class-ispag-project-manager.php:549
 msgid "N/A"
 msgstr "k. A."
 
-#: classes/class-ispag-project-manager.php:544
+#: classes/class-ispag-project-manager.php:552
 msgid "Not defined"
 msgstr "Nicht definiert"
 
-#: classes/class-ispag-project-manager.php:553
+#: classes/class-ispag-project-manager.php:561
 msgid "Done"
 msgstr "Erledigt"
 
-#: classes/class-ispag-project-manager.php:556
+#: classes/class-ispag-project-manager.php:564
 msgid "Delayed"
 msgstr "Verzögert"
 
-#: classes/class-ispag-project-manager.php:559
+#: classes/class-ispag-project-manager.php:567
 msgid "Planned"
 msgstr "Geplant"
 
@@ -5050,15 +5050,15 @@ msgstr "Änderungen anwenden"
 msgid "Add product"
 msgstr "Produkt hinzufügen"
 
-#: classes/class-ispag-projet-creation.php:659
+#: classes/class-ispag-projet-creation.php:676
 msgid "📋 New project created: %s"
 msgstr "📋 Neues Projekt erstellt: %s"
 
-#: classes/class-ispag-projet-creation.php:664
+#: classes/class-ispag-projet-creation.php:681
 msgid "A new project has been created by <strong>%1$s</strong>:<br>\n                        - <strong>Project name</strong>: %2$s<br>\n                        - <strong>Company</strong>: %3$s<br>\n                        - <strong>Contact</strong>: %4$s<br>\n                        - <strong>Type</strong>: %5$s"
 msgstr "Ein neues Projekt wurde von <strong>%1$s</strong> erstellt:<br>\n                        - <strong>Projektname</strong>: %2$s<br>\n                        - <strong>Unternehmen</strong>: %3$s<br>\n                        - <strong>Kontakt</strong>: %4$s<br>\n                        - <strong>Typ</strong>: %5$s"
 
-#: classes/class-ispag-projet-creation.php:676
+#: classes/class-ispag-projet-creation.php:693
 msgid "Quotation"
 msgstr "Offerte"
 
@@ -5078,111 +5078,111 @@ msgstr "Ingenieurbüro suchen…"
 msgid "Search a project to start from…"
 msgstr "Projekt als Vorlage suchen…"
 
-#: classes/class-ispag-projet-creation.php:774
-msgid "New project"
-msgstr "Neues Projekt"
-
-#: classes/class-ispag-projet-creation.php:774
-msgid "New quotation request"
-msgstr "Neue Offertanfrage"
-
 #: classes/class-ispag-projet-creation.php:78
 msgid "Type at least 2 characters"
 msgstr "Mindestens 2 Zeichen eingeben"
+
+#: classes/class-ispag-projet-creation.php:788
+msgid "New project"
+msgstr "Neues Projekt"
+
+#: classes/class-ispag-projet-creation.php:788
+msgid "New quotation request"
+msgstr "Neue Offertanfrage"
 
 #: classes/class-ispag-projet-creation.php:79
 msgid "No results"
 msgstr "Keine Ergebnisse"
 
-#: classes/class-ispag-projet-creation.php:796
-msgid "Proposed name read by AI from the email (city - street - site): check it."
-msgstr "Vom KI aus der E-Mail gelesener Namensvorschlag (Ort - Strasse - Baustelle): bitte prüfen."
-
-#: classes/class-ispag-projet-creation.php:798
-msgid "The name is the email subject (the AI found no site city): rewrite it as City - Street - Site."
-msgstr "Der Name ist der E-Mail-Betreff (die KI fand keinen Baustellenort): schreiben Sie ihn als Ort - Strasse - Baustelle um."
-
 #: classes/class-ispag-projet-creation.php:80
 msgid "Give the project a name."
 msgstr "Geben Sie dem Projekt einen Namen."
-
-#: classes/class-ispag-projet-creation.php:800
-msgid "Prefilled from a received email. Check the details, then save: the request files are attached to the project and the analysis starts automatically."
-msgstr "Aus einer erhaltenen E-Mail vorausgefüllt. Prüfen Sie die Angaben und speichern Sie: Die Anfragedateien werden dem Projekt angehängt und die Analyse startet automatisch."
-
-#: classes/class-ispag-projet-creation.php:802
-msgid "Files to attach:"
-msgstr "Anzuhängende Dateien:"
-
-#: classes/class-ispag-projet-creation.php:805
-msgid "No PDF or Excel file in this email: nothing will be analysed."
-msgstr "Keine PDF- oder Excel-Datei in dieser E-Mail: nichts wird analysiert."
 
 #: classes/class-ispag-projet-creation.php:81
 msgid "Creating…"
 msgstr "Wird erstellt…"
 
+#: classes/class-ispag-projet-creation.php:810
+msgid "Proposed name read by AI from the email (city - street - site): check it."
+msgstr "Vom KI aus der E-Mail gelesener Namensvorschlag (Ort - Strasse - Baustelle): bitte prüfen."
+
 #: classes/class-ispag-projet-creation.php:812
-msgid "(optional)"
-msgstr "(optional)"
+msgid "The name is the email subject (the AI found no site city): rewrite it as City - Street - Site."
+msgstr "Der Name ist der E-Mail-Betreff (die KI fand keinen Baustellenort): schreiben Sie ihn als Ort - Strasse - Baustelle um."
+
+#: classes/class-ispag-projet-creation.php:814
+msgid "Prefilled from a received email. Check the details, then save: the request files are attached to the project and the analysis starts automatically."
+msgstr "Aus einer erhaltenen E-Mail vorausgefüllt. Prüfen Sie die Angaben und speichern Sie: Die Anfragedateien werden dem Projekt angehängt und die Analyse startet automatisch."
+
+#: classes/class-ispag-projet-creation.php:816
+msgid "Files to attach:"
+msgstr "Anzuhängende Dateien:"
+
+#: classes/class-ispag-projet-creation.php:819
+msgid "No PDF or Excel file in this email: nothing will be analysed."
+msgstr "Keine PDF- oder Excel-Datei in dieser E-Mail: nichts wird analysiert."
 
 #: classes/class-ispag-projet-creation.php:82
 msgid "Saving…"
 msgstr "Wird gespeichert…"
 
-#: classes/class-ispag-projet-creation.php:835
-msgid "New company"
-msgstr "Neues Unternehmen"
+#: classes/class-ispag-projet-creation.php:826
+msgid "(optional)"
+msgstr "(optional)"
 
 #: classes/class-ispag-projet-creation.php:84
 msgid "A company with this website already exists."
 msgstr "Ein Unternehmen mit dieser Website existiert bereits."
 
+#: classes/class-ispag-projet-creation.php:849
+msgid "New company"
+msgstr "Neues Unternehmen"
+
 #: classes/class-ispag-projet-creation.php:85
 msgid "Open it"
 msgstr "Öffnen"
-
-#: classes/class-ispag-projet-creation.php:854
-msgid "Company name"
-msgstr "Firmenname"
 
 #: classes/class-ispag-projet-creation.php:86
 msgid "Similar projects already exist:"
 msgstr "Ähnliche Projekte existieren bereits:"
 
-#: classes/class-ispag-projet-creation.php:861
-msgid "Create"
-msgstr "Erstellen"
-
-#: classes/class-ispag-projet-creation.php:869
-msgid "New contact"
-msgstr "Neuer Kontakt"
+#: classes/class-ispag-projet-creation.php:868
+msgid "Company name"
+msgstr "Firmenname"
 
 #: classes/class-ispag-projet-creation.php:87
 msgid "Details copied from the project. Check them, then save."
 msgstr "Details aus dem Projekt übernommen. Bitte prüfen und speichern."
 
+#: classes/class-ispag-projet-creation.php:875
+msgid "Create"
+msgstr "Erstellen"
+
 #: classes/class-ispag-projet-creation.php:88
 msgid "(copy)"
 msgstr "(Kopie)"
 
-#: classes/class-ispag-projet-creation.php:889
-msgid "First name"
-msgstr "Vorname"
+#: classes/class-ispag-projet-creation.php:883
+msgid "New contact"
+msgstr "Neuer Kontakt"
 
 #: classes/class-ispag-projet-creation.php:89
 msgid "This contact already exists: it has been selected."
 msgstr "Dieser Kontakt existiert bereits: er wurde ausgewählt."
 
-#: classes/class-ispag-projet-creation.php:890
-msgid "Last name"
-msgstr "Nachname"
-
 #: classes/class-ispag-projet-creation.php:90
 msgid "Contacts of this company are suggested first."
 msgstr "Kontakte dieses Unternehmens werden zuerst vorgeschlagen."
 
-#: classes/class-ispag-projet-creation.php:909
+#: classes/class-ispag-projet-creation.php:903
+msgid "First name"
+msgstr "Vorname"
+
+#: classes/class-ispag-projet-creation.php:904
+msgid "Last name"
+msgstr "Nachname"
+
+#: classes/class-ispag-projet-creation.php:923
 msgid "In submission"
 msgstr "In Submission"
 
@@ -6586,10 +6586,6 @@ msgstr "Lieferantenbeschreibung"
 msgid "Add a supplier"
 msgstr "Lieferanten hinzufügen"
 
-#: classes/templates/standard-article-sheet.php:225
-msgid "Purchase price"
-msgstr "Einkaufspreis"
-
 #: classes/templates/standard-article-sheet.php:230
 msgid "Add"
 msgstr "Hinzufügen"
@@ -6788,181 +6784,173 @@ msgstr "Deaktivieren, um diesen Artikel im Fenster zum Erstellen von Artikeln ni
 msgid "Image"
 msgstr "Bild"
 
-#: classes/templates/standard-articles-list.php:124
-msgid "Family"
-msgstr "Familie"
+#: classes/templates/standard-articles-list.php:108
+msgid "Export CSV"
+msgstr "Als CSV exportieren"
 
-#: classes/templates/standard-articles-list.php:125
-msgid "Article families"
-msgstr "Artikelfamilien"
-
-#: classes/templates/standard-articles-list.php:127
-msgid "All Types"
-msgstr "Alle Typen"
-
-#: classes/templates/standard-articles-list.php:155
-msgid "Sub-family"
-msgstr "Unterfamilie"
-
-#: classes/templates/standard-articles-list.php:156
-msgid "Sub-families of %s"
-msgstr "Unterfamilien von %s"
-
-#: classes/templates/standard-articles-list.php:161
-msgid "No sub-family"
-msgstr "Ohne Unterfamilie"
-
-#: classes/templates/standard-articles-list.php:183
+#: classes/templates/standard-articles-list.php:135
 msgid "Search by title or reference..."
 msgstr "Nach Titel oder Referenz suchen..."
 
-#: classes/templates/standard-articles-list.php:186
-msgid "All articles"
-msgstr "Alle Artikel"
-
-#: classes/templates/standard-articles-list.php:187
-msgid "Active only"
-msgstr "Nur aktive"
-
-#: classes/templates/standard-articles-list.php:188
-msgid "Disabled only"
-msgstr "Nur deaktivierte"
-
-#: classes/templates/standard-articles-list.php:202
-msgid "Without supplier"
-msgstr "Ohne Lieferant"
-
-#: classes/templates/standard-articles-list.php:204
-msgid "Purchase price older than %d months"
-msgstr "Einkaufspreis älter als %d Monate"
-
-#: classes/templates/standard-articles-list.php:206
-msgid "Price older than %d months"
-msgstr "Preis älter als %d Monate"
-
-#: classes/templates/standard-articles-list.php:212
-msgid "Stock at or below minimum"
-msgstr "Bestand auf oder unter Minimum"
-
-#: classes/templates/standard-articles-list.php:216
-msgid "Clear Filters"
-msgstr "Filter löschen"
-
-#: classes/templates/standard-articles-list.php:226
+#: classes/templates/standard-articles-list.php:150
 msgid "— Leave unchanged —"
 msgstr "— Unverändert lassen —"
 
-#: classes/templates/standard-articles-list.php:227
+#: classes/templates/standard-articles-list.php:151
 msgid "Activate"
 msgstr "Aktivieren"
 
-#: classes/templates/standard-articles-list.php:228
+#: classes/templates/standard-articles-list.php:152
 msgid "Disable"
 msgstr "Deaktivieren"
 
-#: classes/templates/standard-articles-list.php:240
+#: classes/templates/standard-articles-list.php:164
 msgid "Accessory links…"
 msgstr "Zubehör-Verknüpfungen…"
 
-#: classes/templates/standard-articles-list.php:242
+#: classes/templates/standard-articles-list.php:166
 msgid "The ticked articles are the accessories. Search the articles they belong to (for example the tank), pick them, then link or unlink."
 msgstr "Die angekreuzten Artikel sind das Zubehör. Suchen Sie die Artikel, zu denen sie gehören (z. B. den Speicher), wählen Sie sie aus und verknüpfen oder lösen Sie die Verknüpfung."
 
-#: classes/templates/standard-articles-list.php:243
+#: classes/templates/standard-articles-list.php:167
 msgid "Search an article (reference or title)…"
 msgstr "Artikel suchen (Referenz oder Titel)…"
 
-#: classes/templates/standard-articles-list.php:247
+#: classes/templates/standard-articles-list.php:171
 msgid "Link to these articles"
 msgstr "Mit diesen Artikeln verknüpfen"
 
-#: classes/templates/standard-articles-list.php:248
+#: classes/templates/standard-articles-list.php:172
 msgid "Remove these links"
 msgstr "Diese Verknüpfungen entfernen"
 
-#: classes/templates/standard-articles-list.php:253
-msgid "Min. stock"
-msgstr "Min.-Bestand"
-
-#: classes/templates/standard-articles-list.php:253
+#: classes/templates/standard-articles-list.php:177
 msgid "Minimum free stock: below it, a purchase request is created automatically (0 = none)"
 msgstr "Minimaler freier Bestand: darunter wird automatisch eine Bestellanfrage erstellt (0 = keine)"
 
-#: classes/templates/standard-articles-list.php:254
+#: classes/templates/standard-articles-list.php:178
 msgid "Unchanged"
 msgstr "Unverändert"
 
-#: classes/templates/standard-articles-list.php:257
+#: classes/templates/standard-articles-list.php:181
 msgid "Apply to selected"
 msgstr "Auf Auswahl anwenden"
 
-#: classes/templates/standard-articles-list.php:259
+#: classes/templates/standard-articles-list.php:183
 msgid "Clear selection"
 msgstr "Auswahl aufheben"
 
-#: classes/templates/standard-articles-list.php:271
-msgid "ISPAG Reference"
-msgstr "ISPAG-Referenz"
-
-#: classes/templates/standard-articles-list.php:273
-msgid "Sales price"
-msgstr "Verkaufspreis"
-
-#: classes/templates/standard-articles-list.php:274
-msgid "Weight"
-msgstr "Gewicht"
-
-#: classes/templates/standard-articles-list.php:275
-msgid "Delivery Time"
-msgstr "Lieferzeit"
-
-#: classes/templates/standard-articles-list.php:276
-msgid "Suppliers"
-msgstr "Lieferanten"
-
-#: classes/templates/standard-articles-list.php:278
-msgid "Stock"
-msgstr "Bestand"
-
-#: classes/templates/standard-articles-list.php:280
-msgid "Order qty"
-msgstr "Bestellmenge"
-
-#: classes/templates/standard-articles-list.php:280
+#: classes/templates/standard-articles-list.php:202
 msgid "Quantity ordered when the minimum is reached"
 msgstr "Bestellte Menge bei Erreichen des Minimums"
 
-#: classes/templates/standard-articles-list.php:287
+#: classes/templates/standard-articles-list.php:209
 msgid "No articles found."
 msgstr "Keine Artikel gefunden."
 
-#: classes/templates/standard-articles-list.php:292
+#: classes/templates/standard-articles-list.php:214
 msgid "Select %s"
 msgstr "%s auswählen"
 
-#: classes/templates/standard-articles-list.php:296
+#: classes/templates/standard-articles-list.php:216
 msgid "Disabled"
 msgstr "Deaktiviert"
 
-#: classes/templates/standard-articles-list.php:296
+#: classes/templates/standard-articles-list.php:216
 msgid "Not offered when creating an article"
 msgstr "Wird beim Erstellen eines Artikels nicht angeboten"
 
-#: classes/templates/standard-articles-list.php:299
+#: classes/templates/standard-articles-list.php:220
 msgid "days"
 msgstr "Tage"
 
-#: classes/templates/standard-articles-list.php:313
+#: classes/templates/standard-articles-list.php:224
+msgid "Purchase price older than %d months"
+msgstr "Einkaufspreis älter als %d Monate"
+
+#: classes/templates/standard-articles-list.php:234
 msgid "In stock %1$s, reserved %2$s, free %3$s"
 msgstr "Bestand %1$s, reserviert %2$s, frei %3$s"
 
-#: classes/templates/standard-articles-list.php:315
+#: classes/templates/standard-articles-list.php:236
 msgid "%s reserved"
 msgstr "%s reserviert"
 
+#: classes/templates/standard-articles-list.php:257
+msgid "%d articles"
+msgstr "%d Artikel"
+
+#: classes/templates/standard-articles-list.php:57
+msgid "Family"
+msgstr "Familie"
+
+#: classes/templates/standard-articles-list.php:60
+msgid "All Types"
+msgstr "Alle Typen"
+
+#: classes/templates/standard-articles-list.php:66
+msgid "No sub-family"
+msgstr "Ohne Unterfamilie"
+
+#: classes/templates/standard-articles-list.php:70
+msgid "Active only"
+msgstr "Nur aktive"
+
+#: classes/templates/standard-articles-list.php:70
+msgid "All articles"
+msgstr "Alle Artikel"
+
+#: classes/templates/standard-articles-list.php:70
+msgid "Disabled only"
+msgstr "Nur deaktivierte"
+
+#: classes/templates/standard-articles-list.php:73
+msgid "Without supplier"
+msgstr "Ohne Lieferant"
+
+#: classes/templates/standard-articles-list.php:76
+msgid "Purchase price"
+msgstr "Einkaufspreis"
+
+#: classes/templates/standard-articles-list.php:77
+msgid "Price older than %d months"
+msgstr "Preis älter als %d Monate"
+
+#: classes/templates/standard-articles-list.php:81
+msgid "Stock"
+msgstr "Bestand"
+
+#: classes/templates/standard-articles-list.php:82
+msgid "Stock at or below minimum"
+msgstr "Bestand auf oder unter Minimum"
+
 #: classes/templates/standard-articles-list.php:89
-msgid "Export CSV"
-msgstr "Als CSV exportieren"
+msgid "ISPAG Reference"
+msgstr "ISPAG-Referenz"
+
+#: classes/templates/standard-articles-list.php:92
+msgid "Sales price"
+msgstr "Verkaufspreis"
+
+#: classes/templates/standard-articles-list.php:93
+msgid "Weight"
+msgstr "Gewicht"
+
+#: classes/templates/standard-articles-list.php:94
+msgid "Delivery Time"
+msgstr "Lieferzeit"
+
+#: classes/templates/standard-articles-list.php:95
+msgid "Suppliers"
+msgstr "Lieferanten"
+
+#: classes/templates/standard-articles-list.php:98
+msgid "Min. stock"
+msgstr "Min.-Bestand"
+
+#: classes/templates/standard-articles-list.php:99
+msgid "Order qty"
+msgstr "Bestellmenge"
 
 #: includes/js-strings.php:13
 msgid "A connection error occurred."

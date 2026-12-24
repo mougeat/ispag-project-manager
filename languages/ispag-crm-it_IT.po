@@ -93,27 +93,27 @@ msgstr "⚠️ Disegno da approvare"
 msgid "ATTENTION, drawings are still waiting for the customer approval on project %1$s (deadline %2$s, %3$d day(s) ago)."
 msgstr "ATTENZIONE, dei disegni attendono ancora l'approvazione del cliente sul progetto %1$s (scadenza %2$s, %3$d giorno/i fa)."
 
-#: classes/class-ispag-project-manager.php:188
+#: classes/class-ispag-project-manager.php:196
 msgid "A → Z"
 msgstr "A → Z"
 
-#: classes/class-ispag-project-manager.php:188
+#: classes/class-ispag-project-manager.php:196
 msgid "Z → A"
 msgstr "Z → A"
 
-#: classes/class-ispag-project-manager.php:195
+#: classes/class-ispag-project-manager.php:203
 msgid "Newest first"
 msgstr "Più recenti prima"
 
-#: classes/class-ispag-project-manager.php:195
+#: classes/class-ispag-project-manager.php:203
 msgid "Oldest first"
 msgstr "Più vecchi prima"
 
-#: classes/class-ispag-project-manager.php:332
+#: classes/class-ispag-project-manager.php:340
 msgid "⏳ Project to be billed"
 msgstr "⏳ Progetto da fatturare"
 
-#: classes/class-ispag-project-manager.php:335
+#: classes/class-ispag-project-manager.php:343
 msgid "ATTENTION, the project %s is to be billed"
 msgstr "ATTENZIONE, il progetto %s è da fatturare"
 
@@ -172,6 +172,14 @@ msgstr "Prepara la riunione"
 #: classes/class-ispag-settings.php:365
 msgid "Save"
 msgstr "Salva"
+
+#: classes/templates/standard-articles-list.php:86
+msgid "Highest first"
+msgstr "Più alti prima"
+
+#: classes/templates/standard-articles-list.php:86
+msgid "Lowest first"
+msgstr "Più bassi prima"
 
 #: ispag-project-manager.php:418
 msgid "AI Analysis..."

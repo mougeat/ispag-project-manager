@@ -198,8 +198,15 @@ Rien n'est construit. Points connus :
 ## Listes en pleine largeur sur iPad : suites possibles
 
 **Fait le 24 décembre 2026** (ispag-crm, ispag-app-theme, ispag-project-manager) : tableau de tâches et listes sur toute la largeur à droite du menu. **Constats et idées**, rien n'est construit :
-- Articles standard sur iPad debout : le tableau reste plus large que l'écran et défile dans son cadre. Choisir les colonnes à masquer.
 - Contacts et entreprises sur iPad debout : des colonnes secondaires sont masquées. Idée : laisser chacun choisir ses colonnes.
 - « Contact list » et « Project list » s'affichent en anglais sur une page en français : le titre vient du nom de la page WordPress.
-- Stock et Articles standard : le titre apparaît deux fois (page et plugin).
 - Dates en anglais dans la liste des entreprises et le tableau de tâches (« December 24, 2026 », « Sat 26 Dec ») sur une page en français (vu en local).
+
+## Même barre de recherche, filtres et tri sur toutes les listes : suites possibles
+
+**Fait le 24 décembre 2026** (ispag-crm, ispag-project-manager, ispag-achats, ispag-stock) : contacts, entreprises, deals, tâches, modèles, projets, offres, achats, articles standard et stock. **Constats et idées**, rien n'est construit :
+- Page Stock : tous ses textes restent en anglais, le plugin ispag-stock n'a aucune traduction. À traduire en français, allemand et italien.
+- Projets : pas de tri par date de livraison (calcul trop lourd sur toute la liste).
+- Projets : aucun message quand la liste est vide.
+- Téléphone : les badges d'étape coupent les mots longs.
+- Export CSV des articles standard : il ignore les filtres « Statut » et « Stock ».
