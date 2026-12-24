@@ -1,7 +1,7 @@
 window.ispagT = window.ispagT || function (s) { return s; }; // traductions des textes JS (voir includes/js-strings.php)
 
 /**
- * Bouton « Request an offer » (ingénieur, page d'une offre) : fenêtre avec un message libre, puis envoi AJAX.
+ * Bouton « Request an offer » (ingénieur ou chef de projet, page d'une offre) : fenêtre avec un message libre, puis envoi AJAX.
  * Le bouton est rendu par ISPAG_Offer_Request::button_html() ; cette page ne le gère qu'à travers un clic délégué.
  */
 jQuery(document).ready(function ($) {
@@ -93,5 +93,28 @@ jQuery(document).ready(function ($) {
                 done(false, msg || ispagT('A connection error occurred.'));
             });
         });
+    });
+
+    // Un chef de projet reçoit le bouton après avoir créé un article : la carte des boutons, chargée avant, est complétée sans recharger la page
+    var checking = false;
+    document.addEventListener('articles_loaded', function () {
+        var $toolbar = $('.ispag-project-btn-card .ispag-action-toolbar').first();
+        var dealId = $('.ispag-project-btn-card').data('deal-id');
+        if (checking || !$toolbar.length || !dealId || $('#ispag-request-offer').length || typeof ispagNoteData === 'undefined') return;
+        checking = true;
+        $.post(ispagNoteData.ajaxurl, {
+            action: 'ispag_render_project_btn',
+            _ajax_nonce: ispagNoteData.nonce,
+            hubspot_deal_id: dealId
+        }).done(function (response) {
+            if (!response || !response.success) return;
+            var $btn = $('<div></div>').append($.parseHTML(String(response.data.html || ''))).find('#ispag-request-offer');
+            if (!$btn.length || $('#ispag-request-offer').length) return;
+            var $group = $toolbar.find('.ispag-group-projet').first();
+            if (!$group.length) {
+                $group = $('<div class="ispag-button-group ispag-group-projet" style="gap:8px;align-items:center;flex-wrap:wrap"></div>').attr('data-deal-id', dealId).appendTo($toolbar);
+            }
+            $group.css('display', 'flex').append($btn);
+        }).always(function () { checking = false; });
     });
 });
