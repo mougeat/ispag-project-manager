@@ -163,3 +163,10 @@ Rien n'est construit. Points connus :
 - Deux personnes sur le même article : celui qui enregistre en dernier écrase le travail de l'autre, sans avertissement. Contrôler à l'enregistrement si l'article a changé depuis l'ouverture de la fenêtre.
 - Fait le 24.12.2026 : cuve hors catalogue, manteau et épaisseur proposés « sur demande », badge « Isolation à chiffrer » et alerte avant transformation en projet.
 - Isolation « sur demande » : ISPAG ajoute la ligne à la main. Un bouton sur le badge pourrait la créer, liée à la cuve et avec le texte rempli.
+
+## Coefficient et rabais d'office des nouvelles entreprises : suites possibles
+
+**Fait le 24 décembre 2026** (ispag-crm, `ISPAG_Crm_Company_Default_Terms` ; réglage dans ISPAG Settings → New companies). **Constats et idées**, rien n'est construit :
+- Une entreprise sans coefficient enregistré (bureau d'ingénieurs, entreprise ancienne jamais réglée) donne un coefficient de 1 à ses nouveaux projets (`get_coef_by_company_id`, défaut 1.00), et non le coefficient standard : prix de vente divisé par 2,8. Reprendre `wpcb_sales_coef` à la place.
+- Revendeurs : à l'activation de l'interrupteur « Revendeur », proposer leur rabais (52 % décidé le 17.12.2026) au lieu des 45 % d'office.
+- Lister les entreprises actives sans coefficient ni rabais, pour les compléter en une fois.

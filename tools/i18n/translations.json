@@ -58669,5 +58669,59 @@
       "%1$d acquisto non modificato: solo la persona che effettua gli ordini (%2$s) può ordinarlo.",
       "%1$d acquisti non modificati: solo la persona che effettua gli ordini (%2$s) può ordinarli."
     ]
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "New companies",
+    "msgid_plural": "",
+    "fr": "Nouvelles entreprises",
+    "de": "Neue Firmen",
+    "it": "Nuove aziende"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Coefficient of a new company",
+    "msgid_plural": "",
+    "fr": "Coefficient d'une nouvelle entreprise",
+    "de": "Koeffizient einer neuen Firma",
+    "it": "Coefficiente di una nuova azienda"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Discount of a new company (%)",
+    "msgid_plural": "",
+    "fr": "Rabais d'une nouvelle entreprise (%)",
+    "de": "Rabatt einer neuen Firma (%)",
+    "it": "Sconto di una nuova azienda (%)"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "0 = no coefficient recorded.",
+    "msgid_plural": "",
+    "fr": "0 = aucun coefficient enregistré.",
+    "de": "0 = kein Koeffizient erfasst.",
+    "it": "0 = nessun coefficiente registrato."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "0 = no discount recorded.",
+    "msgid_plural": "",
+    "fr": "0 = aucun rabais enregistré.",
+    "de": "0 = kein Rabatt erfasst.",
+    "it": "0 = nessuno sconto registrato."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Recorded on each new company when it is created, except engineering offices. They can then be changed on the company page. Existing companies are not modified.",
+    "msgid_plural": "",
+    "fr": "Enregistrés sur chaque nouvelle entreprise à sa création, sauf les bureaux d'ingénieurs. Ils restent modifiables sur la fiche entreprise. Les entreprises existantes ne changent pas.",
+    "de": "Werden bei der Erstellung jeder neuen Firma erfasst, ausser bei Ingenieurbüros. Sie können danach auf der Firmenseite geändert werden. Bestehende Firmen bleiben unverändert.",
+    "it": "Registrati su ogni nuova azienda al momento della creazione, tranne gli studi d'ingegneria. Restano modificabili nella scheda dell'azienda. Le aziende esistenti non cambiano."
   }
 ]

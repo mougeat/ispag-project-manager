@@ -364,6 +364,7 @@ class ISPAG_Purchase_Price_Import_Admin {
                             'company_name' => $sname, 'isSupplier' => 1, 'isIngenieur' => 0, 'is_active' => 1, 'created_at' => current_time('mysql'),
                         ]);
                         $supplier_id = (int) $wpdb->insert_id;
+                        if ($supplier_id) do_action('ispag_crm_company_created', $supplier_id);   // coefficient et rabais d'office (ispag-crm)
                     }
                     if (!$supplier_id) { $log(false, "$label: could not create the supplier — skipped."); $out['errors']++; continue; }
                     $suppliers_by_name[$key] = [['id' => $supplier_id, 'is_supplier' => 1]];

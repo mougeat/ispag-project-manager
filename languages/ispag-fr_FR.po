@@ -85,7 +85,7 @@ msgstr "[MODE SIMULATION — rien n'a été écrit]"
 msgid "%1$d price line(s) created, %2$d updated, %3$d unchanged, %4$d skipped, %5$d error(s).%6$s"
 msgstr "%1$d ligne(s) de prix créée(s), %2$d mise(s) à jour, %3$d inchangée(s), %4$d ignorée(s), %5$d erreur(s).%6$s"
 
-#: classes/class-ispag-purchase-price-import-admin.php:477
+#: classes/class-ispag-purchase-price-import-admin.php:478
 msgid "Missing column(s) in the header row: %s"
 msgstr "Colonne(s) manquante(s) dans la ligne d'en-tête : %s"
 

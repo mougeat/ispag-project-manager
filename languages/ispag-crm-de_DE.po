@@ -185,7 +185,7 @@ msgstr "Vorbereitung"
 msgid "Prepare meeting"
 msgstr "Besprechung vorbereiten"
 
-#: classes/class-ispag-settings.php:349
+#: classes/class-ispag-settings.php:365
 msgid "Save"
 msgstr "Speichern"
 
