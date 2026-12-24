@@ -101,3 +101,9 @@ Rien n'est construit. Points connus :
 **Idées (22 décembre 2026)**, après le regroupement des pages dans « ISPAG CRM » et « ISPAG Settings » (classe `ISPAG_Admin_Groups`). Rien n'est construit.
 - Aligner les titres des pages sur les onglets : plusieurs sont encore en anglais ou en français fixe (« Price list check », « ISPAG Suivi de crise »).
 - Découper la page « Général » de ISPAG Settings (entreprise, commandes, prix, e-mails, IA) en onglets : tout est sur une seule longue page.
+
+## Droits des comptes hors ISPAG : suites possibles
+
+**Idées (24 décembre 2026)**, après le blocage de « Dossier suivi par » et de la suppression de documents pour les comptes externes. Rien n'est construit.
+- Contrôler les droits côté serveur au renommage d'un groupe d'articles (`update_group_name`) et à la modification de l'adresse de livraison (`ispag_inline_edit_field`, source `delivery`) : aujourd'hui, aucun droit n'y est vérifié. À décider : un client peut-il corriger lui-même son adresse de livraison ?
+- Liste « Dossier suivi par » : deux lignes vides (« Select... » et « Sélectionner... »), une seule suffit.

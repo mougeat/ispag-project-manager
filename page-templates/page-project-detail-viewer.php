@@ -218,10 +218,16 @@ if(class_exists('ISPAG_Projet_Repository')){
                             <?php 
                             $pm = get_userdata($project->project_manager);
                             $pm_name = $pm ? $pm->display_name : __('Unknown', 'ispag-crm');
+                            // Modifiable par les collaborateurs ISPAG seulement ; simple texte pour un client, un ingénieur…
+                            $can_edit_pm = ISPAG_Capabilities::is_ispag_user()
+                                && ($can_manage_order || ISPAG_Projet_Repository::is_user_project_owner($deal_id));
                             ?>
                             <p>
                                 
                                 <?php echo __('Handled by', 'ispag-crm'); ?> : 
+                                <?php if (!$can_edit_pm): ?>
+                                <span><?php echo esc_html($pm_name); ?></span>
+                                <?php else: ?>
                                 <span
                                     class="ispag-editable-field"
                                     data-type="select"
@@ -232,6 +238,7 @@ if(class_exists('ISPAG_Projet_Repository')){
                                     >
                                         <?php echo esc_html($pm_name); ?>
                                 </span>
+                                <?php endif; ?>
                             </p>
                             <p>
                                 <?php echo __('Next step', 'ispag-crm'); ?> :  <?php

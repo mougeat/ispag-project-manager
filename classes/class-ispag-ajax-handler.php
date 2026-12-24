@@ -200,6 +200,13 @@ class ISPAG_Ajax_Handler
             wp_send_json_error(__('Field not allowed', 'creation-reservoir'));
         }
 
+        // « Dossier suivi par » : réservé aux collaborateurs ISPAG, même si le compte externe est propriétaire du projet
+        if ($field === 'project_manager' && !ISPAG_Capabilities::is_ispag_user($user_id))
+        {
+            self::$logger->log('ajax_handler', 'ERROR: project_manager can only be changed by ISPAG users', $user_id);
+            wp_send_json_error(['message' => __('Not authorized', 'creation-reservoir')]);
+        }
+
         if ($field == 'ingenieur_projet')
         {
             $field = 'ingenieur_id';

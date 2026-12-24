@@ -1092,7 +1092,8 @@ class ISPAG_Document_Manager
 
         check_ajax_referer('ispag_ajax_nonce', '_ajax_nonce');
 
-        if (!current_user_can('upload_files'))
+        // Un compte externe (client, ingénieur…) dépose des fichiers mais n'en supprime pas
+        if (!current_user_can('upload_files') || !ISPAG_Capabilities::is_ispag_user($user_id))
         {
             $this->logger->log(self::LOG_NAME, 'ERROR: User not allowed to delete document', $user_id);
             wp_send_json_error(__('You are not allowed', 'creation-reservoir'));

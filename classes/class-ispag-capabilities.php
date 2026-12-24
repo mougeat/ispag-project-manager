@@ -119,6 +119,20 @@ class ISPAG_Capabilities {
         return !($roles && !array_diff($roles, ['ingenieur', 'client']));
     }
 
+    /** Rôles des collaborateurs ISPAG (l'administrateur en fait toujours partie). */
+    const INTERNAL_ROLES = ['vente_ispag', 'achat_ispag', 'membre_ispag', 'ispag_commercial'];
+
+    /**
+     * Ce compte est-il un collaborateur ISPAG ? Selon ses rôles et non selon ses droits : un client, un ingénieur ou un chiffreur
+     * à qui l'on a donné « manage_order » reste externe. Un compte externe ne change pas « Dossier suivi par » et ne supprime aucun document.
+     */
+    public static function is_ispag_user($user_id = 0) {
+        $user_id = (int) ($user_id ?: get_current_user_id());
+        $u = $user_id ? get_userdata($user_id) : null;
+        if (!$u) return false;
+        return user_can($u, 'manage_options') || (bool) array_intersect(self::INTERNAL_ROLES, (array) $u->roles);
+    }
+
     /** Un des rôles de l'utilisateur accorde-t-il ce droit ? */
     private static function role_grants($user, $cap) {
         foreach ((array) $user->roles as $slug) {
