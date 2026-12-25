@@ -1968,7 +1968,6 @@ function reload_bottom_btn() {
 
     // console.log(`🔄 [UTIL] Rechargement du bouton du bas pour le deal ${deal_id}...`);
 
-    const oldBtn = document.getElementById('generate-purchase-requests');
     const requestId = window.lastBtnRequestId = (window.lastBtnRequestId || 0) + 1;
 
     fetch(ajaxurl, {
@@ -1986,7 +1985,8 @@ function reload_bottom_btn() {
             }
             if (data.success && data.data.trim()) {
                 // console.log("✅ [UTIL] Bouton rechargé avec succès.");
-                if (oldBtn) oldBtn.remove();
+                // Cherché maintenant, pas au départ de la requête : la carte des boutons a pu arriver entre-temps avec le sien (bouton en double)
+                document.querySelectorAll('#generate-purchase-requests').forEach(btn => btn.remove());
                 const anchor = document.getElementById('ispag-add-article');
                 if (anchor) anchor.insertAdjacentHTML('afterend', data.data);
             }
