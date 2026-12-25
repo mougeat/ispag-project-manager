@@ -155,6 +155,18 @@ class ISPAG_Full_Cost_Pricing {
         return current_time('Y-m-d') >= self::rule_from() && self::rule_supplier_ids() !== [];
     }
 
+    /**
+     * Projet créé avant l'entrée en vigueur de la règle ? Lu dans date_creation : la transformation d'une offre en projet ne la change pas,
+     * une duplication la remet à aujourd'hui. Date inconnue : considéré comme ancien (la comparaison reste affichée).
+     */
+    public static function project_before_rule($deal_id) {
+        global $wpdb;
+        $created = substr((string) $wpdb->get_var($wpdb->prepare(
+            "SELECT date_creation FROM {$wpdb->prefix}achats_liste_commande WHERE hubspot_deal_id = %d LIMIT 1", (int) $deal_id
+        )), 0, 10);
+        return $created < self::rule_from();
+    }
+
     /** Les données d'une ligne (fournisseur, date de création, standard) tombent-elles sous la règle ? */
     public static function rule_matches($supplier_id, $created_at, $standard_id) {
         $standard_id = (int) $standard_id;
@@ -822,10 +834,11 @@ class ISPAG_Full_Cost_Pricing {
 
     /**
      * Bloc affiché dans le « Project Dashboard » (droit use_full_cost_pricing ou vendeurs), résultat chargé sur demande, repliable sans recharger.
-     * Masqué dès que la nouvelle règle de prix est en vigueur (Cyril, 25.12.2026) : la case de la fenêtre article reste pour changer une ligne.
+     * Nouvelle règle de prix en vigueur : masqué pour les projets créés à partir de sa date, gardé pour les projets créés avant (Cyril, 25.12.2026).
+     * La case de la fenêtre article reste dans tous les cas pour changer une ligne.
      */
     public static function render_block($deal_id) {
-        if (!self::can_compare() || (int) $deal_id <= 0 || self::rule_in_force()) {
+        if (!self::can_compare() || (int) $deal_id <= 0 || (self::rule_in_force() && !self::project_before_rule($deal_id))) {
             return '';
         }
         return '<div class="ispag-fullcost-preview" style="grid-column:1/-1;border-top:1px dashed #ccc;padding-top:8px">'
