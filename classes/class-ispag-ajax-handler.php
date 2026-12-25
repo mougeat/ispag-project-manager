@@ -1324,7 +1324,7 @@ class ISPAG_Ajax_Handler
         else
         {
             // Projet et titre lus avant la suppression, pour prévenir le chef de projet
-            $before = $wpdb->get_row($wpdb->prepare("SELECT Article, hubspot_deal_id FROM {$wpdb->prefix}achats_details_commande WHERE Id = %d", $id));
+            $before = $wpdb->get_row($wpdb->prepare("SELECT Article, hubspot_deal_id, IdArticleMaster FROM {$wpdb->prefix}achats_details_commande WHERE Id = %d", $id));
             if (!$before)
             {
                 wp_send_json_error(['message' => __('Article not found', 'creation-reservoir')]);
@@ -1354,6 +1354,8 @@ class ISPAG_Ajax_Handler
             }
             $deleted = $wpdb->delete($wpdb->prefix . 'achats_details_commande', ['Id' => $id], ['%d']);
             $deleted && $before && do_action('ispag_article_modified', $id, 'deleted', (int) $before->hubspot_deal_id, $before->Article);
+            // Sous-article supprimé par un revendeur : le prix de son réservoir change
+            $deleted && (int) $before->IdArticleMaster > 0 && class_exists('ISPAG_Reseller_Pricing') && ISPAG_Reseller_Pricing::refresh_after_change((int) $before->IdArticleMaster);
             $deleted && $wpdb->delete($wpdb->prefix . 'achats_historique', ['Historique' => $id], ['%d']);
             $deleted && do_action('ispag_delete_tank_with_article_id', null, $id);
             $deleted && do_action('ispag_delete_exchanger_data', null, $id);
@@ -1401,6 +1403,7 @@ class ISPAG_Ajax_Handler
         if (is_callable(['ISPAG_Stock_Rules', 'release_line'])) array_map(['ISPAG_Stock_Rules', 'release_line'], $plan['ids']);
         self::$logger->log_db_change('ajax_handler', 'achats_details_commande', 'DELETE_BY_CUSTOMER', ['article_id' => $id, 'deleted' => $plan['ids']], $user_id);
         do_action('ispag_article_modified', $id, 'deleted', $deal_id, $before->Article);
+        if ((int) $before->IdArticleMaster > 0 && class_exists('ISPAG_Reseller_Pricing')) ISPAG_Reseller_Pricing::refresh_after_change((int) $before->IdArticleMaster);
         if ($notice) $notice();
         wp_send_json_success(['message' => 'Article deleted', 'reload' => count($plan['ids']) > 1]);
     }
@@ -1439,7 +1442,7 @@ class ISPAG_Ajax_Handler
         $in = implode(',', $ids);
 
         // uniquement les articles de ce projet
-        $rows = $wpdb->get_results($wpdb->prepare("SELECT Id, Article FROM {$t} WHERE hubspot_deal_id = %d AND Id IN ({$in})", $deal_id));
+        $rows = $wpdb->get_results($wpdb->prepare("SELECT Id, Article, IdArticleMaster FROM {$t} WHERE hubspot_deal_id = %d AND Id IN ({$in})", $deal_id));
         if (!$rows)
         {
             wp_send_json_error(['message' => __('Unauthorized or empty selection', 'creation-reservoir')]);
@@ -1485,6 +1488,10 @@ class ISPAG_Ajax_Handler
             $title = trim(wp_strip_all_tags((string) $rows[0]->Article));
             if (count($all) > 1) $title .= ' (+' . (count($all) - 1) . ')';
             do_action('ispag_article_modified', (int) $rows[0]->Id, 'deleted', $deal_id, $title);
+            if (class_exists('ISPAG_Reseller_Pricing'))
+            {
+                foreach (array_diff(array_unique(array_map(function ($r) { return (int) $r->IdArticleMaster; }, $rows)), $all, [0]) as $master_id) ISPAG_Reseller_Pricing::refresh_after_change($master_id);
+            }
         }
 
         wp_send_json_success(['message' => sprintf(_n('%d article deleted', '%d articles deleted', $deleted, 'creation-reservoir'), $deleted), 'deleted' => $deleted]);
@@ -1654,6 +1661,9 @@ class ISPAG_Ajax_Handler
         unset($row['Id']);
         $row['sales_price'] = 0;
         $row['DemandeAchatOk'] = null;
+        // Prix remis à zéro : la validation du prix revendeur ne vaut pas pour la copie
+        if (array_key_exists('reseller_price_status', $row)) $row['reseller_price_status'] = 0;
+        if (array_key_exists('reseller_price_reported', $row)) $row['reseller_price_reported'] = null;
         // Nouvel article : date de création du jour (prix de liste du jour, règle de prix par fournisseur en vigueur — décision de Cyril du 19.12.2026)
         if (array_key_exists('created_at', $row)) $row['created_at'] = current_time('mysql');
 
