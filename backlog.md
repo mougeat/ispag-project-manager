@@ -236,3 +236,9 @@ Constats faits en cherchant pourquoi l'isolation ne s'ajoutait plus (lecture du 
 - Duplication d'un projet par ISPAG : la pastille « validé » est copiée avec le prix. À décider : la remettre « à valider » ?
 
 **Fait le 25 décembre 2026** (ispag-project-manager) : le prix revendeur s'inscrit tout seul dans l'article à chaque enregistrement, sans bouton ; toute modification du revendeur retire la validation.
+
+## Date d'un projet issu d'une offre : suites possibles
+
+**Fait le 25 décembre 2026** (`ISPAG_Detail_Page::convert_to_project()`) : la transformation met la date de création et la date de commande à aujourd'hui ; la date de l'offre est gardée dans `achats_project_meta` (`ispag_offer_created_at`). **Idées**, rien n'est construit :
+- Afficher « Offre du … » sous la date de création sur la page projet, pour voir le délai entre l'offre et la commande.
+- Projets déjà transformés : leur date de création est encore celle de l'offre. La remettre à la date de commande (`TimestampDateCommande`) demanderait une correction en base, à décider.

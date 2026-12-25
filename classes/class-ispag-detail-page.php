@@ -1160,15 +1160,23 @@ class ISPAG_Detail_Page
             }
         }
 
+        // Le projet est daté du jour de la transformation (date de création et date de commande) ; la date de l'offre est gardée à part
+        if (!ISPAG_Offer_Conversion_Check::remember_offer_date($deal_id))
+        {
+            // Pas d'arrêt : les demandes d'achat sont déjà générées. La date reste lisible dans le journal.
+            self::$logger->log_error('detail_page', 'Offer date not saved: ' . $wpdb->last_error, ['deal_id' => $deal_id, 'offer_date' => $wpdb->get_var($wpdb->prepare("SELECT date_creation FROM {$wpdb->prefix}achats_liste_commande WHERE hubspot_deal_id = %d LIMIT 1", $deal_id))], $user_id);
+        }
+
         $updated = $wpdb->update(
             $wpdb->prefix . 'achats_liste_commande',
             [
                 'isQotation' => null,
                 'TimestampDateCommande' => time(),
+                'date_creation' => current_time('mysql'),
                 'project_status' => 1
             ],
             ['hubspot_deal_id' => $deal_id],
-            ['%s', '%d', '%d'],
+            ['%s', '%d', '%s', '%d'],
             ['%d']
         );
 

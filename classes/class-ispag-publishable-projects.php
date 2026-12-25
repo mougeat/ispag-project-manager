@@ -87,7 +87,7 @@ class ISPAG_Publishable_Projects {
     }
 
     /** Les identifiants de projet récents sont très grands (> 2,1 milliards) : une colonne post_id en INT les tronque ou refuse l'écriture. */
-    private static function ensure_bigint_post_id() {
+    public static function ensure_bigint_post_id() {
         global $wpdb;
         $t = $wpdb->prefix . 'achats_project_meta';
         $type = $wpdb->get_var($wpdb->prepare("SELECT DATA_TYPE FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = %s AND COLUMN_NAME = 'post_id'", $t));
