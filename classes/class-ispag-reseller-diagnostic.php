@@ -7,7 +7,8 @@ defined('ABSPATH') || exit;
  * Ajouter ?ispag_diag=reseller à n'importe quelle page du site (une page projet de préférence) :
  *  - un contact connecté voit son propre diagnostic (ses entreprises, ses rôles : rien sur les autres) ;
  *  - un administrateur peut ajouter &as=<ID utilisateur> pour voir celui d'un autre contact.
- * Sur une page projet (/projectdetail/<deal>/ ou ?deal_id=), le projet et son premier réservoir sont aussi contrôlés.
+ * Sur une page projet (/projectdetail/<deal>/ ou ?deal_id=), le projet et son premier réservoir sont aussi contrôlés ;
+ * un administrateur y voit en plus le calcul du prix de chaque réservoir (fournisseurs essayés et raison d'un prix absent).
  * Les libellés sont techniques (noms de droits, de colonnes) : outil de dépannage, volontairement non traduit.
  */
 class ISPAG_Reseller_Diagnostic {
@@ -101,11 +102,36 @@ class ISPAG_Reseller_Diagnostic {
                 } else {
                     $add('First tank article', '(none)');
                 }
+                if (current_user_can('manage_options')) self::price_rows($deal_id, $add);
             }
         }
 
         $add('Locale / "Add product"', determine_locale() . ' / "' . __('Add product', 'creation-reservoir') . '"');
         return $rows;
+    }
+
+    /**
+     * Calcul du prix de chaque réservoir du projet, fournisseur par fournisseur : dit pourquoi un prix revendeur ne se calcule pas.
+     * Administrateur seulement (fournisseurs et prix d'achat).
+     */
+    private static function price_rows($deal_id, callable $add) {
+        if (!class_exists('ISPAG_Tank_Pricing') || !method_exists('ISPAG_Tank_Pricing', 'purchase_attempts')) {
+            $add('Price calculation detail', 'ispag-tank-builder is not up to date', false);
+            return;
+        }
+        global $wpdb;
+        $ids = (array) $wpdb->get_col($wpdb->prepare("SELECT Id FROM {$wpdb->prefix}achats_details_commande WHERE hubspot_deal_id = %d AND Type = 1 AND (IdArticleMaster IS NULL OR IdArticleMaster = 0) ORDER BY Id LIMIT 20", $deal_id));
+        foreach ($ids as $id) {
+            $r = ISPAG_Tank_Pricing::purchase_attempts((int) $id);
+            $add('Tank #' . $id, $r['tank'] !== '' ? $r['tank'] : '—');
+            if ($r['error'] !== '') $add('Tank #' . $id . ' price', $r['error'], false);
+            foreach ($r['attempts'] as $a) {
+                $text = ($a['supplier'] !== '' ? $a['supplier'] : '#' . $a['supplier_id']) . ' (' . $a['source'] . '): '
+                    . ($a['ok'] ? 'purchase net ' . number_format($a['net'], 2, '.', "'") : 'no price')
+                    . ($a['errors'] ? ' — ' . implode(' | ', $a['errors']) : '');
+                $add('Tank #' . $id . ' price', $text, $a['ok']);
+            }
+        }
     }
 
     public static function render() {
