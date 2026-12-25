@@ -61126,5 +61126,68 @@
     "fr": "« Filtrer » réduit la liste, « Trier par » change l’ordre. Un clic sur un titre de colonne trie aussi.",
     "de": "«Filtern» schränkt die Liste ein, «Sortieren nach» ändert die Reihenfolge. Ein Klick auf einen Spaltentitel sortiert ebenfalls.",
     "it": "«Filtra» restringe l’elenco, «Ordina per» cambia l’ordine. Anche un clic sul titolo di una colonna ordina."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Add a company to the deal",
+    "msgid_plural": "",
+    "fr": "Ajouter une entreprise au deal",
+    "de": "Firma zum Deal hinzufügen",
+    "it": "Aggiungi un'azienda al deal"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Add a contact to the deal",
+    "msgid_plural": "",
+    "fr": "Ajouter un contact au deal",
+    "de": "Kontakt zum Deal hinzufügen",
+    "it": "Aggiungi un contatto al deal"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Add a contact to the company",
+    "msgid_plural": "",
+    "fr": "Ajouter un contact à l'entreprise",
+    "de": "Kontakt zur Firma hinzufügen",
+    "it": "Aggiungi un contatto all'azienda"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Add a company to the contact",
+    "msgid_plural": "",
+    "fr": "Ajouter une entreprise au contact",
+    "de": "Firma zum Kontakt hinzufügen",
+    "it": "Aggiungi un'azienda al contatto"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Only the contacts of the deal company",
+    "msgid_plural": "",
+    "fr": "Seulement les contacts de l'entreprise du deal",
+    "de": "Nur die Kontakte der Firma des Deals",
+    "it": "Solo i contatti dell'azienda del deal"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "This replaces the current company of the deal.",
+    "msgid_plural": "",
+    "fr": "Cela remplace l'entreprise actuelle du deal.",
+    "de": "Dies ersetzt die aktuelle Firma des Deals.",
+    "it": "Questo sostituisce l'azienda attuale del deal."
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "Added",
+    "msgid_plural": "",
+    "fr": "Ajouté",
+    "de": "Hinzugefügt",
+    "it": "Aggiunto"
   }
 ]
