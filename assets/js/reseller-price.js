@@ -1,7 +1,7 @@
 /**
  * Prix revendeur (voir ISPAG_Reseller_Pricing) :
- *  - bloc « Votre prix d'achat » de la fenêtre réservoir : calcul affiché à l'ouverture (sans rien enregistrer) ;
- *    le bouton « Calculer mon prix » recalcule et inscrit le prix dans l'article (en attente de validation ISPAG) ;
+ *  - cadre « Votre prix d'achat » de la fenêtre réservoir : affiche le prix inscrit dans l'article. Le serveur le recalcule et l'inscrit
+ *    à chaque enregistrement ; le cadre est relu ensuite (assistant de création : la fenêtre reste ouverte) ;
  *  - pastille « prix revendeur à valider » de la page projet (équipe ISPAG) : clic = valider.
  * Délégation d'événements et MutationObserver : la fenêtre article est injectée par innerHTML (scripts en ligne non exécutés).
  */
@@ -11,11 +11,11 @@
     if (!cfg) return;
     var T = cfg.texts || {};
 
-    function post(action, articleId) {
+    function post(action, articleId, extra) {
         return fetch(cfg.ajax_url, {
             method: 'POST',
             credentials: 'same-origin',
-            body: new URLSearchParams({ action: action, nonce: cfg.nonce, article_id: articleId })
+            body: new URLSearchParams(Object.assign({ action: action, nonce: cfg.nonce, article_id: articleId }, extra || {}))
         }).then(function (r) { return r.json(); }).then(function (res) {
             if (!res.success) throw new Error((res.data && res.data.message) || 'Error');
             return res.data;
@@ -35,39 +35,44 @@
         return id && id !== '0' ? id : '';
     }
 
-    function run(box, action) {
+    function setStatus(box, status) {
+        var st = document.createElement('span');
+        st.style.color = status === 2 ? '#16a34a' : '#b45309';
+        st.textContent = status === 2 ? (T.by_ispag || '') : (status === 1 ? (T.pending || '') : '');
+        box.querySelector('.ispag-rp-status').replaceChildren(st);
+    }
+
+    var requests = 0;
+    function refresh(box) {
         var msg = box.querySelector('.ispag-rp-msg');
         var id = articleIdOf(box);
-        msg.textContent = '';
         if (!id) { msg.textContent = T.save || ''; return; }
-        var buttons = box.querySelectorAll('button');
-        buttons.forEach(function (b) { b.disabled = true; });
-        post(action, id).then(function (d) {
+        var n = ++requests;   // deux enregistrements qui se suivent : seule la dernière réponse compte
+        post('ispag_reseller_price', id).then(function (d) {
+            if (n !== requests) return;
             box.querySelector('.ispag-rp-result').textContent = fmt(d.net, d.currency);
             box.querySelector('.ispag-rp-detail').textContent = d.discount > 0
                 ? String(T.discount || '').replace('%1$s', fmt(d.gross, d.currency)).replace('%2$s', d.discount).replace('%%', '%')
                 : '';
-            if (d.warning) msg.textContent = d.warning;
-            if (action === 'ispag_reseller_report_price') {
-                var st = document.createElement('span');
-                st.style.color = '#b45309';
-                st.textContent = T.pending || '';
-                box.querySelector('.ispag-rp-status').replaceChildren(st);
-                // Le prix est inscrit dans l'article : carte « Tarification » de la fenêtre et liste des articles à jour
-                var num = function (v) { return new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false }).format(v) + ' ' + d.currency; };
-                document.querySelectorAll('.ispag-rp-card-gross').forEach(function (el) { el.textContent = num(d.gross); });
-                document.querySelectorAll('.ispag-rp-card-net').forEach(function (el) { el.textContent = num(d.net); });
-                if (typeof window.reloadArticleList === 'function') window.reloadArticleList(true);
-            }
+            msg.textContent = d.warning || '';
+            setStatus(box, Number(d.status));
+            // Carte « Tarification » de la fenêtre
+            var num = function (v) { return new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false }).format(v) + ' ' + d.currency; };
+            document.querySelectorAll('.ispag-rp-card-gross').forEach(function (el) { el.textContent = num(d.gross); });
+            document.querySelectorAll('.ispag-rp-card-net').forEach(function (el) { el.textContent = num(d.net); });
         }).catch(function (e) {
+            if (n !== requests) return;
+            // Pas de prix : rien de l'ancien prix ne reste affiché
+            box.querySelector('.ispag-rp-result').textContent = '---';
+            box.querySelector('.ispag-rp-detail').textContent = '';
+            setStatus(box, 0);
+            document.querySelectorAll('.ispag-rp-card-gross, .ispag-rp-card-net').forEach(function (el) { el.textContent = '---'; });
             msg.textContent = e.message;
-        }).finally(function () {
-            buttons.forEach(function (b) { b.disabled = false; });
         });
     }
 
     function validate(el) {
-        post('ispag_reseller_validate_price', el.dataset.articleId).then(function () {
+        post('ispag_reseller_validate_price', el.dataset.articleId, { price: el.dataset.price || '' }).then(function () {
             el.classList.remove('fa-user-tag', 'ispag-reseller-validate');
             el.classList.add('fa-user-check');
             el.style.color = '#16a34a';
@@ -82,21 +87,29 @@
         var t = e.target;
         if (!t || !t.closest) return;
         var flag = t.closest('.ispag-reseller-validate');
-        if (flag) { e.preventDefault(); e.stopPropagation(); validate(flag); return; }
-        var box = t.closest('#ispag-reseller-price');
-        if (!box) return;
-        if (t.closest('.ispag-rp-calc')) run(box, 'ispag_reseller_price');
-        else if (t.closest('.ispag-rp-report')) run(box, 'ispag_reseller_report_price');
+        if (flag) { e.preventDefault(); e.stopPropagation(); validate(flag); }
     }, true);
 
-    // Calcul automatique dès que le bloc apparaît (ouverture de la fenêtre article)
-    function autoCalc() {
+    // À l'ouverture de la fenêtre article
+    function autoLoad() {
         var box = document.getElementById('ispag-reseller-price');
-        if (box && !box.dataset.auto && articleIdOf(box)) {
-            box.dataset.auto = '1';
-            run(box, 'ispag_reseller_price');
-        }
+        if (!box || box.dataset.auto === articleIdOf(box)) return;
+        box.dataset.auto = articleIdOf(box);
+        refresh(box);
     }
-    new MutationObserver(autoCalc).observe(document.documentElement, { childList: true, subtree: true });
-    document.addEventListener('DOMContentLoaded', autoCalc);
+    new MutationObserver(autoLoad).observe(document.documentElement, { childList: true, subtree: true });
+    document.addEventListener('DOMContentLoaded', autoLoad);
+
+    // Après un enregistrement, quand la fenêtre reste ouverte (assistant de création, piquages, échangeurs)
+    function reload() {
+        var box = document.getElementById('ispag-reseller-price');
+        if (box && articleIdOf(box)) refresh(box);
+    }
+    document.addEventListener('articles_loaded', reload);
+    if (window.jQuery) {
+        window.jQuery(document).on('ajaxSuccess', function (e, xhr, settings) {
+            var data = settings && typeof settings.data === 'string' ? settings.data : '';
+            if (/(?:^|&)action=ispag_(?:save|delete|apply)_[a-z_]*(?:tank|fitting|exchanger)/.test(data)) reload();
+        });
+    }
 })();

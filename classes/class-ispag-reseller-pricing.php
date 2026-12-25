@@ -2,9 +2,9 @@
 defined('ABSPATH') || exit;
 
 /**
- * Prix revendeur : un contact d'une entreprise « revendeur » (interrupteur de la fiche entreprise, ispag-crm) calcule
- * lui-même son prix d'achat d'un réservoir sur mesure de son offre, puis le « reporte » dans l'article.
- * Le prix reporté est indicatif jusqu'à la validation d'ISPAG.
+ * Prix revendeur : un contact d'une entreprise « revendeur » (interrupteur de la fiche entreprise, ispag-crm)
+ * voit son prix d'achat d'un réservoir sur mesure de son offre. Le prix est calculé et inscrit dans l'article à chaque enregistrement
+ * du réservoir par le revendeur, sans bouton (décision de Cyril, 25.12.2026). Il est indicatif jusqu'à la validation d'ISPAG.
  *
  * Calcul, uniquement côté serveur, à partir de ce qui est enregistré (rien n'est lu dans la requête à part l'article) :
  *   coût complet du réservoir = prix d'achat net du simulateur (tarif du fournisseur de l'article)
@@ -18,14 +18,19 @@ defined('ABSPATH') || exit;
  * Le navigateur du revendeur ne reçoit que le prix brut, le rabais et le prix revendeur : jamais le prix d'achat,
  * le fournisseur, le coût complet ni la marge.
  *
- * Report : prix de vente de la ligne = prix brut (prix manuel), rabais = rabais du projet, colonne reseller_price_status = 1
- * (à valider). ISPAG valide avec la pastille de la ligne (droit manage_order) : statut 2.
+ * Report : prix de vente de la ligne = prix brut (prix manuel), rabais = rabais du projet au premier report (ensuite celui de la ligne),
+ * colonne reseller_price_status = 1 (à valider). ISPAG valide avec la pastille de la ligne (droit manage_order) : statut 2.
+ * Toute modification du réservoir par un revendeur (dimensions, piquages, échangeurs, sous-articles, quantité…) remet le statut à 1.
+ * Prix saisi à la main par ISPAG (différent du dernier prix inscrit, colonne reseller_price_reported) : jamais remplacé, mais à revalider.
+ * Aucun prix calculable après une modification : le prix de la ligne passe à 0, à compléter par ISPAG.
  */
 class ISPAG_Reseller_Pricing {
 
-    const COL        = 'reseller_price_status';
-    const COL_OPTION = 'ispag_reseller_price_column';
-    const NONCE      = 'ispag_reseller_price';
+    const COL          = 'reseller_price_status';
+    const COL_REPORTED = 'reseller_price_reported';
+    const COL_OPTION   = 'ispag_reseller_price_column';
+    const COL_VERSION  = '2';   // 2 : colonne reseller_price_reported
+    const NONCE        = 'ispag_reseller_price';
 
     const STATUS_NONE      = 0;
     const STATUS_PENDING   = 1;
@@ -33,7 +38,8 @@ class ISPAG_Reseller_Pricing {
 
     public static function init() {
         add_action('wp_ajax_ispag_reseller_price', [self::class, 'ajax_price']);
-        add_action('wp_ajax_ispag_reseller_report_price', [self::class, 'ajax_report']);
+        // Après l'enregistrement complet (isolation, soudure et accessoires automatiques compris) ; priorité 100 : après les autres traitements
+        add_action('ispag_article_modified', [self::class, 'on_article_modified'], 100, 2);
         add_action('wp_ajax_ispag_reseller_validate_price', [self::class, 'ajax_validate']);
         add_action('ispag_render_reseller_price_block', [self::class, 'render_block']);
         add_action('wp_enqueue_scripts', [self::class, 'enqueue_script']);
@@ -59,8 +65,9 @@ class ISPAG_Reseller_Pricing {
             'nonce'    => wp_create_nonce(self::NONCE),
             'texts'    => [
                 'discount'  => __('Gross price %1$s, your discount %2$s %%', 'creation-reservoir'),
-                'pending'   => __('Price reported, waiting for validation by ISPAG.', 'creation-reservoir'),
-                'save'      => __('Save the tank first, then calculate the price.', 'creation-reservoir'),
+                'pending'   => __('Indicative price, waiting for validation by ISPAG.', 'creation-reservoir'),
+                'by_ispag'  => __('Price validated by ISPAG.', 'creation-reservoir'),
+                'save'      => __('The price appears once the tank is saved.', 'creation-reservoir'),
                 'validated' => __('Reseller price validated', 'creation-reservoir'),
             ],
         ]);
@@ -85,19 +92,22 @@ class ISPAG_Reseller_Pricing {
     public static function has_column() {
         static $has = null;
         if ($has !== null) return $has;
-        if (get_option(self::COL_OPTION) !== '1') {
+        if (get_option(self::COL_OPTION) !== self::COL_VERSION) {
             global $wpdb;
             $t = self::articles_table();
             if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $t)) === $t) {
                 if (!$wpdb->get_var("SHOW COLUMNS FROM {$t} LIKE '" . self::COL . "'")) {
                     $wpdb->query("ALTER TABLE {$t} ADD COLUMN `" . self::COL . "` tinyint(1) NOT NULL DEFAULT 0");
                 }
-                if ($wpdb->get_var("SHOW COLUMNS FROM {$t} LIKE '" . self::COL . "'")) {
-                    update_option(self::COL_OPTION, '1', true);
+                if (!$wpdb->get_var("SHOW COLUMNS FROM {$t} LIKE '" . self::COL_REPORTED . "'")) {
+                    $wpdb->query("ALTER TABLE {$t} ADD COLUMN `" . self::COL_REPORTED . "` decimal(12,2) DEFAULT NULL");
+                }
+                if ($wpdb->get_var("SHOW COLUMNS FROM {$t} LIKE '" . self::COL . "'") && $wpdb->get_var("SHOW COLUMNS FROM {$t} LIKE '" . self::COL_REPORTED . "'")) {
+                    update_option(self::COL_OPTION, self::COL_VERSION, true);
                 }
             }
         }
-        $has = get_option(self::COL_OPTION) === '1';
+        $has = get_option(self::COL_OPTION) === self::COL_VERSION;
         return $has;
     }
 
@@ -120,11 +130,11 @@ class ISPAG_Reseller_Pricing {
         }
         global $wpdb;
         $a = $wpdb->get_row($wpdb->prepare(
-            'SELECT Id, hubspot_deal_id, Qty, Type, IdArticleMaster FROM ' . self::articles_table() . ' WHERE Id = %d',
+            'SELECT * FROM ' . self::articles_table() . ' WHERE Id = %d',
             (int) $article_id
         ));
         if (!$a || (int) $a->Type !== 1 || (int) $a->IdArticleMaster > 0) {
-            return new WP_Error('not_found', __('Save the tank first, then calculate the price.', 'creation-reservoir'));
+            return new WP_Error('not_found', __('The price appears once the tank is saved.', 'creation-reservoir'));
         }
         $deal = $wpdb->get_row($wpdb->prepare(
             "SELECT isQotation, AssociatedCompanyID FROM {$wpdb->prefix}achats_liste_commande WHERE hubspot_deal_id = %d LIMIT 1",
@@ -168,7 +178,9 @@ class ISPAG_Reseller_Pricing {
         $subs = self::sub_articles_total($article_id);
 
         $gross    = round($tank + $subs, 0);
-        $discount = (float) apply_filters('ispag_get_project_discount', null, $deal_id);
+        // Rabais du projet ; une fois le prix inscrit, celui de la ligne (ISPAG a pu l'adapter)
+        $row      = self::has_column() ? $wpdb->get_row($wpdb->prepare('SELECT discount, `' . self::COL . '` AS st FROM ' . self::articles_table() . ' WHERE Id = %d', $article_id)) : null;
+        $discount = $row && (int) $row->st > 0 ? (float) $row->discount : (float) apply_filters('ispag_get_project_discount', null, $deal_id);
         $discount = ($discount > 0 && $discount < 100) ? $discount : 0.0;
         return [
             'gross'      => $gross,
@@ -279,35 +291,107 @@ class ISPAG_Reseller_Pricing {
 
     // ------------------------------------------------------------------ AJAX
 
+    /**
+     * Prix du cadre « Votre prix d'achat ». Prix déjà inscrit (à valider, validé, ou saisi par ISPAG) : celui de la ligne.
+     * Sinon le prix est calculé ; il est inscrit tout de suite si c'est un revendeur qui a créé l'article (réservoirs d'avant le report automatique).
+     */
     public static function ajax_price() {
         check_ajax_referer(self::NONCE, 'nonce');
         $a = self::reseller_article(absint($_POST['article_id'] ?? 0));
         if (is_wp_error($a)) wp_send_json_error(['message' => $a->get_error_message()]);
-        $r = self::compute((int) $a->Id);
-        if (is_wp_error($r)) wp_send_json_error(['message' => $r->get_error_message()]);
-        wp_send_json_success(self::public_result($r) + ['status' => self::status((int) $a->Id)]);
+
+        $status = self::status((int) $a->Id);
+        if ($status === self::STATUS_NONE && !self::is_ispag_price($a) && self::is_reseller((int) ($a->created_by ?? 0))) {
+            self::refresh_price($a);
+            $a = self::reseller_article((int) $a->Id);
+            if (is_wp_error($a)) wp_send_json_error(['message' => $a->get_error_message()]);
+            $status = self::status((int) $a->Id);
+        }
+        if ($status === self::STATUS_NONE && !self::is_ispag_price($a)) {
+            $r = self::compute((int) $a->Id);
+            if (is_wp_error($r)) wp_send_json_error(['message' => $r->get_error_message()]);
+            wp_send_json_success(self::public_result($r) + ['status' => $status]);
+        }
+
+        $gross = (float) $a->sales_price;
+        if ($gross <= 0) {
+            wp_send_json_error(['message' => __('No price could be calculated for this tank. ISPAG will send you a price.', 'creation-reservoir')]);
+        }
+        $discount = (float) $a->discount;
+        $incomplete = 0;
+        if ($status === self::STATUS_PENDING && !self::is_ispag_price($a)) {
+            $r = self::compute((int) $a->Id);
+            $incomplete = is_wp_error($r) ? 0 : $r['incomplete'];
+        }
+        wp_send_json_success(self::public_result([
+            'gross' => $gross, 'discount' => $discount, 'net' => round($gross * (1 - $discount / 100), 2), 'incomplete' => $incomplete,
+        ]) + ['status' => $status]);
     }
 
-    public static function ajax_report() {
-        check_ajax_referer(self::NONCE, 'nonce');
-        $a = self::reseller_article(absint($_POST['article_id'] ?? 0));
-        if (is_wp_error($a)) wp_send_json_error(['message' => $a->get_error_message()]);
-        if (!self::has_column()) wp_send_json_error(['message' => __('Price calculation unavailable.', 'creation-reservoir')]);
-        // Recalculé ici : le prix envoyé par le navigateur n'est jamais utilisé
-        $r = self::compute((int) $a->Id);
-        if (is_wp_error($r)) wp_send_json_error(['message' => $r->get_error_message()]);
+    // ------------------------------------------------------------------ report automatique
 
+    /**
+     * Prix de la ligne saisi à la main par ISPAG : prix manuel différent du dernier prix inscrit pour le revendeur.
+     * Statut posé avant la colonne reseller_price_reported (valeur inconnue) : considéré comme le prix du revendeur.
+     */
+    private static function is_ispag_price($a) {
+        if ((int) ($a->is_manual_price ?? 0) !== 1 || (float) $a->sales_price <= 0) return false;
+        $reported = $a->{self::COL_REPORTED} ?? null;
+        if ($reported === null) return (int) ($a->{self::COL} ?? 0) === self::STATUS_NONE;
+        return abs((float) $reported - (float) $a->sales_price) >= 0.01;
+    }
+
+    /** Un revendeur vient de modifier un article : nouveau prix inscrit, et à (re)valider par ISPAG. */
+    public static function on_article_modified($article_id, $what = 'updated') {
+        if ($what === 'deleted' || (int) $article_id <= 0 || !self::is_reseller()) return;
+        self::refresh_after_change((int) $article_id);
+    }
+
+    /** Même chose à partir de l'article modifié ou de l'un de ses sous-articles. Sans effet pour ISPAG et hors d'une offre du revendeur. */
+    public static function refresh_after_change($article_id) {
+        if (!self::has_column() || !self::is_reseller()) return;
+        // Une erreur de calcul ne doit jamais faire échouer l'enregistrement du réservoir
         global $wpdb;
-        $data = ['sales_price' => $r['gross'], 'is_manual_price' => 1, 'discount' => $r['discount'], self::COL => self::STATUS_PENDING];
-        if ($wpdb->update(self::articles_table(), $data, ['Id' => (int) $a->Id]) === false) {
-            wp_send_json_error(['message' => __('Save failed.', 'creation-reservoir')]);
+        $a = null;
+        try {
+            $master = (int) $wpdb->get_var($wpdb->prepare('SELECT IdArticleMaster FROM ' . self::articles_table() . ' WHERE Id = %d', (int) $article_id));
+            $a = self::reseller_article($master > 0 ? $master : (int) $article_id);
+            if (!is_wp_error($a)) self::refresh_price($a);
+        } catch (\Throwable $e) {
+            error_log('[ISPAG reseller pricing] ' . $e->getMessage() . ' @ ' . basename($e->getFile()) . ':' . $e->getLine());
+            // La validation, elle, ne survit pas à une modification
+            if ($a && !is_wp_error($a)) $wpdb->update(self::articles_table(), [self::COL => self::STATUS_PENDING], ['Id' => (int) $a->Id]);
         }
-        if (class_exists('ISPAG_Logger')) {
+    }
+
+    private static function refresh_price($a) {
+        if (!self::has_column()) return;
+        global $wpdb;
+        if (self::is_ispag_price($a)) {
+            // Prix d'ISPAG gardé, validation retirée ; 0 = « rien d'inscrit pour le revendeur », le prix reste reconnu comme celui d'ISPAG
+            $data = [self::COL => self::STATUS_PENDING, self::COL_REPORTED => 0];
+        } else {
+            $r = self::compute((int) $a->Id);
+            if (is_wp_error($r)) {
+                if ($r->get_error_code() === 'no_price') {
+                    // L'ancien prix ne correspond plus au réservoir : 0, à compléter par ISPAG
+                    $data = ['sales_price' => 0, 'is_manual_price' => 1, self::COL => self::STATUS_PENDING, self::COL_REPORTED => 0];
+                } else {
+                    $data = [self::COL => self::STATUS_PENDING];   // calcul indisponible : le prix reste, sans validation
+                }
+            } else {
+                $data = ['sales_price' => $r['gross'], 'is_manual_price' => 1, 'discount' => $r['discount'], self::COL => self::STATUS_PENDING, self::COL_REPORTED => $r['gross']];
+            }
+        }
+        $done = $wpdb->update(self::articles_table(), $data, ['Id' => (int) $a->Id]);
+        if ($done === false) {
+            error_log('[ISPAG reseller pricing] article ' . (int) $a->Id . ' : ' . $wpdb->last_error);
+            return;
+        }
+        if (class_exists('ISPAG_Article_Pricing')) ISPAG_Article_Pricing::forget_last_total();
+        if ($done && class_exists('ISPAG_Logger')) {
             ISPAG_Logger::get_instance()->log_db_change('reseller_pricing', self::articles_table(), 'RESELLER_PRICE_REPORTED', ['article_id' => (int) $a->Id, 'data' => $data], get_current_user_id());
         }
-        do_action('ispag_article_modified', (int) $a->Id);
-        do_action('ispag_reseller_price_reported', (int) $a->Id, (int) $a->hubspot_deal_id, $r);
-        wp_send_json_success(self::public_result($r) + ['status' => self::STATUS_PENDING]);
     }
 
     public static function ajax_validate() {
@@ -316,6 +400,12 @@ class ISPAG_Reseller_Pricing {
         $id = absint($_POST['article_id'] ?? 0);
         if (!$id || self::status($id) !== self::STATUS_PENDING) wp_send_json_error(['message' => __('Nothing to validate.', 'creation-reservoir')]);
         global $wpdb;
+        $price = (float) $wpdb->get_var($wpdb->prepare('SELECT sales_price FROM ' . self::articles_table() . ' WHERE Id = %d', $id));
+        if ($price <= 0) wp_send_json_error(['message' => __('This article has no price: enter one before validating.', 'creation-reservoir')]);
+        // Le revendeur a pu modifier le réservoir depuis l'affichage de la page : on ne valide que le prix que l'on a sous les yeux
+        if (!isset($_POST['price']) || abs((float) $_POST['price'] - $price) >= 0.01) {
+            wp_send_json_error(['message' => __('The price has changed since this page was displayed: reload the page before validating.', 'creation-reservoir')]);
+        }
         $wpdb->update(self::articles_table(), [self::COL => self::STATUS_VALIDATED], ['Id' => $id]);
         if (class_exists('ISPAG_Logger')) {
             ISPAG_Logger::get_instance()->log_db_change('reseller_pricing', self::articles_table(), 'RESELLER_PRICE_VALIDATED', ['article_id' => $id], get_current_user_id());
@@ -325,6 +415,11 @@ class ISPAG_Reseller_Pricing {
 
     // ------------------------------------------------------------------ affichage
 
+    private static function recorded_price($article_id) {
+        global $wpdb;
+        return (float) $wpdb->get_var($wpdb->prepare('SELECT sales_price FROM ' . self::articles_table() . ' WHERE Id = %d', $article_id));
+    }
+
     /** Pastille de la ligne (page projet, équipe ISPAG) : prix revendeur à valider (clic = valider) ou validé. */
     public static function line_flag($article) {
         $status = (int) ($article->{self::COL} ?? -1);
@@ -332,7 +427,7 @@ class ISPAG_Reseller_Pricing {
         if ($status === self::STATUS_PENDING) {
             $label = __('Reseller price to validate (indicative). Click to validate it.', 'creation-reservoir');
             if (!self::is_staff()) $label = __('Reseller price to validate (indicative)', 'creation-reservoir');
-            return '<i class="fas fa-user-tag ispag-price-flag ispag-reseller-validate" role="button" tabindex="0" style="color:#dc2626;margin-right:4px;cursor:pointer" data-article-id="' . (int) $article->Id . '" title="' . esc_attr($label) . '" aria-label="' . esc_attr($label) . '"></i>';
+            return '<i class="fas fa-user-tag ispag-price-flag ispag-reseller-validate" role="button" tabindex="0" style="color:#dc2626;margin-right:4px;cursor:pointer" data-article-id="' . (int) $article->Id . '" data-price="' . esc_attr((string) self::recorded_price((int) $article->Id)) . '" title="' . esc_attr($label) . '" aria-label="' . esc_attr($label) . '"></i>';
         }
         if ($status === self::STATUS_VALIDATED) {
             $label = __('Reseller price validated', 'creation-reservoir');
@@ -356,16 +451,12 @@ class ISPAG_Reseller_Pricing {
             <div class="ispag-rp-msg" style="font-size:12px;color:#b45309;margin-top:4px;" aria-live="polite"></div>
             <div class="ispag-rp-status" style="font-size:12px;margin-top:4px;">
                 <?php if ($status === self::STATUS_PENDING): ?>
-                    <span style="color:#b45309;"><?php esc_html_e('Price reported, waiting for validation by ISPAG.', 'creation-reservoir'); ?></span>
+                    <span style="color:#b45309;"><?php esc_html_e('Indicative price, waiting for validation by ISPAG.', 'creation-reservoir'); ?></span>
                 <?php elseif ($status === self::STATUS_VALIDATED): ?>
                     <span style="color:#16a34a;"><?php esc_html_e('Price validated by ISPAG.', 'creation-reservoir'); ?></span>
                 <?php endif; ?>
             </div>
-            <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
-                <?php // Un seul bouton : le calcul inscrit le prix dans l'article (décision de Cyril, 16.12.2026) ?>
-                <button type="button" class="button button-primary ispag-rp-report"><?php esc_html_e('Calculate my price', 'creation-reservoir'); ?></button>
-            </div>
-            <small style="display:block;color:#666;margin-top:8px;"><?php esc_html_e('Calculated on the saved tank (dimensions, connections, insulation, welding): save your changes first. Indicative price until ISPAG validates it.', 'creation-reservoir'); ?></small>
+            <small style="display:block;color:#666;margin-top:8px;"><?php esc_html_e('The price is recalculated each time the tank is saved (dimensions, connections, insulation, welding). Any change must be validated again by ISPAG.', 'creation-reservoir'); ?></small>
         </div>
         <?php
     }

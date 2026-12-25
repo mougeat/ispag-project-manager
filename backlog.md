@@ -231,3 +231,8 @@ Constats faits en cherchant pourquoi l'isolation ne s'ajoutait plus (lecture du 
 - Indiquer dans la pastille « prix revendeur à valider » avec le tarif de quel fournisseur le prix a été calculé, quand ce n'est pas celui de l'article.
 - Prévenir ISPAG quand un revendeur n'obtient aucun prix : aujourd'hui, le message lui annonce qu'ISPAG enverra un prix, mais personne n'est averti.
 - La fenêtre d'ISPAG calcule avec les valeurs affichées, le revendeur avec les valeurs enregistrées : signaler quand le fournisseur affiché n'est pas celui enregistré.
+- Réservoir au prix revendeur inscrit, puis modifié par ISPAG : le prix ne bouge pas (prix manuel). Proposer à ISPAG de le recalculer.
+- Prix de vente fixé par ISPAG et gardé après une modification du revendeur : montrer à ISPAG, à côté de la pastille, le prix que donnerait le calcul.
+- Duplication d'un projet par ISPAG : la pastille « validé » est copiée avec le prix. À décider : la remettre « à valider » ?
+
+**Fait le 25 décembre 2026** (ispag-project-manager) : le prix revendeur s'inscrit tout seul dans l'article à chaque enregistrement, sans bouton ; toute modification du revendeur retire la validation.

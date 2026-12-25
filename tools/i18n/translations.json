@@ -61198,5 +61198,50 @@
     "fr": "Ce contact existe déjà :",
     "de": "Dieser Kontakt existiert bereits:",
     "it": "Questo contatto esiste già:"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Indicative price, waiting for validation by ISPAG.",
+    "msgid_plural": "",
+    "fr": "Prix indicatif, en attente de validation par ISPAG.",
+    "de": "Unverbindlicher Preis, wartet auf Freigabe durch ISPAG.",
+    "it": "Prezzo indicativo, in attesa di convalida da parte di ISPAG."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "The price appears once the tank is saved.",
+    "msgid_plural": "",
+    "fr": "Le prix s'affiche dès que le réservoir est enregistré.",
+    "de": "Der Preis erscheint, sobald der Speicher gespeichert ist.",
+    "it": "Il prezzo appare non appena il serbatoio è salvato."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "The price is recalculated each time the tank is saved (dimensions, connections, insulation, welding). Any change must be validated again by ISPAG.",
+    "msgid_plural": "",
+    "fr": "Le prix est recalculé à chaque enregistrement du réservoir (dimensions, piquages, isolation, soudure). Toute modification doit être validée à nouveau par ISPAG.",
+    "de": "Der Preis wird bei jedem Speichern des Speichers neu berechnet (Abmessungen, Anschlüsse, Isolation, Schweissung). Jede Änderung muss von ISPAG erneut freigegeben werden.",
+    "it": "Il prezzo viene ricalcolato a ogni salvataggio del serbatoio (dimensioni, attacchi, isolamento, saldatura). Ogni modifica deve essere convalidata di nuovo da ISPAG."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "This article has no price: enter one before validating.",
+    "msgid_plural": "",
+    "fr": "Cet article n'a pas de prix : saisissez-en un avant de valider.",
+    "de": "Dieser Artikel hat keinen Preis: Geben Sie vor der Freigabe einen ein.",
+    "it": "Questo articolo non ha un prezzo: inseritene uno prima di convalidare."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "The price has changed since this page was displayed: reload the page before validating.",
+    "msgid_plural": "",
+    "fr": "Le prix a changé depuis l'affichage de cette page : rechargez-la avant de valider.",
+    "de": "Der Preis hat sich seit der Anzeige dieser Seite geändert: Laden Sie die Seite vor der Freigabe neu.",
+    "it": "Il prezzo è cambiato da quando questa pagina è stata visualizzata: ricaricatela prima di convalidare."
   }
 ]
