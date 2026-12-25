@@ -61189,5 +61189,14 @@
     "fr": "Ajouté",
     "de": "Hinzugefügt",
     "it": "Aggiunto"
+  },
+  {
+    "domain": "ispag-crm",
+    "msgctxt": "",
+    "msgid": "This contact already exists:",
+    "msgid_plural": "",
+    "fr": "Ce contact existe déjà :",
+    "de": "Dieser Kontakt existiert bereits:",
+    "it": "Questo contatto esiste già:"
   }
 ]
