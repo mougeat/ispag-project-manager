@@ -59310,6 +59310,15 @@
     "it": "Impossibile salvare il menu."
   },
   {
+    "domain": "ispag-app",
+    "msgctxt": "",
+    "msgid": "Designed by %s",
+    "msgid_plural": "",
+    "fr": "Conçu par %s",
+    "de": "Entwickelt von %s",
+    "it": "Realizzato da %s"
+  },
+  {
     "domain": "ispag-dashboard",
     "msgctxt": "",
     "msgid": "Not allowed.",
