@@ -120,6 +120,19 @@ class ISPAG_Reseller_Diagnostic {
             return;
         }
         global $wpdb;
+        // Fournisseurs attribués d'office aux réservoirs créés hors ISPAG (TML ; Diem pour l'acier hors revendeur)
+        $names = [];
+        foreach (ISPAG_Tank_Rules::suppliers() as $s) $names[(int) $s->Id] = $s->company_name;
+        $tml  = ISPAG_Tank_Rules::reseller_fallback_supplier_id();
+        $diem = method_exists('ISPAG_Tank_Rules', 'diem_supplier_id') ? ISPAG_Tank_Rules::diem_supplier_id() : 0;
+        $add('Supplier TML', $names[$tml] ?? 'not found among the suppliers', $tml > 0);
+        $add('Supplier Diem', $names[$diem] ?? 'not found among the suppliers', $diem > 0);
+        // Matières ni acier ni inox : règles habituelles du type et du matériau
+        $other = [];
+        foreach ((array) $wpdb->get_results("SELECT Id, Value FROM {$wpdb->prefix}achats_tank_conception WHERE SelectType = 'material' ORDER BY Id") as $m) {
+            if (method_exists('ISPAG_Tank_Rules', 'material_family') && ISPAG_Tank_Rules::material_family((int) $m->Id) === '') $other[] = $m->Value . ' (#' . $m->Id . ')';
+        }
+        $add('Materials neither steel nor stainless', $other ? implode(', ', $other) : '(none)');
         $ids = (array) $wpdb->get_col($wpdb->prepare("SELECT Id FROM {$wpdb->prefix}achats_details_commande WHERE hubspot_deal_id = %d AND Type = 1 AND (IdArticleMaster IS NULL OR IdArticleMaster = 0) ORDER BY Id LIMIT 20", $deal_id));
         foreach ($ids as $id) {
             $r = ISPAG_Tank_Pricing::purchase_attempts((int) $id);
