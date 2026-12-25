@@ -156,15 +156,15 @@ class ISPAG_Full_Cost_Pricing {
     }
 
     /**
-     * Projet créé avant l'entrée en vigueur de la règle ? Lu dans date_creation : la transformation d'une offre en projet ne la change pas,
-     * une duplication la remet à aujourd'hui. Date inconnue : considéré comme ancien (la comparaison reste affichée).
+     * Projet créé avant l'entrée en vigueur de la règle ? Une offre transformée compte à la date de l'offre (la transformation met
+     * date_creation à aujourd'hui) ; une duplication compte à la date de la copie. Date inconnue : considéré comme ancien (la comparaison reste affichée).
      */
     public static function project_before_rule($deal_id) {
         global $wpdb;
-        $created = substr((string) $wpdb->get_var($wpdb->prepare(
+        $created = ISPAG_Offer_Conversion_Check::offer_date($deal_id) ?: (string) $wpdb->get_var($wpdb->prepare(
             "SELECT date_creation FROM {$wpdb->prefix}achats_liste_commande WHERE hubspot_deal_id = %d LIMIT 1", (int) $deal_id
-        )), 0, 10);
-        return $created < self::rule_from();
+        ));
+        return substr($created, 0, 10) < self::rule_from();
     }
 
     /** Les données d'une ligne (fournisseur, date de création, standard) tombent-elles sous la règle ? */

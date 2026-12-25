@@ -14,6 +14,37 @@ defined('ABSPATH') || exit;
  */
 class ISPAG_Offer_Conversion_Check {
 
+    /** achats_project_meta : date de création de l'offre (AAAA-MM-JJ HH:MM:SS), avant que la transformation ne mette date_creation à aujourd'hui. */
+    const META_OFFER_DATE = 'ispag_offer_created_at';
+
+    /** Date de création de l'offre d'origine ; chaîne vide si le projet ne vient pas d'une offre transformée (ou l'a été avant cet enregistrement). */
+    public static function offer_date($deal_id) {
+        global $wpdb;
+        return (string) $wpdb->get_var($wpdb->prepare(
+            "SELECT meta_value FROM {$wpdb->prefix}achats_project_meta WHERE post_id = %d AND meta_key = %s ORDER BY meta_id DESC LIMIT 1",
+            (int) $deal_id, self::META_OFFER_DATE
+        ));
+    }
+
+    /** Garde la date de création de l'offre. À appeler avant de modifier date_creation. @return bool false si elle n'a pas pu être enregistrée. */
+    public static function remember_offer_date($deal_id) {
+        global $wpdb;
+        $created = (string) $wpdb->get_var($wpdb->prepare(
+            "SELECT date_creation FROM {$wpdb->prefix}achats_liste_commande WHERE hubspot_deal_id = %d LIMIT 1", (int) $deal_id
+        ));
+        if ($created === '') return true;   // rien à garder
+        $table = $wpdb->prefix . 'achats_project_meta';
+        ISPAG_Publishable_Projects::ensure_bigint_post_id();
+        $row = ['post_id' => (int) $deal_id, 'meta_key' => self::META_OFFER_DATE, 'meta_value' => $created];
+        $wpdb->insert($table, $row);
+        if (self::offer_date($deal_id) !== $created) {
+            // Table ancienne sans AUTO_INCREMENT sur meta_id : on fournit l'identifiant nous-mêmes
+            $row['meta_id'] = (int) $wpdb->get_var("SELECT COALESCE(MAX(meta_id),0)+1 FROM `{$table}`");
+            $wpdb->insert($table, $row);
+        }
+        return self::offer_date($deal_id) === $created;
+    }
+
     /**
      * @param int[] $keep Variantes retenues par la personne.
      * @return array{variants: array<int, array>, excluded: int[], purchase: array<int, array>, insulation: array<int, array>, zero: array<int, array>}
