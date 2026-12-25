@@ -150,6 +150,11 @@ class ISPAG_Full_Cost_Pricing {
         return preg_match('/^\d{4}-\d{2}-\d{2}$/', $v) ? $v : self::DEFAULT_RULE_FROM;
     }
 
+    /** La nouvelle règle est-elle en vigueur aujourd'hui (date atteinte, au moins un fournisseur choisi) ? */
+    public static function rule_in_force() {
+        return current_time('Y-m-d') >= self::rule_from() && self::rule_supplier_ids() !== [];
+    }
+
     /** Les données d'une ligne (fournisseur, date de création, standard) tombent-elles sous la règle ? */
     public static function rule_matches($supplier_id, $created_at, $standard_id) {
         $standard_id = (int) $standard_id;
@@ -815,9 +820,12 @@ class ISPAG_Full_Cost_Pricing {
         return $h;
     }
 
-    /** Bloc affiché dans le « Project Dashboard » (droit use_full_cost_pricing ou vendeurs), résultat chargé sur demande, repliable sans recharger. */
+    /**
+     * Bloc affiché dans le « Project Dashboard » (droit use_full_cost_pricing ou vendeurs), résultat chargé sur demande, repliable sans recharger.
+     * Masqué dès que la nouvelle règle de prix est en vigueur (Cyril, 25.12.2026) : la case de la fenêtre article reste pour changer une ligne.
+     */
     public static function render_block($deal_id) {
-        if (!self::can_compare() || (int) $deal_id <= 0) {
+        if (!self::can_compare() || (int) $deal_id <= 0 || self::rule_in_force()) {
             return '';
         }
         return '<div class="ispag-fullcost-preview" style="grid-column:1/-1;border-top:1px dashed #ccc;padding-top:8px">'
