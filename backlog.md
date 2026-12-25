@@ -224,3 +224,10 @@ Constats faits en cherchant pourquoi l'isolation ne s'ajoutait plus (lecture du 
 **Fait le 24 décembre 2026** (ispag-crm) : « Voir plus » déplie sur place une notification dont le texte est coupé. **Constats et idées**, rien n'est construit :
 - Le panneau garde les couleurs de l'ancien thème (bouton « Tout marquer comme lu » bleu, onglet actif souligné en vert) : à accorder au nouveau thème.
 - Sur iPad et iPhone, les boutons ouvrir / lu / corbeille d'une notification courte n'apparaissent qu'après un toucher (ils sont prévus pour le survol à la souris).
+
+## Prix revendeur : suites possibles
+
+**Fait le 25 décembre 2026** (ispag-tank-builder, `ISPAG_Tank_Pricing::purchase_attempts()`) : si le fournisseur de l'article n'a pas de prix pour le réservoir, le calcul du revendeur prend TML. Réservoir créé hors ISPAG : fournisseur enregistré d'office (`ISPAG_Tank_Rules::supplier_to_save()` : revendeur TML ; autres comptes acier Diem, inox TML) ; un administrateur voit la raison d'un prix absent avec `?ispag_diag=reseller` sur la page projet. **Idées**, rien n'est construit :
+- Indiquer dans la pastille « prix revendeur à valider » avec le tarif de quel fournisseur le prix a été calculé, quand ce n'est pas celui de l'article.
+- Prévenir ISPAG quand un revendeur n'obtient aucun prix : aujourd'hui, le message lui annonce qu'ISPAG enverra un prix, mais personne n'est averti.
+- La fenêtre d'ISPAG calcule avec les valeurs affichées, le revendeur avec les valeurs enregistrées : signaler quand le fournisseur affiché n'est pas celui enregistré.
