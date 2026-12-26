@@ -396,7 +396,11 @@ class ISPAG_Ajax_Handler
                 wp_send_json_error(array('message' => __('Article not found', 'creation-reservoir')));
             }
             self::$logger->log_user_action('ajax_handler', 'purchase_article_modal_rendered', ['article_id' => $id], $user_id);
-            wp_send_json_success(array('header' => ISPAG_Article_View::header($data), 'body' => ISPAG_Article_View::body($data)));
+            wp_send_json_success(array(
+                'header' => ISPAG_Article_View::header($data),
+                'body' => ISPAG_Article_View::body($data),
+                'btn' => !empty($data['frame']) ? ISPAG_Article_View::footer($data) : '',
+            ));
         }
         else
         {
@@ -456,8 +460,12 @@ class ISPAG_Ajax_Handler
 
             self::$logger->log_user_action('ajax_handler', 'purchase_article_edit_modal_rendered', ['article_id' => $id], $user_id);
 
+            // Trame commune : en-tête de la fiche, avec les chiffres qui suivent la saisie (données absentes si ISPAG Achats n'est pas à jour)
+            $view = ISPAG_Article_View::wants_frame() ? apply_filters('ispag_purchase_article_view_data', null, $id) : null;
             wp_send_json_success(array(
-                'header' => '<h2>Edit purchase article</h2>',
+                'header' => !empty($view['frame'])
+                    ? ISPAG_Article_View::header(array_merge($view, ['unit_net' => null, 'live' => true]))
+                    : '<h2>' . esc_html__('Edit purchase article', 'creation-reservoir') . '</h2>',
                 'body' => $body_html,
                 'btn' => $btn_html,
             ));

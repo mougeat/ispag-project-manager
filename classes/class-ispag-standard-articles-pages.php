@@ -413,7 +413,7 @@ class ISPAG_Standard_Articles_Pages {
         $can_edit  = self::can_edit_sales();
         $can_prices = self::can_view_prices();
         $can_purch = self::can_purchase();
-        $currency  = get_option('wpcb_currency', '€');
+        $currency  = get_option('wpcb_currency', 'CHF');
         $filters   = compact('type', 'family', 'search', 'supplier', 'no_purch', 'outdated', 'status', 'low', 'own', 'sort', 'dir');
         $outdated_months = ISPAG_Standard_Article_Service::outdated_months();
         $export_url = add_query_arg(array_filter([
@@ -442,7 +442,7 @@ class ISPAG_Standard_Articles_Pages {
         $type_name   = ISPAG_Standard_Article_Service::type_names();
         $can_edit    = self::can_edit_sales();
         $can_purch   = self::can_purchase();
-        $currency    = get_option('wpcb_currency', '€');
+        $currency    = get_option('wpcb_currency', 'CHF');
         $can_prices  = self::can_view_prices();
         $can_edit_prices = self::can_edit_prices();
         $sales_price = $can_prices ? ISPAG_Standard_Article_Service::current_sales_price($id) : null;
