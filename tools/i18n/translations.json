@@ -61261,5 +61261,401 @@
     "fr": "Prix recalculé à l'enregistrement",
     "de": "Preis wird beim Speichern neu berechnet",
     "it": "Prezzo ricalcolato al salvataggio"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Move selected articles",
+    "msgid_plural": "",
+    "fr": "Déplacer les articles sélectionnés",
+    "de": "Ausgewählte Artikel verschieben",
+    "it": "Sposta gli articoli selezionati"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Type an order name or number…",
+    "msgid_plural": "",
+    "fr": "Nom ou numéro d'une commande…",
+    "de": "Name oder Nummer einer Bestellung…",
+    "it": "Nome o numero di un ordine…"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Duplication failed",
+    "msgid_plural": "",
+    "fr": "La duplication a échoué",
+    "de": "Duplizieren fehlgeschlagen",
+    "it": "Duplicazione non riuscita"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "%d article moved",
+    "msgid_plural": "%d articles moved",
+    "fr": [
+      "%d article déplacé",
+      "%d articles déplacés"
+    ],
+    "de": [
+      "%d Artikel verschoben",
+      "%d Artikel verschoben"
+    ],
+    "it": [
+      "%d articolo spostato",
+      "%d articoli spostati"
+    ]
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Move to another order",
+    "msgid_plural": "",
+    "fr": "Déplacer vers une autre commande",
+    "de": "In eine andere Bestellung verschieben",
+    "it": "Sposta in un altro ordine"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Duplicate this purchase with its articles and documents?",
+    "msgid_plural": "",
+    "fr": "Dupliquer cet achat avec ses articles et ses documents ?",
+    "de": "Diesen Einkauf mit Artikeln und Dokumenten duplizieren?",
+    "it": "Duplicare questo acquisto con i suoi articoli e documenti?"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "No matching order",
+    "msgid_plural": "",
+    "fr": "Aucune commande trouvée",
+    "de": "Keine passende Bestellung",
+    "it": "Nessun ordine corrispondente"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Choose the destination order",
+    "msgid_plural": "",
+    "fr": "Choisissez la commande de destination",
+    "de": "Zielbestellung wählen",
+    "it": "Scegliere l'ordine di destinazione"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Move the %d selected articles to %s?",
+    "msgid_plural": "",
+    "fr": "Déplacer les %d articles sélectionnés vers %s ?",
+    "de": "Die %d ausgewählten Artikel nach %s verschieben?",
+    "it": "Spostare i %d articoli selezionati in %s?"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Create with AI",
+    "msgid_plural": "",
+    "fr": "Créer avec l'IA",
+    "de": "Mit KI erstellen",
+    "it": "Crea con l'IA"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "You are not allowed to do this.",
+    "msgid_plural": "",
+    "fr": "Vous n'avez pas le droit de faire cette action.",
+    "de": "Sie sind dazu nicht berechtigt.",
+    "it": "Non è autorizzato a eseguire questa azione."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Describe what you want to create first.",
+    "msgid_plural": "",
+    "fr": "Décrivez d'abord ce que vous voulez créer.",
+    "de": "Beschreiben Sie zuerst, was Sie erstellen möchten.",
+    "it": "Descriva prima ciò che desidera creare."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Articles can only be created by AI on a quotation.",
+    "msgid_plural": "",
+    "fr": "L'IA ne peut créer des articles que dans une offre.",
+    "de": "Die KI kann Artikel nur in einer Offerte erstellen.",
+    "it": "L'IA può creare articoli solo in un'offerta."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Mistral did not return valid JSON.",
+    "msgid_plural": "",
+    "fr": "La réponse de Mistral n'est pas utilisable. Réessayez.",
+    "de": "Die Antwort von Mistral ist nicht verwertbar. Versuchen Sie es erneut.",
+    "it": "La risposta di Mistral non è utilizzabile. Riprovare."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "No article could be built from this description.",
+    "msgid_plural": "",
+    "fr": "Aucun article n'a pu être préparé à partir de cette description.",
+    "de": "Aus dieser Beschreibung konnte kein Artikel vorbereitet werden.",
+    "it": "Non è stato possibile preparare alcun articolo da questa descrizione."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "No article could be created.",
+    "msgid_plural": "",
+    "fr": "Aucun article n'a pu être créé.",
+    "de": "Es konnte kein Artikel erstellt werden.",
+    "it": "Non è stato possibile creare alcun articolo."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "The article could not be created.",
+    "msgid_plural": "",
+    "fr": "L'article n'a pas pu être créé.",
+    "de": "Der Artikel konnte nicht erstellt werden.",
+    "it": "Non è stato possibile creare l'articolo."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "The tank data could not be saved.",
+    "msgid_plural": "",
+    "fr": "Les données du réservoir n'ont pas pu être enregistrées.",
+    "de": "Die Speicherdaten konnten nicht gespeichert werden.",
+    "it": "Non è stato possibile salvare i dati del serbatoio."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Articles created with AI from this description:",
+    "msgid_plural": "",
+    "fr": "Articles créés avec l'IA à partir de cette description :",
+    "de": "Mit KI erstellte Artikel anhand dieser Beschreibung:",
+    "it": "Articoli creati con l'IA a partire da questa descrizione:"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "AI comment:",
+    "msgid_plural": "",
+    "fr": "Commentaire de l'IA :",
+    "de": "Kommentar der KI:",
+    "it": "Commento dell'IA:"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "AI comment",
+    "msgid_plural": "",
+    "fr": "Commentaire de l'IA",
+    "de": "Kommentar der KI",
+    "it": "Commento dell'IA"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Articles created with AI",
+    "msgid_plural": "",
+    "fr": "Articles créés avec l'IA",
+    "de": "Mit KI erstellte Artikel",
+    "it": "Articoli creati con l'IA"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Article %d",
+    "msgid_plural": "",
+    "fr": "Article %d",
+    "de": "Artikel %d",
+    "it": "Articolo %d"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "%s skipped: type, material and volume are required.",
+    "msgid_plural": "",
+    "fr": "%s ignoré : le type, le matériau et le volume sont obligatoires.",
+    "de": "%s übersprungen: Typ, Material und Volumen sind erforderlich.",
+    "it": "%s ignorato: tipo, materiale e volume sono obbligatori."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "%1$s skipped: article type \"%2$s\" is not in the catalog.",
+    "msgid_plural": "",
+    "fr": "%1$s ignoré : le type d'article « %2$s » n'est pas dans le catalogue.",
+    "de": "%1$s übersprungen: Der Artikeltyp «%2$s» ist nicht im Katalog.",
+    "it": "%1$s ignorato: il tipo di articolo «%2$s» non è nel catalogo."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "%1$s : %2$s \"%3$s\" is not in the catalog.",
+    "msgid_plural": "",
+    "fr": "%1$s : %2$s « %3$s » n'est pas dans le catalogue.",
+    "de": "%1$s: %2$s «%3$s» ist nicht im Katalog.",
+    "it": "%1$s: %2$s «%3$s» non è nel catalogo."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "%1$s \"%2$s\" is not in the catalog.",
+    "msgid_plural": "",
+    "fr": "%1$s « %2$s » n'est pas dans le catalogue.",
+    "de": "%1$s «%2$s» ist nicht im Katalog.",
+    "it": "%1$s «%2$s» non è nel catalogo."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Insulation cover",
+    "msgid_plural": "",
+    "fr": "Revêtement de l'isolation",
+    "de": "Mantel der Isolation",
+    "it": "Rivestimento dell'isolamento"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Fitting %d diameter",
+    "msgid_plural": "",
+    "fr": "Diamètre du raccord %d",
+    "de": "Durchmesser des Anschlusses %d",
+    "it": "Diametro del raccordo %d"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Fitting %d accessory",
+    "msgid_plural": "",
+    "fr": "Accessoire du raccord %d",
+    "de": "Zubehör des Anschlusses %d",
+    "it": "Accessorio del raccordo %d"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Fitting %d connection",
+    "msgid_plural": "",
+    "fr": "Type du raccord %d",
+    "de": "Art des Anschlusses %d",
+    "it": "Tipo del raccordo %d"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Mistral API key is not configured.",
+    "msgid_plural": "",
+    "fr": "La clé API de Mistral n'est pas configurée.",
+    "de": "Der API-Schlüssel von Mistral ist nicht eingerichtet.",
+    "it": "La chiave API di Mistral non è configurata."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Mistral error (%1$s) %2$s",
+    "msgid_plural": "",
+    "fr": "Erreur de Mistral (%1$s) %2$s",
+    "de": "Fehler von Mistral (%1$s) %2$s",
+    "it": "Errore di Mistral (%1$s) %2$s"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Describe what to create",
+    "msgid_plural": "",
+    "fr": "Décrivez ce qu'il faut créer",
+    "de": "Beschreiben Sie, was erstellt werden soll",
+    "it": "Descriva cosa creare"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Ex: 2 energy accumulators 2000 L in S235JR, 6 bar, 130 mm rockwool insulation, flow and return DN50, 1/2\" sensor, drain. One brazed plate heat exchanger 150 kW, 70/50 °C primary, 40/60 °C secondary.",
+    "msgid_plural": "",
+    "fr": "Ex. : 2 accumulateurs d'énergie de 2000 L en S235JR, 6 bar, isolation laine de roche 130 mm, départ et retour DN50, sonde 1/2\", vidange. Un échangeur à plaques brasé de 150 kW, primaire 70/50 °C, secondaire 40/60 °C.",
+    "de": "Z. B.: 2 Energiespeicher 2000 L aus S235JR, 6 bar, Steinwolle-Isolation 130 mm, Vor- und Rücklauf DN50, Fühler 1/2\", Entleerung. Ein gelöteter Plattenwärmetauscher 150 kW, primär 70/50 °C, sekundär 40/60 °C.",
+    "it": "Es.: 2 accumulatori di energia da 2000 L in S235JR, 6 bar, isolamento in lana di roccia 130 mm, mandata e ritorno DN50, sonda 1/2\", scarico. Uno scambiatore a piastre saldobrasato da 150 kW, primario 70/50 °C, secondario 40/60 °C."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Analyse",
+    "msgid_plural": "",
+    "fr": "Analyser",
+    "de": "Analysieren",
+    "it": "Analizza"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Analysing…",
+    "msgid_plural": "",
+    "fr": "Analyse en cours…",
+    "de": "Analyse läuft…",
+    "it": "Analisi in corso…"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Create the articles",
+    "msgid_plural": "",
+    "fr": "Créer les articles",
+    "de": "Artikel erstellen",
+    "it": "Crea gli articoli"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Server error. Try again.",
+    "msgid_plural": "",
+    "fr": "Erreur du serveur. Réessayez.",
+    "de": "Serverfehler. Versuchen Sie es erneut.",
+    "it": "Errore del server. Riprovare."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "fittings",
+    "msgid_plural": "",
+    "fr": "raccords",
+    "de": "Anschlüsse",
+    "it": "raccordi"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "To check",
+    "msgid_plural": "",
+    "fr": "À vérifier",
+    "de": "Zu prüfen",
+    "it": "Da verificare"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Not created",
+    "msgid_plural": "",
+    "fr": "Non créé",
+    "de": "Nicht erstellt",
+    "it": "Non creato"
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Edit purchase article",
+    "msgid_plural": "",
+    "fr": "Modifier l'article de l'achat",
+    "de": "Einkaufsartikel bearbeiten",
+    "it": "Modifica l'articolo dell'acquisto"
   }
 ]

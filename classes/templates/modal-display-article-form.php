@@ -181,7 +181,7 @@ $classification_row_html = ob_get_clean();
             <h3><span class="dashicons dashicons-cart"></span> <?= __('Pricing', 'creation-reservoir') ?></h3>
             <div class="ispag-art-row">
                 <div class="ispag-field ispag-field--price">
-                    <label><?= __('Gross unit price', 'creation-reservoir') ?> (€)</label>
+                    <label><?= __('Gross unit price', 'creation-reservoir') ?> (<?= esc_html(get_option('wpcb_currency') ?: 'CHF') ?>)</label>
                     <input type="text" name="sales_price" class="js-sales-price-input" value="<?= esc_attr($article->prix_total_calculé) ?>" <?= checked($article->is_manual_price, 0) ? 'disabled' : '' ?>>
                 </div>
                 <div class="ispag-field ispag-field--discount">
