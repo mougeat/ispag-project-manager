@@ -9,6 +9,9 @@ $can_view_prices = current_user_can('display_sales_prices');
 // Prix affichés par défaut ; seul « Masquer les prix » (cookie ispag_allow_prices = false) les cache (même règle que price-visibility.js)
 $allow_display_sensible_info = !(isset($_COOKIE['ispag_allow_prices']) && $_COOKIE['ispag_allow_prices'] === 'false');
 $pricing_card_shown = $can_view_prices && $allow_display_sensible_info;
+// Trame commune avec la fiche à la loupe (voir ISPAG_Article_View::wants_frame). La création d'un réservoir garde sa disposition :
+// l'assistant par étapes (tank-wizard.js) s'appuie dessus.
+$frame = ISPAG_Article_View::wants_frame() && !($is_new && $article->Type == 1);
 // Bloc « Variante » : affiché dans la carte Tarification (ou sous l'image si cette carte est masquée)
 ob_start();
 ?>
@@ -27,7 +30,7 @@ $variant_toggle_html = ob_get_clean();
 // Ligne « Groupe / Quantité / Article maître » : en tête de la fenêtre pour les articles standard ET pour les réservoirs en édition
 // (même ligne partout). À la création d'un réservoir, l'assistant garde la carte « Classification » comme dernière étape ;
 // l'échangeur à plaques (type 5) garde aussi sa carte. Un seul des deux emplacements est rendu : pas de doublon de name="group".
-$classification_on_top = ($article->Type != 1 && $article->Type != 5) || ($article->Type == 1 && !$is_new);
+$classification_on_top = $frame || ($article->Type != 1 && $article->Type != 5) || ($article->Type == 1 && !$is_new);
 ob_start();
 ?>
 <div class="ispag-art-row">
@@ -66,19 +69,20 @@ ob_start();
 $classification_row_html = ob_get_clean();
 ?>
 
-<form class="ispag-edit-article-form" id="ispag-edit-article-form" <?= $id_attr ?>>
+<form class="ispag-edit-article-form<?= $frame ? ' ispag-frame' . ($article->Type == 1 ? ' ispag-frame--tank' : '') : '' ?>" id="ispag-edit-article-form" <?= $id_attr ?>>
     <input type="hidden" id="current-editing-article-id" value="<?= esc_attr($article->Id ?? 0) ?>">
     <input type="hidden" name="IdArticleStandard" value="<?= esc_attr($article->IdArticleStandard ?? 0) ?>">
     <input type="hidden" name="isProjectOrPurchase" value="project">
     
-    <div class="ispag-art-top<?= $article->Type == 1 ? ' ispag-art-top--tank' : '' ?>">
-        <?php if ($is_new): ?>
-            <input type="hidden" name="type" value="<?= esc_attr($article->Type) ?>">
-        <?php endif; ?>
+    <?php if ($is_new): ?>
+        <input type="hidden" name="type" value="<?= esc_attr($article->Type) ?>">
+    <?php endif; ?>
 
+    <?php // Chaque bloc est préparé une seule fois, puis placé selon la disposition (en bas du fichier)
+    ob_start(); ?>
         <div class="ispag-art-main" id="ispag-title-description-area">
             <?php if ($article->Type == 1): ?>
-                <?php if ($classification_on_top) echo $classification_row_html; ?>
+                <?php if ($classification_on_top && !$frame) echo $classification_row_html; ?>
                 <div id="ispag-tank-form-container">
                     <?php do_action('ispag_render_tank_form', $article->Id); ?>
                 </div>
@@ -110,7 +114,7 @@ $classification_row_html = ob_get_clean();
                     </div>
                 </div>
 
-                <?= $classification_row_html ?>
+                <?php if (!$frame) echo $classification_row_html; ?>
 
                 <div class="ispag-field">
                     <label for="article-description"><strong><?= __('Description', 'creation-reservoir') ?></strong></label>
@@ -118,14 +122,13 @@ $classification_row_html = ob_get_clean();
                 </div>
             <?php endif; ?>
         </div>
-
-        <aside class="ispag-art-side">
+    <?php $main_html = ob_get_clean(); ob_start(); ?>
             <div class="ispag-modal-left visual-container" id="modal_img">
                 <div class="image-wrapper" data-type-image="<?= esc_attr(ISPAG_Article_Repository::type_image($article->Type ?? 0)) ?>">
                     <?php echo ISPAG_Article_Repository::image_html($article->image ?? '', 'responsive-svg', 50); ?>
                 </div>
             </div>
-            <?php if ($can_view_prices && $allow_display_sensible_info && $article->Type != 1 && $article->Type != 5): ?>
+            <?php if (!$frame && $can_view_prices && $allow_display_sensible_info && $article->Type != 1 && $article->Type != 5): // trame commune : le total est dans l'en-tête ?>
                 <div class="ispag-art-summary" id="ispag-art-summary" aria-live="polite">
                     <span class="ispag-art-summary-label"><?= __('Line total', 'creation-reservoir') ?></span>
                     <span class="ispag-art-summary-total" id="ispag-art-summary-total">—</span>
@@ -133,10 +136,7 @@ $classification_row_html = ob_get_clean();
                 </div>
             <?php endif; ?>
             <?php if ($user_can && !$pricing_card_shown): echo $variant_toggle_html; endif; ?>
-        </aside>
-    </div>
-
-    <div class="ispag-art-cards ispag-bloc-common">
+    <?php $side_html = ob_get_clean(); ob_start(); ?>
         <?php if ($user_can && $allow_display_sensible_info): ?>
         <div class="ispag-art-card detail-block">
             <h3><span class="dashicons dashicons-calendar-alt"></span> <?= __('Logistics', 'creation-reservoir') ?></h3>
@@ -161,7 +161,7 @@ $classification_row_html = ob_get_clean();
             </div>
         </div>
         <?php endif; ?>
-
+    <?php $logistics_html = ob_get_clean(); ob_start(); ?>
         <?php if (!$can_view_prices && !$is_new && !empty($article->Id) && class_exists('ISPAG_Reseller_Pricing') && ISPAG_Reseller_Pricing::is_reseller()): ?>
         <?php // Revendeur : ses prix en lecture seule (aucun champ modifiable : le prix se reporte depuis le bloc « Votre prix d'achat ») ?>
         <div class="ispag-art-card detail-block">
@@ -208,8 +208,7 @@ $classification_row_html = ob_get_clean();
             </div>
         </div>
         <?php endif; ?>
-    </div>
-
+    <?php $pricing_html = ob_get_clean(); ob_start(); ?>
     <?php if ($article->Type == 1 && !$is_new && !empty($article->Id)): ?>
         <div class="ispag-field ispag-open-fittings-row" style="margin: 10px 0 0;">
             <button type="button" class="ispag-btn ispag-btn-grey-outlined ispag-open-fittings-from-edit" data-article-id="<?= esc_attr($article->Id) ?>">
@@ -218,9 +217,11 @@ $classification_row_html = ob_get_clean();
         </div>
     <?php endif; ?>
 
+    <?php $fittings_html = ob_get_clean(); ob_start(); ?>
     <?php if ($article->Type == 1): ?>
         <?php do_action('ispag_render_tank_comments_form', $article->Id); ?>
     <?php endif; ?>
+    <?php $comments_html = ob_get_clean(); ob_start(); ?>
 
     <?php if (($article->Type == 1 || $article->Type == 5) && !$classification_on_top): ?>
     <div class="ispag-art-cards">
@@ -262,6 +263,7 @@ $classification_row_html = ob_get_clean();
     </div>
     <?php endif; ?>
 
+    <?php $classification_card_html = ob_get_clean(); ob_start(); ?>
     <?php if ($user_can): ?>
     <div class="ispag-art-steps-wrap">
         <h3><span class="dashicons dashicons-yes"></span> <?= __('Workflow', 'creation-reservoir') ?></h3>
@@ -273,5 +275,45 @@ $classification_row_html = ob_get_clean();
         </div>
     </div>
     <?php endif; ?>
+    <?php $steps_html = ob_get_clean(); ?>
 
-</form> 
+    <?php if ($frame): ?>
+        <?= $steps_html ?>
+        <div class="ispag-frame-cols">
+            <div class="ispag-frame-main">
+                <section class="ispag-frame-card ispag-frame-class">
+                    <h3><?= __('Classification', 'creation-reservoir') ?></h3>
+                    <?= $classification_row_html ?>
+                </section>
+                <section class="ispag-frame-card ispag-frame-tech">
+                    <?php if ($article->Type != 1 && $article->Type != 5): ?><h3><?= __('Article', 'creation-reservoir') ?></h3><?php endif; ?>
+                    <?= $main_html ?>
+                </section>
+                <?php if (trim($fittings_html) !== ''): ?>
+                <section class="ispag-frame-card">
+                    <h3><?= __('Fittings', 'creation-reservoir') ?></h3>
+                    <?= $fittings_html ?>
+                </section>
+                <?php endif; ?>
+                <?php if (trim($comments_html) !== ''): ?>
+                <section class="ispag-frame-card">
+                    <h3><?= __('Comment', 'creation-reservoir') ?></h3>
+                    <?= $comments_html ?>
+                </section>
+                <?php endif; ?>
+            </div>
+            <aside class="ispag-frame-side">
+                <?= $side_html . $pricing_html ?>
+                <div class="ispag-bloc-common"><?= $logistics_html ?></div>
+            </aside>
+        </div>
+    <?php else: ?>
+        <div class="ispag-art-top<?= $article->Type == 1 ? ' ispag-art-top--tank' : '' ?>">
+            <?= $main_html ?>
+            <aside class="ispag-art-side"><?= $side_html ?></aside>
+        </div>
+        <div class="ispag-art-cards ispag-bloc-common"><?= $logistics_html . $pricing_html ?></div>
+        <?= $fittings_html . $comments_html . $classification_card_html . $steps_html ?>
+    <?php endif; ?>
+
+</form>

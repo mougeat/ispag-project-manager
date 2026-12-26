@@ -25,6 +25,17 @@ let modalConfirmation = document.getElementById("confirmationModal");
 // FONCTIONS GLOBALES (accessibles partout dans le code)
 // =============================================
 
+/** Trame commune fiche / édition : seulement si le thème de la page la met en forme (classe posée par ispag-app-theme). */
+function ispagArticleFrame() {
+    return document.body.classList.contains('ispag-article-frame') ? '1' : '';
+}
+
+/** Champs remplis par le programme (rabais du projet, article standard choisi) : l'en-tête suit, sans marquer la fenêtre comme modifiée. */
+function ispagArticleFieldsSet() {
+    const form = document.getElementById('ispag-edit-article-form');
+    if (form) form.dispatchEvent(new CustomEvent('ispag:article-fields-set', { bubbles: true }));
+}
+
 /**
  * Ferme la modal et réinitialise son état.
  */
@@ -438,7 +449,8 @@ function attachViewModalEvents() {
             body: new URLSearchParams({
                 action: 'ispag_load_article_modal',
                 article_id: articleId,
-                source: source
+                source: source,
+                frame: ispagArticleFrame()
             })
         })
         .then(res => res.json()) // 👈 On attend du JSON maintenant, plus du texte brut
@@ -458,6 +470,7 @@ function attachViewModalEvents() {
                 } else {
                     console.error("Élément #ispag-modal-header-content introuvable dans le DOM.");
                 }
+                $('#ispag-modal-product .ispag-modal-footer').html(response.data.btn || '');
                 // const headerContainer = document.querySelector(".ispag-modal-header ");
                 // if (headerContainer) {
                 //     headerContainer.innerHTML = response.data.header;
@@ -535,7 +548,8 @@ function attachEditModalEvents() {
             data: {
                 action: 'ispag_load_article_edit_modal',
                 article_id: articleId,
-                source: source
+                source: source,
+                frame: ispagArticleFrame()
             },
             success: async function (response) {
                 await restrictionsReady;
@@ -550,7 +564,7 @@ function attachEditModalEvents() {
 
                     // 2. Insérer le HTML du Header (dans le h2 de la modal)
                     const headerContainer = document.querySelector(".ispag-modal-header h2");
-                    if (headerContainer) {
+                    if (headerContainer && String(response.data.header).indexOf('ispag-av-header') === -1) {   // trame commune : l'en-tête est déjà complet
                         headerContainer.innerHTML = response.data.header;
                     }
 
@@ -697,6 +711,8 @@ function bindStandardTitleListener() {
                 if (descriptionField) descriptionField.value = article['description_ispag'] || '';
                 if (salesPriceField) salesPriceField.value = article['sales_price'] || '';
                 if (idArticleStandardField) idArticleStandardField.value = article['Id_article_standard'] || '';
+
+                ispagArticleFieldsSet();
 
                 // Photo de l'article standard dans la fenêtre (cuves et échangeurs gardent leur image calculée)
                 if (['1', '5', '500'].indexOf(String(articleType)) === -1) ispagSetModalImage(article['image'] || '');
@@ -1286,7 +1302,8 @@ $(document).on('click', '.ispag-type-card', function() {
             type_id: typeId,
             deal_id: dealId || '',
             poid: poid || '',
-            source: source
+            source: source,
+            frame: ispagArticleFrame()
         })
     })
     .then(res => res.json()) // 👈 On récupère du JSON
@@ -1305,8 +1322,10 @@ $(document).on('click', '.ispag-type-card', function() {
 
         // On définit la fonction qui injecte le HTML et configure la modale
         const updateModalContent = () => {
+            const fullHeader = String(header).indexOf('ispag-av-header') !== -1;   // trame commune : en-tête complet, pas seulement un titre
+            if (fullHeader) $('#ispag-modal-header-content').html(header);
             $('.ispag-modal-header h2')
-                .html(header)             // Modifie le texte
+                .html(function (i, html) { return fullHeader ? html : header; })             // Modifie le texte
                 .attr('data-id', typeId);     // Ajoute l'attribut data-id avec la valeur de typeId
 
             const container = document.getElementById("new-article-form-container");
@@ -1318,6 +1337,7 @@ $(document).on('click', '.ispag-type-card', function() {
             // On reporte le rabais du projet
             const discountInput = document.querySelector('[name="discount"]');
             discountInput && (discountInput.value = projectDiscount || 0);
+            ispagArticleFieldsSet();
 
             console.log(buttons);
             console.log('remove footer');
@@ -2311,6 +2331,31 @@ jQuery(document).on('ispag:attachment-uploaded', function (e, data) {
     });
 
     updateSummary();
+
+    // Trame commune : quantité, prix et total de l'en-tête suivent la saisie (l'affichage de départ vient du serveur)
+    function updateHeader(e) {
+        var f = form(), head = document.querySelector('#ispag-modal-product .ispag-av-header.is-live');
+        if (!f || !head || !e.target.closest || !e.target.closest('#ispag-edit-article-form')) return;
+        var field = function (n) { return f.querySelector('[name="' + n + '"]'); };
+        var set = function (k, text) { var el = head.querySelector('[data-live="' + k + '"]'); if (el) el.textContent = text; return el; };
+        var space = function (n) { return n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); };   // même écriture que number_format() côté serveur
+        var qty = num(field('qty') && field('qty').value), price = field('sales_price'), manual = field('is_manual_price'), master = field('master_article');
+        set('qty', String(qty));
+        // Prix calculé à partir du réservoir : la nouvelle valeur n'est connue qu'à l'enregistrement
+        if (/^(tank\[|is_manual_price$)/.test(e.target.name || '') && manual && !manual.checked) {
+            var stale = head.querySelector('.ispag-av-stale'); if (stale) stale.hidden = false;
+        }
+        if (!price) return;   // prix non modifiables pour ce compte
+        var discount = master && parseInt(master.value, 10) > 0 ? 0 : num(field('discount') && field('discount').value);
+        set('gross', num(price.value).toFixed(2));
+        var d = set('discount', '−' + discount.toFixed(2) + '%'); if (d) d.hidden = !(discount > 0);
+        var total = set('total', space(Math.round(num(price.value) * (100 - discount)) / 100 * qty));
+        var variant = field('is_variant') || f.querySelector('.ispag-variant-toggle input[type="checkbox"]');
+        if (total && variant) total.parentNode.classList.toggle('is-excluded', !!variant.checked);
+    }
+    document.addEventListener('input', updateHeader);
+    document.addEventListener('change', updateHeader);
+    document.addEventListener('ispag:article-fields-set', updateHeader);
 
     // Ctrl / Cmd + Entrée : enregistrer sans quitter le clavier
     document.addEventListener('keydown', function (e) {

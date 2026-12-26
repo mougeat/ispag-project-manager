@@ -61252,5 +61252,14 @@
     "fr": "Le prix a changé depuis l'affichage de cette page : rechargez-la avant de valider.",
     "de": "Der Preis hat sich seit der Anzeige dieser Seite geändert: Laden Sie die Seite vor der Freigabe neu.",
     "it": "Il prezzo è cambiato da quando questa pagina è stata visualizzata: ricaricatela prima di convalidare."
+  },
+  {
+    "domain": "creation-reservoir",
+    "msgctxt": "",
+    "msgid": "Price recalculated when you save",
+    "msgid_plural": "",
+    "fr": "Prix recalculé à l'enregistrement",
+    "de": "Preis wird beim Speichern neu berechnet",
+    "it": "Prezzo ricalcolato al salvataggio"
   }
 ]

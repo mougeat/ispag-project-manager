@@ -5,9 +5,10 @@ $has_gross      = isset($d['unit_gross']) && $d['unit_gross'] !== null;
 $money          = function ($v) { return number_format((float) $v, 2, '.', ' '); };
 $steps_done     = 0;
 foreach ((array) ($d['steps'] ?? []) as $s) { if (!empty($s[1])) $steps_done++; }
+
+// Chaque bloc est préparé une seule fois, puis placé selon la disposition (en bas du fichier)
+ob_start();
 ?>
-<div class="ispag-av">
-    <div class="ispag-av-top">
         <section class="ispag-av-card ispag-av-description">
             <div class="ispag-av-card-head">
                 <h3><span class="dashicons dashicons-text-page"></span> <?php esc_html_e('Description', 'creation-reservoir'); ?></h3>
@@ -17,15 +18,12 @@ foreach ((array) ($d['steps'] ?? []) as $s) { if (!empty($s[1])) $steps_done++; 
                 <?php echo wp_kses_post(nl2br(stripslashes((string) $d['description']))); ?>
             </div>
         </section>
-
+<?php $description_html = ob_get_clean(); ob_start(); ?>
         <div class="ispag-av-imgcol">
             <figure class="ispag-av-image"><?php echo $d['image_html']; ?></figure>
             <?php echo apply_filters('ispag_article_view_after_image', '', $d); // cadre sous l'image, ex. QR code de réalité augmentée (ispag-tank-builder) ?>
         </div>
-    </div>
-
-    <?php if (!empty($d['info']) || $has_price_card): ?>
-    <div class="ispag-av-cards">
+<?php $image_html = ob_get_clean(); ob_start(); ?>
         <?php if (!empty($d['info'])): ?>
         <section class="ispag-av-card">
             <div class="ispag-av-card-head"><h3><span class="dashicons dashicons-calendar-alt"></span> <?php esc_html_e('Logistics', 'creation-reservoir'); ?></h3></div>
@@ -36,7 +34,7 @@ foreach ((array) ($d['steps'] ?? []) as $s) { if (!empty($s[1])) $steps_done++; 
             </ul>
         </section>
         <?php endif; ?>
-
+<?php $logistics_html = ob_get_clean(); ob_start(); ?>
         <?php if ($has_price_card): ?>
         <section class="ispag-av-card">
             <div class="ispag-av-card-head"><h3><span class="dashicons dashicons-cart"></span> <?php esc_html_e('Pricing', 'creation-reservoir'); ?></h3></div>
@@ -54,9 +52,7 @@ foreach ((array) ($d['steps'] ?? []) as $s) { if (!empty($s[1])) $steps_done++; 
             <?php endif; ?>
         </section>
         <?php endif; ?>
-    </div>
-    <?php endif; ?>
-
+<?php $pricing_html = ob_get_clean(); ob_start(); ?>
     <?php if (!empty($d['is_staff']) && !empty($d['steps'])): ?>
     <section class="ispag-av-steps-wrap">
         <h3><span class="dashicons dashicons-yes"></span> <?php esc_html_e('Progress', 'creation-reservoir'); ?> <small><?php echo (int) $steps_done; ?>/<?php echo count($d['steps']); ?></small></h3>
@@ -69,7 +65,7 @@ foreach ((array) ($d['steps'] ?? []) as $s) { if (!empty($s[1])) $steps_done++; 
         </ol>
     </section>
     <?php endif; ?>
-
+<?php $steps_html = ob_get_clean(); ob_start(); ?>
     <?php if (!empty($d['documents']) || !empty($d['tools'])): ?>
     <section class="ispag-av-card ispag-av-docs-card">
         <div class="ispag-av-card-head"><h3><span class="dashicons dashicons-media-document"></span> <?php esc_html_e('Documents', 'creation-reservoir'); ?></h3></div>
@@ -88,4 +84,21 @@ foreach ((array) ($d['steps'] ?? []) as $s) { if (!empty($s[1])) $steps_done++; 
         <?php endif; ?>
     </section>
     <?php endif; ?>
+<?php $documents_html = ob_get_clean(); ?>
+<?php if (!empty($d['frame'])): // trame commune avec la fenêtre d'édition (voir ISPAG_Article_View::wants_frame) ?>
+<div class="ispag-frame ispag-frame--view">
+    <?php echo $steps_html; ?>
+    <div class="ispag-frame-cols">
+        <div class="ispag-frame-main"><?php echo $description_html . $documents_html; ?></div>
+        <aside class="ispag-frame-side"><?php echo $image_html . $pricing_html . $logistics_html; ?></aside>
+    </div>
 </div>
+<?php else: ?>
+<div class="ispag-av">
+    <div class="ispag-av-top"><?php echo $description_html . $image_html; ?></div>
+    <?php if (!empty($d['info']) || $has_price_card): ?>
+    <div class="ispag-av-cards"><?php echo $logistics_html . $pricing_html; ?></div>
+    <?php endif; ?>
+    <?php echo $steps_html . $documents_html; ?>
+</div>
+<?php endif; ?>
