@@ -216,7 +216,7 @@ class ISPAG_Project_views_Renderer
         ?>
         <div class="ispag-bulk-actions ispag-card" style="display:none;">
             <div class="ispag-bulk-header">
-                <h4>🛠️ <?php _e('Bulk update selected articles', 'creation-reservoir') ; ?></h4>
+                <h4><span class="ispag-emoji">🛠️ </span><?php _e('Bulk update selected articles', 'creation-reservoir') ; ?></h4>
             </div>
             <input type="hidden" id="deal-id" value="<?php echo($deal_id); ?>">
 
@@ -237,12 +237,12 @@ class ISPAG_Project_views_Renderer
                 </div>
 
                 <div class="ispag-bulk-field">
-                    <label for="bulk-livre-date">📦 <?php _e('Delivered on', 'creation-reservoir') ; ?></label>
+                    <label for="bulk-livre-date"><span class="ispag-emoji">📦 </span><?php _e('Delivered on', 'creation-reservoir') ; ?></label>
                     <input type="date" id="bulk-livre-date">
                 </div>
 
                 <div class="ispag-bulk-field">
-                    <label for="bulk-invoiced-date">🧾 <?php _e('Invoiced on', 'creation-reservoir') ; ?></label>
+                    <label for="bulk-invoiced-date"><span class="ispag-emoji">🧾 </span><?php _e('Invoiced on', 'creation-reservoir') ; ?></label>
                     <input type="date" id="bulk-invoiced-date">
                 </div>
 
@@ -261,7 +261,7 @@ class ISPAG_Project_views_Renderer
                 <div class="ispag-bulk-field ispag-bulk-toggles">
                     <label class="ispag-toggle-chip" data-tristate="bulk-demande-ok">
                         <input type="checkbox" id="bulk-demande-ok" class="ispag-tristate-checkbox">
-                        <span>🛒 <?php _e('Purchase request OK', 'creation-reservoir'); ?></span>
+                        <span><span class="ispag-emoji">🛒 </span><?php _e('Purchase request OK', 'creation-reservoir'); ?></span>
                     </label>
 
                     <label class="ispag-toggle-chip" data-tristate="bulk-variant" title="<?php echo esc_attr__('Variant (not counted in the total sales price nor in the project costs)', 'creation-reservoir'); ?>">
@@ -272,7 +272,7 @@ class ISPAG_Project_views_Renderer
                     <?php if (!$is_qotation): ?>
                     <label class="ispag-toggle-chip" data-tristate="bulk-drawing-ok">
                         <input type="checkbox" id="bulk-drawing-ok" class="ispag-tristate-checkbox">
-                        <span>📝 <?php _e('Drawing approved', 'creation-reservoir'); ?></span>
+                        <span><span class="ispag-emoji">📝 </span><?php _e('Drawing approved', 'creation-reservoir'); ?></span>
                     </label>
                     <?php endif; ?>
 
@@ -286,7 +286,7 @@ class ISPAG_Project_views_Renderer
             <div class="ispag-bulk-footer">
                 <button type="button" id="apply-bulk-update" class="ispag-btn ispag-btn-green">
                     <span class="dashicons dashicons-update-alt ispag-btn-spinner-icon" style="display:none;"></span>
-                    <span class="ispag-btn-label">✅<?php _e('Apply changes', 'creation-reservoir'); ?></span>
+                    <span class="ispag-btn-label"><span class="ispag-emoji">✅</span><?php _e('Apply changes', 'creation-reservoir'); ?></span>
                 </button>
             </div>
         </div>
