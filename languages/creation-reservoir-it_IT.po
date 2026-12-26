@@ -309,43 +309,43 @@ msgstr "Restrizioni tecniche e materiali (file tank_data.json del configuratore 
 msgid "The article could not be moved."
 msgstr "Impossibile spostare l'articolo."
 
-#: classes/class-ispag-ajax-handler.php:1222
+#: classes/class-ispag-ajax-handler.php:1225
 msgid "Sub-families"
 msgstr "Sottofamiglie"
 
-#: classes/class-ispag-ajax-handler.php:1226
+#: classes/class-ispag-ajax-handler.php:1229
 msgid "Select article type to continue"
 msgstr "Selezionate il tipo di articolo per continuare"
 
-#: classes/class-ispag-ajax-handler.php:1229
+#: classes/class-ispag-ajax-handler.php:1232
 msgid "No article type has an active article. Reactivate an article in the standard articles list."
 msgstr "Nessun tipo di articolo ha un articolo attivo. Riattivate un articolo nell'elenco degli articoli standard."
 
-#: classes/class-ispag-ajax-handler.php:1230
+#: classes/class-ispag-ajax-handler.php:1233
 msgid "No service types defined (table achats_type_prestations is empty)."
 msgstr "Nessun tipo di prestazione definito (la tabella achats_type_prestations è vuota)."
 
-#: classes/class-ispag-ajax-handler.php:1247
+#: classes/class-ispag-ajax-handler.php:1250
 msgid "%s: select sub-family to continue"
 msgstr "%s: scegliete la sottofamiglia per continuare"
 
-#: classes/class-ispag-ajax-handler.php:1253
+#: classes/class-ispag-ajax-handler.php:1256
 msgid "%s (no sub-family)"
 msgstr "%s (senza sottofamiglia)"
 
-#: classes/class-ispag-ajax-handler.php:1344
+#: classes/class-ispag-ajax-handler.php:1347
 msgid "This article belongs to an order, not to an offer: it cannot be deleted because purchases, plans, deliveries and invoicing may rely on it. Only an administrator can delete it."
 msgstr "Questo articolo appartiene a un ordine e non a un'offerta: non può essere eliminato perché acquisti, disegni, consegne e fatturazione potrebbero dipenderne. Solo un amministratore può eliminarlo."
 
-#: classes/class-ispag-ajax-handler.php:1350
+#: classes/class-ispag-ajax-handler.php:1353
 msgid "This article belongs to an order, not to an offer. Deleting it may break purchases, plans, deliveries and invoicing that rely on it, and cannot be undone. Delete it anyway?"
 msgstr "Questo articolo appartiene a un ordine e non a un'offerta. Eliminarlo può compromettere gli acquisti, i disegni, le consegne e la fatturazione che ne dipendono, ed è irreversibile. Eliminarlo comunque?"
 
-#: classes/class-ispag-ajax-handler.php:1396
+#: classes/class-ispag-ajax-handler.php:1399
 msgid "Error while deleting"
 msgstr "Errore durante l'eliminazione"
 
-#: classes/class-ispag-ajax-handler.php:1427
+#: classes/class-ispag-ajax-handler.php:1430
 msgid "Unauthorized or empty selection"
 msgstr "Selezione non autorizzata o vuota"
 
@@ -353,19 +353,19 @@ msgstr "Selezione non autorizzata o vuota"
 msgid "No article was found in this group, nothing was renamed."
 msgstr "Nessun articolo trovato in questo gruppo, nulla è stato rinominato."
 
-#: classes/class-ispag-ajax-handler.php:1497
+#: classes/class-ispag-ajax-handler.php:1500
 msgid "%d article deleted"
 msgid_plural "%d articles deleted"
 msgstr[0] "%d articolo eliminato"
 msgstr[1] "%d articoli eliminati"
 
-#: classes/class-ispag-ajax-handler.php:1540
+#: classes/class-ispag-ajax-handler.php:1543
 msgid "%d selected article is concerned."
 msgid_plural "%d selected articles are concerned."
 msgstr[0] "%d articolo selezionato è interessato."
 msgstr[1] "%d articoli selezionati sono interessati."
 
-#: classes/class-ispag-ajax-handler.php:1624
+#: classes/class-ispag-ajax-handler.php:1627
 msgid "Bulk update applied successfully"
 msgstr "Aggiornamento di gruppo applicato con successo"
 
@@ -381,11 +381,11 @@ msgstr "Campo non consentito"
 msgid "Updated"
 msgstr "Aggiornato"
 
-#: classes/class-ispag-ajax-handler.php:444
+#: classes/class-ispag-ajax-handler.php:445
 msgid "Ctrl + Enter to save"
 msgstr "Ctrl + Invio per salvare"
 
-#: classes/class-ispag-ajax-handler.php:566
+#: classes/class-ispag-ajax-handler.php:567
 msgid "Missing parameters."
 msgstr "Parametri mancanti."
 
@@ -397,35 +397,35 @@ msgstr "Articolo non trovato"
 msgid "Only main articles can be moved to another group."
 msgstr "Solo gli articoli principali possono essere spostati in un altro gruppo."
 
-#: classes/class-ispag-ajax-handler.php:713
+#: classes/class-ispag-ajax-handler.php:716
 msgid "%s: choose how to add the article"
 msgstr "%s: scegli come aggiungere l'articolo"
 
-#: classes/class-ispag-ajax-handler.php:717
+#: classes/class-ispag-ajax-handler.php:720
 msgid "Title, description, price and supplier are filled in from the catalogue."
 msgstr "Titolo, descrizione, prezzo e fornitore vengono ripresi dal catalogo."
 
-#: classes/class-ispag-ajax-handler.php:718
+#: classes/class-ispag-ajax-handler.php:721
 msgid "Search a standard article…"
 msgstr "Cerca un articolo standard…"
 
-#: classes/class-ispag-ajax-handler.php:731
+#: classes/class-ispag-ajax-handler.php:734
 msgid "No standard article matches your search."
 msgstr "Nessun articolo standard corrisponde alla ricerca."
 
-#: classes/class-ispag-ajax-handler.php:734
+#: classes/class-ispag-ajax-handler.php:737
 msgid "Manual configuration"
 msgstr "Configurazione manuale"
 
-#: classes/class-ispag-ajax-handler.php:735
+#: classes/class-ispag-ajax-handler.php:738
 msgid "Fill in the article yourself: title, description, price and supplier."
 msgstr "Inserisci tu stesso l'articolo: titolo, descrizione, prezzo e fornitore."
 
-#: classes/class-ispag-ajax-handler.php:736
+#: classes/class-ispag-ajax-handler.php:739
 msgid "Configure manually"
 msgstr "Configura manualmente"
 
-#: classes/class-ispag-ajax-handler.php:797
+#: classes/class-ispag-ajax-handler.php:800
 msgid "The delivery date cannot be before the factory departure date."
 msgstr "La data di consegna non può essere precedente alla data di partenza dalla fabbrica."
 
@@ -521,37 +521,37 @@ msgstr "Non autorizzato"
 msgid "Invalid article ID"
 msgstr "ID articolo non valido"
 
-#: classes/class-ispag-article-view.php:102
-msgid "To order"
-msgstr "Da ordinare"
-
-#: classes/class-ispag-article-view.php:124
-msgid "Purchase requested"
-msgstr "Acquisto richiesto"
-
-#: classes/class-ispag-article-view.php:53
+#: classes/class-ispag-article-view.php:119
 msgid "Intervention start"
 msgstr "Inizio dell'intervento"
 
-#: classes/class-ispag-article-view.php:54
+#: classes/class-ispag-article-view.php:120
 msgid "Intervention end"
 msgstr "Fine dell'intervento"
 
-#: classes/class-ispag-article-view.php:56
+#: classes/class-ispag-article-view.php:122
 msgid "Factory departure"
 msgstr "Partenza dalla fabbrica"
 
-#: classes/class-ispag-article-view.php:70
+#: classes/class-ispag-article-view.php:136
 msgid "Price calculation note"
 msgstr "Nota di calcolo del prezzo"
 
-#: classes/class-ispag-article-view.php:95
+#: classes/class-ispag-article-view.php:175
+msgid "Purchase requested"
+msgstr "Acquisto richiesto"
+
+#: classes/class-ispag-article-view.php:73
 msgid "Not delivered"
 msgstr "Non consegnato"
 
-#: classes/class-ispag-article-view.php:98
+#: classes/class-ispag-article-view.php:76
 msgid "To be invoiced"
 msgstr "Da fatturare"
+
+#: classes/class-ispag-article-view.php:80
+msgid "To order"
+msgstr "Da ordinare"
 
 #: classes/class-ispag-baikal-calendar-sync.php:437
 msgid "No password set."
@@ -1297,7 +1297,7 @@ msgstr "Non è stato possibile generare le richieste d'acquisto. L'offerta non �
 msgid "The choice of variants could not be saved. The offer has not been converted."
 msgstr "Non è stato possibile salvare la scelta delle varianti. L'offerta non è stata trasformata."
 
-#: classes/class-ispag-detail-page.php:1239
+#: classes/class-ispag-detail-page.php:1247
 msgid "Error while updating project"
 msgstr "Errore durante l'aggiornamento del progetto"
 
@@ -1305,35 +1305,35 @@ msgstr "Errore durante l'aggiornamento del progetto"
 msgid "Variant: not counted in the total"
 msgstr "Variante: non conteggiata nel totale"
 
-#: classes/class-ispag-detail-page.php:1325
+#: classes/class-ispag-detail-page.php:1333
 msgid "Delete project"
 msgstr "Elimina il progetto"
 
-#: classes/class-ispag-detail-page.php:1346
+#: classes/class-ispag-detail-page.php:1354
 msgid "Project Id missing"
 msgstr "ID del progetto mancante"
-
-#: classes/class-ispag-detail-page.php:1357
-msgid "Project successfully deleted"
-msgstr "Progetto eliminato con successo"
 
 #: classes/class-ispag-detail-page.php:136
 msgid "Apply"
 msgstr "Applica"
 
-#: classes/class-ispag-detail-page.php:1375
+#: classes/class-ispag-detail-page.php:1365
+msgid "Project successfully deleted"
+msgstr "Progetto eliminato con successo"
+
+#: classes/class-ispag-detail-page.php:1383
 msgid "Anonymous"
 msgstr "Anonimo"
-
-#: classes/class-ispag-detail-page.php:1389
-msgid "Modifications to Article #%d by %s (Project: %s)"
-msgstr "Modifiche all'articolo n. %d da parte di %s (progetto: %s)"
 
 #: classes/class-ispag-detail-page.php:139
 msgid "Previous "
 msgstr "Precedente "
 
-#: classes/class-ispag-detail-page.php:1396
+#: classes/class-ispag-detail-page.php:1397
+msgid "Modifications to Article #%d by %s (Project: %s)"
+msgstr "Modifiche all'articolo n. %d da parte di %s (progetto: %s)"
+
+#: classes/class-ispag-detail-page.php:1404
 msgid "%s has modified an article (Article #%d, Deal #%s).%sHere are the changes:%s"
 msgstr "%s ha modificato un articolo (articolo n. %d, trattativa n. %s).%sEcco le modifiche:%s"
 
@@ -1401,13 +1401,13 @@ msgstr "Attenzione: l'altezza di ribaltamento (%d mm) supera o è troppo vicina 
 msgid "Warning: Incorrect number of welds for %d section(s) (Recommended: %d welds)"
 msgstr "Attenzione: numero di saldature errato per %d sezione/i (consigliato: %d saldature)"
 
-#: classes/class-ispag-detail-page.php:1585
-msgid "Project tracking: %s"
-msgstr "Monitoraggio del progetto: %s"
-
 #: classes/class-ispag-detail-page.php:159
 msgid "Convert"
 msgstr "Converti"
+
+#: classes/class-ispag-detail-page.php:1593
+msgid "Project tracking: %s"
+msgstr "Monitoraggio del progetto: %s"
 
 #: classes/class-ispag-detail-page.php:160
 msgid "The Diameter, Volume, and Height fields are mandatory. Do you want to leave without filling them in?"
@@ -1449,37 +1449,37 @@ msgstr "Volete convertire questo progetto in ordine?"
 msgid "Please note: The ISPAG order number and customer reference are mandatory prior to conversion."
 msgstr "Attenzione: il numero d'ordine ISPAG e il riferimento cliente sono obbligatori prima della conversione."
 
-#: classes/class-ispag-detail-page.php:1735
-msgid "Triggers email sending"
-msgstr "Attiva l'invio di un'e-mail"
-
-#: classes/class-ispag-detail-page.php:1739
-msgid "Automatic step"
-msgstr "Fase automatica"
-
 #: classes/class-ispag-detail-page.php:174
 msgid "Later"
 msgstr "Più tardi"
 
-#: classes/class-ispag-detail-page.php:1742
-msgid "Realized on: "
-msgstr "Realizzato il: "
+#: classes/class-ispag-detail-page.php:1743
+msgid "Triggers email sending"
+msgstr "Attiva l'invio di un'e-mail"
+
+#: classes/class-ispag-detail-page.php:1747
+msgid "Automatic step"
+msgstr "Fase automatica"
 
 #: classes/class-ispag-detail-page.php:175
 msgid "Start analyses"
 msgstr "Avvia le analisi"
 
+#: classes/class-ispag-detail-page.php:1750
+msgid "Realized on: "
+msgstr "Realizzato il: "
+
 #: classes/class-ispag-detail-page.php:176
 msgid "The AI will analyze the document in the background. You can continue navigating the CRM; a push notification will inform you once processing is complete."
 msgstr "L'IA analizzerà il documento in background. Potete continuare a navigare nel CRM; una notifica push vi informerà al termine dell'elaborazione."
 
-#: classes/class-ispag-detail-page.php:1765
-msgid "No phase defined for this project"
-msgstr "Nessuna fase definita per questo progetto"
-
 #: classes/class-ispag-detail-page.php:177
 msgid "AI Processing"
 msgstr "Elaborazione IA"
+
+#: classes/class-ispag-detail-page.php:1773
+msgid "No phase defined for this project"
+msgstr "Nessuna fase definita per questo progetto"
 
 #: classes/class-ispag-detail-page.php:178
 msgid "Generating"
@@ -1537,13 +1537,13 @@ msgstr "Mostra il calcolo del prezzo"
 msgid "Add subscriber"
 msgstr "Aggiungi un abbonato"
 
-#: classes/class-ispag-detail-page.php:1935
-msgid "Generate purchase request"
-msgstr "Genera la richiesta d'acquisto"
-
 #: classes/class-ispag-detail-page.php:194
 msgid "Modification detected"
 msgstr "Modifica rilevata"
+
+#: classes/class-ispag-detail-page.php:1943
+msgid "Generate purchase request"
+msgstr "Genera la richiesta d'acquisto"
 
 #: classes/class-ispag-detail-page.php:195
 msgid "Reason for the modification"
@@ -1561,23 +1561,23 @@ msgstr "Inserite un motivo prima di confermare."
 msgid "you are modifying"
 msgstr "state modificando"
 
-#: classes/class-ispag-detail-page.php:2000
+#: classes/class-ispag-detail-page.php:2008
 msgid "Send final invoice"
 msgstr "Invia la fattura finale"
 
-#: classes/class-ispag-detail-page.php:2010
+#: classes/class-ispag-detail-page.php:2018
 msgid "Send partial invoice request"
 msgstr "Invia la richiesta di fattura parziale"
 
-#: classes/class-ispag-detail-page.php:2186
+#: classes/class-ispag-detail-page.php:2194
 msgid "No items selected"
 msgstr "Nessun articolo selezionato"
 
-#: classes/class-ispag-detail-page.php:2197
+#: classes/class-ispag-detail-page.php:2205
 msgid "Check the delivery information: it is used for this document only."
 msgstr "Verificate le informazioni di consegna: servono solo per questo documento."
 
-#: classes/class-ispag-detail-page.php:2226
+#: classes/class-ispag-detail-page.php:2234
 msgid "Generate the delivery note"
 msgstr "Genera la bolla di consegna"
 
@@ -5330,31 +5330,31 @@ msgstr "Non è stato possibile calcolare un prezzo per questo serbatoio. ISPAG v
 msgid "Some items of this tank have no price yet: ISPAG will complete the price when validating it."
 msgstr "Alcuni elementi di questo serbatoio non hanno ancora un prezzo: ISPAG completerà il prezzo al momento della convalida."
 
-#: classes/class-ispag-reseller-pricing.php:398
+#: classes/class-ispag-reseller-pricing.php:401
 msgid "Nothing to validate."
 msgstr "Niente da convalidare."
 
-#: classes/class-ispag-reseller-pricing.php:401
+#: classes/class-ispag-reseller-pricing.php:404
 msgid "This article has no price: enter one before validating."
 msgstr "Questo articolo non ha un prezzo: inseritene uno prima di convalidare."
 
-#: classes/class-ispag-reseller-pricing.php:404
+#: classes/class-ispag-reseller-pricing.php:407
 msgid "The price has changed since this page was displayed: reload the page before validating."
 msgstr "Il prezzo è cambiato da quando questa pagina è stata visualizzata: ricaricatela prima di convalidare."
 
-#: classes/class-ispag-reseller-pricing.php:425
+#: classes/class-ispag-reseller-pricing.php:428
 msgid "Reseller price to validate (indicative). Click to validate it."
 msgstr "Prezzo rivenditore da convalidare (indicativo). Cliccate per convalidarlo."
 
-#: classes/class-ispag-reseller-pricing.php:426
+#: classes/class-ispag-reseller-pricing.php:429
 msgid "Reseller price to validate (indicative)"
 msgstr "Prezzo rivenditore da convalidare (indicativo)"
 
-#: classes/class-ispag-reseller-pricing.php:445
+#: classes/class-ispag-reseller-pricing.php:448
 msgid "Your purchase price (indicative, excl. VAT)"
 msgstr "Il vostro prezzo d'acquisto (indicativo, IVA esclusa)"
 
-#: classes/class-ispag-reseller-pricing.php:456
+#: classes/class-ispag-reseller-pricing.php:459
 msgid "The price is recalculated each time the tank is saved (dimensions, connections, insulation, welding). Any change must be validated again by ISPAG."
 msgstr "Il prezzo viene ricalcolato a ogni salvataggio del serbatoio (dimensioni, attacchi, isolamento, saldatura). Ogni modifica deve essere convalidata di nuovo da ISPAG."
 
@@ -6332,25 +6332,29 @@ msgstr "Concorrente nella richiesta"
 msgid "Special tanks"
 msgstr "Serbatoi speciali"
 
-#: classes/templates/article-view-body.php:14
+#: classes/templates/article-view-body.php:15
 msgid "Copy"
 msgstr "Copia"
 
-#: classes/templates/article-view-body.php:46
+#: classes/templates/article-view-body.php:44
 msgid "Net unit price"
 msgstr "Prezzo netto unitario"
 
-#: classes/templates/article-view-body.php:49
+#: classes/templates/article-view-body.php:47
 msgid "Total Price"
 msgstr "Prezzo totale"
 
-#: classes/templates/article-view-body.php:62
+#: classes/templates/article-view-body.php:58
 msgid "Progress"
 msgstr "Avanzamento"
 
 #: classes/templates/article-view-header.php:26
 msgid "Unit price"
 msgstr "Prezzo unitario"
+
+#: classes/templates/article-view-header.php:38
+msgid "Price recalculated when you save"
+msgstr "Prezzo ricalcolato al salvataggio"
 
 #: classes/templates/modal-display-article-form-header.php:17
 msgid "Edit article"
@@ -6364,25 +6368,21 @@ msgstr "Creazione"
 msgid "Update"
 msgstr "Aggiornamento"
 
-#: classes/templates/modal-display-article-form.php:100
+#: classes/templates/modal-display-article-form.php:104
 msgid "Type to search the standard articles…"
 msgstr "Digitate per cercare negli articoli standard…"
 
-#: classes/templates/modal-display-article-form.php:108
+#: classes/templates/modal-display-article-form.php:112
 msgid "Standard article: fields filled in from the catalogue"
 msgstr "Articolo standard: campi ripresi dal catalogo"
 
-#: classes/templates/modal-display-article-form.php:109
+#: classes/templates/modal-display-article-form.php:113
 msgid "Detach"
 msgstr "Scollega"
 
-#: classes/templates/modal-display-article-form.php:130
+#: classes/templates/modal-display-article-form.php:133
 msgid "Line total"
 msgstr "Totale della riga"
-
-#: classes/templates/modal-display-article-form.php:18
-msgid "Not counted in the total sales price nor in the project costs"
-msgstr "Non conteggiata nel prezzo di vendita totale né nei costi del progetto"
 
 #: classes/templates/modal-display-article-form.php:199
 msgid "Force manual price (no auto-calculation)"
@@ -6392,11 +6392,15 @@ msgstr "Forza il prezzo manuale (nessun calcolo automatico)"
 msgid "Full-cost formula (new calculation, sub-articles included)"
 msgstr "Formula a costo pieno (nuovo calcolo, sotto-articoli inclusi)"
 
-#: classes/templates/modal-display-article-form.php:228
+#: classes/templates/modal-display-article-form.php:21
+msgid "Not counted in the total sales price nor in the project costs"
+msgstr "Non conteggiata nel prezzo di vendita totale né nei costi del progetto"
+
+#: classes/templates/modal-display-article-form.php:229
 msgid "Classification"
 msgstr "Classificazione"
 
-#: classes/templates/modal-display-article-form.php:49
+#: classes/templates/modal-display-article-form.php:52
 msgid "Master article"
 msgstr "Articolo principale"
 

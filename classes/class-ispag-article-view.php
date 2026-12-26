@@ -23,8 +23,28 @@ defined('ABSPATH') || exit;
  *   is_variant   bool    (option) variante : total barré, pastille « Variante »
  *   chips        array   (option) [[libellé, ok|warn|late|info], …] pastilles de statut sous le titre
  *   edit_id      int     (option) id de l'article : affiche le bouton « Modifier »
+ *   frame        bool    (option) trame commune à la fiche et à l'édition, voir wants_frame()
+ *   live         bool    (option) en-tête de la fenêtre d'édition : les chiffres suivent la saisie
  */
 class ISPAG_Article_View {
+
+    /**
+     * Trame commune (fiche à la loupe et édition) : demandée par le navigateur, quand le thème de la page porte la classe
+     * « ispag-article-frame ». Le thème actif ne suffit pas : pendant l'essai d'un thème par un seul compte, admin-ajax
+     * tourne encore avec l'ancien.
+     */
+    public static function wants_frame(): bool {
+        return !empty($_POST['frame']);
+    }
+
+    /** Pied de la fiche à la loupe dans la trame commune : même place que Enregistrer / Annuler en édition. */
+    public static function footer(array $d) {
+        $html = '<div class="ispag-modal-actions"><button type="button" class="ispag-btn ispag-btn-secondary-outlined ispag-btn-cancel">' . esc_html__('Close', 'creation-reservoir') . '</button>';
+        if (!empty($d['edit_id'])) {
+            $html .= '<button type="button" class="ispag-btn ispag-btn-red-outlined ispag-av-edit" data-article-id="' . (int) $d['edit_id'] . '">' . esc_html__('Edit', 'creation-reservoir') . '</button>';
+        }
+        return $html . '</div>';
+    }
 
     public static function header(array $d) {
         ob_start();
@@ -38,11 +58,57 @@ class ISPAG_Article_View {
         return ob_get_clean();
     }
 
+    /** Prix de vente visibles pour ce compte. */
+    private static function shows_prices(): bool {
+        return (current_user_can('display_sales_prices') || (class_exists('ISPAG_Reseller_Pricing') && ISPAG_Reseller_Pricing::is_reseller()))   // revendeur : ses propres prix
+            && !(isset($_COOKIE['ispag_allow_prices']) && $_COOKIE['ispag_allow_prices'] === 'false'); // affichés par défaut, masqués seulement après « Masquer les prix »
+    }
+
+    /** Pastilles de statut (même logique que la liste des articles). */
+    private static function chips($article, bool $show_prices): array {
+        $chips = [];
+        if (!empty($article->Livre)) {
+            $chips[] = [__('Delivered', 'creation-reservoir'), 'ok'];
+        } elseif (!empty($article->TimestampDateDeLivraisonFin) && time() > (int) $article->TimestampDateDeLivraisonFin) {
+            $chips[] = [__('Not delivered', 'creation-reservoir'), 'late'];
+        }
+        if ($show_prices && !empty($article->Livre)) {
+            $chips[] = !empty($article->invoiced) ? [__('Invoiced', 'creation-reservoir'), 'ok'] : [__('To be invoiced', 'creation-reservoir'), 'warn'];
+        }
+        // Toute l'équipe ISPAG, avec ou sans manage_order ; jamais un compte externe, même s'il a ce droit
+        if (empty($article->DemandeAchatOk) && ISPAG_Capabilities::is_ispag_user()) {
+            $chips[] = [__('To order', 'creation-reservoir'), 'warn'];
+        }
+        return $chips;
+    }
+
+    /** En-tête de la fenêtre d'édition (ou de création) dans la trame commune : celui de la fiche, avec les chiffres qui suivent la saisie. */
+    public static function edit_header($article, bool $is_new = false) {
+        $show_prices = self::shows_prices();
+        $gross       = (float) ($article->prix_total_calculé ?? 0);
+        $discount    = !empty($article->IdArticleMaster) ? 0.0 : (float) ($article->discount ?? 0);   // un sous-article ne reçoit jamais de rabais
+        $qty         = (int) $article->Qty;
+
+        return self::header([
+            'title'      => $is_new ? __('New article', 'creation-reservoir') : stripslashes((string) $article->Article),
+            'group'      => stripslashes((string) ($article->Groupe ?? '')),
+            'is_variant' => !empty($article->is_variant),
+            'chips'      => $is_new ? [] : self::chips($article, $show_prices),
+            'qty'        => $qty,
+            'unit_gross' => $show_prices ? $gross : null,
+            'unit_net'   => null,
+            'discount'   => $discount,
+            'total'      => $show_prices ? round($gross * (1 - $discount / 100), 2) * $qty : null,
+            'currency'   => get_option('wpcb_currency'),
+            'frame'      => true,
+            'live'       => true,
+        ]);
+    }
+
     /** Données normalisées d'un article de projet. */
     public static function from_project($article) {
         $is_staff        = current_user_can('manage_order');
-        $show_prices     = (current_user_can('display_sales_prices') || (class_exists('ISPAG_Reseller_Pricing') && ISPAG_Reseller_Pricing::is_reseller()))   // revendeur : ses propres prix
-            && !(isset($_COOKIE['ispag_allow_prices']) && $_COOKIE['ispag_allow_prices'] === 'false'); // affichés par défaut, masqués seulement après « Masquer les prix »
+        $show_prices     = self::shows_prices();
         $fmt = function ($ts) { return $ts ? date('d.m.Y', (int) $ts) : '-'; };
 
         $info = [];
@@ -87,26 +153,11 @@ class ISPAG_Article_View {
         }
         $tools = array_values(array_filter($tools, function ($h) { return trim(strip_tags($h, '<a><button>')) !== ''; }));
 
-        // Pastilles de statut (même logique que la liste des articles)
-        $chips = [];
-        if (!empty($article->Livre)) {
-            $chips[] = [__('Delivered', 'creation-reservoir'), 'ok'];
-        } elseif (!empty($article->TimestampDateDeLivraisonFin) && time() > (int) $article->TimestampDateDeLivraisonFin) {
-            $chips[] = [__('Not delivered', 'creation-reservoir'), 'late'];
-        }
-        if ($show_prices && !empty($article->Livre)) {
-            $chips[] = !empty($article->invoiced) ? [__('Invoiced', 'creation-reservoir'), 'ok'] : [__('To be invoiced', 'creation-reservoir'), 'warn'];
-        }
-        // Toute l'équipe ISPAG, avec ou sans manage_order ; jamais un compte externe, même s'il a ce droit
-        if (empty($article->DemandeAchatOk) && ISPAG_Capabilities::is_ispag_user()) {
-            $chips[] = [__('To order', 'creation-reservoir'), 'warn'];
-        }
-
         return [
             'id'          => (int) ($article->Id ?? 0),
             'group'       => stripslashes((string) ($article->Groupe ?? '')),
             'is_variant'  => !empty($article->is_variant),
-            'chips'       => $chips,
+            'chips'       => self::chips($article, $show_prices),
             'edit_id'     => $is_staff ? (int) $article->Id : 0,
             'title'       => stripslashes((string) $article->Article),
             'subtitle'    => '',

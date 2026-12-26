@@ -410,7 +410,7 @@ class ISPAG_Ajax_Handler
 
             self::$logger->log_db_change('ajax_handler', 'articles', 'FETCH_ARTICLE', ['article_id' => $id], $user_id);
 
-            $view_data   = ISPAG_Article_View::from_project($article);
+            $view_data   = ISPAG_Article_View::from_project($article) + ['frame' => ISPAG_Article_View::wants_frame()];
             $body_html   = ISPAG_Article_View::body($view_data);
             $header_html = ISPAG_Article_View::header($view_data);
 
@@ -418,7 +418,8 @@ class ISPAG_Ajax_Handler
 
             wp_send_json_success(array(
                 'header' => $header_html,
-                'body' => $body_html
+                'body' => $body_html,
+                'btn' => $view_data['frame'] ? ISPAG_Article_View::footer($view_data) : '',
             ));
         }
     }
@@ -484,7 +485,7 @@ class ISPAG_Ajax_Handler
 
             ob_start();
             // include plugin_dir_path(__FILE__) . 'templates/modal-display-article-form-header.php';
-            echo  esc_html(stripslashes($article->Article));
+            echo ISPAG_Article_View::wants_frame() ? ISPAG_Article_View::edit_header($article) : esc_html(stripslashes($article->Article));
             $header_html = ob_get_clean();
 
             
@@ -635,6 +636,8 @@ class ISPAG_Ajax_Handler
             $groupes = $repo->get_groupes_by_deal($deal_id);
             self::$logger->log_db_change('ajax_handler', 'articles', 'FETCH_GROUPES', ['deal_id' => $deal_id, 'count' => count($groupes)], $user_id);
 
+            // Trame commune, sauf pour un réservoir : l'assistant par étapes garde sa disposition
+            if (ISPAG_Article_View::wants_frame() && $type_id !== 1) $header_html = ISPAG_Article_View::edit_header($article, true);
             self::render_article_modal_form($deal_id, 'project', $article, $groupes, $standard_titles, true);
             self::$logger->log_user_action('ajax_handler', 'article_create_modal_rendered', [], $user_id);
 
